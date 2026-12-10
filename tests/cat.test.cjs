@@ -365,3 +365,43 @@ test("recent keys normalize simple terminal punctuation but retain meaningful sy
  assert.equal(speechKey("Hello!"),speechKey("Hello"));
  assert.equal(speechKey("……"),"......");
 });
+
+const {FREQUENCY_LIMIT,VARIETY_TEMPLATES,composeVariety,frequencyWeight,weightedFreshPick,calendarUtterance}=require("../cat.js");
+test("speech counts survive transcript eviction, reload, and legacy data migration",()=>{
+ const storage=mockStorage();let now=new Date(2026,11,11,12).getTime();
+ let m=createMemory({storage,clock:()=>now,limit:2});
+ m.record("忠恕。");m.record("忠恕");m.record("眠い。");m.record("ふむ。");
+ assert.equal(m.speechFrequency("忠恕"),2);
+ m=createMemory({storage,clock:()=>now,limit:2});assert.equal(m.speechFrequency("忠恕。"),2);assert.equal(m.speechFrequency("未知"),0);
+ const legacy=m.snapshot();delete legacy.frequency;storage.setItem(MEMORY_KEY,JSON.stringify(legacy));
+ m=createMemory({storage,clock:()=>now,limit:2});assert.equal(m.speechFrequency("眠い。"),1);
+});
+test("rare speech is preferred but frequent favorites remain eligible",()=>{
+ let seed=77;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ let rare=0,old=0;for(let i=0;i<10000;i++){const v=weightedFreshPick(["rare","old"],s=>s==="old"?25:0,rng);if(v==="rare")rare++;else old++;}
+ assert.ok(rare>6500);assert.ok(old>0);assert.ok(frequencyWeight(25)<frequencyWeight(0));
+});
+test("new templates produce 1391 distinct complete sentences and vocabulary is expanded",()=>{
+ const set=new Set();
+ for(const [id,slots] of Object.entries(VARIETY_TEMPLATES))for(let i=0;i<slots[0].length;i++)for(let k=0;k<slots[1].length;k++)for(let l=0;l<slots[2].length;l++){
+  const seq=[(i+.5)/slots[0].length,(k+.5)/slots[1].length,(l+.5)/slots[2].length];const text=composeVariety(id,()=>seq.shift());assert.ok(text.endsWith("。"));set.add(text);
+ }
+ assert.equal(set.size,1391);assert.equal(WORDS.length,4204);
+ for(const word of ["水琴窟","黄泉比良坂","四諦","八甲田山"])assert.ok(WORDS.includes(word));
+});
+test("calendar remarks follow the actual local date and hour",()=>{
+ const at=new Date(2026,11,11,8,0).getTime();
+ assert.equal(calendarUtterance(at,()=>0),"今日は金曜日。");
+ assert.equal(calendarUtterance(at,()=>.2),"もう12月11日だね。");
+ assert.equal(calendarUtterance(at,()=>.55),"今は朝だね。");
+});
+test("live memory remains productive after thousands of draws and reloads",()=>{
+ const storage=mockStorage(),now=new Date(2026,11,11,12).getTime();let seed=51;
+ const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ let m=createMemory({storage,clock:()=>now,limit:100});const snap=m.snapshot();snap.moods=[{day:Date.UTC(2026,11,11)/86400000,mood:"normal"}];storage.setItem(MEMORY_KEY,JSON.stringify(snap));
+ const distinct=new Set();for(let round=0;round<3;round++){
+  m=createMemory({storage,clock:()=>now,limit:100});const s=createSpeaker(rng,m);
+  for(let i=0;i<1000;i++){const line=s.next();assert.ok(typeof line==="string"&&line.length>0);distinct.add(line);}
+ }
+ assert.ok(distinct.size>1400);assert.equal(m.snapshot().totalTaps,3000);assert.ok(m.snapshot().frequency.length<=FREQUENCY_LIMIT);
+});
