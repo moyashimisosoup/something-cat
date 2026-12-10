@@ -10303,8 +10303,59 @@ function makePoem(kind,rng=Math.random,season=null){
  else throw new Error("unknown poem");
  return {kind,form,season:used?.season??null,kigo:used?.text??null,text:parts.map(x=>x.text).join("　"),readings:parts.map(x=>x.reading),parts};
 }
-function createSpeaker(random=Math.random){let pending=[],last="";const pool=PHRASES.concat(EXTRA);return {next(){if(pending.length){last=pending.shift();return last;}for(let attempt=0;attempt<8;attempt++){let roll=random(),next;if(roll<.035){const c=pick(CHAINS.filter(c=>c.kind==="odd"),random);next=c.lines[0];if(next!==last)pending=c.lines.slice(1);}else if(roll<.17){const c=pick(CHAINS.filter(c=>c.kind!=="odd"),random);next=c.lines[0];if(next!==last)pending=c.lines.slice(1);}else if(roll<.20){const f=pick(FISH,random);next=f.name;if(next!==last&&random()<.18)pending=[f.reading+"。"]; }else if(roll<.35){next=pick(WORDS,random);}else if(roll<.47){const p=makePoem(pick(["haiku","senryu","tanka"],random),random);next=p.text;if(next!==last&&random()<.25)pending=[pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random)];}else if(roll<.72){const g=pick(GROUPS,random);next=compose(g,g.slots.map(s=>pick(s,random)));}else next=pick(pool,random);if(next!==last){last=next;return next;}}last=pool.find(x=>x!==last);return last;}};}
-if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize };
+const FISH_COMMENTS = Object.freeze([
+ "食べたい。","いい名前だ。","おなかがすいた。","海を思い出す。","もう一度言いたくなった。",
+ "魚はいいね。","覚えておいて。","とくに理由はない。","響きが好きだ。","おいしそうな名前だ。",
+ "字がいい。","しばらく魚のことを考える。","満足した。","魚の話は尽きない。","なんとなく言いたかった。",
+ "夢にも出てきそうだ。","そのことを考えていた。","まだ忘れていない。","魚だもの。","もう寝ようかな。"
+]);
+function fishRecallText(fish, delay, random=Math.random){
+ const reading=fish.reading.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+ return delay===1?reading+"。":"……さっきの魚は"+reading+"。"+pick(FISH_COMMENTS,random);
+}
+function createSpeaker(random=Math.random){
+ let pending=[],last="",turn=0,fishRecall=null;
+ const pool=PHRASES.concat(EXTRA);
+ function emit(text){last=text;return text;}
+ // A scheduled recall is counted in actual taps, never in random draws or wall time.
+ // Do not start another fish or a literary sequence that would collide with its deadline.
+ return {next(){
+  turn++;
+  if(fishRecall && turn>=fishRecall.due){
+   const recall=fishRecall;fishRecall=null;
+   return emit(fishRecallText(recall.fish,recall.delay,random));
+  }
+  if(pending.length)return emit(pending.shift());
+  for(let attempt=0;attempt<8;attempt++){
+   const roll=random();
+   let next,follow=[],fish=null;
+   if(roll<.035){
+    const c=pick(CHAINS.filter(c=>c.kind==="odd"),random);next=c.lines[0];follow=c.lines.slice(1);
+   }else if(roll<.17){
+    const c=pick(CHAINS.filter(c=>c.kind!=="odd"),random);next=c.lines[0];follow=c.lines.slice(1);
+   }else if(roll<.20&&!fishRecall){
+    fish=pick(FISH,random);next=fish.name;
+   }else if(roll<.35){
+    next=pick(WORDS,random);
+   }else if(roll<.47){
+    const p=makePoem(pick(["haiku","senryu","tanka"],random),random);
+    next=p.text;if(random()<.25)follow=[pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random)];
+   }else if(roll<.72){
+    const g=pick(GROUPS,random);next=compose(g,g.slots.map(s=>pick(s,random)));
+   }else next=pick(pool,random);
+   if(next===last)continue;
+   if(fishRecall&&turn+follow.length>=fishRecall.due)continue;
+   pending=follow;
+   if(fish){
+    const delay=1+Math.floor(random()*10);
+    fishRecall={fish,delay,due:turn+delay};
+   }
+   return emit(next);
+  }
+  return emit(pool.find(x=>x!==last));
+ }};
+}
+if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS };
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"), speech=document.getElementById("speech");
  const speaker=createSpeaker(); let timer;
