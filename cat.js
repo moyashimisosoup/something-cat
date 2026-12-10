@@ -11658,6 +11658,11 @@ function composeVariety(id,random=Math.random){
  const [a,b,c]=slots.map(s=>pick(s,random));
  return id==="lucky_word"?a+"「"+b+"」"+c:a+b+c;
 }
+function calendarUtterance(now,random=Math.random){
+ const d=new Date(now),month=d.getMonth()+1,day=d.getDate(),weekday=["日","月","火","水","木","金","土"][d.getDay()],hour=d.getHours();
+ const period=hour<5?"夜明け前":hour<12?"朝":hour<17?"昼":hour<20?"夕方":"夜";
+ return pick(["今日は"+weekday+"曜日。","もう"+month+"月"+day+"日だね。",month+"月か。","今は"+period+"だね。",weekday+"曜日の猫。","今日は"+day+"日。"],random);
+}
 function frequencyWeight(n){return 1/Math.sqrt(1+Math.max(0,n||0));}
 function weightedFreshPick(values,count,random=Math.random){
  if(!values.length)return undefined;
@@ -11770,7 +11775,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   if(out.type==="visit"){visitMentioned=true;state.visitMentionDay=day;}
   lastReflectionTurn=turns;state.lastReflectionAt=now;save();return out;
  }
- return {record,reflect,mood,speechFrequency:text=>frequencies.get(speechKey(text))||0,recentTexts:(limit=40)=>state.events.filter(e=>e.text).slice(-limit).map(e=>e.text),snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
+ return {record,reflect,mood,calendar:random=>calendarUtterance(clock(),random),speechFrequency:text=>frequencies.get(speechKey(text))||0,recentTexts:(limit=40)=>state.events.filter(e=>e.text).slice(-limit).map(e=>e.text),snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
 }
 
 const SPEECH_RECENT_LIMIT=40;
@@ -11815,6 +11820,7 @@ function createSpeaker(random=Math.random, memory=null){
     else if(roll<.75){const g=pick(GROUPS,random);next=compose(g,g.slots.map(s=>pick(s,random)));}
     else next=freshPick(pool);
    }
+   else if(memory?.calendar&&!fishRecall&&!teachingRecall&&mood==="normal"&&roll>=.88&&roll<.91){next=memory.calendar(random);meta={kind:"calendar"};}
    else if(memory?.speechFrequency&&!fishRecall&&VARIETY_TEMPLATES[mood]&&roll<.45){next=composeVariety(mood,random);meta={kind:"generated",mood};}
    else if(memory&&!fishRecall&&mood!=="normal"&&roll<(MOOD_MAP.get(mood)?.lines.length>0&&MOOD_MAP.get(mood).lines.length<=4?.45:.80)&&MOOD_MAP.has(mood)&&!["quiet","haiku","fish"].includes(mood)){
     const p=moodUtterance(mood,random,memory);if(!p)continue;({next,meta,follow}=p);
@@ -11850,7 +11856,7 @@ function createSpeaker(random=Math.random, memory=null){
   return emit(freshPick(WORDS),{kind:"word"});
  }};
 }
-if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS, createMemory, MEMORY_KEY, MOOD_BAG, FOREIGN_WORDS, OLD_WORDS, LESSONS, MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS, TEACHING_MOODS, FORGET_CHANCE, forgetTeaching, WORLD_PROVERBS, worldProverbUtterance, proverbRecallText, SPEECH_RECENT_LIMIT, speechKey, FREQUENCY_LIMIT, VARIETY_TEMPLATES, composeVariety, frequencyWeight, weightedFreshPick };
+if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS, createMemory, MEMORY_KEY, MOOD_BAG, FOREIGN_WORDS, OLD_WORDS, LESSONS, MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS, TEACHING_MOODS, FORGET_CHANCE, forgetTeaching, WORLD_PROVERBS, worldProverbUtterance, proverbRecallText, SPEECH_RECENT_LIMIT, speechKey, FREQUENCY_LIMIT, VARIETY_TEMPLATES, composeVariety, frequencyWeight, weightedFreshPick, calendarUtterance };
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"), speech=document.getElementById("speech");
  let storage=null; try{storage=window.localStorage;}catch{}
