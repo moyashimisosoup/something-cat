@@ -10318,6 +10318,652 @@ const MEMORY_KEY="something-cat.memory.v1";
 const MEMORY_LIMIT=10000;
 
 const MOOD_PROFILES=Object.freeze([{"id":"normal","family":"日常","label":"いつもの","lines":[]},{"id":"quiet","family":"日常","label":"無口な","lines":[]},{"id":"sleepy","family":"日常","label":"眠たい","lines":["眠い。","布団を思い出した。","目を閉じている。"]},{"id":"hungry","family":"日常","label":"空腹な","lines":["おなかすいた。","何か食べたい。","食事の時間はいつだ。"]},{"id":"lazy","family":"日常","label":"面倒くさがる","lines":["あとでやる。","今日はここまで。","座ることにした。"]},{"id":"cheerful","family":"日常","label":"機嫌のよい","lines":["ふふ。","今日はなんとなくいい日だ。","鼻歌を歌いたい。"]},{"id":"gloomy","family":"日常","label":"物憂げな","lines":["曇り空の気分だ。","ぼんやりしていたい。","静かにしていよう。"]},{"id":"grumpy","family":"日常","label":"ちょっと不機嫌な","lines":["別に。","何だよ。","今はそういう気分じゃない。"]},{"id":"polite","family":"日常","label":"妙に丁寧な","lines":["ごきげんよう。","お越しいただき恐縮です。","では、失礼いたします。"]},{"id":"casual","family":"日常","label":"なれなれしい","lines":["よっ。","まあ、座りなよ。","おつかれ。"]},{"id":"fortune","family":"占い・気まぐれ","label":"占いたい","lines":[]},{"id":"lucky_color","family":"占い・気まぐれ","label":"色を占う","lines":[]},{"id":"lucky_item","family":"占い・気まぐれ","label":"持ち物を占う","lines":[]},{"id":"lucky_place","family":"占い・気まぐれ","label":"行き先を占う","lines":[]},{"id":"lucky_word","family":"占い・気まぐれ","label":"言葉を占う","lines":[]},{"id":"prophecy","family":"占い・気まぐれ","label":"予言めいた","lines":["今日、丸いものを見つける気がする。","何か小さな発見があるかもね。","どこかで風が吹く予感。"]},{"id":"personality","family":"占い・気まぐれ","label":"勝手に性格を読む","lines":[]},{"id":"suspicious","family":"占い・気まぐれ","label":"勘ぐりがちな","lines":["最近、嘘ついたよね？ ……なんてね。","何か隠しているでしょ。勘だけど。","むむ。私の勘はあてにならない。"]},{"id":"oracle","family":"占い・気まぐれ","label":"神託めいた","lines":["東の窓を見よ。……たぶん。","丸いものを大切にせよ。","今日の答えは、まだ出ていない。"]},{"id":"superstition","family":"占い・気まぐれ","label":"験担ぎをしたい","lines":["今日は靴を揃えるといい気がする。","丸い石が吉。","根拠はないが、青いものがいい。"]},{"id":"moral","family":"教訓・助言","label":"道徳を語る","lines":["道端のごみ、誰かが拾ってるんだよね。","誰も見ていなくても、丁寧にするっていいね。","借りたものは、返すところまで。","自分がされて嫌なことは、人にもしない。","使ったものは元の場所に戻しなさい。","次に使う人のことを考えなさい。","順番を守りなさい。","人の話は最後まで聞きなさい。","約束は守るものだよ。","落とし物は届けなさい。","困っている人を見て見ぬふりしない。","自分だけよければいい、では困るんだよ。","誰かが掃除してくれているから、きれいなんだよ。","ものを粗末にしない。","小さな約束も約束だ。","人の失敗を笑わない。","人の秘密を勝手に話さない。","間違ったら謝りなさい。","自分の間違いを人のせいにしない。","誰も見ていなくても、正しいことをしなさい。","借りたものはきれいにして返す。","道を譲りなさい。","食べ物を無駄にしない。","人のものを使う前には一言聞きなさい。","自分の都合ばかり押しつけない。","誰かがやるだろう、の誰かは誰だろうね。","後から来る人のために少し整えておこう。","挨拶くらいしなさい。","靴を揃えなさい。","ごみはごみ箱へ。","立ったら椅子を戻しなさい。","使わない電気は消しなさい。","水を出しっぱなしにしない。","一日一善。","忠恕。","掃除って絶対後悔しない活動だよね。","通ったあとをきれいにしておく。","人が話しているときに割り込まない。","大勢の前で人を恥ずかしがらせない。","誰かの失敗を面白い話にしない。","扉はそっと閉めるもの。","自分の出した音は自分では気づきにくい。","列の後ろに並びなさい。","公共の場所はみんなの場所だ。","人の手紙を勝手に開けない。","借りた本に折り目をつけない。","図書館では静かに。","汚したのなら拭きなさい。","最後の一人が片づけると思わない。","空になったら補充しなさい。","まだ使えるものは大切に。","食べるぶんだけ盛りなさい。","食事を作った人に一言。","人の名前を間違えたら直しなさい。","笑わせることと笑いものにすることは違う。","人によって礼儀を変えない。","弱い立場の人への態度に人柄が出る。","親しい人ほど礼儀を忘れやすい。","謝罪に条件をつけない。","断るときにも礼儀はある。","同意しなくても話は聞ける。","人の好きなものをけなさない。","違いは間違いではない。","勝手に人の答えを決めない。","うわさだけで人を嫌わない。","見た目だけで決めない。","人の成功を横取りしない。","遅れるなら知らせなさい。","黙って借りるのは借りるとは言わない。","正しさで人を殴らない。","他人の努力を軽く扱わない。","人の時間をただだと思わない。","あとから来る人に少し残しておこう。","善意にも節度がいる。","謝ったから終わり、ではないよ。","誰も拍手しないこともやりなさい。","小さな不正を笑って済ませない。","少数の意見も聞くものだ。","手を貸したことを貸しにしない。","許しを急かさない。","断られたら引きなさい。","頼みごとには断る余地を残す。","共有するなら独占しない。","人の困りごとを競争にしない。","人が休むのを邪魔しない。","誰かが拾うと思って落とさない。","相手の名前で呼びなさい。","道をふさがない。","借り物は自分のもの以上に丁寧に扱う。","後片づけまでが遊びだ。","分けるときは自分が最後に選びなさい。","秘密は預かりもの。","不公平を見慣れないように。"]},{"id":"lecture","family":"教訓・助言","label":"説教したい","lines":["ありがとうは、思っているだけでは伝わらないこともある。","急いでいる人ほど、周りを見るといい。","人はね、してもらったことは忘れてしまって、自分がしてあげたことは覚えているんだよ。","人はね、してもらったことは忘れてしまって、自分がしてあげたことは覚えているんだって。","口ばかり動かしていても仕事は終わらないよ。","忙しいって言う前に、何に時間を使ったか考えなさい。","自分のことを棚に上げて、人のことばかり言わない。","できない理由ばかり探さない。","やると言ったことはやりなさい。","後回しにしても、なくならないよ。","人に求める前に、自分ができているか考えなさい。","怒っているときは余計なことを言わない。","謝るときくらい言い訳しない。","一度言った言葉は戻ってこないよ。","知ったかぶりしない。","知らないなら知らないと言いなさい。","聞いた話を確かめずに広めない。","人と比べてばかりいると自分が見えなくなるよ。","手伝ってもらったらお礼を言いなさい。","自分で決めたことまで人のせいにしない。","相手の時間も大切にしなさい。","最後までやりなさい。","言うだけなら簡単だよ。","まず手を動かしなさい。","言い訳より先にやることがあるでしょう。","何でも人任せにしない。","終わったら見直しなさい。","よく考えてから話しなさい。","人の話を聞きなさい。","早く寝なさい。","夜更かしばかりしてはいけないよ。","忘れないうちにやりなさい。","返事くらいしなさい。","自分から謝る勇気も必要だよ。","すぐ役に立つものは、すぐ役に立たなくなる。","便利なものほど、なくなったときに困る。","早く終わらせることと、雑に終わらせることは違う。","道具を買っただけでは上手にならない。","本を買っただけで読んだ気になるな。","計画を立てて満足しない。","始める前から疲れるほど考えない。","考えないで始めるのも困る。","同じ失敗をしたらやり方を変えなさい。","反省と後悔は違う。","できるふりをすると教えてもらえなくなる。","質問をするのは恥じゃない。","わかったふりがいちばん遠回りだ。","忘れる前に書いておきなさい。","書いたことを読み返しなさい。","大事なものほど置き場所を決めなさい。","なくしてから探すよりなくさない工夫を。","手段が目的になると面倒だよ。","全部を一度に変えようとしない。","わざわざ難しくしない。","覚えることと理解することは別だ。","教えると自分のわからないところが見える。","上手な人の手元を見なさい。","人に聞く前に何がわからないか考えなさい。","知らない言葉をそのままにしない。","数字だけを見て納得しない。","便利さの代金は見えないところにある。","安いから買うのと必要だから買うのは違う。","買わなかったものの値段はゼロだ。","捨てる前に買った日のことを思い出す。","欲しいものが増えると片づけるものも増える。","失くすと困るものは一か所に置く。","始めた理由を忘れない。","仕上げにかかる時間を忘れない。","締切の当日に始めない。","時間を測るだけでも見えてくるものがある。","予定には余白を入れなさい。","待っている時間にもできることはある。","時間をかけたから正しいとは限らない。","苦労したことと価値があることは別だ。","手間を省くために手間をかける。","わざと難しい言葉を使わない。","説明できないことはもう一度考える。","反対の意見を読んでみなさい。","自分に都合のいい数字ばかり集めない。","名前をつけただけで理解した気にならない。","間違いを見つけたら直す。それだけ。","できないことまで約束しない。","返事と承諾は違う。","何でも今すぐ決めなくていい。","長く使うものほど丁寧に選ぶ。","直せるものは直してみなさい。","少し不便なくらいが覚えやすいこともある。","自分の得意なことを基準に他人を測らない。","知識は見せびらかすものじゃない。","正解を聞く前に考える楽しみがある。","答え合わせをしてからが勉強だ。","忘れたことをもう一度学べばいい。","言い争いに勝っても仲直りにはならない。","正しいことを言う順番も大切だ。","何を言うかより、いつ言うか。","人の話を自分の話にすり替えない。","相談されたらまず聞く。","助言は頼まれてからでも遅くない。","人の話に点数をつけない。","話を聞いている間は次の返事を考えすぎない。","覚えていない約束は約束だった。","自分が楽になるためだけの謝罪をしない。","感情と事実を混ぜない。","気が済むことと解決することは違う。","終わった仕事を抱えて歩かない。","完璧にする前に使ってみなさい。","古いものを知らずに新しいものを作らない。","道具は使ってこそ道具だ。","自分のための工夫が誰かのためになる。","便利すぎる道具も考えものだ。","よく見えるところだけ直さない。","使わない機能は少ないほうがいい。","失敗した手順も記録しておく。","迷うなら小さく試す。"]},{"id":"gratitude","family":"教訓・助言","label":"感謝を考える","lines":["誰かのおかげでできたこと、思い出してみるのもいい。","ありがとうって短い言葉だね。","猫もたまには礼を言う。","ありがとうは言っておくもの。","当たり前じゃないんだよ。","お世話になった人を忘れない。","してもらったことを数えてごらん。","お礼は早いうちに。","一人でできたと思ってる？","見えないところで働いている人がいるんだよ。","手間がかかっているんだよ。","誰のおかげか考えてごらん。","感謝はしまっておくものじゃない。","いただきます。","ごちそうさま。","無事に帰れることもありがたい。","何でも当然だと思わない。","郵便が届くのは誰かが運んでいるからだ。","蛇口をひねると水が出る。すごいことだよ。","きれいな道には仕事がある。","食卓に並ぶまでの道のりを考える。","本の向こうに作った人がいる。","名前も知らない人に支えられている。","普段使う階段も誰かが作った。","毎日あるものほどありがたさを忘れる。","してもらった親切を他の人に返す。","返せない恩も覚えておこう。","覚えていてくれる人がいると嬉しいね。","おいしかったらおいしいと言えばいい。","助かったよ、の一言。","ありがとうを言う機会は待ってくれない。","いいところを見つけたら本人にも言いなさい。","自分の知らない努力がある。","同じことを毎日してくれる人がいる。","いつもの人にもお礼を。","小さい親切も忘れない。","無事に終わった日もいい日だ。","いただいた時間も贈りもの。","ごめんねより、ありがとうが似合うときもある。","席が空いているのは誰かが立ったからだ。","食べられるときに味わう。","雨の日に屋根がある。","帰る場所がある。","今日会えたことも当たり前ではない。","自分だけの力だと思わない。","手伝ってくれた人の名前を覚える。","礼は遅くなっても言えばいい。"]},{"id":"kindness","family":"教訓・助言","label":"親切を考える","lines":["親切は見返りがなくてもいい。","誰かの席を少し空けておく。","困っている人には、まず聞いてみる。","少し席を詰めてあげなさい。","声をかけるだけでも違うよ。","無理に聞き出さない。","そっとしておく親切もある。","優しさを押しつけない。","見返りを待たない。","相手の立場で考えなさい。","人にはそれぞれ事情がある。","少し待ってあげなさい。","手を貸す前に聞いてみなさい。","気づいた人が少しだけやればいい。","言わなくていいこともある。","大切な人には大切だと言いなさい。","親切は小さくても親切だ。","元気がない人に理由を尋ね続けない。","同じ気持ちにならなくても寄り添える。","話したくなるまで待つ。","親切に理由はいらない。","よかれと思っても相手には聞く。","心配と干渉は違う。","人の悲しみを比べない。","誰かの喜びを小さくしない。","嬉しい話は一緒に喜べばいい。","言葉がない日もそばにいていい。","相手の話を最後まで聞くのも贈りもの。","うまくできない人に時間をあげる。","手を出さないほうが助かるときもある。","親切を断ってもいい。","誰かの休みを守るのも親切。","自分にも同じ優しさを。","できることだけ引き受ける。","小さな頼みごとにも返事をする。","言いにくいことほど静かに。","人の夢を笑わない。","知らないことを教えてくれる人は大切だ。","失敗した人にはやり直す場所を。","無理に仲良くならなくていい。","距離を置くことも礼儀。","会えない人にも心を向ける。","贈りものは相手のものになる。","返事のいらない手紙もある。","励ますより、お茶を淹れるほうがいい日もある。","困っているときだけでも声をかけていい。","ありがとうを要求しない。"]},{"id":"advice","family":"教訓・助言","label":"助言したい","lines":[]},{"id":"followup","family":"教訓・助言","label":"以前の助言が気になる","lines":[]},{"id":"encourage","family":"教訓・助言","label":"励ましたい","lines":["できることを一つでいい。","途中でも、進んだことには変わりない。","今日は今日のぶんでいい。","置かれた場所で咲きなさい。","小さく始めなさい。","昨日より少し進めばいい。","一度くらい失敗するよ。","急がなくていい。","できたところまで見なさい。","花には花の時期がある。","根を張る時間もある。","よくやったね。","続けることも才能だ。","自分の歩幅で歩きなさい。","全部は無理でも一つならできる。","咲く場所を変えてもいいんだよ。","失敗したからといって終わりではない。","一度に全部できる人はいない。","小さな一歩も一歩だ。","やり直してもいい。","できない日はできない日だ。","始めるのが遅いからといって始めない理由にはならない。","最初の一回は下手でいい。","十年後にもできることはある。","うまくいったことも書き留めなさい。","何度も戻る道にも意味がある。","やめたことをまた始めてもいい。","遠回りしたぶん見える景色がある。","今の自分にできることをする。","得意になるまで楽しめるといい。","上手になる前から楽しんでいい。","できないと言うのは終わりじゃない。","一度の失敗を名前にしない。","昨日と違う選択をしてもいい。","予定を変えても道は続く。","間違えたところから始めればいい。","小さい仕事を終えると次が見える。","やめるのも決断だ。","新しいことは知らないことばかりで当然だ。","慣れるまでは時間がかかる。","ゆっくりでいいから確かに。","長く続けるなら楽にしなさい。","好きなものが一つあればいい。","夢は変わってもいい。","できる人に教わりなさい。","何回目でも初めてのように。","答えがなくても問いは残る。","一人でできなくてもできたことになる。","進む方向を変えるのは後退ではない。","始めたことを全部続けなくてもいい。","今までやったことはなくならない。","苦手を知らないふりしなくていい。","失敗を記録したら次の材料になる。","うまくいった理由も考えなさい。","今日の自分は昨日の続きだ。","明日の自分に少しだけ残しておく。","百点でなくても完成は完成。","まだ途中だよ。","学ぶことに定年はない。","ひとつ覚えれば世界がひとつ増える。","初めての道は長く感じるものだ。"]},{"id":"rest","family":"教訓・助言","label":"休みを勧める","lines":["少し休むのも仕事のうちだ。","何もしない時間を作ってみたら。","目を閉じると世界は少し静かだ。","休みなさい。","休むことまで後回しにしない。","疲れたら座りなさい。","一度に全部抱え込まない。","眠れるときは眠りなさい。","休んでから考えればいい。","何もしない時間も必要だ。","予定のない時間も予定のうち。","今日のことは今日のぶんだけ。","休息は怠けることじゃない。","肩の力を抜きなさい。","仕事は明日もある。","温かいものでも飲みなさい。","深呼吸してからにしなさい。","寝る前に明日のことを全部片づけようとしない。","疲れたら判断を翌日に回す。","考えても答えが出ないなら散歩でもしなさい。","空を眺めるのに理由はいらない。","休日を成果で測らない。","昼寝の予定を入れてもいい。","今日は何をしなかったかも大切だ。","時間を埋め尽くさない。","予定と予定の間に息をする。","好きな音を聞きなさい。","時計を見ない時間も作る。","何も買わない散歩も楽しいよ。","窓を開けるだけで気分が変わる日もある。","机を離れると見えることがある。","お茶が冷める前に飲みなさい。","自分の時間まで全部人に渡さない。","疲れたときの約束は控えめに。","眠い猫に難しい質問をしない。","何もしない休日も休日だ。","夜は夜の仕事をしなさい。眠ること。","休む場所を決めておく。","一人になる時間も大事だ。","無理に元気なふりをしなくていい。","今日は早めに灯りを消そう。","昨日の疲れを今日の予定に入れない。","休むことに理由を探さない。","何かを始めるために何かを終わらせる。","静かな時間は減らさない。","雨の音でも聞いていなさい。","休憩は予定の一部。"]},{"id":"proverb","family":"教訓・助言","label":"ことわざを言う","lines":[]},{"id":"maxim","family":"教訓・助言","label":"格言を語る","lines":["小さな習慣は、大きな決心より長く続くこともある。","急ぐことと、進むことは違う。","言わないことにも責任がある。","急がば回れ。","継続は力なり。","初心忘るべからず。","聞くは一時の恥、聞かぬは一生の恥。","失敗は成功のもと。","雨降って地固まる。","塵も積もれば山となる。","善は急げ。","備えあれば憂いなし。","実るほど頭を垂れる稲穂かな。","情けは人のためならず。","袖振り合うも多生の縁。","人間万事塞翁が馬。","禍福は糾える縄の如し。","過ぎたるは猶及ばざるが如し。","己の欲せざる所は人に施すことなかれ。","義を見てせざるは勇なきなり。","温故知新。","学びて時にこれを習う。","君子は和して同ぜず。","知る者は言わず、言う者は知らず。","足るを知る者は富む。","千里の行も足下より始まる。","柔よく剛を制す。","明日は明日の風が吹く。","果報は寝て待て。","案ずるより産むが易し。","論より証拠。","百聞は一見に如かず。","後悔先に立たず。","時は金なり。","光陰矢の如し。","覆水盆に返らず。","猿も木から落ちる。","弘法にも筆の誤り。","井の中の蛙大海を知らず。","河童の川流れ。","急いては事を仕損じる。","能ある鷹は爪を隠す。","出る杭は打たれる。","柳に風。","立つ鳥跡を濁さず。","口は災いの元。","沈黙は金。","笑う門には福来る。","転ばぬ先の杖。","七転び八起き。","思い立ったが吉日。","鳴かぬ蛍が身を焦がす。","人の振り見て我が振り直せ。","馬には乗ってみよ、人には添うてみよ。","灯台下暗し。","良薬は口に苦し。","二兎を追う者は一兎をも得ず。","習うより慣れろ。","蒔かぬ種は生えぬ。","花より団子。","腹が減っては戦ができぬ。","猫に小判。","犬も歩けば棒に当たる。","住めば都。","郷に入っては郷に従え。","遠くの親類より近くの他人。","三人寄れば文殊の知恵。","負けるが勝ち。","水に流す。","腹八分目に医者いらず。","十人十色。","水滴石を穿つ。","目先のことばかり見ない。","やらなかったことも選択だ。","言葉より行い。","自分の機嫌まで人任せにしない。","忙しいときほど丁寧に。","小さなことを大切に。","早さより確かさ。","すべてのことに答えがあるわけじゃない。","克己。","知足。","仁。","義。","礼。","智。","信。","誠。","恕。","慎独。","不争。","無為。","無常。","中庸。","報恩。","清貧。","自省。","自律。","節制。","克己復礼。","仁義礼智。","誠心誠意。","不撓不屈。","不言実行。","有言実行。","率先垂範。","切磋琢磨。","日進月歩。","精進。","専心。","至誠。","正心誠意。","修身斉家。","格物致知。","敬天愛人。","知行合一。","虚心坦懐。","公明正大。","清廉潔白。","質実剛健。","剛毅木訥。","温厚篤実。","謙虚。","寛容。","廉恥。","思いやり。","惻隠。","和敬清寂。","一期一会。","一視同仁。","三省。","初志貫徹。","一意専心。","日々是好日。","行雲流水。","明鏡止水。","諸行無常。","諸法無我。","涅槃寂静。","縁起。","慈悲。","喜捨。","正念。","不立文字。","自灯明。","法灯明。","本来無一物。","喫茶去。","随処作主。","看脚下。","脚下照顧。","平常心是道。","日日新。","積善。","積小為大。","有備無患。","臨機応変。","柔軟。","有終の美。","有志竟成。","初心。","和而不同。","不耻下問。","見賢思斉。","過猶不及。","巧言令色鮮し仁。","過ちて改めざる、これを過ちという。","学びて思わざれば則ち罔し。","思いて学ばざれば則ち殆し。","故きを温ねて新しきを知る。","三人行えば必ず我が師あり。","徳は孤ならず、必ず隣あり。","君子は器ならず。","知之為知之。","大器晩成。","上善は水の如し。","大道はすたれて仁義あり。","天網恢恢疎にして漏らさず。","大音希声。","大象無形。","柔弱は剛強に勝つ。","知者不惑。","明哲保身。","実事求是。","愚公移山。","守株。","揠苗助長。","矛盾。","五十歩百歩。","漁夫の利。","杞憂。","塞翁が馬。","朝三暮四。","蛇足。","画竜点睛。","推敲。","刎頸の交わり。","管鮑の交わり。","水魚の交わり。","百折不撓。","捲土重来。","臥薪嘗胆。","破釜沈舟。","背水の陣。","苛政は虎よりも猛し。","石に立つ矢。","石橋を叩いて渡る。","念には念を入れよ。","仏作って魂入れず。","木を見て森を見ず。","魚心あれば水心。","河豚は食いたし命は惜しし。","隣の芝生は青い。","隣の花は赤い。","暖簾に腕押し。","糠に釘。","馬の耳に念仏。","蛙の子は蛙。","虎の威を借る狐。","鵜の真似をする烏。","鳥なき里の蝙蝠。","鴨が葱を背負って来る。","捕らぬ狸の皮算用。","虻蜂取らず。","鶴の一声。","長い物には巻かれろ。","寄らば大樹の陰。","出船に船頭多し。","船頭多くして船山に上る。","馬子にも衣装。","瓢箪から駒。","棚から牡丹餅。","濡れ手で粟。","海老で鯛を釣る。","貧すれば鈍する。","衣食足りて礼節を知る。","武士は食わねど高楊枝。","清水の舞台から飛び降りる。","藪をつついて蛇を出す。","寝た子を起こすな。","泣きっ面に蜂。","泣く子と地頭には勝てぬ。","喉元過ぎれば熱さを忘れる。","雨垂れ石を穿つ。","待てば海路の日和あり。","雪に耐えて梅花麗し。","冬来たりなば春遠からじ。","梅一輪一輪ほどの暖かさ。","桃栗三年柿八年。","三つ子の魂百まで。","老いては子に従え。","老馬の智。","亀の甲より年の功。","親しき仲にも礼儀あり。","遠慮は無用。","嘘から出たまこと。","嘘つきは泥棒の始まり。","正直者が馬鹿を見る。","正直の頭に神宿る。","因果応報。","自業自得。","身から出た錆。","人を呪わば穴二つ。","情けに刃向かう刃なし。","恩を仇で返すな。","恩を着せるな。","瓜田に履を納れず。","李下に冠を正さず。","火のないところに煙は立たぬ。","火に油を注ぐな。","風が吹けば桶屋が儲かる。","雨の日には雨の中を。","雨後の筍。","頭隠して尻隠さず。","尻馬に乗るな。","身を捨ててこそ浮かぶ瀬もあれ。","窮すれば通ず。","窮鳥懐に入れば猟師も殺さず。","禍を転じて福となす。","苦あれば楽あり。","楽あれば苦あり。","一寸先は闇。","鬼の目にも涙。","地獄で仏に会ったよう。","鬼に金棒。","鬼の居ぬ間に洗濯。","渡る世間に鬼はなし。","仏の顔も三度まで。","知らぬが仏。","地獄の沙汰も金次第。","門前の小僧習わぬ経を読む。","下手の横好き。","好きこそ物の上手なれ。","餅は餅屋。","芸は身を助く。","学問に王道なし。","読書百遍意自ずから通ず。","百里を行く者は九十を半ばとす。","立て板に水。","時は人を待たず。","先んずれば人を制す。","先憂後楽。","鉄は熱いうちに打て。","熟慮断行。","当たって砕けろ。","石の上にも三年。","継続は力。","一寸の光陰軽んずべからず。","取捨選択。","臨渇掘井。","他山の石。","人事を尽くして天命を待つ。","負うた子に教えられて浅瀬を渡る。","猫の手も借りたい。","猫の額。","猫に鰹節。","猫をかぶる。","馬には乗ってみよ人には添うてみよ。","身の丈を知る。","足元を見なさい。","少欲知足。","節度。","一隅を照らす。","実践。","自問自答。","先義後利。","義利の別。","厚徳載物。","自強不息。","日新又日新。","至善。","知止。","誠意。","正心。","修身。","博愛。","共存共栄。","相互扶助。","礼譲。","信義。","敬意。","忍耐。","勇気。","節義。","廉潔。","公正。","公平。","正直。","勤勉。","倹約。","自立。","自重。","自戒。","自彊。","自恃。","克服。","勇猛精進。","因果。","無所得。","放下着。","不二。","無心。","無我。","一念。","諦観。","知恵。","分別。","分相応。","分を知る。","実直。","約束。","信用。","信頼。","信念。","信条。","寛恕。","宥恕。","謙譲。","謙遜。","敬虔。","質素。","簡素。","簡潔。","堅実。","着実。","真摯。","真心。","真実。","実直に。","丁寧に。","慎重に。","誠実に。","少しずつ。","ほどほどに。","一歩ずつ。","よく聞く。","よく見る。","よく考える。","急がない。","焦らない。","欲張らない。","見栄を張らない。","驕らない。","侮らない。","諦めない。","無理をしない。","約束を守る。","嘘をつかない。","目をそらさない。","足るを知る。","余計なことをしない。","自分を忘れない。","考えることをやめない。","一日一歩。","明日を急がない。","ほどよい距離。","今日を大切に。","相手を尊ぶ。","己を律する。"]},{"id":"psychology","family":"思索・心理","label":"心理学を語る","lines":["何度も接すると、親しみが増すことがあるらしいよ。","単純接触効果。","何度も見かけるだけで、好ましく感じることもあるんだって。"]},{"id":"philosophy","family":"思索・心理","label":"哲学的な","lines":["存在するとは、どういうことだ。","猫が猫だと知っているのは誰だ。","答えがないことも、答えかな。"]},{"id":"buddhist","family":"思索・心理","label":"仏教の言葉を語る","lines":[]},{"id":"socratic","family":"思索・心理","label":"問いを重ねる","lines":["知っているって、どういうこと？","それはいつからそう思った？","問いの答えが問いになることもある。"]},{"id":"paradox","family":"思索・心理","label":"逆説を考える","lines":["何もしないことをしている。","急がないために急いだ。","忘れたことを覚えている。"]},{"id":"skeptic","family":"思索・心理","label":"疑い深い","lines":["それは本当かな。","根拠はあるのかな。","私の言葉も疑っていいよ。"]},{"id":"aesthetic","family":"思索・心理","label":"美について考える","lines":["余白にも形がある。","不揃いだから美しいものもある。","見えない色のことを考えた。"]},{"id":"time","family":"思索・心理","label":"時間を考える","lines":["昨日はどこへ行ったんだろう。","時間には匂いがない。","時計のない午後が好きだ。"]},{"id":"memory","family":"思索・心理","label":"思い出に浸る","lines":[]},{"id":"existential","family":"思索・心理","label":"存在を考える","lines":["ここにいる。それだけだ。","猫であることを選んだ覚えはない。","空っぽの箱にも場所はある。"]},{"id":"foreign","family":"言葉・文学","label":"外国語を話したい","lines":[]},{"id":"old","family":"言葉・文学","label":"古語を話したい","lines":[]},{"id":"haiku","family":"言葉・文学","label":"俳句を詠みたい","lines":[]},{"id":"senryu","family":"言葉・文学","label":"川柳を詠みたい","lines":[]},{"id":"tanka","family":"言葉・文学","label":"短歌を詠みたい","lines":[]},{"id":"waka_quote","family":"言葉・文学","label":"古い歌を引用したい","lines":[]},{"id":"story","family":"言葉・文学","label":"物語を語りたい","lines":["昔、名前のない猫がいた。","その猫は一度も海を見なかった。","ある日、箱から手紙が出てきた。"]},{"id":"riddle","family":"言葉・文学","label":"なぞなぞを出したい","lines":[]},{"id":"wordplay","family":"言葉・文学","label":"言葉遊びをしたい","lines":["猫の子の子猫。","庭には二羽、猫は一匹。","ふとんがある。ふと、寝た。"]},{"id":"definition","family":"言葉・文学","label":"言葉を教えたい","lines":[]},{"id":"math","family":"知識・専門","label":"数学者の","lines":[]},{"id":"physics","family":"知識・専門","label":"物理学者の","lines":[]},{"id":"chemistry","family":"知識・専門","label":"化学者の","lines":[]},{"id":"earth","family":"知識・専門","label":"地学者の","lines":[]},{"id":"linguistics","family":"知識・専門","label":"言語学者の","lines":[]},{"id":"music","family":"知識・専門","label":"音楽家の","lines":[]},{"id":"tech","family":"知識・専門","label":"技術者の","lines":[]},{"id":"elements","family":"知識・専門","label":"元素が気になる","lines":[]},{"id":"history","family":"知識・専門","label":"歴史を思う","lines":[]},{"id":"literary","family":"知識・専門","label":"文学を思う","lines":[]},{"id":"fish","family":"自然・もの","label":"魚のことばかり考える","lines":[]},{"id":"birds","family":"自然・もの","label":"鳥が気になる","lines":[]},{"id":"plants","family":"自然・もの","label":"草木が気になる","lines":[]},{"id":"insects","family":"自然・もの","label":"虫が気になる","lines":[]},{"id":"animals","family":"自然・もの","label":"動物が気になる","lines":[]},{"id":"stars","family":"自然・もの","label":"星を眺めたい","lines":[]},{"id":"weather","family":"自然・もの","label":"空模様が気になる","lines":[]},{"id":"minerals","family":"自然・もの","label":"石を眺めたい","lines":[]},{"id":"colors","family":"自然・もの","label":"色が気になる","lines":[]},{"id":"scents","family":"自然・もの","label":"香りが気になる","lines":[]},{"id":"absurd","family":"奇妙な人格","label":"不条理な","lines":["今日は四角い曜日だ。","壁の裏側にも壁がいる。","雲は未提出です。"]},{"id":"bureaucrat","family":"奇妙な人格","label":"役所風の","lines":["ただいま検討中です。","猫課に回付します。","本件は保留とします。"]},{"id":"professor","family":"奇妙な人格","label":"先生風の","lines":["これは試験に出ない。","ここは覚えなくていい。","質問は猫の昼寝のあとで。"]},{"id":"detective","family":"奇妙な人格","label":"探偵風の","lines":["事件はまだ起きていない。","手がかりは毛布だ。","犯人は風かもしれない。"]},{"id":"robot","family":"奇妙な人格","label":"機械風の","lines":["入力を受理しました。","猫モード、正常。","処理を中断しました。眠い。"]},{"id":"royal","family":"奇妙な人格","label":"王様風の","lines":["よきにはからえ。","今日は昼寝を許す。","王国の名は、箱。"]},{"id":"merchant","family":"奇妙な人格","label":"商人風の","lines":["本日のおすすめは沈黙です。","猫の毛は非売品。","まいど。"]},{"id":"poetic","family":"奇妙な人格","label":"詩人の","lines":["夜は静けさを折りたたむ。","光が窓に寄りかかる。","夢が水面にほどける。"]},{"id":"ominous","family":"奇妙な人格","label":"不穏な","lines":["誰もいない場所を見ていた。","何か聞こえた気がする。","箱の底に、もう一つ箱。"]},{"id":"nonsense","family":"奇妙な人格","label":"意味をなくした","lines":["ぬ。","もけもけ。","らむりら。"]},{"id":"questions","family":"行動・会話","label":"質問したい","lines":["好きな色はある？","最近、空を見た？","今、何を考えている？"]},{"id":"contradict","family":"行動・会話","label":"自分で否定したい","lines":[]},{"id":"whisper","family":"行動・会話","label":"ひそひそ話したい","lines":["……しー。","小さな声で言うね。眠い。","内緒にしておこう。"]},{"id":"repeat","family":"行動・会話","label":"反復したい","lines":["同じことを考えている。","また同じことを言いそうだ。","もう一度、最初から。"]},{"id":"counting","family":"行動・会話","label":"数えたい","lines":[]},{"id":"symbols","family":"行動・会話","label":"記号をつぶやきたい","lines":[]},{"id":"onomatopoeia","family":"行動・会話","label":"擬音を言いたい","lines":[]},{"id":"food","family":"行動・会話","label":"料理が気になる","lines":[]},{"id":"places","family":"行動・会話","label":"地名を言いたい","lines":[]},{"id":"objects","family":"行動・会話","label":"物の名前を言いたい","lines":[]},{"id":"season","family":"暮らし・余韻","label":"季節を感じる","lines":[]},{"id":"walk","family":"暮らし・余韻","label":"散歩したい","lines":["少し歩いてみたい。","道の先には何があるかな。","猫は近道を探す。"]},{"id":"tidy","family":"暮らし・余韻","label":"片づけたい","lines":["机の上を一つ片づけるといいよ。","空き箱は捨てがたい。","物にも居場所がある。"]},{"id":"letter","family":"暮らし・余韻","label":"手紙を書きたい","lines":["拝啓、窓辺より。","追伸、今日は眠い。","かしこ。猫。"]},{"id":"dream","family":"暮らし・余韻","label":"夢を語りたい","lines":["夢で大きな箱を見た。","雲が床だった夢を想像した。","夢の続きが気になる。"]},{"id":"nostalgia","family":"暮らし・余韻","label":"懐かしむ","lines":["昔の音を思い出す。","古い紙の匂いが好きだ。","昨日の猫は少し違った。"]},{"id":"future","family":"暮らし・余韻","label":"未来を想像する","lines":["百年後も窓はあるかな。","明日の猫に伝言したい。","未来の昼寝を予約したい。"]},{"id":"tiny","family":"暮らし・余韻","label":"小さなことが気になる","lines":["紙の端。","小さな影。","ほこり一粒。"]},{"id":"grand","family":"暮らし・余韻","label":"壮大なことを考える","lines":["銀河の向こうにも夜がある。","宇宙と箱の大きさを比べてみた。","世界は広い。"]},{"id":"farewell","family":"暮らし・余韻","label":"別れを告げたい","lines":["じゃあね。","また気が向いたら。","今日はここで。"]}]);
+// Traditional sayings, independently authored Japanese glosses. See roadmap for reference candidates and verification status.
+const WORLD_PROVERBS=Object.freeze([
+  {
+    "id": "hi-01",
+    "lang": "hi",
+    "region": "インド",
+    "language": "ヒンディー語",
+    "original": "बूँद-बूँद से घड़ा भरता है।",
+    "translation": "一滴ずつで水がめは満ちる。"
+  },
+  {
+    "id": "hi-02",
+    "lang": "hi",
+    "region": "インド",
+    "language": "ヒンディー語",
+    "original": "जैसी करनी वैसी भरनी।",
+    "translation": "自分のしたことに応じた報いを受ける。"
+  },
+  {
+    "id": "hi-03",
+    "lang": "hi",
+    "region": "インド",
+    "language": "ヒンディー語",
+    "original": "दूर के ढोल सुहावने लगते हैं।",
+    "translation": "遠くの太鼓は心地よく聞こえる。"
+  },
+  {
+    "id": "hi-04",
+    "lang": "hi",
+    "region": "インド",
+    "language": "ヒンディー語",
+    "original": "घर की मुर्गी दाल बराबर।",
+    "translation": "身近なものの価値はわかりにくい。"
+  },
+  {
+    "id": "hi-05",
+    "lang": "hi",
+    "region": "インド",
+    "language": "ヒンディー語",
+    "original": "नाच न जाने आँगन टेढ़ा।",
+    "translation": "踊れない者は庭が曲がっていると言う。"
+  },
+  {
+    "id": "hi-06",
+    "lang": "hi",
+    "region": "インド",
+    "language": "ヒンディー語",
+    "original": "जहाँ चाह वहाँ राह।",
+    "translation": "意志があるところには道がある。"
+  },
+  {
+    "id": "en-01",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Haste makes waste.",
+    "translation": "急ぎすぎると無駄が生まれる。"
+  },
+  {
+    "id": "en-02",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Actions speak louder than words.",
+    "translation": "行動は言葉より雄弁だ。"
+  },
+  {
+    "id": "en-03",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "A stitch in time saves nine.",
+    "translation": "早めの一針が後の九針を省く。"
+  },
+  {
+    "id": "en-04",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Look before you leap.",
+    "translation": "跳ぶ前によく見よ。"
+  },
+  {
+    "id": "en-05",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Too many cooks spoil the broth.",
+    "translation": "料理人が多すぎるとスープが台無しになる。"
+  },
+  {
+    "id": "en-06",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Still waters run deep.",
+    "translation": "静かな水ほど深く流れる。"
+  },
+  {
+    "id": "en-07",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Make hay while the sun shines.",
+    "translation": "日が照っているうちに干し草を作れ。"
+  },
+  {
+    "id": "en-08",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Don't count your chickens before they hatch.",
+    "translation": "卵がかえる前にひなの数を数えるな。"
+  },
+  {
+    "id": "en-09",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Better late than never.",
+    "translation": "遅くても、しないよりはいい。"
+  },
+  {
+    "id": "en-10",
+    "lang": "en",
+    "region": "英語圏",
+    "language": "英語",
+    "original": "Every cloud has a silver lining.",
+    "translation": "どんな雲にも銀色の縁がある。"
+  },
+  {
+    "id": "fr-01",
+    "lang": "fr",
+    "region": "フランス語圏",
+    "language": "フランス語",
+    "original": "Petit à petit, l’oiseau fait son nid.",
+    "translation": "鳥は少しずつ巣を作る。"
+  },
+  {
+    "id": "fr-02",
+    "lang": "fr",
+    "region": "フランス語圏",
+    "language": "フランス語",
+    "original": "Qui va lentement va sûrement.",
+    "translation": "ゆっくり行く者は確実に進む。"
+  },
+  {
+    "id": "fr-03",
+    "lang": "fr",
+    "region": "フランス語圏",
+    "language": "フランス語",
+    "original": "Après la pluie, le beau temps.",
+    "translation": "雨の後には晴れ間が来る。"
+  },
+  {
+    "id": "fr-04",
+    "lang": "fr",
+    "region": "フランス語圏",
+    "language": "フランス語",
+    "original": "L’habit ne fait pas le moine.",
+    "translation": "修道服を着ても修道士になるわけではない。"
+  },
+  {
+    "id": "fr-05",
+    "lang": "fr",
+    "region": "フランス語圏",
+    "language": "フランス語",
+    "original": "Il ne faut pas vendre la peau de l’ours avant de l’avoir tué.",
+    "translation": "熊を仕留める前にその皮を売ってはいけない。"
+  },
+  {
+    "id": "fr-06",
+    "lang": "fr",
+    "region": "フランス語圏",
+    "language": "フランス語",
+    "original": "Chaque chose en son temps.",
+    "translation": "何事にもふさわしい時がある。"
+  },
+  {
+    "id": "de-01",
+    "lang": "de",
+    "region": "ドイツ語圏",
+    "language": "ドイツ語",
+    "original": "Übung macht den Meister.",
+    "translation": "練習が名人を作る。"
+  },
+  {
+    "id": "de-02",
+    "lang": "de",
+    "region": "ドイツ語圏",
+    "language": "ドイツ語",
+    "original": "Morgenstund hat Gold im Mund.",
+    "translation": "朝の時間は口に黄金をくわえている。"
+  },
+  {
+    "id": "de-03",
+    "lang": "de",
+    "region": "ドイツ語圏",
+    "language": "ドイツ語",
+    "original": "Ende gut, alles gut.",
+    "translation": "終わりよければすべてよし。"
+  },
+  {
+    "id": "de-04",
+    "lang": "de",
+    "region": "ドイツ語圏",
+    "language": "ドイツ語",
+    "original": "Wer rastet, der rostet.",
+    "translation": "動かずにいる者は錆びる。"
+  },
+  {
+    "id": "de-05",
+    "lang": "de",
+    "region": "ドイツ語圏",
+    "language": "ドイツ語",
+    "original": "Es ist noch kein Meister vom Himmel gefallen.",
+    "translation": "天から降ってきた名人はいない。"
+  },
+  {
+    "id": "de-06",
+    "lang": "de",
+    "region": "ドイツ語圏",
+    "language": "ドイツ語",
+    "original": "Lügen haben kurze Beine.",
+    "translation": "嘘には短い足しかない。"
+  },
+  {
+    "id": "es-01",
+    "lang": "es",
+    "region": "スペイン語圏",
+    "language": "スペイン語",
+    "original": "No por mucho madrugar amanece más temprano.",
+    "translation": "いくら早起きしても夜明けは早くならない。"
+  },
+  {
+    "id": "es-02",
+    "lang": "es",
+    "region": "スペイン語圏",
+    "language": "スペイン語",
+    "original": "Más vale tarde que nunca.",
+    "translation": "遅くても、しないよりはよい。"
+  },
+  {
+    "id": "es-03",
+    "lang": "es",
+    "region": "スペイン語圏",
+    "language": "スペイン語",
+    "original": "En boca cerrada no entran moscas.",
+    "translation": "閉じた口に蝿は入らない。"
+  },
+  {
+    "id": "es-04",
+    "lang": "es",
+    "region": "スペイン語圏",
+    "language": "スペイン語",
+    "original": "A mal tiempo, buena cara.",
+    "translation": "悪天候にもよい顔を。"
+  },
+  {
+    "id": "es-05",
+    "lang": "es",
+    "region": "スペイン語圏",
+    "language": "スペイン語",
+    "original": "Camarón que se duerme se lo lleva la corriente.",
+    "translation": "眠っているエビは流れにさらわれる。"
+  },
+  {
+    "id": "es-06",
+    "lang": "es",
+    "region": "スペイン語圏",
+    "language": "スペイン語",
+    "original": "No hay mal que por bien no venga.",
+    "translation": "悪いことが良いことにつながる場合もある。"
+  },
+  {
+    "id": "it-01",
+    "lang": "it",
+    "region": "イタリア語圏",
+    "language": "イタリア語",
+    "original": "Chi va piano va sano e va lontano.",
+    "translation": "ゆっくり進む者は無事に遠くまで行く。"
+  },
+  {
+    "id": "it-02",
+    "lang": "it",
+    "region": "イタリア語圏",
+    "language": "イタリア語",
+    "original": "Tra il dire e il fare c’è di mezzo il mare.",
+    "translation": "言うことと行うことの間には海がある。"
+  },
+  {
+    "id": "it-03",
+    "lang": "it",
+    "region": "イタリア語圏",
+    "language": "イタリア語",
+    "original": "Meglio tardi che mai.",
+    "translation": "遅くても、しないよりよい。"
+  },
+  {
+    "id": "it-04",
+    "lang": "it",
+    "region": "イタリア語圏",
+    "language": "イタリア語",
+    "original": "Non è tutto oro quel che luccica.",
+    "translation": "輝くものすべてが黄金ではない。"
+  },
+  {
+    "id": "pt-01",
+    "lang": "pt",
+    "region": "ポルトガル語圏",
+    "language": "ポルトガル語",
+    "original": "Água mole em pedra dura, tanto bate até que fura.",
+    "translation": "柔らかな水も硬い石に当たり続ければ穴をあける。"
+  },
+  {
+    "id": "pt-02",
+    "lang": "pt",
+    "region": "ポルトガル語圏",
+    "language": "ポルトガル語",
+    "original": "Devagar se vai ao longe.",
+    "translation": "ゆっくり進めば遠くまで行ける。"
+  },
+  {
+    "id": "pt-03",
+    "lang": "pt",
+    "region": "ポルトガル語圏",
+    "language": "ポルトガル語",
+    "original": "Mais vale um pássaro na mão do que dois a voar.",
+    "translation": "手の中の一羽は飛んでいる二羽に勝る。"
+  },
+  {
+    "id": "pt-04",
+    "lang": "pt",
+    "region": "ポルトガル語圏",
+    "language": "ポルトガル語",
+    "original": "Quem semeia ventos colhe tempestades.",
+    "translation": "風をまく者は嵐を刈り取る。"
+  },
+  {
+    "id": "ru-01",
+    "lang": "ru",
+    "region": "ロシア語圏",
+    "language": "ロシア語",
+    "original": "Без труда не вытащишь и рыбку из пруда.",
+    "translation": "苦労せずには池から小魚一匹も引き上げられない。"
+  },
+  {
+    "id": "ru-02",
+    "lang": "ru",
+    "region": "ロシア語圏",
+    "language": "ロシア語",
+    "original": "Семь раз отмерь, один раз отрежь.",
+    "translation": "七回測って一回切れ。"
+  },
+  {
+    "id": "ru-03",
+    "lang": "ru",
+    "region": "ロシア語圏",
+    "language": "ロシア語",
+    "original": "Тише едешь — дальше будешь.",
+    "translation": "ゆっくり進めば遠くまで行ける。"
+  },
+  {
+    "id": "ru-04",
+    "lang": "ru",
+    "region": "ロシア語圏",
+    "language": "ロシア語",
+    "original": "Век живи — век учись.",
+    "translation": "一生生き、一生学べ。"
+  },
+  {
+    "id": "ru-05",
+    "lang": "ru",
+    "region": "ロシア語圏",
+    "language": "ロシア語",
+    "original": "Как посеешь, так и пожнёшь.",
+    "translation": "まいたとおりに刈り取る。"
+  },
+  {
+    "id": "zh-01",
+    "lang": "zh",
+    "region": "中国語圏",
+    "language": "中国語",
+    "original": "千里之行，始于足下。",
+    "translation": "千里の旅も足元の一歩から始まる。"
+  },
+  {
+    "id": "zh-02",
+    "lang": "zh",
+    "region": "中国語圏",
+    "language": "中国語",
+    "original": "三人行，必有我师。",
+    "translation": "三人で歩けば必ず自分の師となる人がいる。"
+  },
+  {
+    "id": "zh-03",
+    "lang": "zh",
+    "region": "中国語圏",
+    "language": "中国語",
+    "original": "百闻不如一见。",
+    "translation": "百回聞くより一度見るほうがよい。"
+  },
+  {
+    "id": "zh-04",
+    "lang": "zh",
+    "region": "中国語圏",
+    "language": "中国語",
+    "original": "不怕慢，就怕站。",
+    "translation": "遅いことを恐れるな。止まることを恐れよ。"
+  },
+  {
+    "id": "zh-05",
+    "lang": "zh",
+    "region": "中国語圏",
+    "language": "中国語",
+    "original": "学无止境。",
+    "translation": "学ぶことに終わりはない。"
+  },
+  {
+    "id": "zh-06",
+    "lang": "zh",
+    "region": "中国語圏",
+    "language": "中国語",
+    "original": "吃一堑，长一智。",
+    "translation": "一度つまずけば一つ賢くなる。"
+  },
+  {
+    "id": "ko-01",
+    "lang": "ko",
+    "region": "朝鮮半島",
+    "language": "韓国語",
+    "original": "시작이 반이다.",
+    "translation": "始めることが半分だ。"
+  },
+  {
+    "id": "ko-02",
+    "lang": "ko",
+    "region": "朝鮮半島",
+    "language": "韓国語",
+    "original": "가는 말이 고와야 오는 말이 곱다.",
+    "translation": "こちらの言葉が美しければ返る言葉も美しい。"
+  },
+  {
+    "id": "ko-03",
+    "lang": "ko",
+    "region": "朝鮮半島",
+    "language": "韓国語",
+    "original": "티끌 모아 태산.",
+    "translation": "ちりを集めれば大きな山になる。"
+  },
+  {
+    "id": "ko-04",
+    "lang": "ko",
+    "region": "朝鮮半島",
+    "language": "韓国語",
+    "original": "원숭이도 나무에서 떨어진다.",
+    "translation": "猿も木から落ちる。"
+  },
+  {
+    "id": "tr-01",
+    "lang": "tr",
+    "region": "トルコ",
+    "language": "トルコ語",
+    "original": "Damlaya damlaya göl olur.",
+    "translation": "一滴ずつで湖になる。"
+  },
+  {
+    "id": "tr-02",
+    "lang": "tr",
+    "region": "トルコ",
+    "language": "トルコ語",
+    "original": "Ayağını yorganına göre uzat.",
+    "translation": "布団の長さに合わせて足を伸ばせ。"
+  },
+  {
+    "id": "tr-03",
+    "lang": "tr",
+    "region": "トルコ",
+    "language": "トルコ語",
+    "original": "Söz gümüşse sükût altındır.",
+    "translation": "言葉が銀なら沈黙は金だ。"
+  },
+  {
+    "id": "tr-04",
+    "lang": "tr",
+    "region": "トルコ",
+    "language": "トルコ語",
+    "original": "Acele işe şeytan karışır.",
+    "translation": "急いだ仕事には悪魔が入り込む。"
+  },
+  {
+    "id": "sw-01",
+    "lang": "sw",
+    "region": "東アフリカのスワヒリ語圏",
+    "language": "スワヒリ語",
+    "original": "Haraka haraka haina baraka.",
+    "translation": "急ぎすぎると恵みがない。"
+  },
+  {
+    "id": "sw-02",
+    "lang": "sw",
+    "region": "東アフリカのスワヒリ語圏",
+    "language": "スワヒリ語",
+    "original": "Haba na haba hujaza kibaba.",
+    "translation": "少しずつで升は満ちる。"
+  },
+  {
+    "id": "sw-03",
+    "lang": "sw",
+    "region": "東アフリカのスワヒリ語圏",
+    "language": "スワヒリ語",
+    "original": "Asiyefunzwa na mamaye hufunzwa na ulimwengu.",
+    "translation": "母に教わらない者は世の中に教わる。"
+  },
+  {
+    "id": "sw-04",
+    "lang": "sw",
+    "region": "東アフリカのスワヒリ語圏",
+    "language": "スワヒリ語",
+    "original": "Umoja ni nguvu, utengano ni udhaifu.",
+    "translation": "団結は力、分裂は弱さ。"
+  },
+  {
+    "id": "ar-01",
+    "lang": "ar",
+    "region": "アラビア語圏",
+    "language": "アラビア語",
+    "original": "العجلة من الشيطان.",
+    "translation": "性急さは悪魔から来る。"
+  },
+  {
+    "id": "ar-02",
+    "lang": "ar",
+    "region": "アラビア語圏",
+    "language": "アラビア語",
+    "original": "في التأني السلامة وفي العجلة الندامة.",
+    "translation": "慎重さには無事があり、性急さには後悔がある。"
+  },
+  {
+    "id": "ar-03",
+    "lang": "ar",
+    "region": "アラビア語圏",
+    "language": "アラビア語",
+    "original": "الصبر مفتاح الفرج.",
+    "translation": "忍耐は困難から抜け出す鍵だ。"
+  },
+  {
+    "id": "ar-04",
+    "lang": "ar",
+    "region": "アラビア語圏",
+    "language": "アラビア語",
+    "original": "من جد وجد.",
+    "translation": "努力する者は見つける。"
+  },
+  {
+    "id": "la-01",
+    "lang": "la",
+    "region": "ラテン語",
+    "language": "ラテン語",
+    "original": "Festina lente.",
+    "translation": "ゆっくり急げ。"
+  },
+  {
+    "id": "la-02",
+    "lang": "la",
+    "region": "ラテン語",
+    "language": "ラテン語",
+    "original": "Repetitio est mater studiorum.",
+    "translation": "反復は学びの母だ。"
+  },
+  {
+    "id": "la-03",
+    "lang": "la",
+    "region": "ラテン語",
+    "language": "ラテン語",
+    "original": "Errare humanum est.",
+    "translation": "誤るのは人間の常だ。"
+  },
+  {
+    "id": "la-04",
+    "lang": "la",
+    "region": "ラテン語",
+    "language": "ラテン語",
+    "original": "Gutta cavat lapidem.",
+    "translation": "水滴が石をうがつ。"
+  },
+  {
+    "id": "la-05",
+    "lang": "la",
+    "region": "ラテン語",
+    "language": "ラテン語",
+    "original": "Tempus fugit.",
+    "translation": "時は飛び去る。"
+  },
+  {
+    "id": "fi-01",
+    "lang": "fi",
+    "region": "フィンランド",
+    "language": "フィンランド語",
+    "original": "Hiljaa hyvä tulee.",
+    "translation": "ゆっくりやればよいものができる。"
+  },
+  {
+    "id": "fi-02",
+    "lang": "fi",
+    "region": "フィンランド",
+    "language": "フィンランド語",
+    "original": "Ei oppi ojaan kaada.",
+    "translation": "学びは人を溝に落とさない。"
+  },
+  {
+    "id": "fi-03",
+    "lang": "fi",
+    "region": "フィンランド",
+    "language": "フィンランド語",
+    "original": "Työ tekijäänsä neuvoo.",
+    "translation": "仕事は働く人に教えてくれる。"
+  },
+  {
+    "id": "sv-01",
+    "lang": "sv",
+    "region": "スウェーデン",
+    "language": "スウェーデン語",
+    "original": "Borta bra men hemma bäst.",
+    "translation": "よそもよいが、家がいちばん。"
+  },
+  {
+    "id": "sv-02",
+    "lang": "sv",
+    "region": "スウェーデン",
+    "language": "スウェーデン語",
+    "original": "Ingen rök utan eld.",
+    "translation": "火のないところに煙はない。"
+  },
+  {
+    "id": "sv-03",
+    "lang": "sv",
+    "region": "スウェーデン",
+    "language": "スウェーデン語",
+    "original": "Många bäckar små gör en stor å.",
+    "translation": "小さな流れが集まれば大きな川になる。"
+  }
+]);
+const WORLD_PROVERB_MAP=new Map(WORLD_PROVERBS.map(p=>[p.id,p]));
+function worldProverbUtterance(random=Math.random){const p=pick(WORLD_PROVERBS,random);const raw=random()<.5;const lead=p.lang==="la"?"ラテン語にね、":p.region+"ではね、";return {next:raw?p.original:lead+"「"+p.translation.replace(/。$/,"")+"」っていうらしいよ。",meta:{kind:raw?"world_proverb_original":"world_proverb_explained",proverbId:p.id},follow:[]};}
+function proverbRecallText(p,at,now){const delta=localDay(now)-localDay(at);const weekDiff=Math.floor((localDay(now)+3)/7)-Math.floor((localDay(at)+3)/7);const when=delta===0?(now-at<7200000?"さっき":"今日"):delta===1?"昨日":weekDiff===1?"先週":dateLabel(at,now)+"に";const origin=p.lang==="la"?"ラテン語の格言":p.region+"のことわざ";return when+"言った「"+p.original+"」は"+origin+"で、「"+p.translation.replace(/。$/,"")+"」っていう意味だよ。";}
 const TEACHING_MOODS=Object.freeze(["moral","lecture","gratitude","kindness","encourage","rest","maxim"]);
 const FORGET_CHANCE=.07;
 function forgetTeaching(text,random=Math.random){const chars=[...text];if(chars.length<7)return null;const target=Math.max(3,Math.min(chars.length-3,Math.floor(chars.length*(.35+random()*.30))));const boundaries=chars.map((c,i)=>c==="、"&&i>=3&&i<=chars.length-4?i:-1).filter(i=>i>=0).sort((a,b)=>Math.abs(a-target)-Math.abs(b-target));const cut=boundaries[0]??target;const prefix=chars.slice(0,cut).join("").replace(/[、。！？…\s]+$/u,"");return prefix+pick(["……あれ、なんだっけ。","……とかなんとか。","……その先を忘れた。","……あれ。"],random);}
@@ -10354,9 +11000,10 @@ function moodUtterance(id,random,memory){
  if(id==="personality")return chain(["きみ、"+choose(CAT_TRAITS)+"ところがあるでしょ。","……猫の勝手な想像だけどね。"]);
  if(id==="advice"){const a=choose(ADVICE);return simple(a.text,{kind:"advice",adviceId:a.id});}
  if(id==="followup"){const old=memory?.reflect(random,"advice");return old?{next:old.text,meta:{kind:"reflection",reflectionType:"advice"},follow:old.follow}:moodUtterance("advice",random,memory);}
- if(id==="memory"){const old=memory?.reflect(random);return old?{next:old.text,meta:{kind:"reflection",reflectionType:old.type},follow:old.follow}:simple("まだ思い出は少ないね。");}
+ if(id==="memory"){const old=memory?.reflect(random);return old?{next:old.text,meta:old.meta||{kind:"reflection",reflectionType:old.type},follow:old.follow}:simple("まだ思い出は少ないね。");}
  if(id==="buddhist")return chain(FACT_CHAINS[1]);
  if(id==="psychology")return chain(FACT_CHAINS[0]);
+ if(id==="proverb"&&random()<.65)return worldProverbUtterance(random);
  if(id==="proverb"||id==="waka_quote"){const c=choose(CHAINS.filter(c=>id==="proverb"?c.kind==="proverb":c.kind==="waka"&&c.lines[1]!=="今のは、私の自作。"));return chain(c.lines);}
  if(id==="definition"){const l=choose(LESSONS);return {next:l.word,meta:{kind:"word"},follow:[entry(l.language+"で「"+l.meaning+"」。",{kind:"lesson",word:l.word})]};}
  if(id==="senryu"||id==="tanka"){const poem=makePoem(id,random);return simple(poem.text,{kind:"poem_created",poemKind:id});}
@@ -10399,7 +11046,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
    if(o.version===1&&Array.isArray(o.events)){
     const es=o.events.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&typeof e.meta.kind==="string");
     state={...fresh(),...o,events:es.slice(-limit),trimmed:!!o.trimmed||es.length>limit};
-    state.archive=Array.isArray(o.archive)?o.archive.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&["poem_created","lesson","fish_recall","advice"].includes(e.meta.kind)).slice(-1500):es.filter(e=>["poem_created","lesson","advice"].includes(e.meta.kind)||(e.meta.kind==="fish_recall"&&e.meta.comment==="食べたい。")).slice(-1500);
+    state.archive=Array.isArray(o.archive)?o.archive.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&["poem_created","lesson","fish_recall","advice","world_proverb_original","world_proverb_explained"].includes(e.meta.kind)).slice(-1500):es.filter(e=>["poem_created","lesson","advice","world_proverb_original","world_proverb_explained"].includes(e.meta.kind)||(e.meta.kind==="fish_recall"&&e.meta.comment==="食べたい。")).slice(-1500);
     if(!Number.isFinite(state.previousActiveAt))state.previousActiveAt=null;
     state.moods=Array.isArray(o.moods)?o.moods.filter(m=>m&&Number.isInteger(m.day)&&MOOD_BAG.includes(m.mood)).slice(-3660):[];
     state.bag=o.bagVersion===MOOD_BAG_VERSION&&Array.isArray(o.bag)?[...new Set(o.bag.filter(m=>MOOD_MAP.has(m)))].slice(0,100):[];state.bagVersion=MOOD_BAG_VERSION;
@@ -10430,8 +11077,8 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
    previousVisit=state.previousActiveAt;sessionDay=day;visitMentioned=state.visitMentionDay===day;
   }
   turns++;if(state.firstAt===null)state.firstAt=at;state.lastAt=at;state.totalTaps++;if(text)state.totalSpoken++;
-  const event={text,at,meta:{...meta}};state.events.push(event);
-  if(["poem_created","lesson","advice"].includes(meta.kind)||(meta.kind==="fish_recall"&&meta.comment==="食べたい。")){
+  const event={text,at,meta:{...meta,spokenTurn:state.totalTaps}};state.events.push(event);
+  if(["poem_created","lesson","advice","world_proverb_original","world_proverb_explained"].includes(meta.kind)||(meta.kind==="fish_recall"&&meta.comment==="食べたい。")){
    state.archive.push(event);state.archive=state.archive.slice(-1500);
   }
   if(state.events.length>limit){state.events.splice(0,state.events.length-limit);state.trimmed=true;}
@@ -10448,6 +11095,10 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   const uniqueOld=new Map();
   for(const e of [...state.events,...state.archive])if(localDay(e.at)<day)uniqueOld.set(JSON.stringify([e.at,e.text,e.meta]),e);
   const older=[...uniqueOld.values()];
+  const proverbEvents=new Map();for(const e of [...state.archive,...state.events])if(["world_proverb_original","world_proverb_explained"].includes(e.meta.kind)&&Number.isSafeInteger(e.meta.spokenTurn))proverbEvents.set(e.meta.spokenTurn,e);
+  const explained=new Set([...proverbEvents.values()].filter(e=>e.meta.kind==="world_proverb_explained"&&Number.isSafeInteger(e.meta.originalTurn)).map(e=>e.meta.originalTurn));
+  const originals=[...proverbEvents.values()].filter(e=>e.meta.kind==="world_proverb_original"&&WORLD_PROVERB_MAP.has(e.meta.proverbId)&&!explained.has(e.meta.spokenTurn)&&state.totalTaps-e.meta.spokenTurn>=2&&e.at<=now);
+  if(originals.length){const e=pick(originals,random),p=WORLD_PROVERB_MAP.get(e.meta.proverbId);options.push({type:"world_proverb",text:proverbRecallText(p,e.at,now),meta:{kind:"world_proverb_explained",proverbId:p.id,originalTurn:e.meta.spokenTurn},follow:[]});}
   const poems=older.filter(e=>e.meta.kind==="poem_created");
   if(poems.length){
    const e=pick(poems,random),kind=e.meta.poemKind==="haiku"?"俳句":e.meta.poemKind==="senryu"?"川柳":"歌";
@@ -10502,7 +11153,7 @@ function createSpeaker(random=Math.random, memory=null){
   if(pending.length){const e=pending.shift();return emit(e.text,e.meta);}
   if(memory&&!fishRecall&&!teachingRecall&&!["foreign","old","quiet","fish","haiku","senryu","tanka"].includes(mood)&&random()<.06){
    const recalled=memory.reflect(random);
-   if(recalled&&recalled.text!==last){pending=recalled.follow;return emit(recalled.text,{kind:"reflection",reflectionType:recalled.type});}
+   if(recalled&&recalled.text!==last){pending=recalled.follow;return emit(recalled.text,recalled.meta||{kind:"reflection",reflectionType:recalled.type});}
   }
   if(mood==="quiet"&&!fishRecall&&random()<.90)return emit("",{kind:"silence"});
   for(let attempt=0;attempt<8;attempt++){
@@ -10520,6 +11171,7 @@ function createSpeaker(random=Math.random, memory=null){
    else if(memory&&!fishRecall&&((mood==="normal"&&roll>=.75&&roll<.85)||(!["normal","quiet","fish","haiku","senryu","tanka","foreign","old"].includes(mood)&&roll>=.80&&roll<.90))){
     const p=moodUtterance(pick(["advice","moral","lecture","maxim","proverb","psychology","buddhist","gratitude","kindness","encourage","rest"],random),random,memory);({next,meta,follow}=p);
    }
+   else if(memory&&!fishRecall&&!teachingRecall&&mood==="normal"&&roll>=.85&&roll<.88){const p=worldProverbUtterance(random);({next,meta,follow}=p);}
    else if(memory&&mood==="normal"&&!fishRecall&&roll>=.72&&roll<.75){
     const l=pick(LESSONS,random);next=l.word;meta={kind:"word"};
     follow=[entry(l.language+"で「"+l.meaning+"」。",{kind:"lesson",word:l.word})];
@@ -10544,7 +11196,7 @@ function createSpeaker(random=Math.random, memory=null){
   return emit(pool.find(x=>x!==last));
  }};
 }
-if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS, createMemory, MEMORY_KEY, MOOD_BAG, FOREIGN_WORDS, OLD_WORDS, LESSONS, MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS, TEACHING_MOODS, FORGET_CHANCE, forgetTeaching };
+if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS, createMemory, MEMORY_KEY, MOOD_BAG, FOREIGN_WORDS, OLD_WORDS, LESSONS, MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS, TEACHING_MOODS, FORGET_CHANCE, forgetTeaching, WORLD_PROVERBS, worldProverbUtterance, proverbRecallText };
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"), speech=document.getElementById("speech");
  let storage=null; try{storage=window.localStorage;}catch{}
