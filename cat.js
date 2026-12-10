@@ -10340,7 +10340,7 @@ function monthLabel(ms,now){const d=new Date(ms),n=new Date(now);return (d.getFu
 function elapsedLabel(days){return days===1?"昨日ぶり":days%7===0?(days/7)+"週間ぶり":days+"日ぶり";}
 function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
  limit=Math.max(1,Math.min(MEMORY_LIMIT,limit));
- const fresh=()=>({version:1,events:[],firstAt:null,lastAt:null,totalTaps:0,totalSpoken:0,trimmed:false,moods:[],bag:[],lastReflectionAt:null});
+ const fresh=()=>({version:1,events:[],firstAt:null,lastAt:null,totalTaps:0,totalSpoken:0,trimmed:false,moods:[],bag:[],lastReflectionAt:null,previousActiveAt:null,visitMentionDay:null,archive:[]});
  let state=fresh(),persistent=!!storage;
  try{
   const raw=storage?.getItem(MEMORY_KEY);
@@ -10349,6 +10349,8 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
    if(o.version===1&&Array.isArray(o.events)){
     const es=o.events.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&typeof e.meta.kind==="string");
     state={...fresh(),...o,events:es.slice(-limit),trimmed:!!o.trimmed||es.length>limit};
+    state.archive=Array.isArray(o.archive)?o.archive.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&["poem_created","lesson","fish_recall"].includes(e.meta.kind)).slice(-1500):es.filter(e=>["poem_created","lesson"].includes(e.meta.kind)||(e.meta.kind==="fish_recall"&&e.meta.comment==="食べたい。")).slice(-1500);
+    if(!Number.isFinite(state.previousActiveAt))state.previousActiveAt=null;
     state.moods=Array.isArray(o.moods)?o.moods.filter(m=>m&&Number.isInteger(m.day)&&MOOD_BAG.includes(m.mood)).slice(-3660):[];
     state.bag=Array.isArray(o.bag)?o.bag.filter(m=>MOOD_BAG.includes(m)).slice(0,10):[];
     if(!Number.isFinite(state.firstAt))state.firstAt=es[0]?.at??null;
@@ -10373,9 +10375,15 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
  function record(text,meta={kind:"ordinary"}){
   const at=clock();if(!Number.isFinite(at))return;
   const day=localDay(at);
-  if(sessionDay!==day){previousVisit=state.lastAt;sessionDay=day;visitMentioned=false;}
+  if(sessionDay!==day){
+   if(state.lastAt!==null&&localDay(state.lastAt)<day){state.previousActiveAt=state.lastAt;}
+   previousVisit=state.previousActiveAt;sessionDay=day;visitMentioned=state.visitMentionDay===day;
+  }
   turns++;if(state.firstAt===null)state.firstAt=at;state.lastAt=at;state.totalTaps++;if(text)state.totalSpoken++;
-  state.events.push({text,at,meta:{...meta}});
+  const event={text,at,meta:{...meta}};state.events.push(event);
+  if(["poem_created","lesson"].includes(meta.kind)||(meta.kind==="fish_recall"&&meta.comment==="食べたい。")){
+   state.archive.push(event);state.archive=state.archive.slice(-1500);
+  }
   if(state.events.length>limit){state.events.splice(0,state.events.length-limit);state.trimmed=true;}
   save();
  }
@@ -10383,11 +10391,13 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   const now=clock(),day=localDay(now);
   if(turns-lastReflectionTurn<8)return null;
   const options=[];
-  const prev=sessionDay!==day?state.lastAt:previousVisit;
-  if(!visitMentioned&&prev!==null&&localDay(now)-localDay(prev)>=1){
+  const prev=state.lastAt!==null&&localDay(state.lastAt)<day?state.lastAt:(state.previousActiveAt??previousVisit);
+  if(!visitMentioned&&state.visitMentionDay!==day&&prev!==null&&localDay(now)-localDay(prev)>=1){
    options.push({type:"visit",text:"そういえば、"+elapsedLabel(localDay(now)-localDay(prev))+"だね。",follow:[]});
   }
-  const older=state.events.filter(e=>localDay(e.at)<day);
+  const uniqueOld=new Map();
+  for(const e of [...state.events,...state.archive])if(localDay(e.at)<day)uniqueOld.set(JSON.stringify([e.at,e.text,e.meta]),e);
+  const older=[...uniqueOld.values()];
   const poems=older.filter(e=>e.meta.kind==="poem_created");
   if(poems.length){
    const e=pick(poems,random),kind=e.meta.poemKind==="haiku"?"俳句":e.meta.poemKind==="senryu"?"川柳":"歌";
@@ -10413,7 +10423,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   if(!options.length)return null;
   // Favor visit recollections on a return, without making the opening deterministic.
   const out=pick(options,random);
-  if(out.type==="visit")visitMentioned=true;
+  if(out.type==="visit"){visitMentioned=true;state.visitMentionDay=day;}
   lastReflectionTurn=turns;state.lastReflectionAt=now;save();return out;
  }
  return {record,reflect,mood,snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
