@@ -197,3 +197,21 @@ test("memory stays usable if storage is blocked and bounded logs are honest",()=
  const m=createMemory({storage:{getItem(){throw Error("blocked")},setItem(){throw Error("quota")}},clock:()=>1000,limit:2});
  m.record("a");m.record("");m.record("b");assert.equal(m.persistent,false);assert.equal(m.snapshot().events.length,2);assert.equal(m.snapshot().trimmed,true);assert.equal(m.snapshot().totalTaps,3);assert.equal(m.snapshot().totalSpoken,2);
 });
+
+test("notable poems and lessons outlast transcript eviction, and return date survives reload",()=>{
+ const storage=mockStorage();let now=new Date(2026,7,1,12).getTime();
+ let m=createMemory({storage,clock:()=>now,limit:2});
+ const poem="春風や　窓辺に座る　猫ひとり";
+ m.record(poem,{kind:"poem_created",poemKind:"haiku"});
+ m.record("Merci.",{kind:"word"});m.record("フランス語で「ありがとう」。",{kind:"lesson",word:"Merci."});
+ m.record("猫");m.record("眠い");
+ now=new Date(2026,7,15,12).getTime();
+ m=createMemory({storage,clock:()=>now,limit:2});m.record("戻った");
+ m=createMemory({storage,clock:()=>now,limit:2});
+ assert.equal(m.snapshot().archive.length,2);assert.equal(m.snapshot().events.length,2);
+ const results=[];
+ for(let i=0;i<20;i++)results.push(createMemory({storage:{getItem:()=>storage.getItem(MEMORY_KEY),setItem(){}},clock:()=>now,limit:2}).reflect(()=>i/20));
+ assert.ok(results.some(x=>x.type==="visit"&&x.text.includes("2週間ぶり")));
+ assert.ok(results.some(x=>x.type==="poem"&&x.follow[0].text===poem));
+ assert.ok(results.some(x=>x.type==="lesson"&&x.follow[0].text==="Merci."));
+});
