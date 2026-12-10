@@ -1,0 +1,334 @@
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const { PHRASES, choosePhrase } = require("../cat.js");
+test("initial selection reaches both ends", () => {
+  assert.equal(choosePhrase(-1, () => 0).index, 0);
+  assert.equal(choosePhrase(-1, () => .999999).index, PHRASES.length - 1);
+});
+test("all possible draws exclude the previous phrase", () => {
+  for (let previous = 0; previous < PHRASES.length; previous++) {
+    const seen = new Set();
+    for (let i = 0; i < PHRASES.length - 1; i++) {
+      const next = choosePhrase(previous, () => (i + .5) / (PHRASES.length - 1));
+      assert.notEqual(next.index, previous);
+      assert.equal(next.text, PHRASES[next.index]);
+      seen.add(next.index);
+    }
+    assert.equal(seen.size, PHRASES.length - 1);
+  }
+});
+test("phrases are unique and nonempty", () => {
+  assert.equal(new Set(PHRASES).size, PHRASES.length);
+  assert.ok(PHRASES.every(p => p.trim().length > 0));
+});
+
+const { EXTRA, GROUPS, CHAINS, compose, createSpeaker } = require("../cat.js");
+test("compositional variants are at least ten thousand and exactly 24000 distinct", () => {
+ const set = new Set();
+ for (const g of GROUPS) for (const a of g.slots[0]) for (const b of g.slots[1]) for (const c of g.slots[2]) set.add(compose(g,[a,b,c]));
+ assert.equal(set.size,24000);
+});
+test("all text variants and authored sequences total 24162", () => {
+ const set = new Set([...PHRASES,...EXTRA,...CHAINS.flatMap(c=>c.lines)]);
+ for (const g of GROUPS) for (const a of g.slots[0]) for (const b of g.slots[1]) for (const c of g.slots[2]) set.add(compose(g,[a,b,c]));
+ assert.equal(set.size,24162);
+});
+test("literary continuation and fictional diary disclaimer are kept together", () => {
+ const literary=createSpeaker(()=>.04);
+ const expected=CHAINS[0].lines;
+ for (const line of expected) assert.equal(literary.next(),line);
+ const odd=createSpeaker(()=>0);
+ assert.equal(odd.next(),"きみの日記、よんだよ。");
+ assert.equal(odd.next(),"……うそ。ここからは読めない。");
+});
+test("50000 deterministic utterances have no immediate duplicates", () => {
+ let seed=1987;
+ const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const speaker=createSpeaker(random);
+ let last="";
+ for(let i=0;i<50000;i++){const next=speaker.next();assert.notEqual(next,last);assert.ok(next.length);last=next;}
+});
+
+const { WORDS, KIGO, POEM_LINES, mora, makePoem } = require("../cat.js");
+test("vocabulary expansion has at least 3500 unique entries", () => {
+ assert.ok(WORDS.length >= 3589);
+ assert.equal(new Set(WORDS).size,WORDS.length);
+ assert.ok(WORDS.includes("量子もつれ") && WORDS.includes("Peut-être."));
+});
+test("mora count treats small kana, sokuon, long vowel, and nasal correctly",()=>{
+ for(const [s,n] of [["きょう",2],["しっぽ",3],["こーひー",4],["ほん",2],["しゅんこう",4],["ふゆのつき",5]])assert.equal(mora(s),n);
+});
+test("every line and seasonal term carries the expected reading",()=>{
+ const sizes={neutral5:5,neutral7:7,end5:5,lower7a:7,lower7b:7,sen5:5,sen7:7,senEnd:5};
+ for(const [name,lines] of Object.entries(POEM_LINES)) for(const line of lines) assert.equal(mora(line.reading),sizes[name]);
+ for(const k of KIGO) assert.equal(k.mora,mora(k.reading));
+ assert.equal(KIGO.length,294);
+});
+test("all 3 haiku forms in each season; senryu and tanka are metrical",()=>{
+ let seed=502;
+ const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const forms=new Set();
+ for(const kind of ["haiku","senryu","tanka"])for(let i=0;i<20000;i++){
+   const poem=makePoem(kind,rng);
+   assert.deepEqual(poem.readings.map(mora),kind==="tanka"?[5,7,5,7,7]:[5,7,5]);
+   if(kind==="haiku"){
+     const k=KIGO.find(k=>k.text===poem.kigo&&k.season===poem.season&&k.mora===({ya:4,bare:5,kana:3}[poem.form]));
+     assert.ok(k);
+     if(poem.form==="ya")assert.equal(poem.parts[0].text,k.text+"や");
+     if(poem.form==="bare")assert.equal(poem.parts[0].text,k.text);
+     if(poem.form==="kana")assert.equal(poem.parts[2].text,k.text+"かな");
+     forms.add(poem.season+":"+poem.form);
+   }
+ }
+ for(const season of ["春","夏","秋","冬","新年"])for(const form of ["ya","bare","kana"])assert.ok(forms.has(season+":"+form));
+});
+test("standalone vocabulary and poems are reachable",()=>{
+ const word=createSpeaker(()=>.2).next();assert.ok(WORDS.includes(word));
+ const poem=createSpeaker(()=>.4).next();assert.equal(poem.split("　").length,3);
+});
+
+test("expanded subject vocabularies are available",()=>{
+ for(const word of ["ニホニウム","オガネソン","アンドロメダ座","やまねこ座","沖縄県","令和","利休鼠","篳篥","森羅万象","むにむに","朱鷺","紫水晶","茶碗蒸し"])assert.ok(WORDS.includes(word),word);
+});
+
+const { FISH, speechStyle, fishSize } = require("../cat.js");
+test("fish entries have distinct kanji spellings and readings",()=>{
+ assert.equal(FISH.length,257);
+ assert.equal(new Set(FISH.map(f=>f.name)).size,FISH.length);
+ for(const f of FISH){
+   assert.match(f.name,/^\p{Script=Han}+$/u);
+   assert.match(f.reading,/^[ぁ-ゖー]+$/u);
+   assert.equal(speechStyle(f.name),"fish");
+   assert.ok(!WORDS.includes(f.name));
+ }
+});
+test("only an exact fish-name utterance uses the special voice",()=>{
+ assert.equal(speechStyle("鰹"),"fish");
+ for(const text of ["鰹。","鰹が好きだ。","かつお。","鯨","量子もつれ","猫ひとり"])assert.equal(speechStyle(text),"normal");
+ assert.equal(fishSize("𩸽"),1);
+ assert.equal(fishSize("柳葉魚"),3);
+ const speaker=createSpeaker(()=>.19);
+ assert.equal(speechStyle(speaker.next()),"fish");
+});
+test("every new subject group is reachable through ordinary vocabulary",()=>{
+ for(const word of ["金木犀","山猫","瑠璃立羽","堤中納言物語","小野篁","白檀","夜光雲","ℵ₀"])assert.ok(WORDS.includes(word),word);
+});
+
+const {fishRecallText, FISH_COMMENTS}=require("../cat.js");
+test("every fish is recalled exactly once at each delay from 1 to 10 taps",()=>{
+ for(let i=0;i<FISH.length;i++) for(let delay=1;delay<=10;delay++){
+  const seq=[.19,(i+.5)/FISH.length,(delay-.5)/10];
+  const s=createSpeaker(()=>seq.shift()??.9);
+  assert.equal(s.next(),FISH[i].name);
+  for(let turn=1;turn<delay;turn++){
+   const v=s.next();assert.equal(speechStyle(v),"normal");assert.ok(!v.startsWith("……さっきの魚は"));
+  }
+  const v=s.next();
+  assert.equal(v,fishRecallText(FISH[i],delay,()=>.9));
+  assert.equal(speechStyle(v),"normal");
+ }
+});
+test("next tap is katakana reading only; later taps include a comment",()=>{
+ const f={name:"鰆",reading:"さわら"};
+ assert.equal(fishRecallText(f,1,()=>0),"サワラ。");
+ assert.equal(fishRecallText(f,10,()=>0),"……さっきの魚はサワラ。食べたい。");
+ assert.equal(new Set(FISH_COMMENTS).size,20);
+});
+test("fish deadline does not interrupt a literary sequence or get overwritten",()=>{
+ const seq=[.19,0,.35,.04,0]; // first fish, recall on fourth subsequent tap; four-line waka won't fit
+ const s=createSpeaker(()=>seq.shift()??.9);
+ const fish=s.next();assert.equal(fish,FISH[0].name);
+ for(let i=1;i<4;i++)assert.equal(speechStyle(s.next()),"normal");
+ assert.ok(s.next().startsWith("……さっきの魚はアジ。"));
+});
+
+const {createMemory,MEMORY_KEY,MOOD_BAG,FOREIGN_WORDS,OLD_WORDS}=require("../cat.js");
+function mockStorage(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};}
+test("daily moods survive reload and balance every hundred active days",()=>{
+ const storage=mockStorage();let now=new Date(2026,0,1,12).getTime();let seed=71;
+ const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ let moods=[];
+ for(let i=0;i<200;i++){
+  const m=createMemory({storage,clock:()=>now});const mood=m.mood(rng);
+  assert.equal(createMemory({storage,clock:()=>now}).mood(()=>0),mood);
+  assert.equal(m.mood(()=>0),mood);moods.push(mood);
+  const d=new Date(now);d.setDate(d.getDate()+1);now=d.getTime();
+ }
+ for(let i=0;i<200;i+=100){const b=moods.slice(i,i+100);for(const mood of new Set(MOOD_BAG))assert.equal(b.filter(v=>v===mood).length,MOOD_BAG.filter(v=>v===mood).length);}
+});
+test("recollections rely on real recorded dates, taught words, and authored poems",()=>{
+ const storage=mockStorage();let now=new Date(2026,7,1,12).getTime();const m=createMemory({storage,clock:()=>now});
+ const poem="春風や　窓辺に座る　猫ひとり";
+ m.record("Merci.",{kind:"word"});
+ m.record("Bonjour.",{kind:"word"});
+ m.record("フランス語で「ありがとう」。",{kind:"lesson",word:"Merci."});
+ m.record(poem,{kind:"poem_created",poemKind:"haiku"});
+ m.record("花の色は",{kind:"chain"});
+ m.record("鰆",{kind:"fish_shout"});
+ m.record("……さっきの魚はサワラ。食べたい。",{kind:"fish_recall",fishName:"鰆",comment:"食べたい。"});
+ m.record("エントロピー",{kind:"word"});m.record("エントロピー",{kind:"word"});
+ now=new Date(2026,7,15,12).getTime();
+ const all=[];
+ for(let i=0;i<20;i++){const copy=createMemory({storage:{getItem:()=>storage.getItem(MEMORY_KEY),setItem(){}},clock:()=>now});all.push(copy.reflect(()=>i/20));}
+ assert.ok(all.some(x=>x.type==="visit"&&x.text.includes("2週間ぶり")));
+ assert.ok(all.some(x=>x.type==="poem"&&x.follow[0].text===poem&&x.follow[0].meta.kind==="poem_replayed"));
+ assert.ok(all.some(x=>x.type==="lesson"&&x.follow[0].text==="Merci."&&!x.text.includes("Bonjour")));
+ assert.ok(all.some(x=>x.type==="fish"&&x.text.includes("8月1日")&&x.text.includes("鰆")));
+ assert.ok(all.some(x=>x.type==="count"&&x.text.includes("2回")));
+ assert.equal(createMemory({storage,clock:()=>now}).snapshot().totalTaps,9);
+});
+test("unexplained foreign words and quoted poems do not become lessons or authored work",()=>{
+ let now=new Date(2026,7,1).getTime();const m=createMemory({clock:()=>now});m.record("Merci.",{kind:"word"});m.record("花の色は",{kind:"chain"});now=new Date(2026,8,1).getTime();
+ for(let i=0;i<20;i++){const x=m.reflect(()=>i/20);assert.ok(!x||!["lesson","poem"].includes(x.type));}
+});
+test("mood modes speak appropriate words or silence and never forget fish recall",()=>{
+ const mk=mood=>({mood:()=>mood,record(){},reflect:()=>null});
+ for(const mood of ["foreign","old"]){
+  let seed=13;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);const s=createSpeaker(rng,mk(mood));
+  for(let i=0;i<100;i++)assert.ok((mood==="foreign"?FOREIGN_WORDS:OLD_WORDS).includes(s.next()));
+ }
+ assert.equal(createSpeaker(()=>0,mk("quiet")).next(),"");
+ assert.equal(createSpeaker(()=>.1,mk("haiku")).next().split("　").length,3);
+ const seq=[.1,0,.95];const s=createSpeaker(()=>seq.shift()??.9,mk("fish"));assert.equal(s.next(),FISH[0].name);
+ for(let i=1;i<10;i++)assert.equal(speechStyle(s.next()),"normal");
+ assert.ok(s.next().startsWith("……さっきの魚はアジ。"));
+});
+test("memory stays usable if storage is blocked and bounded logs are honest",()=>{
+ const m=createMemory({storage:{getItem(){throw Error("blocked")},setItem(){throw Error("quota")}},clock:()=>1000,limit:2});
+ m.record("a");m.record("");m.record("b");assert.equal(m.persistent,false);assert.equal(m.snapshot().events.length,2);assert.equal(m.snapshot().trimmed,true);assert.equal(m.snapshot().totalTaps,3);assert.equal(m.snapshot().totalSpoken,2);
+});
+
+test("notable poems and lessons outlast transcript eviction, and return date survives reload",()=>{
+ const storage=mockStorage();let now=new Date(2026,7,1,12).getTime();
+ let m=createMemory({storage,clock:()=>now,limit:2});
+ const poem="春風や　窓辺に座る　猫ひとり";
+ m.record(poem,{kind:"poem_created",poemKind:"haiku"});
+ m.record("Merci.",{kind:"word"});m.record("フランス語で「ありがとう」。",{kind:"lesson",word:"Merci."});
+ m.record("猫");m.record("眠い");
+ now=new Date(2026,7,15,12).getTime();
+ m=createMemory({storage,clock:()=>now,limit:2});m.record("戻った");
+ m=createMemory({storage,clock:()=>now,limit:2});
+ assert.equal(m.snapshot().archive.length,2);assert.equal(m.snapshot().events.length,2);
+ const results=[];
+ for(let i=0;i<20;i++)results.push(createMemory({storage:{getItem:()=>storage.getItem(MEMORY_KEY),setItem(){}},clock:()=>now,limit:2}).reflect(()=>i/20));
+ assert.ok(results.some(x=>x.type==="visit"&&x.text.includes("2週間ぶり")));
+ assert.ok(results.some(x=>x.type==="poem"&&x.follow[0].text===poem));
+ assert.ok(results.some(x=>x.type==="lesson"&&x.follow[0].text==="Merci."));
+});
+
+const {MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS}=require("../cat.js");
+test("one hundred distinct moods in ten families are all reachable",()=>{
+ assert.equal(MOOD_PROFILES.length,100);assert.equal(new Set(MOOD_PROFILES.map(p=>p.id)).size,100);
+ assert.equal(new Set(MOOD_PROFILES.map(p=>p.family)).size,10);
+ let seed=77;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(const p of MOOD_PROFILES){
+  const s=createSpeaker(rng,{mood:()=>p.id,record(){},reflect:()=>null});
+  for(let i=0;i<100;i++)assert.equal(typeof s.next(),"string",p.id);
+ }
+});
+test("old ten-day bag migrates without erasing dated memories or today's mood",()=>{
+ const storage=mockStorage();const now=new Date(2026,11,11,12).getTime();
+ const m=createMemory({storage,clock:()=>now});m.record("昔の言葉");
+ const snap=m.snapshot();delete snap.bagVersion;snap.bag=["normal","fish","normal"];
+ snap.moods=[{day:Date.UTC(2026,11,11)/86400000,mood:"fish"}];
+ storage.setItem(MEMORY_KEY,JSON.stringify(snap));
+ const loaded=createMemory({storage,clock:()=>now});assert.equal(loaded.mood(()=>0),"fish");assert.equal(loaded.snapshot().events[0].text,"昔の言葉");
+ assert.equal(loaded.snapshot().bag.length,0);
+});
+test("advice follow-up references an actual earlier advice, not guessed compliance",()=>{
+ let now=new Date(2026,8,25,12).getTime();const m=createMemory({clock:()=>now});
+ m.record("普通の台詞",{kind:"ordinary"});
+ assert.equal(m.reflect(()=>0,"advice"),null);
+ const a=ADVICE[0];m.record(a.text,{kind:"advice",adviceId:a.id});
+ now=new Date(2026,11,11,12).getTime();
+ const recall=m.reflect(()=>0,"advice");assert.ok(recall.text.includes("9月25日"));assert.ok(recall.text.includes(a.action));
+ assert.ok(recall.text.endsWith("どうだった？"));
+});
+test("fortune and personality are speculative, Buddhist and psychology statements continue coherently",()=>{
+ assert.ok(moodUtterance("lucky_color",()=>0).next.startsWith("今日は"));
+ assert.ok(moodUtterance("personality",()=>0).follow[0].text.includes("想像"));
+ assert.equal(moodUtterance("buddhist",()=>0).next,"色即是空。");
+ assert.equal(moodUtterance("psychology",()=>0).next,"単純接触効果。");
+ assert.ok(FACT_CHAINS[0][2].includes("必ず"));
+});
+
+const {TEACHING_MOODS, FORGET_CHANCE, forgetTeaching}=require("../cat.js");
+test("fortune has no cat-branded disclaimers and can announce a reading",()=>{
+ for(const id of ["fortune","lucky_color","lucky_item","lucky_place","lucky_word","superstition"])for(let i=0;i<100;i++){
+  const p=moodUtterance(id,()=>i/100);
+  assert.ok(![p.next,...p.follow.map(e=>e.text)].join("").includes("猫占い"));
+ }
+ assert.equal(moodUtterance("fortune",()=>0).next,"占いをします。");
+});
+test("teaching collection uses complete sayings and requested phrasing",()=>{
+ const lines=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
+ assert.equal(lines.length,943);
+ assert.equal(new Set(lines).size,943);
+ assert.ok(lines.includes("置かれた場所で咲きなさい。"));
+ assert.ok(lines.includes("人はね、してもらったことは忘れてしまって、自分がしてあげたことは覚えているんだよ。"));
+ assert.equal(FORGET_CHANCE,.07);
+ assert.ok(forgetTeaching(lines.find(v=>v.startsWith("人はね")),()=>0).endsWith("……あれ、なんだっけ。"));
+});
+test("forgotten teachings return in 2 to 10 taps without overlapping",()=>{
+ let seed=17;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const events=[];const s=createSpeaker(rng,{mood:()=>"lecture",reflect:()=>null,record:(text,meta)=>events.push({text,meta})});
+ const full=new Set(MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines));
+ let pending=null,completed=0;
+ for(let i=0;i<20000;i++){s.next();const e=events.at(-1);
+ if(e.meta.kind==="teaching_fragment"){assert.equal(pending,null);pending=i;}
+ if(e.meta.kind==="teaching_recalled"){assert.ok(pending!==null&&i-pending>=2&&i-pending<=10);assert.ok(full.has(e.text.replace(/^……思い出した。/,"")));pending=null;completed++;}
+ if(pending!==null)assert.ok(i-pending<10);
+ }
+ assert.ok(completed>100);
+});
+
+const {WORLD_PROVERBS,worldProverbUtterance,proverbRecallText}=require("../cat.js");
+test("teaching corpus exceeds 1000 distinct entries without counting translation variants",()=>{
+ const japanese=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
+ assert.equal(new Set(japanese).size,943);
+ assert.equal(WORLD_PROVERBS.length,80);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.id)).size,80);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.original)).size,80);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.lang)).size,16);
+ assert.equal(japanese.length+WORLD_PROVERBS.length,1023);
+ for(const text of ["一日一善。","忠恕。","掃除って絶対後悔しない活動だよね。","すぐ役に立つものは、すぐ役に立たなくなる。"])assert.ok(japanese.includes(text));
+});
+test("every international proverb has two reachable speech forms with correct metadata",()=>{
+ for(let i=0;i<WORLD_PROVERBS.length;i++){
+  const p=WORLD_PROVERBS[i];
+  assert.ok(p.original&&p.translation&&p.region&&p.language);
+  let seq=[(i+.5)/WORLD_PROVERBS.length,0];
+  const raw=worldProverbUtterance(()=>seq.shift());
+  assert.equal(raw.next,p.original);assert.equal(raw.meta.kind,"world_proverb_original");assert.equal(raw.meta.proverbId,p.id);
+  seq=[(i+.5)/WORLD_PROVERBS.length,.99];
+  const explained=worldProverbUtterance(()=>seq.shift());
+  assert.ok(explained.next.includes(p.translation.replace(/。$/,"")));assert.equal(explained.meta.kind,"world_proverb_explained");
+ }
+});
+test("international proverbs recall only genuinely spoken originals, survive reload and use actual dates",()=>{
+ const storage=mockStorage();let now=new Date(2026,8,25,12).getTime();
+ let m=createMemory({storage,clock:()=>now,limit:2});
+ const p=WORLD_PROVERBS[0];
+ m.record("普通の台詞",{kind:"ordinary"});
+ m.record(p.translation,{kind:"world_proverb_explained",proverbId:p.id});
+ assert.equal(m.reflect(()=>0,"world_proverb"),null);
+ m.record(p.original,{kind:"world_proverb_original",proverbId:p.id});
+ assert.equal(m.reflect(()=>0,"world_proverb"),null);
+ m.record("眠い。");m.record("ふむ。");
+ m=createMemory({storage,clock:()=>now,limit:2});
+ const same=m.reflect(()=>0,"world_proverb");assert.ok(same.text.startsWith("さっき"));assert.ok(same.text.includes(p.original));
+ now=new Date(2026,9,1,12).getTime();
+ m=createMemory({storage,clock:()=>now,limit:2});
+ const later=m.reflect(()=>0,"world_proverb");assert.ok(later.text.startsWith("先週"));assert.ok(later.text.includes("インド"));assert.ok(later.text.includes(p.translation.replace(/。$/,"")));
+ m.record(later.text,later.meta);
+ m=createMemory({storage,clock:()=>now,limit:2});
+ assert.equal(m.reflect(()=>0,"world_proverb"),null);
+});
+test("calendar labels reflect dates and retain recorded wording",()=>{
+ const p=WORLD_PROVERBS[0];const at=new Date(2026,8,25,12).getTime();
+ assert.ok(proverbRecallText(p,at,new Date(2026,8,25,16).getTime()).startsWith("今日"));
+ assert.ok(proverbRecallText(p,at,new Date(2026,8,26,12).getTime()).startsWith("昨日"));
+ assert.ok(proverbRecallText(p,at,new Date(2026,9,1,12).getTime()).startsWith("先週"));
+ assert.ok(proverbRecallText(p,at,new Date(2026,11,11,12).getTime()).startsWith("9月25日に"));
+ assert.ok(proverbRecallText(p,at,at+3000,"実際の発言").includes("「実際の発言」"));
+});
