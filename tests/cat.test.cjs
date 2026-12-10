@@ -50,8 +50,8 @@ test("50000 deterministic utterances have no immediate duplicates", () => {
 });
 
 const { WORDS, KIGO, POEM_LINES, mora, makePoem } = require("../cat.js");
-test("vocabulary expansion has at least 2000 unique entries", () => {
- assert.ok(WORDS.length >= 2363);
+test("vocabulary expansion has at least 3500 unique entries", () => {
+ assert.ok(WORDS.length >= 3589);
  assert.equal(new Set(WORDS).size,WORDS.length);
  assert.ok(WORDS.includes("量子もつれ") && WORDS.includes("Peut-être."));
 });
@@ -89,4 +89,27 @@ test("standalone vocabulary and poems are reachable",()=>{
 
 test("expanded subject vocabularies are available",()=>{
  for(const word of ["ニホニウム","オガネソン","アンドロメダ座","やまねこ座","沖縄県","令和","利休鼠","篳篥","森羅万象","むにむに","朱鷺","紫水晶","茶碗蒸し"])assert.ok(WORDS.includes(word),word);
+});
+
+const { FISH, speechStyle, fishSize } = require("../cat.js");
+test("fish entries have distinct kanji spellings and readings",()=>{
+ assert.equal(FISH.length,257);
+ assert.equal(new Set(FISH.map(f=>f.name)).size,FISH.length);
+ for(const f of FISH){
+   assert.match(f.name,/^\p{Script=Han}+$/u);
+   assert.match(f.reading,/^[ぁ-ゖー]+$/u);
+   assert.equal(speechStyle(f.name),"fish");
+   assert.ok(!WORDS.includes(f.name));
+ }
+});
+test("only an exact fish-name utterance uses the special voice",()=>{
+ assert.equal(speechStyle("鰹"),"fish");
+ for(const text of ["鰹。","鰹が好きだ。","かつお。","鯨","量子もつれ","猫ひとり"])assert.equal(speechStyle(text),"normal");
+ assert.equal(fishSize("𩸽"),1);
+ assert.equal(fishSize("柳葉魚"),3);
+ const speaker=createSpeaker(()=>.19);
+ assert.equal(speechStyle(speaker.next()),"fish");
+});
+test("every new subject group is reachable through ordinary vocabulary",()=>{
+ for(const word of ["金木犀","山猫","瑠璃立羽","堤中納言物語","小野篁","白檀","夜光雲","ℵ₀"])assert.ok(WORDS.includes(word),word);
 });
