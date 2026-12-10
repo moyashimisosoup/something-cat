@@ -405,3 +405,36 @@ test("live memory remains productive after thousands of draws and reloads",()=>{
  }
  assert.ok(distinct.size>1400);assert.equal(m.snapshot().totalTaps,3000);assert.ok(m.snapshot().frequency.length<=FREQUENCY_LIMIT);
 });
+
+const {VERIFIED_KNOWLEDGE,EXTRA_MOOD_CHAINS}=require("../cat.js");
+test("expanded mood pools have at least fifteen distinct lines in 43 previously small moods",()=>{
+ const small=MOOD_PROFILES.filter(p=>p.lines.length===15);
+ assert.equal(small.length,43);
+ for(const p of small)assert.equal(new Set(p.lines).size,15);
+});
+test("all new psychology and Buddhist chains have a source and reachability",()=>{
+ assert.equal(VERIFIED_KNOWLEDGE.length,11);
+ assert.equal(new Set(VERIFIED_KNOWLEDGE.map(k=>k.id)).size,11);
+ for(const mood of ["psychology","buddhist"]){
+  const entries=VERIFIED_KNOWLEDGE.filter(k=>k.mood===mood);
+  for(let i=0;i<entries.length;i++){
+   const k=entries[i];assert.ok(k.source.startsWith("https://"));
+   const p=moodUtterance(mood,()=>(i+1.5)/(entries.length+1));
+   assert.deepEqual([p.next,...p.follow.map(e=>e.text)],k.lines);
+  }
+ }
+});
+test("new riddle and contradiction chains are reachable",()=>{
+ for(const id of ["riddle","contradict"]){
+  assert.equal(EXTRA_MOOD_CHAINS[id].length,8);
+  for(let i=0;i<8;i++){
+   const p=moodUtterance(id,()=>(i+3.5)/11);
+   assert.deepEqual([p.next,...p.follow.map(e=>e.text)],EXTRA_MOOD_CHAINS[id][i]);
+  }
+ }
+});
+test("fixed mood selector chooses from the actual mood pool",()=>{
+ const profile=MOOD_MAP.get("bureaucrat");
+ const p=moodUtterance("bureaucrat",()=>0,null,list=>list.at(-1));
+ assert.equal(p.next,profile.lines.at(-1));
+});
