@@ -262,7 +262,8 @@ test("fortune has no cat-branded disclaimers and can announce a reading",()=>{
 });
 test("teaching collection uses complete sayings and requested phrasing",()=>{
  const lines=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
- assert.equal(lines.length,219);
+ assert.equal(lines.length,943);
+ assert.equal(new Set(lines).size,943);
  assert.ok(lines.includes("置かれた場所で咲きなさい。"));
  assert.ok(lines.includes("人はね、してもらったことは忘れてしまって、自分がしてあげたことは覚えているんだよ。"));
  assert.equal(FORGET_CHANCE,.07);
@@ -279,4 +280,55 @@ test("forgotten teachings return in 2 to 10 taps without overlapping",()=>{
  if(pending!==null)assert.ok(i-pending<10);
  }
  assert.ok(completed>100);
+});
+
+const {WORLD_PROVERBS,worldProverbUtterance,proverbRecallText}=require("../cat.js");
+test("teaching corpus exceeds 1000 distinct entries without counting translation variants",()=>{
+ const japanese=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
+ assert.equal(new Set(japanese).size,943);
+ assert.equal(WORLD_PROVERBS.length,80);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.id)).size,80);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.original)).size,80);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.lang)).size,16);
+ assert.equal(japanese.length+WORLD_PROVERBS.length,1023);
+ for(const text of ["一日一善。","忠恕。","掃除って絶対後悔しない活動だよね。","すぐ役に立つものは、すぐ役に立たなくなる。"])assert.ok(japanese.includes(text));
+});
+test("every international proverb has two reachable speech forms with correct metadata",()=>{
+ for(let i=0;i<WORLD_PROVERBS.length;i++){
+  const p=WORLD_PROVERBS[i];
+  assert.ok(p.original&&p.translation&&p.region&&p.language);
+  let seq=[(i+.5)/WORLD_PROVERBS.length,0];
+  const raw=worldProverbUtterance(()=>seq.shift());
+  assert.equal(raw.next,p.original);assert.equal(raw.meta.kind,"world_proverb_original");assert.equal(raw.meta.proverbId,p.id);
+  seq=[(i+.5)/WORLD_PROVERBS.length,.99];
+  const explained=worldProverbUtterance(()=>seq.shift());
+  assert.ok(explained.next.includes(p.translation.replace(/。$/,"")));assert.equal(explained.meta.kind,"world_proverb_explained");
+ }
+});
+test("international proverbs recall only genuinely spoken originals, survive reload and use actual dates",()=>{
+ const storage=mockStorage();let now=new Date(2026,8,25,12).getTime();
+ let m=createMemory({storage,clock:()=>now,limit:2});
+ const p=WORLD_PROVERBS[0];
+ m.record("普通の台詞",{kind:"ordinary"});
+ m.record(p.translation,{kind:"world_proverb_explained",proverbId:p.id});
+ assert.equal(m.reflect(()=>0,"world_proverb"),null);
+ m.record(p.original,{kind:"world_proverb_original",proverbId:p.id});
+ assert.equal(m.reflect(()=>0,"world_proverb"),null);
+ m.record("眠い。");m.record("ふむ。");
+ m=createMemory({storage,clock:()=>now,limit:2});
+ const same=m.reflect(()=>0,"world_proverb");assert.ok(same.text.startsWith("さっき"));assert.ok(same.text.includes(p.original));
+ now=new Date(2026,9,1,12).getTime();
+ m=createMemory({storage,clock:()=>now,limit:2});
+ const later=m.reflect(()=>0,"world_proverb");assert.ok(later.text.startsWith("先週"));assert.ok(later.text.includes("インド"));assert.ok(later.text.includes(p.translation.replace(/。$/,"")));
+ m.record(later.text,later.meta);
+ m=createMemory({storage,clock:()=>now,limit:2});
+ assert.equal(m.reflect(()=>0,"world_proverb"),null);
+});
+test("calendar labels reflect dates and retain recorded wording",()=>{
+ const p=WORLD_PROVERBS[0];const at=new Date(2026,8,25,12).getTime();
+ assert.ok(proverbRecallText(p,at,new Date(2026,8,25,16).getTime()).startsWith("今日"));
+ assert.ok(proverbRecallText(p,at,new Date(2026,8,26,12).getTime()).startsWith("昨日"));
+ assert.ok(proverbRecallText(p,at,new Date(2026,9,1,12).getTime()).startsWith("先週"));
+ assert.ok(proverbRecallText(p,at,new Date(2026,11,11,12).getTime()).startsWith("9月25日に"));
+ assert.ok(proverbRecallText(p,at,at+3000,"実際の発言").includes("「実際の発言」"));
 });
