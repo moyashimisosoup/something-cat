@@ -10963,7 +10963,7 @@ const WORLD_PROVERBS=Object.freeze([
 ]);
 const WORLD_PROVERB_MAP=new Map(WORLD_PROVERBS.map(p=>[p.id,p]));
 function worldProverbUtterance(random=Math.random){const p=pick(WORLD_PROVERBS,random);const raw=random()<.5;const lead=p.lang==="la"?"ラテン語にね、":p.region+"ではね、";return {next:raw?p.original:lead+"「"+p.translation.replace(/。$/,"")+"」っていうらしいよ。",meta:{kind:raw?"world_proverb_original":"world_proverb_explained",proverbId:p.id},follow:[]};}
-function proverbRecallText(p,at,now){const delta=localDay(now)-localDay(at);const weekDiff=Math.floor((localDay(now)+3)/7)-Math.floor((localDay(at)+3)/7);const when=delta===0?(now-at<7200000?"さっき":"今日"):delta===1?"昨日":weekDiff===1?"先週":dateLabel(at,now)+"に";const origin=p.lang==="la"?"ラテン語の格言":p.region+"のことわざ";return when+"言った「"+p.original+"」は"+origin+"で、「"+p.translation.replace(/。$/,"")+"」っていう意味だよ。";}
+function proverbRecallText(p,at,now,spokenOriginal=p.original){const delta=localDay(now)-localDay(at);const weekDiff=Math.floor((localDay(now)+3)/7)-Math.floor((localDay(at)+3)/7);const when=delta===0?(now-at<7200000?"さっき":"今日"):delta===1?"昨日":weekDiff===1?"先週":dateLabel(at,now)+"に";const origin=p.lang==="la"?"ラテン語の格言":p.region+"のことわざ";return when+"言った「"+spokenOriginal+"」は"+origin+"で、「"+p.translation.replace(/。$/,"")+"」っていう意味だよ。";}
 const TEACHING_MOODS=Object.freeze(["moral","lecture","gratitude","kindness","encourage","rest","maxim"]);
 const FORGET_CHANCE=.07;
 function forgetTeaching(text,random=Math.random){const chars=[...text];if(chars.length<7)return null;const target=Math.max(3,Math.min(chars.length-3,Math.floor(chars.length*(.35+random()*.30))));const boundaries=chars.map((c,i)=>c==="、"&&i>=3&&i<=chars.length-4?i:-1).filter(i=>i>=0).sort((a,b)=>Math.abs(a-target)-Math.abs(b-target));const cut=boundaries[0]??target;const prefix=chars.slice(0,cut).join("").replace(/[、。！？…\s]+$/u,"");return prefix+pick(["……あれ、なんだっけ。","……とかなんとか。","……その先を忘れた。","……あれ。"],random);}
@@ -11098,7 +11098,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   const proverbEvents=new Map();for(const e of [...state.archive,...state.events])if(["world_proverb_original","world_proverb_explained"].includes(e.meta.kind)&&Number.isSafeInteger(e.meta.spokenTurn))proverbEvents.set(e.meta.spokenTurn,e);
   const explained=new Set([...proverbEvents.values()].filter(e=>e.meta.kind==="world_proverb_explained"&&Number.isSafeInteger(e.meta.originalTurn)).map(e=>e.meta.originalTurn));
   const originals=[...proverbEvents.values()].filter(e=>e.meta.kind==="world_proverb_original"&&WORLD_PROVERB_MAP.has(e.meta.proverbId)&&!explained.has(e.meta.spokenTurn)&&state.totalTaps-e.meta.spokenTurn>=2&&e.at<=now);
-  if(originals.length){const e=pick(originals,random),p=WORLD_PROVERB_MAP.get(e.meta.proverbId);options.push({type:"world_proverb",text:proverbRecallText(p,e.at,now),meta:{kind:"world_proverb_explained",proverbId:p.id,originalTurn:e.meta.spokenTurn},follow:[]});}
+  if(originals.length){const e=pick(originals,random),p=WORLD_PROVERB_MAP.get(e.meta.proverbId);options.push({type:"world_proverb",text:proverbRecallText(p,e.at,now,e.text),meta:{kind:"world_proverb_explained",proverbId:p.id,originalTurn:e.meta.spokenTurn},follow:[]});}
   const poems=older.filter(e=>e.meta.kind==="poem_created");
   if(poems.length){
    const e=pick(poems,random),kind=e.meta.poemKind==="haiku"?"俳句":e.meta.poemKind==="senryu"?"川柳":"歌";
