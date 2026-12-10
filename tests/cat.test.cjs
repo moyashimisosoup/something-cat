@@ -144,17 +144,17 @@ test("fish deadline does not interrupt a literary sequence or get overwritten",(
 
 const {createMemory,MEMORY_KEY,MOOD_BAG,FOREIGN_WORDS,OLD_WORDS}=require("../cat.js");
 function mockStorage(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};}
-test("daily moods survive reload and balance every ten active days",()=>{
+test("daily moods survive reload and balance every hundred active days",()=>{
  const storage=mockStorage();let now=new Date(2026,0,1,12).getTime();let seed=71;
  const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
  let moods=[];
- for(let i=0;i<100;i++){
+ for(let i=0;i<200;i++){
   const m=createMemory({storage,clock:()=>now});const mood=m.mood(rng);
   assert.equal(createMemory({storage,clock:()=>now}).mood(()=>0),mood);
   assert.equal(m.mood(()=>0),mood);moods.push(mood);
   const d=new Date(now);d.setDate(d.getDate()+1);now=d.getTime();
  }
- for(let i=0;i<100;i+=10){const b=moods.slice(i,i+10);for(const mood of new Set(MOOD_BAG))assert.equal(b.filter(v=>v===mood).length,MOOD_BAG.filter(v=>v===mood).length);}
+ for(let i=0;i<200;i+=100){const b=moods.slice(i,i+100);for(const mood of new Set(MOOD_BAG))assert.equal(b.filter(v=>v===mood).length,MOOD_BAG.filter(v=>v===mood).length);}
 });
 test("recollections rely on real recorded dates, taught words, and authored poems",()=>{
  const storage=mockStorage();let now=new Date(2026,7,1,12).getTime();const m=createMemory({storage,clock:()=>now});
@@ -214,4 +214,40 @@ test("notable poems and lessons outlast transcript eviction, and return date sur
  assert.ok(results.some(x=>x.type==="visit"&&x.text.includes("2週間ぶり")));
  assert.ok(results.some(x=>x.type==="poem"&&x.follow[0].text===poem));
  assert.ok(results.some(x=>x.type==="lesson"&&x.follow[0].text==="Merci."));
+});
+
+const {MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS}=require("../cat.js");
+test("one hundred distinct moods in ten families are all reachable",()=>{
+ assert.equal(MOOD_PROFILES.length,100);assert.equal(new Set(MOOD_PROFILES.map(p=>p.id)).size,100);
+ assert.equal(new Set(MOOD_PROFILES.map(p=>p.family)).size,10);
+ let seed=77;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(const p of MOOD_PROFILES){
+  const s=createSpeaker(rng,{mood:()=>p.id,record(){},reflect:()=>null});
+  for(let i=0;i<100;i++)assert.equal(typeof s.next(),"string",p.id);
+ }
+});
+test("old ten-day bag migrates without erasing dated memories or today's mood",()=>{
+ const storage=mockStorage();const now=new Date(2026,11,11,12).getTime();
+ const m=createMemory({storage,clock:()=>now});m.record("昔の言葉");
+ const snap=m.snapshot();delete snap.bagVersion;snap.bag=["normal","fish","normal"];
+ snap.moods=[{day:Date.UTC(2026,11,11)/86400000,mood:"fish"}];
+ storage.setItem(MEMORY_KEY,JSON.stringify(snap));
+ const loaded=createMemory({storage,clock:()=>now});assert.equal(loaded.mood(()=>0),"fish");assert.equal(loaded.snapshot().events[0].text,"昔の言葉");
+ assert.equal(loaded.snapshot().bag.length,0);
+});
+test("advice follow-up references an actual earlier advice, not guessed compliance",()=>{
+ let now=new Date(2026,8,25,12).getTime();const m=createMemory({clock:()=>now});
+ m.record("普通の台詞",{kind:"ordinary"});
+ assert.equal(m.reflect(()=>0,"advice"),null);
+ const a=ADVICE[0];m.record(a.text,{kind:"advice",adviceId:a.id});
+ now=new Date(2026,11,11,12).getTime();
+ const recall=m.reflect(()=>0,"advice");assert.ok(recall.text.includes("9月25日"));assert.ok(recall.text.includes(a.action));
+ assert.ok(recall.text.endsWith("どうだった？"));
+});
+test("fortune and personality are speculative, Buddhist and psychology statements continue coherently",()=>{
+ assert.ok(moodUtterance("lucky_color",()=>0).next.includes("猫占い"));
+ assert.ok(moodUtterance("personality",()=>0).follow[0].text.includes("想像"));
+ assert.equal(moodUtterance("buddhist",()=>0).next,"色即是空。");
+ assert.equal(moodUtterance("psychology",()=>0).next,"単純接触効果。");
+ assert.ok(FACT_CHAINS[0][2].includes("必ず"));
 });
