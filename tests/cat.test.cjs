@@ -48,3 +48,41 @@ test("50000 deterministic utterances have no immediate duplicates", () => {
  let last="";
  for(let i=0;i<50000;i++){const next=speaker.next();assert.notEqual(next,last);assert.ok(next.length);last=next;}
 });
+
+const { WORDS, KIGO, POEM_LINES, mora, makePoem } = require("../cat.js");
+test("vocabulary has at least 1000 unique entries", () => {
+ assert.equal(WORDS.length,1127);
+ assert.equal(new Set(WORDS).size,WORDS.length);
+ assert.ok(WORDS.includes("量子もつれ") && WORDS.includes("Peut-être."));
+});
+test("mora count treats small kana, sokuon, long vowel, and nasal correctly",()=>{
+ for(const [s,n] of [["きょう",2],["しっぽ",3],["こーひー",4],["ほん",2],["しゅんこう",4],["ふゆのつき",5]])assert.equal(mora(s),n);
+});
+test("every line and seasonal term carries the expected reading",()=>{
+ const sizes={neutral5:5,neutral7:7,end5:5,lower7a:7,lower7b:7,sen5:5,sen7:7,senEnd:5};
+ for(const [name,lines] of Object.entries(POEM_LINES)) for(const line of lines) assert.equal(mora(line.reading),sizes[name]);
+ for(const k of KIGO) assert.equal(k.mora,mora(k.reading));
+ assert.equal(KIGO.length,294);
+});
+test("all 3 haiku forms in each season; senryu and tanka are metrical",()=>{
+ let seed=502;
+ const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const forms=new Set();
+ for(const kind of ["haiku","senryu","tanka"])for(let i=0;i<20000;i++){
+   const poem=makePoem(kind,rng);
+   assert.deepEqual(poem.readings.map(mora),kind==="tanka"?[5,7,5,7,7]:[5,7,5]);
+   if(kind==="haiku"){
+     const k=KIGO.find(k=>k.text===poem.kigo&&k.season===poem.season&&k.mora===({ya:4,bare:5,kana:3}[poem.form]));
+     assert.ok(k);
+     if(poem.form==="ya")assert.equal(poem.parts[0].text,k.text+"や");
+     if(poem.form==="bare")assert.equal(poem.parts[0].text,k.text);
+     if(poem.form==="kana")assert.equal(poem.parts[2].text,k.text+"かな");
+     forms.add(poem.season+":"+poem.form);
+   }
+ }
+ for(const season of ["春","夏","秋","冬","新年"])for(const form of ["ya","bare","kana"])assert.ok(forms.has(season+":"+form));
+});
+test("standalone vocabulary and poems are reachable",()=>{
+ const word=createSpeaker(()=>.2).next();assert.ok(WORDS.includes(word));
+ const poem=createSpeaker(()=>.4).next();assert.equal(poem.split("　").length,3);
+});
