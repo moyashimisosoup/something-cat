@@ -50,8 +50,8 @@ test("50000 deterministic utterances have no immediate duplicates", () => {
 });
 
 const { WORDS, KIGO, POEM_LINES, mora, makePoem } = require("../cat.js");
-test("vocabulary has at least 1000 unique entries", () => {
- assert.equal(WORDS.length,1127);
+test("vocabulary expansion has at least 2000 unique entries", () => {
+ assert.ok(WORDS.length >= 2363);
  assert.equal(new Set(WORDS).size,WORDS.length);
  assert.ok(WORDS.includes("量子もつれ") && WORDS.includes("Peut-être."));
 });
@@ -85,4 +85,8 @@ test("all 3 haiku forms in each season; senryu and tanka are metrical",()=>{
 test("standalone vocabulary and poems are reachable",()=>{
  const word=createSpeaker(()=>.2).next();assert.ok(WORDS.includes(word));
  const poem=createSpeaker(()=>.4).next();assert.equal(poem.split("　").length,3);
+});
+
+test("expanded subject vocabularies are available",()=>{
+ for(const word of ["ニホニウム","オガネソン","アンドロメダ座","やまねこ座","沖縄県","令和","利休鼠","篳篥","森羅万象","むにむに","朱鷺","紫水晶","茶碗蒸し"])assert.ok(WORDS.includes(word),word);
 });
