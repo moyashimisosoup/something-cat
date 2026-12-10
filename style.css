@@ -22,8 +22,8 @@ body { margin: 0; }
  z-index: 2;
  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
  font-weight: 900;
- font-size: min(30vh, calc(94vw / var(--fish-length, 1)), 360px);
- font-size: min(30svh, calc(94vw / var(--fish-length, 1)), 360px);
+ font-size: min(42vh, calc(94vw / var(--fish-length, 1)), 480px);
+ font-size: min(42svh, calc(94vw / var(--fish-length, 1)), 480px);
  line-height: 1.08;
  letter-spacing: 0;
  white-space: nowrap;
