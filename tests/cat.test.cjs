@@ -113,3 +113,31 @@ test("only an exact fish-name utterance uses the special voice",()=>{
 test("every new subject group is reachable through ordinary vocabulary",()=>{
  for(const word of ["金木犀","山猫","瑠璃立羽","堤中納言物語","小野篁","白檀","夜光雲","ℵ₀"])assert.ok(WORDS.includes(word),word);
 });
+
+const {fishRecallText, FISH_COMMENTS}=require("../cat.js");
+test("every fish is recalled exactly once at each delay from 1 to 10 taps",()=>{
+ for(let i=0;i<FISH.length;i++) for(let delay=1;delay<=10;delay++){
+  const seq=[.19,(i+.5)/FISH.length,(delay-.5)/10];
+  const s=createSpeaker(()=>seq.shift()??.9);
+  assert.equal(s.next(),FISH[i].name);
+  for(let turn=1;turn<delay;turn++){
+   const v=s.next();assert.equal(speechStyle(v),"normal");assert.ok(!v.startsWith("……さっきの魚は"));
+  }
+  const v=s.next();
+  assert.equal(v,fishRecallText(FISH[i],delay,()=>.9));
+  assert.equal(speechStyle(v),"normal");
+ }
+});
+test("next tap is katakana reading only; later taps include a comment",()=>{
+ const f={name:"鰆",reading:"さわら"};
+ assert.equal(fishRecallText(f,1,()=>0),"サワラ。");
+ assert.equal(fishRecallText(f,10,()=>0),"……さっきの魚はサワラ。食べたい。");
+ assert.equal(new Set(FISH_COMMENTS).size,20);
+});
+test("fish deadline does not interrupt a literary sequence or get overwritten",()=>{
+ const seq=[.19,0,.35,.04,0]; // first fish, recall on fourth subsequent tap; four-line waka won't fit
+ const s=createSpeaker(()=>seq.shift()??.9);
+ const fish=s.next();assert.equal(fish,FISH[0].name);
+ for(let i=1;i<4;i++)assert.equal(speechStyle(s.next()),"normal");
+ assert.ok(s.next().startsWith("……さっきの魚はアジ。"));
+});
