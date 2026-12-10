@@ -11600,7 +11600,7 @@ const FACT_CHAINS=Object.freeze([
 ]);
 const VERIFIED_KNOWLEDGE=Object.freeze([{"id":"anchoring","mood":"psychology","lines":["アンカリング。","最初に見た数字が、そのあとの判断に影響することがある。","最初の値段って、妙に残るね。"],"source":"https://dictionary.apa.org/anchoring-bias"},{"id":"availability","mood":"psychology","lines":["利用可能性ヒューリスティック。","思い出しやすい出来事ほど、よく起きると思ってしまうことがある。","思い出せることと、よく起きることは別だ。"],"source":"https://dictionary.apa.org/availability-heuristic"},{"id":"spacing","mood":"psychology","lines":["分散学習。","間をあけて繰り返すほうが、まとめて覚えるより記憶に残りやすいことがある。","また今度、同じ言葉を言おう。"],"source":"https://dictionary.apa.org/lag-effect"},{"id":"primacy","mood":"psychology","lines":["初頭効果。","並んだ情報のうち、最初のほうが記憶に残りやすいことがある。","最初に何を言ったっけ。"],"source":"https://dictionary.apa.org/primacy-effect"},{"id":"heuristic","mood":"psychology","lines":["ヒューリスティック。","経験を頼りに、手早く答えを探す方法のこと。","早く答えが出ても、正しいとは限らない。"],"source":"https://dictionary.apa.org/heuristic/"},{"id":"dependent","mood":"buddhist","lines":["縁起。","ものごとは、さまざまな原因と条件に支えられて生じる、という考え方。","猫も一匹だけで成り立っているわけじゃない。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq000001arph.html"},{"id":"impermanence","mood":"buddhist","lines":["諸行無常。","条件によって生じたものは、変わり続ける。","昨日の猫と今日の猫。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000s0x.html"},{"id":"nonself","mood":"buddhist","lines":["諸法無我。","変わらない実体を持つものはない、という仏教の考え方。","猫という名前は変わらないけどね。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000qon.html"},{"id":"bodhi","mood":"buddhist","lines":["菩提。","仏教のさとりを表す言葉。","まだ猫は考えている。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000qon.html"},{"id":"truths","mood":"buddhist","lines":["四諦。","苦、集、滅、道。","苦しみとその原因、苦しみの消滅、そこへ至る道。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000qkz.html"},{"id":"effort","mood":"buddhist","lines":["精進。","仏教では、修行に励むことを指す言葉でもある。","昼寝の精進なら得意。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq000000y2bd.html"}]);
 const EXTRA_MOOD_CHAINS=Object.freeze({"riddle":[["雨の日に開いて、晴れたら閉じるものは？","傘。"],["使う前に割るものは？","卵。"],["口があるのに話さないものは？","瓶。"],["顔があるのに目がないものは？","時計。"],["書くほど短くなるものは？","鉛筆。"],["水を飲まないのに水を入れるものは？","花瓶。"],["針が三本あって縫えないものは？","時計。"],["明るいところについてくるものは？","影。"]],"contradict":[["全部わかった。","一つもわかってない。"],["今日は歩く。","やっぱり座る。"],["もう魚の話はしない。","魚っていいね。"],["忘れてない。","何を？"],["静かにする。","……と言ってしまった。"],["箱はいらない。","いや、箱はいる。"],["次は長い話。","おしまい。"],["考えは決まった。","考え直す。"]]});
-function moodUtterance(id,random,memory){
+function moodUtterance(id,random,memory,selectFresh=null){
  const p=MOOD_MAP.get(id),entry=(text,meta={kind:"mood_line",mood:id})=>({text,meta});
  const chain=(lines)=>({next:lines[0],meta:{kind:"mood_line",mood:id},follow:lines.slice(1).map(s=>entry(s))});
  const simple=(text,meta={kind:"mood_line",mood:id})=>({next:text,meta,follow:[]});
@@ -11626,7 +11626,7 @@ function moodUtterance(id,random,memory){
  if(id==="riddle")return chain(choose([["逆さにしても数字のままなのは？","8。"],["使うほど短くなるものは？","鉛筆。"],["開けると世界が広がるものは？","本。猫にとっては窓。"],...EXTRA_MOOD_CHAINS.riddle]));
  if(id==="contradict")return chain(choose([["今日は何も言わない。","……今、言ったね。"],["眠くない。","やっぱり眠い。"],["わかった。","何がわかったかは知らない。"],...EXTRA_MOOD_CHAINS.contradict]));
  if(id==="counting")return simple(String(Math.floor(random()*10000)));
- if(p?.lines.length)return simple(choose(p.lines));
+ if(p?.lines.length)return simple(selectFresh?selectFresh(p.lines):choose(p.lines));
  return null;
 }
 
@@ -11824,7 +11824,7 @@ function createSpeaker(random=Math.random, memory=null){
    else if(memory?.calendar&&!fishRecall&&!teachingRecall&&mood==="normal"&&roll>=.88&&roll<.91){next=memory.calendar(random);meta={kind:"calendar"};}
    else if(memory?.speechFrequency&&!fishRecall&&VARIETY_TEMPLATES[mood]&&roll<.45){next=composeVariety(mood,random);meta={kind:"generated",mood};}
    else if(memory&&!fishRecall&&mood!=="normal"&&roll<(MOOD_MAP.get(mood)?.lines.length>0&&MOOD_MAP.get(mood).lines.length<=4?.45:.80)&&MOOD_MAP.has(mood)&&!["quiet","haiku","fish"].includes(mood)){
-    const p=moodUtterance(mood,random,memory);if(!p)continue;({next,meta,follow}=p);
+    const p=moodUtterance(mood,random,memory,memory?.speechFrequency?freshPick:null);if(!p)continue;({next,meta,follow}=p);
    }
    else if(memory&&!fishRecall&&((mood==="normal"&&roll>=.75&&roll<.85)||(!["normal","quiet","fish","haiku","senryu","tanka","foreign","old"].includes(mood)&&roll>=.80&&roll<.90))){
     const p=moodUtterance(pick(["advice","moral","lecture","maxim","proverb","psychology","buddhist","gratitude","kindness","encourage","rest"],random),random,memory);({next,meta,follow}=p);
@@ -11847,7 +11847,7 @@ function createSpeaker(random=Math.random, memory=null){
    if(!intentional&&memory?.speechFrequency&&attempt<4){const n=memory.speechFrequency(next);if(n>0&&random()>=frequencyWeight(n))continue;}
    if(fishRecall&&turn+follow.length>=fishRecall.due)continue;
    if(teachingRecall&&turn+follow.length>=teachingRecall.due)continue;
-   if(memory&&!fishRecall&&!teachingRecall&&!fish&&!follow.length&&meta.kind==="mood_line"&&TEACHING_MOODS.includes(meta.mood)&&next.length>=7&&random()<FORGET_CHANCE){const fragment=forgetTeaching(next,random);if(fragment&&fresh(fragment)&&fragment!==last){teachingRecall={text:next,mood:meta.mood,due:turn+2+Math.floor(random()*9)};return emit(fragment,{kind:"teaching_fragment",mood:meta.mood});}}
+   if(memory&&!fishRecall&&!teachingRecall&&!fish&&!follow.length&&meta.kind==="mood_line"&&TEACHING_MOODS.includes(meta.mood)&&next.length>=7&&random()<FORGET_CHANCE){const fragment=forgetTeaching(next,random);if(fragment&&fresh(fragment)&&fresh("……思い出した。"+next)&&fragment!==last){teachingRecall={text:next,mood:meta.mood,due:turn+2+Math.floor(random()*9)};return emit(fragment,{kind:"teaching_fragment",mood:meta.mood});}}
    pending=follow;
    if(fish){const delay=1+Math.floor(random()*10);fishRecall={fish,delay,due:turn+delay};}
    return emit(next,meta);
