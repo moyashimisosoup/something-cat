@@ -141,3 +141,59 @@ test("fish deadline does not interrupt a literary sequence or get overwritten",(
  for(let i=1;i<4;i++)assert.equal(speechStyle(s.next()),"normal");
  assert.ok(s.next().startsWith("……さっきの魚はアジ。"));
 });
+
+const {createMemory,MEMORY_KEY,MOOD_BAG,FOREIGN_WORDS,OLD_WORDS}=require("../cat.js");
+function mockStorage(){const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};}
+test("daily moods survive reload and balance every ten active days",()=>{
+ const storage=mockStorage();let now=new Date(2026,0,1,12).getTime();let seed=71;
+ const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ let moods=[];
+ for(let i=0;i<100;i++){
+  const m=createMemory({storage,clock:()=>now});const mood=m.mood(rng);
+  assert.equal(createMemory({storage,clock:()=>now}).mood(()=>0),mood);
+  assert.equal(m.mood(()=>0),mood);moods.push(mood);
+  const d=new Date(now);d.setDate(d.getDate()+1);now=d.getTime();
+ }
+ for(let i=0;i<100;i+=10){const b=moods.slice(i,i+10);for(const mood of new Set(MOOD_BAG))assert.equal(b.filter(v=>v===mood).length,MOOD_BAG.filter(v=>v===mood).length);}
+});
+test("recollections rely on real recorded dates, taught words, and authored poems",()=>{
+ const storage=mockStorage();let now=new Date(2026,7,1,12).getTime();const m=createMemory({storage,clock:()=>now});
+ const poem="春風や　窓辺に座る　猫ひとり";
+ m.record("Merci.",{kind:"word"});
+ m.record("Bonjour.",{kind:"word"});
+ m.record("フランス語で「ありがとう」。",{kind:"lesson",word:"Merci."});
+ m.record(poem,{kind:"poem_created",poemKind:"haiku"});
+ m.record("花の色は",{kind:"chain"});
+ m.record("鰆",{kind:"fish_shout"});
+ m.record("……さっきの魚はサワラ。食べたい。",{kind:"fish_recall",fishName:"鰆",comment:"食べたい。"});
+ m.record("エントロピー",{kind:"word"});m.record("エントロピー",{kind:"word"});
+ now=new Date(2026,7,15,12).getTime();
+ const all=[];
+ for(let i=0;i<20;i++){const copy=createMemory({storage:{getItem:()=>storage.getItem(MEMORY_KEY),setItem(){}},clock:()=>now});all.push(copy.reflect(()=>i/20));}
+ assert.ok(all.some(x=>x.type==="visit"&&x.text.includes("2週間ぶり")));
+ assert.ok(all.some(x=>x.type==="poem"&&x.follow[0].text===poem&&x.follow[0].meta.kind==="poem_replayed"));
+ assert.ok(all.some(x=>x.type==="lesson"&&x.follow[0].text==="Merci."&&!x.text.includes("Bonjour")));
+ assert.ok(all.some(x=>x.type==="fish"&&x.text.includes("8月1日")&&x.text.includes("鰆")));
+ assert.ok(all.some(x=>x.type==="count"&&x.text.includes("2回")));
+ assert.equal(createMemory({storage,clock:()=>now}).snapshot().totalTaps,9);
+});
+test("unexplained foreign words and quoted poems do not become lessons or authored work",()=>{
+ let now=new Date(2026,7,1).getTime();const m=createMemory({clock:()=>now});m.record("Merci.",{kind:"word"});m.record("花の色は",{kind:"chain"});now=new Date(2026,8,1).getTime();
+ for(let i=0;i<20;i++){const x=m.reflect(()=>i/20);assert.ok(!x||!["lesson","poem"].includes(x.type));}
+});
+test("mood modes speak appropriate words or silence and never forget fish recall",()=>{
+ const mk=mood=>({mood:()=>mood,record(){},reflect:()=>null});
+ for(const mood of ["foreign","old"]){
+  let seed=13;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);const s=createSpeaker(rng,mk(mood));
+  for(let i=0;i<100;i++)assert.ok((mood==="foreign"?FOREIGN_WORDS:OLD_WORDS).includes(s.next()));
+ }
+ assert.equal(createSpeaker(()=>0,mk("quiet")).next(),"");
+ assert.equal(createSpeaker(()=>.1,mk("haiku")).next().split("　").length,3);
+ const seq=[.1,0,.95];const s=createSpeaker(()=>seq.shift()??.9,mk("fish"));assert.equal(s.next(),FISH[0].name);
+ for(let i=1;i<10;i++)assert.equal(speechStyle(s.next()),"normal");
+ assert.ok(s.next().startsWith("……さっきの魚はアジ。"));
+});
+test("memory stays usable if storage is blocked and bounded logs are honest",()=>{
+ const m=createMemory({storage:{getItem(){throw Error("blocked")},setItem(){throw Error("quota")}},clock:()=>1000,limit:2});
+ m.record("a");m.record("");m.record("b");assert.equal(m.persistent,false);assert.equal(m.snapshot().events.length,2);assert.equal(m.snapshot().trimmed,true);assert.equal(m.snapshot().totalTaps,3);assert.equal(m.snapshot().totalSpoken,2);
+});
