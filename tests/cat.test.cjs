@@ -245,9 +245,38 @@ test("advice follow-up references an actual earlier advice, not guessed complian
  assert.ok(recall.text.endsWith("どうだった？"));
 });
 test("fortune and personality are speculative, Buddhist and psychology statements continue coherently",()=>{
- assert.ok(moodUtterance("lucky_color",()=>0).next.includes("猫占い"));
+ assert.ok(moodUtterance("lucky_color",()=>0).next.startsWith("今日は"));
  assert.ok(moodUtterance("personality",()=>0).follow[0].text.includes("想像"));
  assert.equal(moodUtterance("buddhist",()=>0).next,"色即是空。");
  assert.equal(moodUtterance("psychology",()=>0).next,"単純接触効果。");
  assert.ok(FACT_CHAINS[0][2].includes("必ず"));
+});
+
+const {TEACHING_MOODS, FORGET_CHANCE, forgetTeaching}=require("../cat.js");
+test("fortune has no cat-branded disclaimers and can announce a reading",()=>{
+ for(const id of ["fortune","lucky_color","lucky_item","lucky_place","lucky_word","superstition"])for(let i=0;i<100;i++){
+  const p=moodUtterance(id,()=>i/100);
+  assert.ok(![p.next,...p.follow.map(e=>e.text)].join("").includes("猫占い"));
+ }
+ assert.equal(moodUtterance("fortune",()=>0).next,"占いをします。");
+});
+test("teaching collection uses complete sayings and requested phrasing",()=>{
+ const lines=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
+ assert.equal(lines.length,219);
+ assert.ok(lines.includes("置かれた場所で咲きなさい。"));
+ assert.ok(lines.includes("人はね、してもらったことは忘れてしまって、自分がしてあげたことは覚えているんだよ。"));
+ assert.equal(FORGET_CHANCE,.07);
+ assert.ok(forgetTeaching(lines.find(v=>v.startsWith("人はね")),()=>0).endsWith("……あれ、なんだっけ。"));
+});
+test("forgotten teachings return in 2 to 10 taps without overlapping",()=>{
+ let seed=17;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const events=[];const s=createSpeaker(rng,{mood:()=>"lecture",reflect:()=>null,record:(text,meta)=>events.push({text,meta})});
+ const full=new Set(MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines));
+ let pending=null,completed=0;
+ for(let i=0;i<20000;i++){s.next();const e=events.at(-1);
+ if(e.meta.kind==="teaching_fragment"){assert.equal(pending,null);pending=i;}
+ if(e.meta.kind==="teaching_recalled"){assert.ok(pending!==null&&i-pending>=2&&i-pending<=10);assert.ok(full.has(e.text.replace(/^……思い出した。/,"")));pending=null;completed++;}
+ if(pending!==null)assert.ok(i-pending<10);
+ }
+ assert.ok(completed>100);
 });
