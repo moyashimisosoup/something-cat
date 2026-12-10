@@ -10328,7 +10328,7 @@ const ADVICE_MAP=new Map(ADVICE.map(a=>[a.id,a]));
 const FORTUNE_COLORS=["浅葱色","青","白","若草色","銀色","藤色","山吹色","灰色","桜色","紺色"];
 const FORTUNE_ITEMS=["ハンカチ","栞","青いペン","丸いもの","小さなノート","帽子","手袋","いつもの靴","白い紙","お気に入りの服"];
 const FORTUNE_PLACES=["本屋","図書館","公園","窓辺","近所の道","喫茶店","静かな場所","本棚の前"];
-const CAT_TRAITS=["気になることはつい調べたくなる","ひとりの時間も大事にしたい","時々、考えすぎる","小さなことが妙に気になる","予定を立てても気分が変わる","好きなものには少しこだわる","人には言わない楽しみがある"];
+const CAT_TRAITS=["気になることはつい調べたくなる","ひとりの時間も大事にしたい","時々、考えすぎる","小さなことが妙に気になる","予定を立てても気分が変わる","好きなものには少しこだわる","人には言わない楽しみを大切にする"];
 const FACT_CHAINS=Object.freeze([
  ["単純接触効果。","何度も接することで、好意が増すことがあるんだって。","必ず好きになるわけじゃないよ。"],
  ["色即是空。","世の中の形あるものは、固定した実体として存在するわけではない、という仏教の考え方だよ。","空即是色。"]
@@ -10343,8 +10343,8 @@ function moodUtterance(id,random,memory){
  };
  if(vocab[id])return simple(choose(vocab[id]().filter(w=>!FISH_NAMES.has(w))),{kind:"word",mood:id});
  if(id==="fortune")return moodUtterance(choose(["lucky_color","lucky_item","lucky_place","lucky_word","prophecy"]),random,memory);
- if(id==="lucky_color")return simple("猫占い。今日の色は"+choose(FORTUNE_COLORS)+"。");
- if(id==="lucky_item")return simple("猫占いでは、今日は"+choose(FORTUNE_ITEMS)+"を身に着けるか持っているといいよ。");
+ if(id==="lucky_color")return simple("猫占い。今日は"+choose(FORTUNE_COLORS)+"のものを身に着けるといいよ。");
+ if(id==="lucky_item")return simple("猫占いでは、今日は"+choose(FORTUNE_ITEMS)+"を持っているといいよ。");
  if(id==="lucky_place")return simple("気が向いたら、"+choose(FORTUNE_PLACES)+"に行っておいで。猫占いだけど。");
  if(id==="lucky_word")return simple("今日の猫占いの言葉は「"+choose(["余白","静寂","花鳥風月","ひと休み","明日","風"])+"」。");
  if(id==="personality")return chain(["きみ、"+choose(CAT_TRAITS)+"ところがあるでしょ。","……猫の勝手な想像だけどね。"]);
@@ -10383,7 +10383,7 @@ const LESSON_MAP=new Map(LESSONS.map(l=>[l.word,l]));
 function localDay(ms){const d=new Date(ms);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;}
 function dateLabel(ms,now){const d=new Date(ms),n=new Date(now);return (d.getFullYear()===n.getFullYear()?"":d.getFullYear()+"年")+(d.getMonth()+1)+"月"+d.getDate()+"日";}
 function monthLabel(ms,now){const d=new Date(ms),n=new Date(now);return (d.getFullYear()===n.getFullYear()?"":d.getFullYear()+"年")+(d.getMonth()+1)+"月";}
-function elapsedLabel(days){return days===1?"昨日ぶり":days%7===0?(days/7)+"週間ぶり":days+"日ぶり";}
+function elapsedLabel(days){return days===1?"1日ぶり":days%7===0?(days/7)+"週間ぶり":days+"日ぶり";}
 function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
  limit=Math.max(1,Math.min(MEMORY_LIMIT,limit));
  const fresh=()=>({version:1,events:[],firstAt:null,lastAt:null,totalTaps:0,totalSpoken:0,trimmed:false,moods:[],bag:[],bagVersion:MOOD_BAG_VERSION,lastReflectionAt:null,previousActiveAt:null,visitMentionDay:null,archive:[]});
@@ -10512,7 +10512,7 @@ function createSpeaker(random=Math.random, memory=null){
    else if(memory&&!fishRecall&&mood!=="normal"&&roll<.80&&MOOD_MAP.has(mood)&&!["quiet","haiku","fish"].includes(mood)){
     const p=moodUtterance(mood,random,memory);if(!p)continue;({next,meta,follow}=p);
    }
-   else if(memory&&mood==="normal"&&!fishRecall&&roll>=.75&&roll<.85){
+   else if(memory&&!fishRecall&&((mood==="normal"&&roll>=.75&&roll<.85)||(!["normal","quiet","fish","haiku","senryu","tanka","foreign","old"].includes(mood)&&roll>=.80&&roll<.90))){
     const p=moodUtterance(pick(["advice","moral","lecture","maxim","proverb","psychology","buddhist"],random),random,memory);({next,meta,follow}=p);
    }
    else if(memory&&mood==="normal"&&!fishRecall&&roll>=.72&&roll<.75){
