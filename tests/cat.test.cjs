@@ -332,3 +332,36 @@ test("calendar labels reflect dates and retain recorded wording",()=>{
  assert.ok(proverbRecallText(p,at,new Date(2026,11,11,12).getTime()).startsWith("9月25日に"));
  assert.ok(proverbRecallText(p,at,at+3000,"実際の発言").includes("「実際の発言」"));
 });
+
+const {SPEECH_RECENT_LIMIT,speechKey}=require("../cat.js");
+test("all 100 daily moods avoid accidental repetition in the previous 40 spoken lines",()=>{
+ let total=0,repeated=0;
+ for(const mood of MOOD_PROFILES){
+  let seed=101;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const s=createSpeaker(rng,{mood:()=>mood.id,reflect:()=>null,record(){}});
+  const recent=[];
+  for(let i=0;i<200;i++){
+   const v=s.next();if(!v)continue;
+   const key=speechKey(v);total++;if(recent.includes(key))repeated++;
+   recent.push(key);if(recent.length>SPEECH_RECENT_LIMIT)recent.shift();
+  }
+ }
+ assert.ok(total>19000);assert.equal(repeated,0);
+});
+test("recent foreign speech remains fresh after reloading memory",()=>{
+ const storage=mockStorage();const now=new Date(2026,11,11,12).getTime();
+ let m=createMemory({storage,clock:()=>now});const snap=m.snapshot();
+ snap.moods=[{day:Date.UTC(2026,11,11)/86400000,mood:"foreign"}];
+ storage.setItem(MEMORY_KEY,JSON.stringify(snap));
+ m=createMemory({storage,clock:()=>now});const first=createSpeaker(()=>0,m);
+ const spoken=Array.from({length:40},()=>first.next());
+ assert.equal(new Set(spoken.map(speechKey)).size,40);
+ const restored=createMemory({storage,clock:()=>now});
+ const next=createSpeaker(()=>0,restored).next();
+ assert.ok(FOREIGN_WORDS.includes(next));assert.ok(!spoken.map(speechKey).includes(speechKey(next)));
+});
+test("recent keys normalize simple terminal punctuation but retain meaningful symbols",()=>{
+ assert.equal(speechKey("忠恕。"),speechKey("忠恕"));
+ assert.equal(speechKey("Hello!"),speechKey("Hello"));
+ assert.equal(speechKey("……"),"......");
+});
