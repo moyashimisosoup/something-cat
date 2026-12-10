@@ -1797,6 +1797,1040 @@ const EXTRA_VOCABULARY = Object.freeze({
     "パンナコッタ"
   ]
 });
+// Independently assembled fish spelling candidates. See docs/ROADMAP.md for scope and verification status.
+const FISH = Object.freeze([
+  {
+    "name": "鯵",
+    "reading": "あじ"
+  },
+  {
+    "name": "鰺",
+    "reading": "あじ"
+  },
+  {
+    "name": "真鯵",
+    "reading": "まあじ"
+  },
+  {
+    "name": "縞鯵",
+    "reading": "しまあじ"
+  },
+  {
+    "name": "室鯵",
+    "reading": "むろあじ"
+  },
+  {
+    "name": "鯖",
+    "reading": "さば"
+  },
+  {
+    "name": "真鯖",
+    "reading": "まさば"
+  },
+  {
+    "name": "胡麻鯖",
+    "reading": "ごまさば"
+  },
+  {
+    "name": "鰯",
+    "reading": "いわし"
+  },
+  {
+    "name": "鰮",
+    "reading": "いわし"
+  },
+  {
+    "name": "真鰯",
+    "reading": "まいわし"
+  },
+  {
+    "name": "片口鰯",
+    "reading": "かたくちいわし"
+  },
+  {
+    "name": "潤目鰯",
+    "reading": "うるめいわし"
+  },
+  {
+    "name": "秋刀魚",
+    "reading": "さんま"
+  },
+  {
+    "name": "鰹",
+    "reading": "かつお"
+  },
+  {
+    "name": "松魚",
+    "reading": "かつお"
+  },
+  {
+    "name": "堅魚",
+    "reading": "かつお"
+  },
+  {
+    "name": "宗田鰹",
+    "reading": "そうだがつお"
+  },
+  {
+    "name": "羽鰹",
+    "reading": "はがつお"
+  },
+  {
+    "name": "鮪",
+    "reading": "まぐろ"
+  },
+  {
+    "name": "黒鮪",
+    "reading": "くろまぐろ"
+  },
+  {
+    "name": "本鮪",
+    "reading": "ほんまぐろ"
+  },
+  {
+    "name": "南鮪",
+    "reading": "みなみまぐろ"
+  },
+  {
+    "name": "目鉢鮪",
+    "reading": "めばちまぐろ"
+  },
+  {
+    "name": "黄肌鮪",
+    "reading": "きはだまぐろ"
+  },
+  {
+    "name": "鬢長鮪",
+    "reading": "びんながまぐろ"
+  },
+  {
+    "name": "梶木",
+    "reading": "かじき"
+  },
+  {
+    "name": "旗魚",
+    "reading": "かじき"
+  },
+  {
+    "name": "真梶木",
+    "reading": "まかじき"
+  },
+  {
+    "name": "目梶木",
+    "reading": "めかじき"
+  },
+  {
+    "name": "黒梶木",
+    "reading": "くろかじき"
+  },
+  {
+    "name": "鰤",
+    "reading": "ぶり"
+  },
+  {
+    "name": "鰍",
+    "reading": "かじか"
+  },
+  {
+    "name": "間八",
+    "reading": "かんぱち"
+  },
+  {
+    "name": "勘八",
+    "reading": "かんぱち"
+  },
+  {
+    "name": "平政",
+    "reading": "ひらまさ"
+  },
+  {
+    "name": "鱸",
+    "reading": "すずき"
+  },
+  {
+    "name": "星鱸",
+    "reading": "ほしすずき"
+  },
+  {
+    "name": "鯛",
+    "reading": "たい"
+  },
+  {
+    "name": "真鯛",
+    "reading": "まだい"
+  },
+  {
+    "name": "黒鯛",
+    "reading": "くろだい"
+  },
+  {
+    "name": "血鯛",
+    "reading": "ちだい"
+  },
+  {
+    "name": "黄鯛",
+    "reading": "きだい"
+  },
+  {
+    "name": "連子鯛",
+    "reading": "れんこだい"
+  },
+  {
+    "name": "甘鯛",
+    "reading": "あまだい"
+  },
+  {
+    "name": "赤甘鯛",
+    "reading": "あかあまだい"
+  },
+  {
+    "name": "白甘鯛",
+    "reading": "しろあまだい"
+  },
+  {
+    "name": "黄甘鯛",
+    "reading": "きあまだい"
+  },
+  {
+    "name": "石鯛",
+    "reading": "いしだい"
+  },
+  {
+    "name": "石垣鯛",
+    "reading": "いしがきだい"
+  },
+  {
+    "name": "金目鯛",
+    "reading": "きんめだい"
+  },
+  {
+    "name": "糸縒鯛",
+    "reading": "いとよりだい"
+  },
+  {
+    "name": "馬頭鯛",
+    "reading": "まとうだい"
+  },
+  {
+    "name": "的鯛",
+    "reading": "まとうだい"
+  },
+  {
+    "name": "疣鯛",
+    "reading": "いぼだい"
+  },
+  {
+    "name": "笛吹鯛",
+    "reading": "ふえふきだい"
+  },
+  {
+    "name": "浜笛吹",
+    "reading": "はまふえふき"
+  },
+  {
+    "name": "目一鯛",
+    "reading": "めいちだい"
+  },
+  {
+    "name": "胡椒鯛",
+    "reading": "こしょうだい"
+  },
+  {
+    "name": "鏡鯛",
+    "reading": "かがみだい"
+  },
+  {
+    "name": "平目",
+    "reading": "ひらめ"
+  },
+  {
+    "name": "鮃",
+    "reading": "ひらめ"
+  },
+  {
+    "name": "比目魚",
+    "reading": "ひらめ"
+  },
+  {
+    "name": "鰈",
+    "reading": "かれい"
+  },
+  {
+    "name": "真鰈",
+    "reading": "まがれい"
+  },
+  {
+    "name": "石鰈",
+    "reading": "いしがれい"
+  },
+  {
+    "name": "松川鰈",
+    "reading": "まつかわがれい"
+  },
+  {
+    "name": "星鰈",
+    "reading": "ほしがれい"
+  },
+  {
+    "name": "赤鰈",
+    "reading": "あかがれい"
+  },
+  {
+    "name": "舌平目",
+    "reading": "したびらめ"
+  },
+  {
+    "name": "牛舌魚",
+    "reading": "うしのした"
+  },
+  {
+    "name": "鰆",
+    "reading": "さわら"
+  },
+  {
+    "name": "柳葉魚",
+    "reading": "ししゃも"
+  },
+  {
+    "name": "公魚",
+    "reading": "わかさぎ"
+  },
+  {
+    "name": "若鷺",
+    "reading": "わかさぎ"
+  },
+  {
+    "name": "氷魚",
+    "reading": "ひうお"
+  },
+  {
+    "name": "鮎",
+    "reading": "あゆ"
+  },
+  {
+    "name": "年魚",
+    "reading": "あゆ"
+  },
+  {
+    "name": "香魚",
+    "reading": "あゆ"
+  },
+  {
+    "name": "鯉",
+    "reading": "こい"
+  },
+  {
+    "name": "錦鯉",
+    "reading": "にしきごい"
+  },
+  {
+    "name": "緋鯉",
+    "reading": "ひごい"
+  },
+  {
+    "name": "真鯉",
+    "reading": "まごい"
+  },
+  {
+    "name": "鮒",
+    "reading": "ふな"
+  },
+  {
+    "name": "銀鮒",
+    "reading": "ぎんぶな"
+  },
+  {
+    "name": "金鮒",
+    "reading": "きんぶな"
+  },
+  {
+    "name": "源五郎鮒",
+    "reading": "げんごろうぶな"
+  },
+  {
+    "name": "箆鮒",
+    "reading": "へらぶな"
+  },
+  {
+    "name": "金魚",
+    "reading": "きんぎょ"
+  },
+  {
+    "name": "出目金",
+    "reading": "でめきん"
+  },
+  {
+    "name": "土佐金",
+    "reading": "とさきん"
+  },
+  {
+    "name": "和金",
+    "reading": "わきん"
+  },
+  {
+    "name": "琉金",
+    "reading": "りゅうきん"
+  },
+  {
+    "name": "蘭鋳",
+    "reading": "らんちゅう"
+  },
+  {
+    "name": "東錦",
+    "reading": "あずまにしき"
+  },
+  {
+    "name": "朱文金",
+    "reading": "しゅぶんきん"
+  },
+  {
+    "name": "鯰",
+    "reading": "なまず"
+  },
+  {
+    "name": "大鯰",
+    "reading": "おおなまず"
+  },
+  {
+    "name": "琵琶湖大鯰",
+    "reading": "びわこおおなまず"
+  },
+  {
+    "name": "泥鰌",
+    "reading": "どじょう"
+  },
+  {
+    "name": "鰌",
+    "reading": "どじょう"
+  },
+  {
+    "name": "縞泥鰌",
+    "reading": "しまどじょう"
+  },
+  {
+    "name": "仏泥鰌",
+    "reading": "ほとけどじょう"
+  },
+  {
+    "name": "鰻",
+    "reading": "うなぎ"
+  },
+  {
+    "name": "大鰻",
+    "reading": "おおうなぎ"
+  },
+  {
+    "name": "日本鰻",
+    "reading": "にほんうなぎ"
+  },
+  {
+    "name": "穴子",
+    "reading": "あなご"
+  },
+  {
+    "name": "海鰻",
+    "reading": "あなご"
+  },
+  {
+    "name": "真穴子",
+    "reading": "まあなご"
+  },
+  {
+    "name": "黒穴子",
+    "reading": "くろあなご"
+  },
+  {
+    "name": "狆穴子",
+    "reading": "ちんあなご"
+  },
+  {
+    "name": "錦穴子",
+    "reading": "にしきあなご"
+  },
+  {
+    "name": "鱧",
+    "reading": "はも"
+  },
+  {
+    "name": "鱓",
+    "reading": "うつぼ"
+  },
+  {
+    "name": "靭",
+    "reading": "うつぼ"
+  },
+  {
+    "name": "虎靭",
+    "reading": "とらうつぼ"
+  },
+  {
+    "name": "鱈",
+    "reading": "たら"
+  },
+  {
+    "name": "真鱈",
+    "reading": "まだら"
+  },
+  {
+    "name": "助宗鱈",
+    "reading": "すけそうだら"
+  },
+  {
+    "name": "介党鱈",
+    "reading": "すけとうだら"
+  },
+  {
+    "name": "銀鱈",
+    "reading": "ぎんだら"
+  },
+  {
+    "name": "氷下魚",
+    "reading": "こまい"
+  },
+  {
+    "name": "鮭",
+    "reading": "さけ"
+  },
+  {
+    "name": "白鮭",
+    "reading": "しろざけ"
+  },
+  {
+    "name": "紅鮭",
+    "reading": "べにざけ"
+  },
+  {
+    "name": "銀鮭",
+    "reading": "ぎんざけ"
+  },
+  {
+    "name": "鱒",
+    "reading": "ます"
+  },
+  {
+    "name": "桜鱒",
+    "reading": "さくらます"
+  },
+  {
+    "name": "樺太鱒",
+    "reading": "からふとます"
+  },
+  {
+    "name": "虹鱒",
+    "reading": "にじます"
+  },
+  {
+    "name": "琵琶鱒",
+    "reading": "びわます"
+  },
+  {
+    "name": "姫鱒",
+    "reading": "ひめます"
+  },
+  {
+    "name": "岩魚",
+    "reading": "いわな"
+  },
+  {
+    "name": "鮇",
+    "reading": "いわな"
+  },
+  {
+    "name": "山女魚",
+    "reading": "やまめ"
+  },
+  {
+    "name": "山女",
+    "reading": "やまめ"
+  },
+  {
+    "name": "雨子",
+    "reading": "あまご"
+  },
+  {
+    "name": "天魚",
+    "reading": "あまご"
+  },
+  {
+    "name": "伊富魚",
+    "reading": "いとう"
+  },
+  {
+    "name": "目高",
+    "reading": "めだか"
+  },
+  {
+    "name": "鱂",
+    "reading": "めだか"
+  },
+  {
+    "name": "黒目高",
+    "reading": "くろめだか"
+  },
+  {
+    "name": "緋目高",
+    "reading": "ひめだか"
+  },
+  {
+    "name": "鯔",
+    "reading": "ぼら"
+  },
+  {
+    "name": "鰡",
+    "reading": "ぼら"
+  },
+  {
+    "name": "赤目魚",
+    "reading": "めなだ"
+  },
+  {
+    "name": "鱚",
+    "reading": "きす"
+  },
+  {
+    "name": "白鱚",
+    "reading": "しろぎす"
+  },
+  {
+    "name": "青鱚",
+    "reading": "あおぎす"
+  },
+  {
+    "name": "鯊",
+    "reading": "はぜ"
+  },
+  {
+    "name": "沙魚",
+    "reading": "はぜ"
+  },
+  {
+    "name": "真鯊",
+    "reading": "まはぜ"
+  },
+  {
+    "name": "飛鯊",
+    "reading": "とびはぜ"
+  },
+  {
+    "name": "浮鮴",
+    "reading": "うきごり"
+  },
+  {
+    "name": "鰕虎魚",
+    "reading": "はぜ"
+  },
+  {
+    "name": "鮴",
+    "reading": "めばる"
+  },
+  {
+    "name": "眼張",
+    "reading": "めばる"
+  },
+  {
+    "name": "黒眼張",
+    "reading": "くろめばる"
+  },
+  {
+    "name": "白眼張",
+    "reading": "しろめばる"
+  },
+  {
+    "name": "赤眼張",
+    "reading": "あかめばる"
+  },
+  {
+    "name": "笠子",
+    "reading": "かさご"
+  },
+  {
+    "name": "瘡魚",
+    "reading": "かさご"
+  },
+  {
+    "name": "鬼笠子",
+    "reading": "おにかさご"
+  },
+  {
+    "name": "夢笠子",
+    "reading": "ゆめかさご"
+  },
+  {
+    "name": "蓑笠子",
+    "reading": "みのかさご"
+  },
+  {
+    "name": "虎魚",
+    "reading": "おこぜ"
+  },
+  {
+    "name": "鬼虎魚",
+    "reading": "おにおこぜ"
+  },
+  {
+    "name": "鯒",
+    "reading": "こち"
+  },
+  {
+    "name": "真鯒",
+    "reading": "まごち"
+  },
+  {
+    "name": "目鯒",
+    "reading": "めごち"
+  },
+  {
+    "name": "鼠鯒",
+    "reading": "ねずみごち"
+  },
+  {
+    "name": "鮟鱇",
+    "reading": "あんこう"
+  },
+  {
+    "name": "黄鮟鱇",
+    "reading": "きあんこう"
+  },
+  {
+    "name": "提灯鮟鱇",
+    "reading": "ちょうちんあんこう"
+  },
+  {
+    "name": "石持",
+    "reading": "いしもち"
+  },
+  {
+    "name": "石首魚",
+    "reading": "いしもち"
+  },
+  {
+    "name": "白愚痴",
+    "reading": "しろぐち"
+  },
+  {
+    "name": "黄愚痴",
+    "reading": "きぐち"
+  },
+  {
+    "name": "愚痴",
+    "reading": "ぐち"
+  },
+  {
+    "name": "鯥",
+    "reading": "むつ"
+  },
+  {
+    "name": "黒鯥",
+    "reading": "くろむつ"
+  },
+  {
+    "name": "赤鯥",
+    "reading": "あかむつ"
+  },
+  {
+    "name": "鱩",
+    "reading": "はたはた"
+  },
+  {
+    "name": "鰰",
+    "reading": "はたはた"
+  },
+  {
+    "name": "雷魚",
+    "reading": "らいぎょ"
+  },
+  {
+    "name": "飛魚",
+    "reading": "とびうお"
+  },
+  {
+    "name": "燕魚",
+    "reading": "つばめうお"
+  },
+  {
+    "name": "細魚",
+    "reading": "さより"
+  },
+  {
+    "name": "針魚",
+    "reading": "さより"
+  },
+  {
+    "name": "竹麦魚",
+    "reading": "ほうぼう"
+  },
+  {
+    "name": "魴鮄",
+    "reading": "ほうぼう"
+  },
+  {
+    "name": "金頭",
+    "reading": "かながしら"
+  },
+  {
+    "name": "皮剥",
+    "reading": "かわはぎ"
+  },
+  {
+    "name": "馬面剥",
+    "reading": "うまづらはぎ"
+  },
+  {
+    "name": "薄葉剥",
+    "reading": "うすばはぎ"
+  },
+  {
+    "name": "河豚",
+    "reading": "ふぐ"
+  },
+  {
+    "name": "鰒",
+    "reading": "ふぐ"
+  },
+  {
+    "name": "虎河豚",
+    "reading": "とらふぐ"
+  },
+  {
+    "name": "真河豚",
+    "reading": "まふぐ"
+  },
+  {
+    "name": "草河豚",
+    "reading": "くさふぐ"
+  },
+  {
+    "name": "彼岸河豚",
+    "reading": "ひがんふぐ"
+  },
+  {
+    "name": "縞河豚",
+    "reading": "しまふぐ"
+  },
+  {
+    "name": "白鯖河豚",
+    "reading": "しろさばふぐ"
+  },
+  {
+    "name": "黒鯖河豚",
+    "reading": "くろさばふぐ"
+  },
+  {
+    "name": "箱河豚",
+    "reading": "はこふぐ"
+  },
+  {
+    "name": "針千本",
+    "reading": "はりせんぼん"
+  },
+  {
+    "name": "翻車魚",
+    "reading": "まんぼう"
+  },
+  {
+    "name": "鮫",
+    "reading": "さめ"
+  },
+  {
+    "name": "鱶",
+    "reading": "ふか"
+  },
+  {
+    "name": "青鮫",
+    "reading": "あおざめ"
+  },
+  {
+    "name": "白鮫",
+    "reading": "しろざめ"
+  },
+  {
+    "name": "星鮫",
+    "reading": "ほしざめ"
+  },
+  {
+    "name": "猫鮫",
+    "reading": "ねこざめ"
+  },
+  {
+    "name": "虎鮫",
+    "reading": "とらざめ"
+  },
+  {
+    "name": "虎斑鮫",
+    "reading": "とらふざめ"
+  },
+  {
+    "name": "甚平鮫",
+    "reading": "じんべえざめ"
+  },
+  {
+    "name": "撞木鮫",
+    "reading": "しゅもくざめ"
+  },
+  {
+    "name": "葦切鮫",
+    "reading": "よしきりざめ"
+  },
+  {
+    "name": "頬白鮫",
+    "reading": "ほおじろざめ"
+  },
+  {
+    "name": "鋸鮫",
+    "reading": "のこぎりざめ"
+  },
+  {
+    "name": "蝶鮫",
+    "reading": "ちょうざめ"
+  },
+  {
+    "name": "鱘",
+    "reading": "ちょうざめ"
+  },
+  {
+    "name": "鱏",
+    "reading": "えい"
+  },
+  {
+    "name": "鱝",
+    "reading": "えい"
+  },
+  {
+    "name": "赤鱏",
+    "reading": "あかえい"
+  },
+  {
+    "name": "糸巻鱏",
+    "reading": "いとまきえい"
+  },
+  {
+    "name": "鋸鱏",
+    "reading": "のこぎりえい"
+  },
+  {
+    "name": "太刀魚",
+    "reading": "たちうお"
+  },
+  {
+    "name": "魳",
+    "reading": "かます"
+  },
+  {
+    "name": "梭子魚",
+    "reading": "かます"
+  },
+  {
+    "name": "赤魳",
+    "reading": "あかかます"
+  },
+  {
+    "name": "青魳",
+    "reading": "あおかます"
+  },
+  {
+    "name": "鶏魚",
+    "reading": "いさき"
+  },
+  {
+    "name": "伊佐木",
+    "reading": "いさき"
+  },
+  {
+    "name": "鮎並",
+    "reading": "あいなめ"
+  },
+  {
+    "name": "藍子",
+    "reading": "あいご"
+  },
+  {
+    "name": "玉筋魚",
+    "reading": "いかなご"
+  },
+  {
+    "name": "石投",
+    "reading": "いしなぎ"
+  },
+  {
+    "name": "石伏",
+    "reading": "いしぶし"
+  },
+  {
+    "name": "石斑魚",
+    "reading": "うぐい"
+  },
+  {
+    "name": "鯎",
+    "reading": "うぐい"
+  },
+  {
+    "name": "鱮",
+    "reading": "たなご"
+  },
+  {
+    "name": "田平子",
+    "reading": "たなご"
+  },
+  {
+    "name": "糸魚",
+    "reading": "いとよ"
+  },
+  {
+    "name": "棘魚",
+    "reading": "いとよ"
+  },
+  {
+    "name": "川鯥",
+    "reading": "かわむつ"
+  },
+  {
+    "name": "鰉",
+    "reading": "ひがい"
+  },
+  {
+    "name": "鰊",
+    "reading": "にしん"
+  },
+  {
+    "name": "鯡",
+    "reading": "にしん"
+  },
+  {
+    "name": "小鰭",
+    "reading": "こはだ"
+  },
+  {
+    "name": "鮗",
+    "reading": "このしろ"
+  },
+  {
+    "name": "鰶",
+    "reading": "このしろ"
+  },
+  {
+    "name": "鰧",
+    "reading": "おこぜ"
+  },
+  {
+    "name": "白魚",
+    "reading": "しらうお"
+  },
+  {
+    "name": "素魚",
+    "reading": "しろうお"
+  },
+  {
+    "name": "鱛",
+    "reading": "えそ"
+  },
+  {
+    "name": "真鱛",
+    "reading": "まえそ"
+  }
+]);
+const FISH_NAMES = new Set(FISH.map(f=>f.name));
+function speechStyle(text){return FISH_NAMES.has(text)?"fish":"normal";}
+function fishSize(text){return Math.max(1,[...text].length);}
 const WORDS = Object.freeze([
   "素数",
   "双子素数",
@@ -2744,7 +3778,6 @@ const WORDS = Object.freeze([
   "蚊",
   "蜥蜴",
   "守宮",
-  "金魚",
   "海月",
   "風鈴",
   "団扇",
@@ -6734,13 +7767,13 @@ function makePoem(kind,rng=Math.random,season=null){
  else throw new Error("unknown poem");
  return {kind,form,season:used?.season??null,kigo:used?.text??null,text:parts.map(x=>x.text).join("　"),readings:parts.map(x=>x.reading),parts};
 }
-function createSpeaker(random=Math.random){let pending=[],last="";const pool=PHRASES.concat(EXTRA);return {next(){if(pending.length){last=pending.shift();return last;}for(let attempt=0;attempt<8;attempt++){let roll=random(),next;if(roll<.035){const c=pick(CHAINS.filter(c=>c.kind==="odd"),random);next=c.lines[0];if(next!==last)pending=c.lines.slice(1);}else if(roll<.17){const c=pick(CHAINS.filter(c=>c.kind!=="odd"),random);next=c.lines[0];if(next!==last)pending=c.lines.slice(1);}else if(roll<.35){next=pick(WORDS,random);}else if(roll<.47){const p=makePoem(pick(["haiku","senryu","tanka"],random),random);next=p.text;if(next!==last&&random()<.25)pending=[pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random)];}else if(roll<.72){const g=pick(GROUPS,random);next=compose(g,g.slots.map(s=>pick(s,random)));}else next=pick(pool,random);if(next!==last){last=next;return next;}}last=pool.find(x=>x!==last);return last;}};}
-if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem };
+function createSpeaker(random=Math.random){let pending=[],last="";const pool=PHRASES.concat(EXTRA);return {next(){if(pending.length){last=pending.shift();return last;}for(let attempt=0;attempt<8;attempt++){let roll=random(),next;if(roll<.035){const c=pick(CHAINS.filter(c=>c.kind==="odd"),random);next=c.lines[0];if(next!==last)pending=c.lines.slice(1);}else if(roll<.17){const c=pick(CHAINS.filter(c=>c.kind!=="odd"),random);next=c.lines[0];if(next!==last)pending=c.lines.slice(1);}else if(roll<.20){const f=pick(FISH,random);next=f.name;if(next!==last&&random()<.18)pending=[f.reading+"。"]; }else if(roll<.35){next=pick(WORDS,random);}else if(roll<.47){const p=makePoem(pick(["haiku","senryu","tanka"],random),random);next=p.text;if(next!==last&&random()<.25)pending=[pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random)];}else if(roll<.72){const g=pick(GROUPS,random);next=compose(g,g.slots.map(s=>pick(s,random)));}else next=pick(pool,random);if(next!==last){last=next;return next;}}last=pool.find(x=>x!==last);return last;}};}
+if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize };
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"), speech=document.getElementById("speech");
  const speaker=createSpeaker(); let timer;
  cat.addEventListener("click",()=>{
-  const next=speaker.next(); speech.textContent=next; clearTimeout(timer);
-  timer=setTimeout(()=>{speech.textContent="";},Math.max(5200,Math.min(12500,next.length*230)));
+  const next=speaker.next(); speech.textContent=next; speech.dataset.voice=speechStyle(next); speech.style.setProperty("--fish-length",String(fishSize(next))); clearTimeout(timer);
+  timer=setTimeout(()=>{speech.textContent=""; speech.dataset.voice="normal"; speech.style.removeProperty("--fish-length");},Math.max(5200,Math.min(12500,next.length*230)));
  });
 }
