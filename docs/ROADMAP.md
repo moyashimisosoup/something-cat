@@ -54,3 +54,8 @@
 - 世界のことわざは固定ID・原文・日本語訳・言語・流通地域を保持。独自訳であり資料の現代訳・解説を転載しない。地域名は伝承・使用地域であり独占的発祥の断定ではない。参考資料候補：ヒンディー語 https://www.everylingua.com/en/hindi/phrases.html 、多言語 https://proverbs-project.org/ 、https://translation.utdallas.edu/say-what-utd-in-translation/ 、各言語のWiktionaryことわざカテゴリ https://en.wiktionary.org/wiki/Category:Proverbs_by_language 。全80件の個別典拠・原文・訳の校閲は未完了。
 - 世界のことわざ経路は半々で原文のみ、または地域と日本語訳付き。ことわざ気分と通常・混合型の教訓枠から抽選。原文を実際に表示した記録を重要記憶へ保存し、2タップ以上経過後の回想候補にする。「さっき」「今日」「昨日」「先週」「○月○日」を日付に基づき使い分け、実際に記録した原文を引用する。同じ原文発言への説明済み記録を保持し再説明を抑制。回想はランダムであり全発言の説明を保証しない。保持上限は既存仕様に従う。
 - 保存済み36件のテストを簡易JS test/assert環境で実行し全合格。Node標準ランナー、実ブラウザ、Pages配信は未確認。
+
+## M3d：吹き出し演出と追加教訓
+- 白い丸みのある吹き出しをCSSで立体的に表現。下端を軸に300msのポップ、切替時・自動消去時には古い吹き出しを160msでフェード。古い層は最大1個、170msで削除。連打の際は古いタイマーを取り消す。読み上げ用のlive regionは1個、退場層はaria-hidden。reduced-motionに対応。魚の巨大文字は吹き出しなしで維持、無言は吹き出しなし。長文・低い画面向け文字サイズ調整。
+- 日本語教訓1,092件（純増149）、世界のことわざ103件・18言語（純増23、オランダ語・ポーランド語追加）、合計1,195件。原文と翻訳を二重計上しない。通常日と混合型の日に世界のことわざ抽選枠を配置、既存の回想機構を維持。今回追加の一部の典拠： https://www.dictionnaire-academie.fr/article/A4R1562 、https://wsjp.pl/haslo/podglad/1287/bez-pracy-nie-ma-kolaczy 、https://en.wiktionary.org/wiki/wie_niet_waagt%2C_die_niet_wint 、https://www.hindwi.org/hindi-dictionary/meaning-of-adhjal-gagrii-chhalkat-jaaye 。全件の典拠・翻訳・用例校閲は未完了。
+- 読戻しコードで保存済み37件の簡易JSテスト合格、DOM模擬環境で100連打・無言・魚・退場層の清掃を検査。ブラウザの実描画・端末別の収まり・Pages配信・Node標準ランナーは未確認。
