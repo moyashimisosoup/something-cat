@@ -262,8 +262,8 @@ test("fortune has no cat-branded disclaimers and can announce a reading",()=>{
 });
 test("teaching collection uses complete sayings and requested phrasing",()=>{
  const lines=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
- assert.equal(lines.length,943);
- assert.equal(new Set(lines).size,943);
+ assert.equal(lines.length,1092);
+ assert.equal(new Set(lines).size,1092);
  assert.ok(lines.includes("置かれた場所で咲きなさい。"));
  assert.ok(lines.includes("人はね、してもらったことは忘れてしまって、自分がしてあげたことは覚えているんだよ。"));
  assert.equal(FORGET_CHANCE,.07);
@@ -285,12 +285,12 @@ test("forgotten teachings return in 2 to 10 taps without overlapping",()=>{
 const {WORLD_PROVERBS,worldProverbUtterance,proverbRecallText}=require("../cat.js");
 test("teaching corpus exceeds 1000 distinct entries without counting translation variants",()=>{
  const japanese=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
- assert.equal(new Set(japanese).size,943);
- assert.equal(WORLD_PROVERBS.length,80);
- assert.equal(new Set(WORLD_PROVERBS.map(p=>p.id)).size,80);
- assert.equal(new Set(WORLD_PROVERBS.map(p=>p.original)).size,80);
- assert.equal(new Set(WORLD_PROVERBS.map(p=>p.lang)).size,16);
- assert.equal(japanese.length+WORLD_PROVERBS.length,1023);
+ assert.equal(new Set(japanese).size,1092);
+ assert.equal(WORLD_PROVERBS.length,103);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.id)).size,103);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.original)).size,103);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.lang)).size,18);
+ assert.equal(japanese.length+WORLD_PROVERBS.length,1195);
  for(const text of ["一日一善。","忠恕。","掃除って絶対後悔しない活動だよね。","すぐ役に立つものは、すぐ役に立たなくなる。"])assert.ok(japanese.includes(text));
 });
 test("every international proverb has two reachable speech forms with correct metadata",()=>{
@@ -437,4 +437,43 @@ test("fixed mood selector chooses from the actual mood pool",()=>{
  const profile=MOOD_MAP.get("bureaucrat");
  const p=moodUtterance("bureaucrat",()=>0,null,list=>list.at(-1));
  assert.equal(p.next,profile.lines.at(-1));
+});
+
+const {createSpeechPresenter}=require("../cat.js");
+test("speech presenter pops the new line, fades one old layer, and cleans up silence",()=>{
+ const jobs=new Map();let nextId=0;const stack={children:[],appendChild(n){this.children.push(n);n.parentNode=this;}};
+ function element(text=""){const classes=new Set();const attrs=new Map([["id","speech"],["role","status"],["aria-live","polite"],["aria-atomic","true"]]);return {textContent:text,dataset:{},style:{setProperty(){}},offsetWidth:10,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},removeAttribute:k=>attrs.delete(k),setAttribute:(k,v)=>attrs.set(k,v),getAttribute:k=>attrs.get(k),cloneNode(){const e=element(this.textContent);e.dataset={...this.dataset};return e;},remove(){this.parentNode.children=this.parentNode.children.filter(x=>x!==this);}};}
+ const speech=element();const p=createSpeechPresenter(speech,stack,{schedule:(f,ms)=>{const id=++nextId;jobs.set(id,{f,ms});return id;},cancel:id=>jobs.delete(id)});
+ p.show("眠い。");assert.equal(speech.textContent,"眠い。");assert.ok(speech.classList.contains("is-pop"));assert.equal(stack.children.length,0);
+ p.show("鰆");assert.equal(speech.dataset.voice,"fish");assert.equal(stack.children.length,1);assert.equal(stack.children[0].textContent,"眠い。");assert.equal(stack.children[0].getAttribute("aria-hidden"),"true");assert.equal(stack.children[0].getAttribute("id"),undefined);
+ for(let i=0;i<100;i++){p.show("台詞"+i);assert.equal(stack.children.length,1);}
+ const fade=[...jobs.values()].find(j=>j.ms===170);fade.f();assert.equal(stack.children.length,0);
+ p.show("");assert.equal(speech.textContent,"");assert.equal(speech.dataset.voice,"normal");assert.ok(!speech.classList.contains("is-pop"));
+ const fade2=[...jobs.values()].filter(j=>j.ms===170).at(-1);fade2.f();assert.equal(stack.children.length,0);
+});
+
+const {CAT_MURMURS,GESTURE_LINES,createTouchTracker}=require("../cat.js");
+test("touch tracker distinguishes hold, repeated belly taps, rapid taps and keyboard activation",()=>{
+ let now=1000;const tracker=createTouchTracker({clock:()=>now});
+ const press=(x,y,duration=0,delay=500)=>{now+=delay;return tracker.classify({x,y,duration});};
+ assert.equal(press(.5,.2),"head");assert.equal(press(.85,.7),"tail");assert.equal(press(.5,.65,1000),"long");
+ now+=3000;for(let i=0;i<3;i++)assert.equal(press(.5,.65),"tap");assert.equal(press(.5,.65),"belly");
+ now+=3000;for(let i=0;i<6;i++)assert.equal(press(.2,.45,0,100),"tap");assert.equal(press(.2,.45,0,100),"rapid");
+ now+=3000;assert.equal(tracker.classify(),"tap");
+});
+test("ordinary cat murmurs are plentiful and avoid recent repetitions",()=>{
+ assert.equal(CAT_MURMURS.length,165);assert.equal(new Set(CAT_MURMURS).size,165);
+ const s=createSpeaker(()=>0,{mood:()=>"normal",record(){},reflect:()=>null});
+ const heard=[];for(let i=0;i<100;i++){const v=s.next();assert.ok(CAT_MURMURS.includes(v));assert.ok(!heard.slice(-14).includes(v));heard.push(v);}
+});
+test("gesture speech respects dedicated moods and records an actual gesture",()=>{
+ const events=[];const mk=mood=>({mood:()=>mood,reflect:()=>null,record:(text,meta)=>events.push({text,meta})});
+ const s=createSpeaker(()=>0,mk("normal"));assert.ok(GESTURE_LINES.long.includes(s.next("long")));assert.equal(events.at(-1).meta.gesture,"long");
+ assert.equal(createSpeaker(()=>0,mk("quiet")).next("long"),"");
+ assert.ok(FOREIGN_WORDS.includes(createSpeaker(()=>0,mk("foreign")).next("belly")));
+});
+test("first meeting recollection uses the recorded date, not an invented date",()=>{
+ let now=new Date(2026,8,25,12).getTime();const m=createMemory({clock:()=>now});
+ for(let i=0;i<20;i++)m.record("眠い。");
+ now=new Date(2026,11,11,12).getTime();const r=m.reflect(()=>0,"first");assert.equal(r.text,"初めて会ったのは9月25日だったね。");
 });
