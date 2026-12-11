@@ -11,7 +11,9 @@
 <body>
 <main class="world" aria-label="何か言う猫">
   <div class="cat-place">
-    <p class="speech" id="speech" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="speech-stack" id="speech-stack">
+      <p class="speech" id="speech" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
     <button class="cat" id="cat" type="button" aria-label="猫に触る">
       <img src="assets/cat.webp" width="440" height="440" alt="" draggable="false">
     </button>

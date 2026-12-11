@@ -1,23 +1,90 @@
 * { box-sizing: border-box; }
 :root { color-scheme: light; background: #f7f3ec; color: #514d45; font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; }
 body { margin: 0; }
-.world { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 16px; }
-.cat-place { position: relative; width: min(440px, 82vw, 60vh); width: min(440px, 82vw, 60svh); }
+.world { --cat-size: min(440px, 82vw, 60vh); --cat-size: min(440px, 82vw, 60svh); min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 16px; }
+.cat-place { position: relative; width: var(--cat-size); }
 .cat { display: block; width: 100%; border: 0; padding: 0; margin: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .cat:focus-visible { outline: 2px solid #8e8172; outline-offset: 4px; border-radius: 18px; }
 .cat img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .cat img { mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-.speech { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: min(88vw, 420px); margin: 0; padding: 0 8px; text-align: center; font-size: clamp(14px, 3.6vw, 18px); line-height: 1.65; overflow-wrap: anywhere; pointer-events: none; }
-@media (max-height: 380px) { .cat-place { width: min(440px, 72vw, 48svh); } .speech { font-size: 14px; bottom: 100%; } }
 
-/* Fish alone gets the enormous voice; normal text and the cat remain unchanged. */
-.speech[data-voice="fish"] {
+/* White, softly raised speech bubbles; a single outgoing layer can overlap. */
+.speech-stack {
  position: fixed;
- top: 2vh; top: max(2svh, env(safe-area-inset-top));
+ top: max(12px, env(safe-area-inset-top));
+ bottom: calc(50% + var(--cat-size) / 2 - 48px);
+ left: 50%;
+ transform: translateX(-50%);
+ width: min(88vw, 440px);
+ display: grid;
+ grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+ align-items: end;
+ justify-items: center;
+ pointer-events: none;
+ z-index: 3;
+}
+.speech {
+ position: relative;
+ grid-area: 1 / 1;
+ width: max-content;
+ max-width: 100%;
+ margin: 0 0 13px;
+ padding: 13px 21px;
+ text-align: center;
+ font-size: clamp(14px, 3.6vw, 18px);
+ line-height: 1.62;
+ overflow-wrap: anywhere;
+ white-space: pre-wrap;
+ color: #514d45;
+ background: linear-gradient(180deg,#fff 0%,#fffefa 76%,#f8f5ee 100%);
+ border: 1px solid #e6e0d6;
+ border-radius: 25px 27px 24px 26px;
+ box-shadow: 0 3px 0 #e4ddd1, 0 7px 16px #685c4420, inset 0 1px 0 #fff;
+ transform-origin: 50% 100%;
+}
+.speech::after {
+ content: "";
+ position: absolute;
+ width: 16px;
+ height: 16px;
+ left: 50%;
+ bottom: -9px;
+ background: #faf8f3;
+ border-right: 1px solid #e6e0d6;
+ border-bottom: 1px solid #e6e0d6;
+ border-radius: 2px 2px 6px 2px;
+ transform: translateX(-50%) rotate(45deg);
+ box-shadow: 2px 2px 0 #e4ddd1;
+ z-index: -1;
+}
+.speech:empty { opacity: 0; padding: 0; border: 0; box-shadow: none; }
+.speech:empty::after { display: none; }
+.speech.is-pop { animation: speech-pop 300ms cubic-bezier(.22,.8,.3,1) both; z-index: 1; }
+.speech.is-leaving { animation: speech-out 160ms ease-in both; z-index: 0; }
+@keyframes speech-pop {
+ 0% { opacity: 0; transform: translateY(8px) scale(.66,.56); }
+ 58% { opacity: 1; transform: translateY(-2px) scale(1.055,1.035); }
+ 80% { transform: translateY(0) scale(.985,.99); }
+ 100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes speech-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-6px) scale(.97); } }
+.speech[data-long="true"] { font-size: clamp(12px,3vw,15px); line-height: 1.48; padding: 10px 16px; }
+@media (max-height: 480px) {
+ .world { --cat-size: min(440px,72vw,48svh); }
+ .speech-stack { bottom: calc(50% + var(--cat-size) / 2 - 33px); }
+ .speech { font-size: 14px; line-height: 1.38; padding: 8px 15px; }
+ .speech[data-long="true"] { font-size: 12px; line-height: 1.32; padding: 7px 12px; }
+}
+
+/* Fish keeps its own enormous, unboxed typographic voice. */
+.speech[data-voice="fish"] {
+ position: absolute;
+ top: 0;
  bottom: auto;
  left: 50%;
  width: 96vw;
  max-width: none;
+ margin: 0;
  padding: 0;
  z-index: 2;
  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
@@ -28,4 +95,30 @@ body { margin: 0; }
  letter-spacing: 0;
  white-space: nowrap;
  overflow-wrap: normal;
+ background: transparent;
+ border: 0;
+ border-radius: 0;
+ box-shadow: none;
+ transform: translateX(-50%);
 }
+.speech[data-voice="fish"]::after { display: none; }
+.speech[data-voice="fish"].is-pop { animation: fish-in 180ms ease-out both; }
+.speech[data-voice="fish"].is-leaving { animation: fish-out 160ms ease-in both; }
+@keyframes fish-in { from { opacity: 0; transform: translateX(-50%) scale(.9); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes fish-out { from { opacity: 1; transform: translateX(-50%); } to { opacity: 0; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+ .speech.is-pop, .speech.is-leaving, .speech[data-voice="fish"].is-pop, .speech[data-voice="fish"].is-leaving { animation: none; }
+ .speech.is-leaving { display: none; }
+}
+
+/* Tiny movements of the original illustration, not replacement artwork. */
+.cat { transform-origin: 50% 76%; }
+.cat.reacting[data-gesture="head"] { animation: cat-nod 300ms ease-out both; }
+.cat.reacting[data-gesture="belly"] { animation: cat-wobble 360ms ease-out both; }
+.cat.reacting[data-gesture="tail"] { animation: cat-wobble 260ms ease-out both; }
+.cat.reacting[data-gesture="long"] { animation: cat-settle 420ms ease-out both; }
+.cat.reacting[data-gesture="rapid"] { animation: cat-wobble 240ms ease-out both; }
+@keyframes cat-nod { 0%,100% {transform:rotate(0)} 45% {transform:rotate(-1.8deg) translateY(1px)} }
+@keyframes cat-wobble { 0%,100% {transform:rotate(0)} 25% {transform:rotate(2deg)} 60% {transform:rotate(-1.6deg)} }
+@keyframes cat-settle { 0%,100% {transform:scale(1)} 45% {transform:scale(1.018,.978)} }
+@media (prefers-reduced-motion: reduce) { .cat.reacting { animation:none !important; } }
