@@ -345,3 +345,29 @@ test("speech presenter pops the new line, fades one old layer, and cleans up sil
  p.show("");assert.equal(speech.textContent,"");assert.equal(speech.dataset.voice,"normal");assert.ok(!speech.classList.contains("is-pop"));
  const fade2=[...jobs.values()].filter(j=>j.ms===170).at(-1);fade2.f();assert.equal(stack.children.length,0);
 });
+
+const {CAT_MURMURS,GESTURE_LINES,createTouchTracker}=require("../cat.js");
+test("touch tracker distinguishes hold, repeated belly taps, rapid taps and keyboard activation",()=>{
+ let now=1000;const tracker=createTouchTracker({clock:()=>now});
+ const press=(x,y,duration=0,delay=500)=>{now+=delay;return tracker.classify({x,y,duration});};
+ assert.equal(press(.5,.2),"head");assert.equal(press(.85,.7),"tail");assert.equal(press(.5,.65,1000),"long");
+ now+=3000;for(let i=0;i<3;i++)assert.equal(press(.5,.65),"tap");assert.equal(press(.5,.65),"belly");
+ now+=3000;for(let i=0;i<6;i++)assert.equal(press(.2,.45,0,100),"tap");assert.equal(press(.2,.45,0,100),"rapid");
+ now+=3000;assert.equal(tracker.classify(),"tap");
+});
+test("ordinary cat murmurs are plentiful and avoid recent repetitions",()=>{
+ assert.equal(CAT_MURMURS.length,165);assert.equal(new Set(CAT_MURMURS).size,165);
+ const s=createSpeaker(()=>0,{mood:()=>"normal",record(){},reflect:()=>null});
+ const heard=[];for(let i=0;i<100;i++){const v=s.next();assert.ok(CAT_MURMURS.includes(v));assert.ok(!heard.slice(-14).includes(v));heard.push(v);}
+});
+test("gesture speech respects dedicated moods and records an actual gesture",()=>{
+ const events=[];const mk=mood=>({mood:()=>mood,reflect:()=>null,record:(text,meta)=>events.push({text,meta})});
+ const s=createSpeaker(()=>0,mk("normal"));assert.ok(GESTURE_LINES.long.includes(s.next("long")));assert.equal(events.at(-1).meta.gesture,"long");
+ assert.equal(createSpeaker(()=>0,mk("quiet")).next("long"),"");
+ assert.ok(FOREIGN_WORDS.includes(createSpeaker(()=>0,mk("foreign")).next("belly")));
+});
+test("first meeting recollection uses the recorded date, not an invented date",()=>{
+ let now=new Date(2026,8,25,12).getTime();const m=createMemory({clock:()=>now});
+ for(let i=0;i<20;i++)m.record("眠い。");
+ now=new Date(2026,11,11,12).getTime();const r=m.reflect(()=>0,"first");assert.equal(r.text,"初めて会ったのは9月25日だったね。");
+});
