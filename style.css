@@ -129,3 +129,24 @@ body { margin: 0; }
 .cat[data-resting="true"] img { filter:saturate(.76) brightness(.98); }
 .cat { transition:transform 280ms ease,filter 280ms ease; }
 @media (prefers-reduced-motion: reduce) { .cat {transition:none;} }
+
+/* Small temporary inhabitants of the otherwise empty space. */
+.environment {position:fixed;inset:0;pointer-events:none;z-index:1;}
+.cat-place {z-index:2;}
+.environment-object {position:absolute;bottom:clamp(22px,12svh,100px);width:clamp(38px,8vw,70px);height:auto;padding:5px;margin:0;background:none;border:0;cursor:pointer;pointer-events:auto;touch-action:manipulation;opacity:0;animation:world-arrive .5s ease-out forwards,world-float 2.8s ease-in-out .5s infinite;transform-origin:50% 75%;}
+.environment-object[data-side="left"]{left:clamp(8px,5vw,64px);}
+.environment-object[data-side="right"]{right:clamp(8px,5vw,64px);}
+.environment-object svg{display:block;width:100%;height:auto;overflow:visible;}
+.environment-object[data-side="right"] svg{transform:scaleX(-1);}
+.environment-object[data-kind="butterfly"],.environment-object[data-kind="moth"],.environment-object[data-kind="feather"]{bottom:auto;top:clamp(70px,20svh,180px);}
+.environment-object[data-kind="mouse"]{animation:world-arrive .5s ease-out forwards,world-scurry 1.2s ease-in-out .5s infinite;}
+.environment-object[data-kind="light"]{animation:world-arrive .5s ease-out forwards,world-glimmer 2s ease-in-out .5s infinite;}
+.environment-object.departing{animation:world-depart .42s ease-in forwards!important;pointer-events:none;}
+.environment-object:focus-visible{outline:2px solid #8e8172;outline-offset:2px;border-radius:12px;}
+@keyframes world-arrive{from{opacity:0;translate:0 8px;}to{opacity:1;translate:0 0;}}
+@keyframes world-float{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-8px) rotate(3deg);}}
+@keyframes world-scurry{0%,100%{transform:translateX(0);}50%{transform:translateX(7px) translateY(-2px);}}
+@keyframes world-glimmer{0%,100%{transform:scale(.8);opacity:.55;}50%{transform:scale(1.12);opacity:1;}}
+@keyframes world-depart{to{opacity:0;transform:translateY(10px) scale(.65);}}
+@media (max-height:480px){.environment-object{bottom:8px;}.environment-object[data-kind="butterfly"],.environment-object[data-kind="moth"],.environment-object[data-kind="feather"]{top:18px;}}
+@media (prefers-reduced-motion:reduce){.environment-object{animation:none!important;opacity:1;}.environment-object.departing{opacity:0;}}

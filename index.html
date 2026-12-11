@@ -6,10 +6,12 @@
 <meta name="theme-color" content="#f7f3ec">
 <title>何か言う猫</title>
 <link rel="stylesheet" href="style.css">
+<script src="environment.js" defer></script>
 <script src="cat.js" defer></script>
 </head>
 <body>
 <main class="world" aria-label="何か言う猫">
+  <div class="environment" id="environment" aria-label="猫の周り"></div>
   <div class="cat-place">
     <div class="speech-stack" id="speech-stack">
       <p class="speech" id="speech" role="status" aria-live="polite" aria-atomic="true"></p>

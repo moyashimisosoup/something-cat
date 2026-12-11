@@ -530,3 +530,26 @@ test("rest interjections record real words without consuming an ordinary speech 
  const events=[];const s=createSpeaker(()=>0,{mood:()=>"normal",reflect:()=>null,record:(text,meta)=>events.push({text,meta})});
  assert.equal(s.interject("むにゃ……。",{kind:"rest_dream"}),"むにゃ……。");assert.equal(events.at(-1).meta.kind,"rest_dream");assert.ok(typeof s.next()==="string");
 });
+
+const {OBJECTS,createEnvironment}=require("../environment.js");
+test("world events have eight unique objects and a normalized distribution",()=>{
+ assert.equal(OBJECTS.length,8);assert.equal(new Set(OBJECTS.map(v=>v.id)).size,8);assert.equal(OBJECTS.reduce((n,v)=>n+v.weight,0),100);
+ for(const v of OBJECTS)assert.ok(v.appear.length&&v.touch.length&&v.dream.length&&v.duration>0);
+});
+test("empty space can spawn a mouse; only one object may exist; expired events clear",()=>{
+ let now=1000;const e=createEnvironment({clock:()=>now,random:()=>0});const a=e.spawn();assert.equal(a.event.kind,"mouse");assert.equal(a.speech,"……ねずみ。");
+ assert.equal(e.spawn(),null);now=a.event.until+1;assert.equal(e.current(),null);assert.equal(e.spawn(),null);now+=50000;assert.ok(e.spawn());
+});
+test("object interaction is single-use and does not bypass cooldown",()=>{
+ let now=1000;const e=createEnvironment({clock:()=>now,random:()=>0});const a=e.spawn();
+ assert.equal(e.interact(a.event.id+1),null);assert.equal(e.interact(a.event.id).phase,"depart");assert.equal(e.interact(a.event.id),null);assert.equal(e.spawn(),null);
+});
+test("resting world can whisper but never changes rest state",()=>{
+ let now=1000;const e=createEnvironment({clock:()=>now,random:()=>0});const r=createRestController({clock:()=>now,random:()=>0});for(let i=0;i<13;i++){now+=200;r.touch();}
+ const until=r.status().until;const a=e.spawn({resting:true});assert.equal(a.speech,"……ねずみ……。");assert.equal(r.status().until,until);
+ assert.ok(e.interact(a.event.id,{resting:true}));assert.equal(r.status().until,until);
+});
+test("idle and resting event rates are lower and attempts are throttled",()=>{
+ let now=1000,roll=.10;const e=createEnvironment({clock:()=>now,random:()=>roll});
+ assert.equal(e.spawn({idle:true}),null);now+=2000;assert.equal(e.spawn({resting:true}),null);assert.equal(e.spawn(),null);now+=2000;assert.ok(e.spawn());
+});
