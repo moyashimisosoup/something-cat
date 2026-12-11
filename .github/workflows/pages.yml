@@ -32,7 +32,7 @@ jobs:
       - name: Stage static site
         run: |
           mkdir -p _site/assets
-          cp index.html style.css cat.js _site/
+          cp index.html style.css environment.js cat.js _site/
           cp assets/cat.webp _site/assets/
           touch _site/.nojekyll
           printf '{"commit":"%s"}\n' "$GITHUB_SHA" > _site/version.json
