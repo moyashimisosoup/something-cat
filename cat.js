@@ -11162,7 +11162,7 @@ function createSpeaker(random=Math.random, memory=null){
  function entry(text,meta={kind:"ordinary"}){return {text,meta};}
  function chainEntries(c){return c.lines.slice(1).map(text=>entry(text,{kind:"chain"}));}
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
- return {next(gesture="tap"){
+ return {interject(text,meta={kind:"ordinary"}){return emit(text,meta);},next(gesture="tap"){
   turn++;
   const mood=memory?memory.mood(random):"normal";
   if(fishRecall&&turn>=fishRecall.due){
@@ -11245,6 +11245,87 @@ function createSpeaker(random=Math.random, memory=null){
  }};
 }
 if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS, createMemory, MEMORY_KEY, MOOD_BAG, FOREIGN_WORDS, OLD_WORDS, LESSONS, MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS, TEACHING_MOODS, FORGET_CHANCE, forgetTeaching, WORLD_PROVERBS, worldProverbUtterance, proverbRecallText, SPEECH_RECENT_LIMIT, speechKey, FREQUENCY_LIMIT, VARIETY_TEMPLATES, composeVariety, frequencyWeight, weightedFreshPick, calendarUtterance, VERIFIED_KNOWLEDGE, EXTRA_MOOD_CHAINS };
+
+const REST_KEY="something-cat.rest.v1";
+const REST_LINES=Object.freeze({
+ warning:["ちょっと。","そんなに触らないで。","やめてやめて。","……忙しいね。"],
+ annoyed:["……。","まだ寝てる。","放っておいてって言ったでしょ。","今はいい。","……しつこい。","うーん。","あとで。"],
+ dream:["むにゃ……。","……かつお……。","……そこは私の箱……。","……すぴー。","……色即是空……。","……あと一匹……。","……Merci……。","……そっちじゃない……。","……ふふ。","……お魚……。","……まだ朝じゃない……。","……毛布……。","……小さな舟……。","……春の風……。","……鰹節……。"],
+ wake:["よく寝た。","……もういいよ。","おなかすいた。","何の話だっけ。","起きた。","……遊ぶ？","ずいぶん静かだったね。"],
+ happy:["……遊ぶ？","ふふ。もういいよ。","なんだか元気になった。","……にゃ。"]
+});
+const REST_LIMIT_MS=20*60*1000;
+function createRestController({storage=null,clock=Date.now,random=Math.random}={}){
+ const fresh=()=>({version:1,lastAt:null,fatigue:0,taps:[],startedAt:null,until:null,warningAt:null,noticeAt:null,restTouches:0,wakePending:false});
+ let state=fresh(),persistent=!!storage,firstRestContact=true;
+ const validTime=v=>Number.isFinite(v)&&v>=0;
+ function normalize(raw,now){
+  if(!raw||raw.version!==1)return fresh();
+  const s={...fresh(),...raw};
+  for(const k of ["lastAt","startedAt","until","warningAt","noticeAt"])if(!validTime(s[k]))s[k]=null;
+  s.fatigue=Number.isFinite(s.fatigue)?Math.max(0,Math.min(60,s.fatigue)):0;
+  s.taps=Array.isArray(s.taps)?s.taps.filter(t=>validTime(t)&&t<=now&&now-t<=10000).slice(-20):[];
+  s.restTouches=Number.isSafeInteger(s.restTouches)?Math.max(0,Math.min(1000000,s.restTouches)):0;
+  s.wakePending=!!s.wakePending;
+  if(s.lastAt!==null&&s.lastAt>now){s.lastAt=now;s.taps=[];}
+  if(s.startedAt!==null&&s.until!==null&&s.until>s.startedAt){
+   // A clock adjustment must not create a rest lasting indefinitely.
+   if(s.startedAt>now){const length=Math.min(REST_LIMIT_MS,s.until-s.startedAt);s.startedAt=now;s.until=now+length;}
+   s.until=Math.min(s.until,s.startedAt+REST_LIMIT_MS);
+  }else{s.startedAt=null;s.until=null;}
+  return s;
+ }
+ function load(){if(!storage)return;try{const raw=storage.getItem(REST_KEY);if(raw)state=normalize(JSON.parse(raw),clock());}catch{persistent=false;}}
+ function save(){if(!storage)return;try{storage.setItem(REST_KEY,JSON.stringify(state));persistent=true;}catch{persistent=false;}}
+ load();
+ function recover(now){
+  if(state.until!==null&&now>=state.until){state.startedAt=null;state.until=null;state.fatigue=0;state.taps=[];state.warningAt=null;state.noticeAt=null;state.restTouches=0;state.wakePending=true;firstRestContact=true;save();}
+ }
+ function status(){load();const now=clock();recover(now);return {resting:state.until!==null,until:state.until,startedAt:state.startedAt};}
+ function finish(now){state.startedAt=null;state.until=null;state.fatigue=0;state.taps=[];state.warningAt=null;state.noticeAt=null;state.restTouches=0;state.wakePending=false;state.lastAt=now;firstRestContact=true;}
+ function notice(now){
+  const elapsed=Math.max(0,now-state.startedAt),remaining=Math.max(0,state.until-now);
+  const age=elapsed<60000?(elapsed<1000?"0秒":Math.floor(elapsed/1000)+"秒"):Math.floor(elapsed/60000)+"分";
+  return "まだ"+age+"しかたってないんだけど。あと"+Math.max(1,Math.ceil(remaining/60000))+"分くらいは放っておいてほしいな。";
+ }
+ function touch(gesture="tap",mood="normal"){
+  load();const now=clock();recover(now);
+  const gap=state.lastAt===null?Infinity:Math.max(0,now-state.lastAt);
+  state.lastAt=now;
+  const out=(text,kind="rest",normal=false)=>{save();return {text,kind,normal,resting:state.until!==null,until:state.until};};
+  if(state.until!==null){
+   state.restTouches=Math.min(1000000,state.restTouches+1);
+   // The first visit after reload or a sufficiently long absence can tell the actual remaining time.
+   if(firstRestContact||gap>=60000){firstRestContact=false;state.noticeAt=now;return out(notice(now),"rest_notice");}
+   const roll=random();
+   // A rare voluntary early recovery, not a reward for hammering the cat.
+   if(roll>=.99&&now-state.startedAt>=60000&&gap>=15000){finish(now);return out(pick(REST_LINES.happy,random),"rest_wake");}
+   if(roll>=.95&&roll<.99)return out(null,"rest_normal",true);
+   if(roll>=.87&&roll<.95)return out(pick(REST_LINES.dream,random),"rest_dream");
+   if(roll>=.75&&roll<.87){
+    if(state.noticeAt===null||now-state.noticeAt>=60000){state.noticeAt=now;return out(notice(now),"rest_notice");}
+    return out(pick(REST_LINES.annoyed,random),"rest_annoyed");
+   }
+   if(roll>=.55)return out("……。","rest_murmur");
+   return out("","rest_silence");
+  }
+  if(state.wakePending){finish(now);return out(pick(REST_LINES.wake,random),"rest_wake");}
+  state.taps=state.taps.filter(t=>now-t<=10000&&t<=now);state.taps.push(now);state.taps=state.taps.slice(-20);
+  state.fatigue=Math.max(0,state.fatigue-(Number.isFinite(gap)?gap/5500:60));
+  state.fatigue=Math.min(60,state.fatigue+1+(gap<400?1:0)+(gesture==="belly"?.7:0));
+  const impatient=["sleepy","lazy","grumpy","quiet"].includes(mood);
+  if(state.taps.length>=(impatient?10:13)||state.fatigue>=36){
+   state.startedAt=now;state.until=now+60000*(impatient?7+Math.floor(random()*12):3+Math.floor(random()*13));state.noticeAt=now;state.restTouches=0;state.taps=[];firstRestContact=false;
+   return out("やめてやめて。しばらく放っておいて。","rest_start");
+  }
+  if((state.taps.length>=7||state.fatigue>=23)&&(state.warningAt===null||now-state.warningAt>=12000)){
+   state.warningAt=now;return out(pick(REST_LINES.warning,random),"rest_warning");
+  }
+  return out(null,"normal",true);
+ }
+ return {touch,status,snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
+}
+
 function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTimeout}={}){
  let timer=null,leaveTimer=null,outgoing=null;
  function clearOutgoing(){if(leaveTimer!==null)cancel(leaveTimer);leaveTimer=null;if(outgoing)outgoing.remove();outgoing=null;}
@@ -11273,13 +11354,15 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
  }
  return {show};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,anecdoteUtterance});
+if (typeof module !== "undefined") Object.assign(module.exports,{createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,anecdoteUtterance,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  const memory=createMemory({storage}),speaker=createSpeaker(Math.random,memory);
- const presenter=createSpeechPresenter(speech,stack||speech.parentNode),tracker=createTouchTracker();let press=null;
+ const presenter=createSpeechPresenter(speech,stack||speech.parentNode),tracker=createTouchTracker(),rest=createRestController({storage});let press=null,restTimer=null;
+ function syncPose(){const s=rest.status();cat.dataset.resting=String(s.resting);if(restTimer!==null)clearTimeout(restTimer);restTimer=s.resting?setTimeout(syncPose,Math.max(50,Math.min(2147483647,s.until-Date.now()+50))):null;}
+ syncPose();window.addEventListener("storage",e=>{if(e.key===REST_KEY)syncPose();});document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPose();});
  cat.addEventListener("pointerdown",e=>{if(e.isPrimary!==false&&e.button===0)press={id:e.pointerId,at:performance.now()};});
  cat.addEventListener("pointercancel",()=>{press=null;});
- cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const gesture=tracker.classify({x:pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,y:pointer&&rect.height?(e.clientY-rect.top)/rect.height:null,duration});presenter.show(speaker.next(gesture));if(gesture!=="tap"){cat.dataset.gesture=gesture;cat.classList.remove("reacting");void cat.offsetWidth;cat.classList.add("reacting");}});
+ cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const gesture=tracker.classify({x:pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,y:pointer&&rect.height?(e.clientY-rect.top)/rect.height:null,duration});const reaction=rest.touch(gesture,memory.mood());syncPose();const text=reaction.normal?speaker.next(gesture):speaker.interject(reaction.text,{kind:reaction.kind});presenter.show(text);if(!reaction.resting&&gesture!=="tap"){cat.dataset.gesture=gesture;cat.classList.remove("reacting");void cat.offsetWidth;cat.classList.add("reacting");}});
 }

@@ -122,3 +122,10 @@ body { margin: 0; }
 @keyframes cat-wobble { 0%,100% {transform:rotate(0)} 25% {transform:rotate(2deg)} 60% {transform:rotate(-1.6deg)} }
 @keyframes cat-settle { 0%,100% {transform:scale(1)} 45% {transform:scale(1.018,.978)} }
 @media (prefers-reduced-motion: reduce) { .cat.reacting { animation:none !important; } }
+
+/* Resting is visibly still, using only the approved original illustration.
+   A dedicated rear-view asset will replace this interim pose after artwork review. */
+.cat[data-resting="true"] { animation:none !important; transform:scale(.98,.96); }
+.cat[data-resting="true"] img { filter:saturate(.76) brightness(.98); }
+.cat { transition:transform 280ms ease,filter 280ms ease; }
+@media (prefers-reduced-motion: reduce) { .cat {transition:none;} }

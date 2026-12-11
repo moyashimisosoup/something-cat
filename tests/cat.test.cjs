@@ -496,3 +496,37 @@ test("anecdote continuations require an actual recorded first line and survive r
 test("mixed moods can produce anecdotes and poetry without waiting for their dedicated day",()=>{
  for(const mood of ["normal","sleepy","lecture","math","history"]){let seed=325;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);const counts={anecdote:0,poem:0};const s=createSpeaker(random,{mood:()=>mood,reflect:()=>null,record:(text,meta)=>{if(meta.kind==="anecdote")counts.anecdote++;if(meta.kind==="poem_created"||meta.kind==="waka_quote")counts.poem++;}});for(let i=0;i<2000;i++)s.next();assert.ok(counts.anecdote>10,mood+" anecdote");assert.ok(counts.poem>10,mood+" poetry");}
 });
+
+const {createRestController,REST_KEY,REST_LINES}=require("../cat.js");
+test("rapid taps warn then start rest; gentle spaced taps do not",()=>{
+ let now=1000000;let r=createRestController({clock:()=>now,random:()=>0});
+ for(let i=0;i<6;i++){now+=200;assert.equal(r.touch().normal,true);}
+ now+=200;assert.equal(r.touch().kind,"rest_warning");
+ for(let i=0;i<5;i++){now+=200;r.touch();}
+ now+=200;const start=r.touch();assert.equal(start.kind,"rest_start");assert.equal(start.text,"やめてやめて。しばらく放っておいて。");assert.equal(start.resting,true);
+ r=createRestController({clock:()=>now,random:()=>0});for(let i=0;i<100;i++){now+=12000;assert.equal(r.touch().normal,true);}
+});
+test("rest survives reload and reports elapsed and remaining minutes accurately",()=>{
+ const storage=mockStorage();let now=1000000;let r=createRestController({storage,clock:()=>now,random:()=>.93});
+ for(let i=0;i<13;i++){now+=200;r.touch();}
+ const before=r.snapshot();assert.ok(before.until>now);
+ now+=180000;r=createRestController({storage,clock:()=>now,random:()=>0});assert.equal(r.status().resting,true);
+ const n=r.touch();assert.equal(n.kind,"rest_notice");assert.ok(n.text.includes("まだ3分しかたってない"));assert.ok(n.text.includes("あと"+Math.ceil((before.until-now)/60000)+"分"));
+ assert.equal(r.touch().kind,"rest_silence");
+ now=before.until+1;r=createRestController({storage,clock:()=>now,random:()=>0});assert.equal(r.status().resting,false);assert.equal(r.touch().kind,"rest_wake");assert.equal(r.touch().normal,true);
+});
+test("rest can dream, rarely speak normally or spontaneously recover after a pause",()=>{
+ const storage=mockStorage();let now=1000000,roll=0;
+ const r=createRestController({storage,clock:()=>now,random:()=>roll});for(let i=0;i<13;i++){now+=200;r.touch();}
+ roll=.90;assert.equal(r.touch().kind,"rest_dream");roll=.96;assert.equal(r.touch().normal,true);roll=.60;assert.equal(r.touch().text,"……。");roll=.78;assert.equal(r.touch().kind,"rest_annoyed");
+ roll=.999;now+=90000;assert.equal(r.touch().kind,"rest_notice");now+=20000;assert.equal(r.touch().kind,"rest_wake");assert.equal(r.status().resting,false);
+});
+test("persistent rest cannot be extended indefinitely by repeated tapping",()=>{
+ const storage=mockStorage();let now=1000000;const r=createRestController({storage,clock:()=>now,random:()=>0});for(let i=0;i<13;i++){now+=200;r.touch();}
+ const until=r.snapshot().until;for(let i=0;i<200;i++){now+=100;r.touch();assert.equal(r.snapshot().until,until);}
+ now=until+1;assert.equal(r.status().resting,false);
+});
+test("rest interjections record real words without consuming an ordinary speech turn",()=>{
+ const events=[];const s=createSpeaker(()=>0,{mood:()=>"normal",reflect:()=>null,record:(text,meta)=>events.push({text,meta})});
+ assert.equal(s.interject("むにゃ……。",{kind:"rest_dream"}),"むにゃ……。");assert.equal(events.at(-1).meta.kind,"rest_dream");assert.ok(typeof s.next()==="string");
+});
