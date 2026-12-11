@@ -10447,6 +10447,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   const now=clock(),day=localDay(now);
   if(turns-lastReflectionTurn<8)return null;
   const options=[];
+  if(state.firstAt!==null&&localDay(state.firstAt)<day&&state.totalTaps>=20&&random()<.08){options.push({type:"first",text:"初めて会ったのは"+dateLabel(state.firstAt,now)+"だったね。",follow:[]});}
   const prev=state.lastAt!==null&&localDay(state.lastAt)<day?state.lastAt:(state.previousActiveAt??previousVisit);
   if(!visitMentioned&&state.visitMentionDay!==day&&prev!==null&&localDay(now)-localDay(prev)>=1){
    options.push({type:"visit",text:"そういえば、"+elapsedLabel(localDay(now)-localDay(prev))+"だね。",follow:[]});
@@ -10492,14 +10493,18 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
  return {record,reflect,mood,snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
 }
 
+const CAT_MURMURS=Object.freeze(["にゃ。","ん。","む。","ふむ。","むにゃ。","ふにゃ。","にゃあ。","みゃ。","ぬ。","……。","あ。","ねむ。","まだ眠い。","また来た。","いたの。","何。","何だ。","何でもない。","用はない。","見ている。","見てない。","聞こえた。","聞いてない。","おなか。","おやつ。","魚。","鰹節。","毛布。","箱。","窓。","ひなた。","ひかげ。","床。","すみっこ。","そこがいい。","ここでいい。","そこはだめ。","こっち。","あっち。","うーん。","それで。","それだけ。","たぶん。","さあ。","知らない。","忘れた。","そうなの。","そうかな。","違うかも。","そういう日。","今日は猫。","明日も猫。","猫です。","猫だよ。","足が四つ。","しっぽがある。","毛がある。","耳がある。","ひげ。","肉球。","前足。","後ろ足。","丸くなる。","のびる。","座る。","ねころぶ。","起きない。","起きた。","もう寝る。","まだ寝る。","よく寝た。","夢を見た。","夢を忘れた。","箱に入りたい。","箱が足りない。","袋の音。","紙の音。","雨の音。","風の音。","ふとんの国。","あたたかい。","少し寒い。","今日は静か。","今のは風。","何か落ちた。","何か動いた。","何も動かない。","窓の外。","隅を見ていた。","毛づくろい中。","ひげが曲がった。","足がしびれた。","眠気が来た。","ごはんまだ。","皿が空。","水を飲もう。","背中がかゆい。","伸びをしよう。","今日は丸い。","そこにいた。","気のせい。","もういい。","わかった。","わからない。","あとで。","そのうち。","また今度。","ふふ。","ふー。","ごろごろ。","すん。","すや。","ぺろ。","ふわ。","ぴく。","しー。","おしまい。","まだ。","ちょっと待て。","今はいい。","座っているだけ。","何もしてない。","何かしたっけ。","あっ、忘れた。","考えてた。","考えてない。","目を閉じる。","目を開けない。","床が好き。","高いところがいい。","暗いところもいい。","狭いところがいい。","広い箱は落ち着かない。","箱は箱だ。","ひなたが移動した。","風が通る。","雨だといいな。","月はどこ。","今日の毛並み。","静かだね。","こっちを見ないで。","別に呼んでない。","ふい。","またね。","おなかが鳴った。","寝る準備。","寝ているふり。","耳だけ起きている。","何にもないね。","いい匂い。","ごはんの気配。","なんとなく。","あくび。","猫の時間。","なんだっけ。","ぽつん。","うとうと。","むす。","満足。","足をしまう。","ちょっとだけ。","それはそれ。","これはこれ。","今、暇。","忙しい。昼寝で。"]);
+const STRICT_MOODS=new Set(["quiet","foreign","old","fish","haiku","senryu","tanka"]);
+const GESTURE_LINES=Object.freeze({long:["長い。","まだ触ってる。","……何。","動かないよ。","しばらくそのまま。"],belly:["おなかはだめ。","そこ、腹。","……そこばかり。","くすぐったい。","もういいよ。"],rapid:["忙しいね。","そんなに急がなくても。","ちょっと待て。","目が回る。","一回ずつ。"],tail:["しっぽ。","そこはしっぽ。","引っぱらないで。"],head:["そこ、好き。","耳。","ふむ。","頭か。"]});
+function createTouchTracker({clock=Date.now}={}){let last=null,belly=0,rapid=0;return {classify({x=null,y=null,duration=0}={}){const now=clock(),gap=last===null?Infinity:now-last;last=now;rapid=gap>=0&&gap<350?rapid+1:1;const has=Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=1&&y>=0&&y<=1;const onBelly=has&&x>.30&&x<.70&&y>.53&&y<.83;belly=onBelly&&gap>=0&&gap<2200?belly+1:onBelly?1:0;if(duration>=950)return "long";if(belly>=4&&belly%4===0)return "belly";if(rapid>=7&&rapid%7===0)return "rapid";if(has&&x>.72&&y>.55)return "tail";if(has&&y<.36)return "head";return "tap";}};}
 function createSpeaker(random=Math.random, memory=null){
- let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null;
+ let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null;const recentMurmurs=[];
  const pool=PHRASES.concat(EXTRA);
  function emit(text,meta={kind:"ordinary"}){last=text;memory?.record(text,meta);return text;}
  function entry(text,meta={kind:"ordinary"}){return {text,meta};}
  function chainEntries(c){return c.lines.slice(1).map(text=>entry(text,{kind:"chain"}));}
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
- return {next(){
+ return {next(gesture="tap"){
   turn++;
   const mood=memory?memory.mood(random):"normal";
   if(fishRecall&&turn>=fishRecall.due){
@@ -10515,6 +10520,11 @@ function createSpeaker(random=Math.random, memory=null){
    if(recalled&&recalled.text!==last){pending=recalled.follow;return emit(recalled.text,recalled.meta||{kind:"reflection",reflectionType:recalled.type});}
   }
   if(mood==="quiet"&&!fishRecall&&random()<.90)return emit("",{kind:"silence"});
+  // Gestures must never displace a pending fish reading or teaching recollection.
+  if(memory&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&GESTURE_LINES[gesture]&&random()<(gesture==="long"||gesture==="belly"?.90:.30)){const choices=GESTURE_LINES[gesture].filter(s=>s!==last);return emit(pick(choices,random),{kind:"gesture",gesture});}
+  // Ordinary days are mostly small cat sounds; specialty moods still retain their identity.
+  if(memory&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&random()<(mood==="normal"?.62:["sleepy","hungry","lazy","cheerful","gloomy","grumpy","polite","casual","nonsense"].includes(mood)?.45:.12)){const choices=CAT_MURMURS.filter(s=>s!==last&&!recentMurmurs.includes(s));const line=pick(choices.length?choices:CAT_MURMURS.filter(s=>s!==last),random);recentMurmurs.push(line);if(recentMurmurs.length>14)recentMurmurs.shift();return emit(line,{kind:"ordinary"});}
+
   for(let attempt=0;attempt<8;attempt++){
    let roll=random(),next,follow=[],fish=null,meta={kind:"ordinary"};
    if(mood==="foreign"&&!fishRecall){next=pick(FOREIGN_WORDS,random);meta={kind:"word"};}
@@ -10584,11 +10594,13 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
  }
  return {show};
 }
-if (typeof module !== "undefined") module.exports.createSpeechPresenter=createSpeechPresenter;
+if (typeof module !== "undefined") Object.assign(module.exports,{createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  const memory=createMemory({storage}),speaker=createSpeaker(Math.random,memory);
- const presenter=createSpeechPresenter(speech,stack||speech.parentNode);
- cat.addEventListener("click",()=>presenter.show(speaker.next()));
+ const presenter=createSpeechPresenter(speech,stack||speech.parentNode),tracker=createTouchTracker();let press=null;
+ cat.addEventListener("pointerdown",e=>{if(e.isPrimary!==false&&e.button===0)press={id:e.pointerId,at:performance.now()};});
+ cat.addEventListener("pointercancel",()=>{press=null;});
+ cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const gesture=tracker.classify({x:pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,y:pointer&&rect.height?(e.clientY-rect.top)/rect.height:null,duration});presenter.show(speaker.next(gesture));if(gesture!=="tap"){cat.dataset.gesture=gesture;cat.classList.remove("reacting");void cat.offsetWidth;cat.classList.add("reacting");}});
 }
