@@ -262,8 +262,8 @@ test("fortune has no cat-branded disclaimers and can announce a reading",()=>{
 });
 test("teaching collection uses complete sayings and requested phrasing",()=>{
  const lines=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
- assert.equal(lines.length,943);
- assert.equal(new Set(lines).size,943);
+ assert.equal(lines.length,1092);
+ assert.equal(new Set(lines).size,1092);
  assert.ok(lines.includes("置かれた場所で咲きなさい。"));
  assert.ok(lines.includes("人はね、してもらったことは忘れてしまって、自分がしてあげたことは覚えているんだよ。"));
  assert.equal(FORGET_CHANCE,.07);
@@ -285,12 +285,12 @@ test("forgotten teachings return in 2 to 10 taps without overlapping",()=>{
 const {WORLD_PROVERBS,worldProverbUtterance,proverbRecallText}=require("../cat.js");
 test("teaching corpus exceeds 1000 distinct entries without counting translation variants",()=>{
  const japanese=MOOD_PROFILES.filter(p=>TEACHING_MOODS.includes(p.id)).flatMap(p=>p.lines);
- assert.equal(new Set(japanese).size,943);
- assert.equal(WORLD_PROVERBS.length,80);
- assert.equal(new Set(WORLD_PROVERBS.map(p=>p.id)).size,80);
- assert.equal(new Set(WORLD_PROVERBS.map(p=>p.original)).size,80);
- assert.equal(new Set(WORLD_PROVERBS.map(p=>p.lang)).size,16);
- assert.equal(japanese.length+WORLD_PROVERBS.length,1023);
+ assert.equal(new Set(japanese).size,1092);
+ assert.equal(WORLD_PROVERBS.length,103);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.id)).size,103);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.original)).size,103);
+ assert.equal(new Set(WORLD_PROVERBS.map(p=>p.lang)).size,18);
+ assert.equal(japanese.length+WORLD_PROVERBS.length,1195);
  for(const text of ["一日一善。","忠恕。","掃除って絶対後悔しない活動だよね。","すぐ役に立つものは、すぐ役に立たなくなる。"])assert.ok(japanese.includes(text));
 });
 test("every international proverb has two reachable speech forms with correct metadata",()=>{
@@ -331,4 +331,17 @@ test("calendar labels reflect dates and retain recorded wording",()=>{
  assert.ok(proverbRecallText(p,at,new Date(2026,9,1,12).getTime()).startsWith("先週"));
  assert.ok(proverbRecallText(p,at,new Date(2026,11,11,12).getTime()).startsWith("9月25日に"));
  assert.ok(proverbRecallText(p,at,at+3000,"実際の発言").includes("「実際の発言」"));
+});
+
+const {createSpeechPresenter}=require("../cat.js");
+test("speech presenter pops the new line, fades one old layer, and cleans up silence",()=>{
+ const jobs=new Map();let nextId=0;const stack={children:[],appendChild(n){this.children.push(n);n.parentNode=this;}};
+ function element(text=""){const classes=new Set();const attrs=new Map([["id","speech"],["role","status"],["aria-live","polite"],["aria-atomic","true"]]);return {textContent:text,dataset:{},style:{setProperty(){}},offsetWidth:10,classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c)},removeAttribute:k=>attrs.delete(k),setAttribute:(k,v)=>attrs.set(k,v),getAttribute:k=>attrs.get(k),cloneNode(){const e=element(this.textContent);e.dataset={...this.dataset};return e;},remove(){this.parentNode.children=this.parentNode.children.filter(x=>x!==this);}};}
+ const speech=element();const p=createSpeechPresenter(speech,stack,{schedule:(f,ms)=>{const id=++nextId;jobs.set(id,{f,ms});return id;},cancel:id=>jobs.delete(id)});
+ p.show("眠い。");assert.equal(speech.textContent,"眠い。");assert.ok(speech.classList.contains("is-pop"));assert.equal(stack.children.length,0);
+ p.show("鰆");assert.equal(speech.dataset.voice,"fish");assert.equal(stack.children.length,1);assert.equal(stack.children[0].textContent,"眠い。");assert.equal(stack.children[0].getAttribute("aria-hidden"),"true");assert.equal(stack.children[0].getAttribute("id"),undefined);
+ for(let i=0;i<100;i++){p.show("台詞"+i);assert.equal(stack.children.length,1);}
+ const fade=[...jobs.values()].find(j=>j.ms===170);fade.f();assert.equal(stack.children.length,0);
+ p.show("");assert.equal(speech.textContent,"");assert.equal(speech.dataset.voice,"normal");assert.ok(!speech.classList.contains("is-pop"));
+ const fade2=[...jobs.values()].filter(j=>j.ms===170).at(-1);fade2.f();assert.equal(stack.children.length,0);
 });
