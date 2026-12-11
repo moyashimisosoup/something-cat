@@ -477,3 +477,22 @@ test("first meeting recollection uses the recorded date, not an invented date",(
  for(let i=0;i<20;i++)m.record("眠い。");
  now=new Date(2026,11,11,12).getTime();const r=m.reflect(()=>0,"first");assert.equal(r.text,"初めて会ったのは9月25日だったね。");
 });
+
+const {ANECDOTES,anecdoteUtterance}=require("../cat.js");
+test("historical and legendary corpus has stable distinct IDs and exact approved line",()=>{
+ assert.equal(ANECDOTES.length,60);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
+ assert.ok(ANECDOTES.some(a=>a.text==="秦の始皇帝は不老長寿の仙薬だといって水銀を服用していたとか。おそろしい……"&&a.kind==="推測"));
+ for(let i=0;i<ANECDOTES.length;i++){const a=ANECDOTES[i],p=anecdoteUtterance(()=>(i+.5)/ANECDOTES.length);assert.ok(a.source&&a.continuation&&a.review);assert.equal(p.next,a.text);assert.equal(p.meta.anecdoteId,a.id);}
+});
+test("anecdote continuations require an actual recorded first line and survive reload",()=>{
+ const storage=mockStorage();let now=new Date(2026,8,25,12).getTime();let m=createMemory({storage,clock:()=>now,limit:2});
+ assert.equal(m.reflect(()=>0,"anecdote"),null);const p=anecdoteUtterance(()=>0);m.record(p.next,p.meta);
+ assert.equal(m.reflect(()=>0,"anecdote"),null);
+ for(let i=0;i<4;i++)m.record("にゃ。");
+ now=new Date(2026,9,1,12).getTime();m=createMemory({storage,clock:()=>now,limit:2});
+ const r=m.reflect(()=>0,"anecdote");assert.equal(r.text,ANECDOTES[0].continuation);assert.equal(r.meta.anecdoteId,ANECDOTES[0].id);m.record(r.text,r.meta);
+ m=createMemory({storage,clock:()=>now,limit:2});assert.equal(m.reflect(()=>0,"anecdote"),null);
+});
+test("mixed moods can produce anecdotes and poetry without waiting for their dedicated day",()=>{
+ for(const mood of ["normal","sleepy","lecture","math","history"]){let seed=325;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);const counts={anecdote:0,poem:0};const s=createSpeaker(random,{mood:()=>mood,reflect:()=>null,record:(text,meta)=>{if(meta.kind==="anecdote")counts.anecdote++;if(meta.kind==="poem_created"||meta.kind==="waka_quote")counts.poem++;}});for(let i=0;i<2000;i++)s.next();assert.ok(counts.anecdote>10,mood+" anecdote");assert.ok(counts.poem>10,mood+" poetry");}
+});
