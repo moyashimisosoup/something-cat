@@ -1,4 +1,4 @@
-import {Application,Assets,MeshSimple} from "./node_modules/pixi.js/dist/pixi.mjs";
+const {Application,Assets,MeshSimple}=globalThis.PIXI;
 const $=id=>document.getElementById(id), lab=MotionLab, base=CAT_POSE, phase=$("phase"),status=$("status"),play=$("play");
 let app,mesh,grid,source,raf=null,sequence=0,ready=false;const reduced=matchMedia("(prefers-reduced-motion: reduce)");
 const ctx=$("base").getContext("2d");
@@ -8,6 +8,7 @@ function render(){
  const p=Number(phase.value)/1000,n=$("clip").value,rear=$("pose").value==="rear";
  base.drawFrame(ctx,source,base.motionAt(n,p),rear);
  lab.sample(grid,n,p,rear,mesh.vertices);
+ mesh.geometry.getBuffer("aPosition").update();
  app.render();
  status.textContent="最小三角形面積比: "+lab.minAreaRatio(grid,mesh.vertices).toFixed(3)+" / "+Math.round(p*100)+"%（幾何指標、画質の保証ではありません）";
 }
