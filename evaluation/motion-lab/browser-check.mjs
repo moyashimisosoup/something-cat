@@ -11,7 +11,7 @@ try{
  page.on("pageerror",e=>errors.push(e.message));page.on("console",m=>{if(m.type()==="error")console.log("browser console:",m.text());});
  await page.goto("http://127.0.0.1:8765/evaluation/motion-lab/index.html");
  await page.waitForFunction(()=>!document.getElementById("play").disabled,{},{timeout:30000});
- await page.addStyleTag({content:"main{grid-template-columns:repeat(3,440px);gap:12px}body{max-width:1400px}canvas,img{width:440px!important;height:440px!important}"});
+ const measurementStyle=await page.addStyleTag({content:"main{grid-template-columns:repeat(3,440px);gap:12px}body{max-width:1400px}canvas,img{width:440px!important;height:440px!important;position:absolute!important;top:240px!important}#still{left:24px!important}#base{left:484px!important}#mesh canvas{left:944px!important}"});
  const grab=async s=>page.locator(s).screenshot({animations:"disabled"});
  const phase=async v=>{await page.locator("#phase").evaluate((el,v)=>{el.value=String(v);el.dispatchEvent(new Event("input"));},v);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));};
  for(const pose of ["front","rear"]){
@@ -40,6 +40,6 @@ try{
   results.push(row);console.log("MOTION_RESULT "+JSON.stringify(row));
  }
  await page.emulateMedia({reducedMotion:"reduce"});await phase(0);await page.locator("#play").click();await page.waitForTimeout(200);assert.equal(await page.locator("#phase").inputValue(),"0");
- await page.setViewportSize({width:390,height:844});await page.locator("head style").last().evaluate(el=>{if(el.textContent.includes("1400px"))el.remove();});await page.screenshot({path:new URL("mobile-layout.png",dir).pathname,fullPage:true});
+ await page.setViewportSize({width:390,height:844});await measurementStyle.evaluate(el=>el.remove());await page.screenshot({path:new URL("mobile-layout.png",dir).pathname,fullPage:true});
  assert.deepEqual(errors,[]);
 }finally{await writeFile(new URL("results.json",dir),JSON.stringify({results,errors},null,2));await browser.close();}
