@@ -57,6 +57,22 @@ try{
  await fallbackPage.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
  assert.equal(blocked,1);assert.equal(await fallbackPage.locator("#cat-front").isVisible(),true);
  checks.push("library load failure leaves the static original and bounded Canvas fallback working");
- await fallbackPage.close();assert.deepEqual(errors,[]);
+ await fallbackPage.close();
+ const worldPage=await browser.newPage({viewport:{width:390,height:844}});
+ worldPage.on("pageerror",e=>errors.push(e.message));await worldPage.addInitScript(()=>{Math.random=()=>0;});
+ await worldPage.goto("http://127.0.0.1:8766/_site/");
+ await worldPage.locator("#cat-front").evaluate(i=>i.decode());
+ await worldPage.mouse.click(12,120);
+ await worldPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="ear-left");
+ await worldPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="curious");
+ await worldPage.screenshot({path:new URL("app-notice.png",dir).pathname});
+ await worldPage.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
+ checks.push("actual mouse appearance sequences ear then tail");
+ await worldPage.reload();await worldPage.locator("#cat-front").evaluate(i=>i.decode());
+ await worldPage.mouse.click(12,120);
+ await worldPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="ear-left");
+ const b2=await worldPage.locator("#cat").boundingBox();await worldPage.mouse.click(b2.x+b2.width*.5,b2.y+b2.height*.45);
+ await worldPage.waitForTimeout(1400);assert.notEqual(await worldPage.locator("#cat").getAttribute("data-motion"),"curious");
+ checks.push("touch interrupts queued environmental movement");await worldPage.close();assert.deepEqual(errors,[]);
  console.log("APP_MOTION_CHECKS "+JSON.stringify(checks));
 }finally{await writeFile(new URL("app-results.json",dir),JSON.stringify({checks,errors},null,2));await browser.close();}

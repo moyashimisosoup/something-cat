@@ -658,3 +658,31 @@ test("finite part clips return to exact original and stay in bounded local bands
 test("part neutral frame draws only source raster",()=>{
  const calls=[],ctx={drawImage:(...a)=>calls.push(a)},img={};BODY_M6.drawPart(ctx,img,"breath",0);assert.deepEqual(calls,[[img,0,0,440,440]]);
 });
+
+const DIRECTOR_M6=require("../motion-director.js");
+test("notice sequence follows screen side and does not run during rest or departure",()=>{
+ const input={kind:"mouse",side:"right",phase:"appear"};
+ const plan=DIRECTOR_M6.plan(input,()=>0);
+ assert.deepEqual(plan.steps.map(x=>x.clip),["ear-right","curious"]);
+ assert.equal(DIRECTOR_M6.plan({...input,resting:true},()=>0),null);
+ assert.equal(DIRECTOR_M6.plan({...input,phase:"depart"},()=>0),null);
+ assert.equal(DIRECTOR_M6.plan(input,()=>.99),null);
+});
+function directorFixture(){
+ let allowed=true,finish,queued,stopped=0;const calls=[];
+ const d=DIRECTOR_M6.create({play:(name,opts)=>{calls.push([name,opts.continuation]);finish=opts.onFinish;return name;},stop:()=>{stopped++;},allowed:()=>allowed,schedule:fn=>{queued=fn;return 1;},unschedule:()=>{queued=null;},random:()=>0});
+ return {d,calls,finish:(ok=true)=>finish(ok),advance:()=>{const f=queued;queued=null;f?.();},block:()=>allowed=false,stops:()=>stopped};
+}
+test("director chains finite clips after completion and rejects overlapping sequences",()=>{
+ const t=directorFixture(),i={kind:"mouse",phase:"appear",side:"left"};
+ assert.equal(t.d.start(i),"notice-mouse");assert.equal(t.d.start(i),null);
+ t.finish();t.advance();assert.deepEqual(t.calls,[["ear-left",false],["curious",true]]);t.finish();assert.equal(t.d.active,false);
+});
+test("director cancels on touch and never runs a stale second clip",()=>{
+ const t=directorFixture();t.d.start({kind:"mouse",phase:"appear"});t.finish();t.d.cancel();t.advance();
+ assert.equal(t.calls.length,1);assert.equal(t.stops(),1);assert.equal(t.d.active,false);
+});
+test("director checks target validity before continuation and clears failed clips",()=>{
+ const t=directorFixture(),i={kind:"mouse",phase:"appear"};t.d.start(i);t.finish();t.block();t.advance();assert.equal(t.calls.length,1);assert.equal(t.d.active,false);
+ const u=directorFixture();u.d.start(i);u.finish(false);u.advance();assert.equal(u.calls.length,1);assert.equal(u.d.active,false);
+});
