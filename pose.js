@@ -50,12 +50,14 @@ const CAT_POSE=(()=>{
   let ctx=null;try{ctx=canvas?.getContext("2d")||null;}catch{}
   const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)");
   const body=typeof CAT_BODY!=="undefined"?CAT_BODY:null,rig=body?.createRenderer(cat);
-  let resting=false,rear=false,raf=null,last=-Infinity,activeImage=null;
-  function cancel(){
+  let resting=false,rear=false,raf=null,last=-Infinity,activeImage=null,finishCallback=null;
+  function cancel(completed=false){
+   const callback=finishCallback;finishCallback=null;
    if(raf!==null)window.cancelAnimationFrame(raf);
    raf=null;if(canvas)canvas.hidden=true;rig?.hide();delete cat.dataset.motion;delete cat.dataset.motionRenderer;
    if(activeImage)activeImage.style.visibility="";
    activeImage=null;
+   if(callback)callback(completed===true);
   }
   function ready(image){return !!(image&&image.complete&&image.naturalWidth===SIZE&&image.naturalHeight===SIZE);}
   function refresh(){
@@ -68,20 +70,25 @@ const CAT_POSE=(()=>{
   back?.addEventListener("load",refresh);
   reduced?.addEventListener?.("change",()=>{if(reduced.matches)cancel();});
   function setResting(value){resting=!!value;refresh();}
+  function canPlay(continuation=false){return !!(ctx&&canvas&&!document.hidden&&!reduced?.matches&&raf===null&&(continuation||clock()-last>=4000)&&ready(rear?back:front));}
   function trigger(input={}){
-   const now=clock();
-   if(!ctx||!canvas||document.hidden||reduced?.matches||raf!==null||now-last<4000)return null;
-   const source=rear?back:front;if(!ready(source))return null;
-   const part=body?.choosePart({...input,resting},random);
-   const name=part||chooseMotion({...input,resting},random);if(!name)return null;
+   if(!canPlay())return null;
+   const name=body?.choosePart({...input,resting},random)||chooseMotion({...input,resting},random);
+   return name?playClip(name):null;
+  }
+  function playClip(name,{continuation=false,onFinish=null}={}){
+   if(!canPlay(continuation))return null;
+   const part=body?.PARTS[name]?name:null;
+   if(!part&&!MOTIONS[name])return null;
+   const now=clock(),source=rear?back:front;
    const duration=part?body.PARTS[name].duration:(typeof MotionLab!=="undefined"?MotionLab.CLIPS[name]?.duration:MOTIONS[name].duration)||MOTIONS[name].duration;
    const useRig=!part&&rig?.readyFor(source,rear);
    if(!part&&!useRig)rig?.prepare(source,rear);
-   last=now;activeImage=source;cat.dataset.motion=name;
+   last=now;activeImage=source;finishCallback=onFinish;cat.dataset.motion=name;
    function frame(time){
     if(document.hidden||reduced?.matches){cancel();return;}
     const p=Math.max(0,(time-now)/duration);
-    if(p>=1){cancel();return;}
+    if(p>=1){cancel(true);return;}
     try{
      if(useRig){if(!rig.draw(source,name,p,rear)){cancel();return;}canvas.hidden=true;cat.dataset.motionRenderer="rig";}
      else{rig?.hide();if(part)body.drawPart(ctx,source,name,p,rear);else drawFrame(ctx,source,motionAt(name,p),rear);canvas.hidden=false;cat.dataset.motionRenderer=part?"part":"fallback";}
@@ -91,7 +98,7 @@ const CAT_POSE=(()=>{
    }
    raf=window.requestAnimationFrame(frame);return name;
   }
-  refresh();return {setResting,trigger,cancel,get rear(){return rear;}};
+  refresh();return {setResting,trigger,playClip,cancel,get rear(){return rear;}};
  }
  return {MOTIONS,chooseMotion,motionAt,tailBand,touchX,drawFrame,createPoseController};
 })();

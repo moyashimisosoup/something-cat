@@ -6,6 +6,7 @@ on:
       - 'evaluation/motion-lab/**'
       - '.github/workflows/motion-lab.yml'
       - 'pose.js'
+      - 'motion-director.js'
       - 'body-motion.js'
       - 'cat.js'
       - 'index.html'
