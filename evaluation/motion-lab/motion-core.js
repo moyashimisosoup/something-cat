@@ -16,7 +16,7 @@ const MotionLab=(()=>{
   if(!CLIPS[name]||!Number.isFinite(p)||p<=0||p>=1)return 0;
   const c=CLIPS[name],delay=i*.055,t=(p-delay)/(1-delay);
   if(t<=0||t>=1)return 0;
-  return c.angle*Math.PI/180*Math.sin(Math.PI*t)**2*Math.sin(2*Math.PI*c.cycles*t)*(0.62+i*.14);
+  return .60*c.angle*Math.PI/180*Math.sin(Math.PI*t)**2*Math.sin(2*Math.PI*c.cycles*t)*(0.62+i*.14);
  }
  function rig(name,p){
   let a=0,x=BIND[0][0],y=BIND[0][1];const bones=[];
