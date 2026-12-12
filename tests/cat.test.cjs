@@ -637,3 +637,24 @@ test("experimental joint response has a delayed tip and no continuous idle loop"
  assert.notEqual(LAB_M6.angleAt("soft",.04,0),0);assert.equal(LAB_M6.angleAt("soft",.04,4),0);
  assert.equal(LAB_M6.angleAt("soft",1,4),0);
 });
+
+const BODY_M6=require("../body-motion.js");
+test("body motion keeps rest start and direct tail reactions independent",()=>{
+ assert.equal(BODY_M6.choosePart({reaction:"rest_start",resting:true},()=>0),null);
+ assert.equal(BODY_M6.choosePart({gesture:"tail"},()=>0),null);
+ assert.equal(BODY_M6.choosePart({trigger:"idle",resting:true},()=>0),"breath");
+ assert.equal(BODY_M6.choosePart({trigger:"environment",kind:"mouse",side:"right"},()=>0),"ear-right");
+ assert.equal(BODY_M6.choosePart({gesture:"head"},()=>0),"ear-left");
+});
+test("finite part clips return to exact original and stay in bounded local bands",()=>{
+ for(const name of Object.keys(BODY_M6.PARTS)){
+  assert.equal(BODY_M6.partAt(name,0),0);assert.equal(BODY_M6.partAt(name,1),0);
+  for(const rear of [false,true])for(const b of BODY_M6.bands(name,rear)){
+   assert.ok(b.left>=0&&b.right<=440&&b.top>=0&&b.bottom<=440&&b.left<b.pivot&&b.pivot<b.right);
+   if(name.startsWith("ear"))assert.ok(b.bottom<=145);else assert.ok(b.top>=258&&b.bottom<=395);
+  }
+ }
+});
+test("part neutral frame draws only source raster",()=>{
+ const calls=[],ctx={drawImage:(...a)=>calls.push(a)},img={};BODY_M6.drawPart(ctx,img,"breath",0);assert.deepEqual(calls,[[img,0,0,440,440]]);
+});

@@ -6,6 +6,11 @@ on:
       - 'evaluation/motion-lab/**'
       - '.github/workflows/motion-lab.yml'
       - 'pose.js'
+      - 'body-motion.js'
+      - 'cat.js'
+      - 'index.html'
+      - 'style.css'
+      - 'scripts/stage-site.sh'
       - 'assets/cat*.webp'
   workflow_dispatch:
 permissions:
@@ -25,6 +30,11 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/motion-http.log 2>&1 &
           node evaluation/motion-lab/browser-check.mjs
+      - name: Stage and test production candidate
+        run: |
+          bash scripts/stage-site.sh
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/motion-app-http.log 2>&1 &
+          node evaluation/motion-lab/app-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

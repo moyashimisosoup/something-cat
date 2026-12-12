@@ -49,10 +49,11 @@ const CAT_POSE=(()=>{
   const front=cat.querySelector("#cat-front"),back=cat.querySelector("#cat-rear"),canvas=cat.querySelector("#cat-motion");
   let ctx=null;try{ctx=canvas?.getContext("2d")||null;}catch{}
   const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const body=typeof CAT_BODY!=="undefined"?CAT_BODY:null,rig=body?.createRenderer(cat);
   let resting=false,rear=false,raf=null,last=-Infinity,activeImage=null;
   function cancel(){
    if(raf!==null)window.cancelAnimationFrame(raf);
-   raf=null;if(canvas)canvas.hidden=true;
+   raf=null;if(canvas)canvas.hidden=true;rig?.hide();delete cat.dataset.motion;delete cat.dataset.motionRenderer;
    if(activeImage)activeImage.style.visibility="";
    activeImage=null;
   }
@@ -71,15 +72,20 @@ const CAT_POSE=(()=>{
    const now=clock();
    if(!ctx||!canvas||document.hidden||reduced?.matches||raf!==null||now-last<4000)return null;
    const source=rear?back:front;if(!ready(source))return null;
-   const name=chooseMotion({...input,resting},random);if(!name)return null;
-   last=now;activeImage=source;
+   const part=body?.choosePart({...input,resting},random);
+   const name=part||chooseMotion({...input,resting},random);if(!name)return null;
+   const duration=part?body.PARTS[name].duration:(typeof MotionLab!=="undefined"?MotionLab.CLIPS[name]?.duration:MOTIONS[name].duration)||MOTIONS[name].duration;
+   if(!part)rig?.prepare(source,rear);
+   last=now;activeImage=source;cat.dataset.motion=name;
    function frame(time){
     if(document.hidden||reduced?.matches){cancel();return;}
-    const p=Math.max(0,(time-now)/MOTIONS[name].duration);
+    const p=Math.max(0,(time-now)/duration);
     if(p>=1){cancel();return;}
     try{
-     drawFrame(ctx,source,motionAt(name,p),rear);
-     canvas.hidden=false;source.style.visibility="hidden";
+     const useRig=!part&&rig?.draw(source,name,p,rear);
+     if(useRig){canvas.hidden=true;cat.dataset.motionRenderer="rig";}
+     else{rig?.hide();if(part)body.drawPart(ctx,source,name,p,rear);else drawFrame(ctx,source,motionAt(name,p),rear);canvas.hidden=false;cat.dataset.motionRenderer=part?"part":"fallback";}
+     source.style.visibility="hidden";
      raf=window.requestAnimationFrame(frame);
     }catch{cancel();}
    }

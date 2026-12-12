@@ -29,13 +29,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix evaluation/motion-lab install --ignore-scripts --no-audit --no-fund --omit=dev
       - name: Stage static site
-        run: |
-          mkdir -p _site/assets
-          cp index.html style.css environment.js pose.js cat.js _site/
-          cp assets/cat.webp assets/cat-rear.webp _site/assets/
-          touch _site/.nojekyll
-          printf '{"commit":"%s"}\n' "$GITHUB_SHA" > _site/version.json
+        run: bash scripts/stage-site.sh
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

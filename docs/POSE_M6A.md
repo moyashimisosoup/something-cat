@@ -5,3 +5,6 @@
 - pose.js はしっぽ周辺の水平帯を局所変形する試作。頭・耳は動かさない。完全な独立パーツ分離や大きな振りは後続候補。静止時は元の画像表示に戻す。
 - 平常時の稀な揺れ、機嫌・接触・環境への反応、休息中の微小動作を分ける。連続動作は制限し、非表示時・動き軽減設定では停止。無反応も残す。
 - 実ブラウザで色差・耳・しっぽ接合・再読込・復帰・スマホ・動き軽減を検収するまでは正式採用/公開完了としない。
+
+## M6.3 production candidate
+C independent alpha tail was browser verified in run 48981882097. Front/rear soft midframe screenshots reviewed: no obvious gaps at this scale, not a full motion/physical-device review. Production candidate lazily loads a same-origin pinned Pixi bundle, uses C mesh with cached stationary backing, original raster for neutral, and Canvas fallback on failure. No external API. Add local ear/finite resting breath clips from original raster; no generated new cat and no attempt to invent open eyes. Local part clips take precedence over whole-body reactions; environment side is passed through. Stage only runtime files and license, not evaluation UI. Browser integration test and CI must pass before merging; physical device and all-frame aesthetic review still separate. No production publication at commit.
