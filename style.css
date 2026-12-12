@@ -115,7 +115,7 @@ body { margin: 0; }
 .cat { transform-origin: 50% 76%; }
 .cat.reacting[data-gesture="head"] { animation: cat-nod 300ms ease-out both; }
 .cat.reacting[data-gesture="belly"] { animation: cat-wobble 360ms ease-out both; }
-.cat.reacting[data-gesture="tail"] { animation: cat-wobble 260ms ease-out both; }
+.cat.reacting[data-gesture="tail"] { animation: none; }
 .cat.reacting[data-gesture="long"] { animation: cat-settle 420ms ease-out both; }
 .cat.reacting[data-gesture="rapid"] { animation: cat-wobble 240ms ease-out both; }
 @keyframes cat-nod { 0%,100% {transform:rotate(0)} 45% {transform:rotate(-1.8deg) translateY(1px)} }
@@ -123,10 +123,11 @@ body { margin: 0; }
 @keyframes cat-settle { 0%,100% {transform:scale(1)} 45% {transform:scale(1.018,.978)} }
 @media (prefers-reduced-motion: reduce) { .cat.reacting { animation:none !important; } }
 
-/* Resting is visibly still, using only the approved original illustration.
-   A dedicated rear-view asset will replace this interim pose after artwork review. */
-.cat[data-resting="true"] { animation:none !important; transform:scale(.98,.96); }
-.cat[data-resting="true"] img { filter:saturate(.76) brightness(.98); }
+/* Original-trace rear pose; canvas is visible only during local motion. */
+.cat[data-resting="true"] { animation:none !important; transform:none; }
+.cat { position:relative; }
+.cat img[hidden], .cat canvas[hidden] { display:none; }
+.cat canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mask-image:linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent); mask-composite:intersect; }
 .cat { transition:transform 280ms ease,filter 280ms ease; }
 @media (prefers-reduced-motion: reduce) { .cat {transition:none;} }
 

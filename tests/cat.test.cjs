@@ -553,3 +553,108 @@ test("idle and resting event rates are lower and attempts are throttled",()=>{
  let now=1000,roll=.10;const e=createEnvironment({clock:()=>now,random:()=>roll});
  assert.equal(e.spawn({idle:true}),null);now+=2000;assert.equal(e.spawn({resting:true}),null);assert.equal(e.spawn(),null);now+=2000;assert.ok(e.spawn());
 });
+
+const POSE_M6=require("../pose.js");
+test("rear tail hit area mirrors the front",()=>{
+ assert.equal(POSE_M6.touchX(.125,true),.875);
+ assert.equal(POSE_M6.touchX(.125,false),.125);
+ assert.equal(POSE_M6.touchX(null,true),null);
+ assert.equal(require("../cat.js").createTouchTracker().classify({x:POSE_M6.touchX(.1,true),y:.8}),"tail");
+});
+test("rest motion is restrained",()=>{
+ assert.equal(POSE_M6.chooseMotion({resting:true,reaction:"rest_start"},()=>.999),"flick");
+ assert.equal(POSE_M6.chooseMotion({resting:true,trigger:"idle"},()=>.024),"twitch");
+ assert.equal(POSE_M6.chooseMotion({resting:true,trigger:"idle"},()=>.026),null);
+ assert.equal(POSE_M6.chooseMotion({resting:true,trigger:"environment",kind:"mouse"},()=>.1),null);
+});
+test("environment and mood select distinct local motions",()=>{
+ assert.equal(POSE_M6.chooseMotion({trigger:"environment",kind:"mouse"},()=>.2),"curious");
+ assert.equal(POSE_M6.chooseMotion({trigger:"environment",kind:"mouse"},()=>.5),null);
+ assert.equal(POSE_M6.chooseMotion({mood:"grumpy",trigger:"idle"},()=>0),"flick");
+ assert.equal(POSE_M6.chooseMotion({gesture:"tail"},()=>0),"soft");
+});
+test("every motion starts and ends at the exact neutral pose",()=>{
+ for(const name of Object.keys(POSE_M6.MOTIONS)){
+  assert.equal(POSE_M6.motionAt(name,0),0);assert.equal(POSE_M6.motionAt(name,1),0);
+  for(let n=0;n<=100;n++)assert.ok(Math.abs(POSE_M6.motionAt(name,n/100))<=11);
+ }
+});
+test("tail region has fixed edges and mirrored displacement",()=>{
+ for(let y=245;y<=385;y++){
+  const f=POSE_M6.tailBand(y,11),r=POSE_M6.tailBand(y,11,true);
+  assert.equal(f.start,440-r.end);assert.equal(f.end,440-r.start);
+  assert.equal(f.pivot,440-r.pivot);assert.equal(f.shift+r.shift,0);
+  assert.ok(f.pivot+f.shift>f.start&&f.pivot+f.shift<f.end);
+ }
+ assert.equal(POSE_M6.tailBand(245,11).shift,0);assert.equal(POSE_M6.tailBand(385,11).shift,0);
+});
+test("zero offset draws only the unchanged raster",()=>{
+ const calls=[],image={};POSE_M6.drawFrame({drawImage:(...v)=>calls.push(v)},image,0,false);
+ assert.deepEqual(calls,[[image,0,0,440,440]]);
+});
+test("animated strips remain in tail region on both orientations",()=>{
+ for(const rear of [false,true]){
+  const calls=[];POSE_M6.drawFrame({drawImage:(...v)=>calls.push(v)},{},11,rear);
+  assert.ok(calls.length>1);
+  for(const [image,sx,sy,sw,sh,dx,dy,dw,dh] of calls.slice(1)){
+   const b=POSE_M6.tailBand(sy+1,11,rear);
+   assert.ok(sx>=b.start&&sx+sw<=b.end&&dx>=b.start&&dx+dw<=b.end);
+   assert.ok(sy>=245&&sy+sh<=385&&dy===sy&&dh===sh&&dw>0);
+  }
+ }
+});
+
+const LAB_M6=require("../evaluation/motion-lab/motion-core.js");
+test("experimental rig is exactly neutral at clip endpoints",()=>{
+ for(const rear of [false,true])for(const n of Object.keys(LAB_M6.CLIPS)){
+  const g=LAB_M6.grid(rear);for(const p of [0,1])assert.deepEqual(LAB_M6.sample(g,n,p,rear),g.vertices);
+ }
+});
+test("experimental rig fixes head, ears, torso and boundary outside tail region",()=>{
+ for(const rear of [false,true]){
+  const g=LAB_M6.grid(rear);
+  for(const n of Object.keys(LAB_M6.CLIPS))for(let k=1;k<20;k++){
+   const v=LAB_M6.sample(g,n,k/20,rear);
+   for(let i=0;i<v.length;i+=2){const x=g.vertices[i],y=g.vertices[i+1];if(!LAB_M6.weight(rear?440-x:x,y)){assert.equal(v[i],x);assert.equal(v[i+1],y);}}
+  }
+ }
+});
+test("experimental rig does not invert triangles over sampled clips",()=>{
+ let min=Infinity;
+ for(const rear of [false,true])for(const n of Object.keys(LAB_M6.CLIPS)){
+  const g=LAB_M6.grid(rear);
+  for(let k=0;k<=100;k++){const v=LAB_M6.sample(g,n,k/100,rear);assert.ok(v.every(Number.isFinite));min=Math.min(min,LAB_M6.minAreaRatio(g,v));}
+ }
+ assert.ok(min>.1,"minimum area ratio "+min);
+ console.log("motion-lab minimum triangle area ratio:",min.toFixed(4));
+});
+test("experimental rig mirrors the same geometry across the canvas",()=>{
+ const front=LAB_M6.grid(),rear=LAB_M6.grid(true),fv=LAB_M6.sample(front,"soft",.37),rv=LAB_M6.sample(rear,"soft",.37,true);
+ const cols=15;
+ for(let i=0;i<fv.length/2;i++){const j=Math.floor(i/cols)*cols+cols-1-i%cols;assert.ok(Math.abs(fv[i*2]+rv[j*2]-440)<.0001);assert.ok(Math.abs(fv[i*2+1]-rv[j*2+1])<.0001);}
+});
+test("experimental joint response has a delayed tip and no continuous idle loop",()=>{
+ assert.notEqual(LAB_M6.angleAt("soft",.04,0),0);assert.equal(LAB_M6.angleAt("soft",.04,4),0);
+ assert.equal(LAB_M6.angleAt("soft",1,4),0);
+});
+
+const BODY_M6=require("../body-motion.js");
+test("body motion keeps rest start and direct tail reactions independent",()=>{
+ assert.equal(BODY_M6.choosePart({reaction:"rest_start",resting:true},()=>0),null);
+ assert.equal(BODY_M6.choosePart({gesture:"tail"},()=>0),null);
+ assert.equal(BODY_M6.choosePart({trigger:"idle",resting:true},()=>0),"breath");
+ assert.equal(BODY_M6.choosePart({trigger:"environment",kind:"mouse",side:"right"},()=>0),"ear-right");
+ assert.equal(BODY_M6.choosePart({gesture:"head"},()=>0),"ear-left");
+});
+test("finite part clips return to exact original and stay in bounded local bands",()=>{
+ for(const name of Object.keys(BODY_M6.PARTS)){
+  assert.equal(BODY_M6.partAt(name,0),0);assert.equal(BODY_M6.partAt(name,1),0);
+  for(const rear of [false,true])for(const b of BODY_M6.bands(name,rear)){
+   assert.ok(b.left>=0&&b.right<=440&&b.top>=0&&b.bottom<=440&&b.left<b.pivot&&b.pivot<b.right);
+   if(name.startsWith("ear"))assert.ok(b.bottom<=145);else assert.ok(b.top>=258&&b.bottom<=395);
+  }
+ }
+});
+test("part neutral frame draws only source raster",()=>{
+ const calls=[],ctx={drawImage:(...a)=>calls.push(a)},img={};BODY_M6.drawPart(ctx,img,"breath",0);assert.deepEqual(calls,[[img,0,0,440,440]]);
+});

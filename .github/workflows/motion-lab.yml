@@ -1,0 +1,43 @@
+name: Motion lab browser evaluation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evaluation/motion-lab/**'
+      - '.github/workflows/motion-lab.yml'
+      - 'pose.js'
+      - 'body-motion.js'
+      - 'cat.js'
+      - 'index.html'
+      - 'style.css'
+      - 'scripts/stage-site.sh'
+      - 'assets/cat*.webp'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix evaluation/motion-lab install --ignore-scripts --no-audit --no-fund
+      - run: evaluation/motion-lab/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run isolated browser evaluation
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/motion-http.log 2>&1 &
+          node evaluation/motion-lab/browser-check.mjs
+      - name: Stage and test production candidate
+        run: |
+          bash scripts/stage-site.sh
+          python3 -m http.server 8766 --bind 127.0.0.1 >/tmp/motion-app-http.log 2>&1 &
+          node evaluation/motion-lab/app-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: motion-lab-report
+          path: evaluation/motion-lab/reports/
+          if-no-files-found: warn

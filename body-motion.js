@@ -1,0 +1,92 @@
+/* Local source-raster movements and optional independent-tail renderer.
+   Static front/rear artwork is always the fallback. No external network. */
+const CAT_BODY=(()=>{
+ const SIZE=440;
+ const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400}});
+ function choosePart({trigger="idle",resting=false,gesture="tap",kind="",side="",reaction="",mood="normal"}={},random=Math.random){
+  if(reaction==="rest_start"||reaction==="rest_warning"||gesture==="tail"||gesture==="rapid"||gesture==="belly")return null;
+  if(trigger==="idle"&&resting)return random()<.24?"breath":null;
+  if(trigger==="idle"&&(mood==="sleepy"||mood==="lazy"))return random()<.16?"breath":null;
+  if(trigger==="environment"&&["mouse","butterfly","moth","feather","leaf"].includes(kind)){
+   if(random()>=(resting?.08:.28))return null;
+   return side==="right"?"ear-right":"ear-left";
+  }
+  if(!resting&&gesture==="head"&&random()<.42)return random()<.5?"ear-left":"ear-right";
+  if(trigger==="idle"&&!resting&&random()<.045)return random()<.5?"ear-left":"ear-right";
+  return null;
+ }
+ function partAt(name,p){
+  if(!PARTS[name]||!Number.isFinite(p)||p<=0||p>=1)return 0;
+  return name==="breath"?Math.sin(Math.PI*p)**2:Math.sin(Math.PI*p)**2*Math.sin(2*Math.PI*p);
+ }
+ function bands(name,rear=false){
+  if(name==="breath")return [{left:35,pivot:79,right:172,top:258,bottom:395,sign:-1},{left:221,pivot:292,right:314,top:258,bottom:395,sign:1}].map(b=>rear?{...b,left:SIZE-b.right,right:SIZE-b.left,pivot:SIZE-b.pivot,sign:-b.sign}:b);
+  if(name==="ear-left"||name==="ear-right")return [name==="ear-left"?{left:49,pivot:89,right:173,top:16,bottom:145,sign:1}:{left:218,pivot:305,right:346,top:16,bottom:145,sign:-1}];
+  return [];
+ }
+ function drawPart(ctx,img,name,p,rear=false){
+  ctx.drawImage(img,0,0,SIZE,SIZE);
+  const v=partAt(name,p);if(!v)return;
+  for(const b of bands(name,rear)){
+   const {left,pivot,right,top,bottom,sign}=b;
+   for(let y=top;y<bottom;y++){
+    const t=(y+.5-top)/(bottom-top);
+    const offset=(name==="breath"?2.2:5.5)*sign*v*Math.sin(Math.PI*t)**2;
+    if(Math.abs(offset)<.05)continue;
+    ctx.drawImage(img,left,y,pivot-left,1,left,y,pivot-left+offset,1);
+    ctx.drawImage(img,pivot,y,right-pivot,1,pivot+offset,y,right-pivot-offset,1);
+   }
+  }
+ }
+ let libraryPromise;
+ function loadLibrary(){
+  if(globalThis.PIXI)return Promise.resolve(globalThis.PIXI);
+  if(!libraryPromise)libraryPromise=new Promise((resolve,reject)=>{
+   const s=document.createElement("script");s.src="vendor/pixi.min.js";s.async=true;
+   s.onload=()=>globalThis.PIXI?resolve(globalThis.PIXI):reject(new Error("Pixi missing"));
+   s.onerror=()=>reject(new Error("Pixi unavailable"));document.head.append(s);
+  });
+  return libraryPromise;
+ }
+ function createRenderer(cat){
+  let app,mesh,backSprite,grid,activeImage,activeRear=false,wantedImage,wantedRear=false,work=null,broken=false,ready=false;
+  const layers=new Map();
+  function hide(){if(app?.canvas)app.canvas.hidden=true;}
+  function drop(){if(!app)return;app.stage.removeChildren();mesh?.destroy();backSprite?.destroy();mesh=backSprite=null;}
+  async function prepare(img,rear){
+   if(!img||broken)return;
+   wantedImage=img;wantedRear=rear;
+   if(ready&&activeImage===img&&activeRear===rear)return;
+   if(work)return work;
+   work=(async()=>{
+    try{
+     const P=await loadLibrary();
+     if(!app){
+      app=new P.Application();await app.init({width:SIZE,height:SIZE,preference:"webgl",antialias:true,autoStart:false,backgroundAlpha:0});app.stop();
+      app.canvas.hidden=true;app.canvas.id="cat-rig";app.canvas.setAttribute("aria-hidden","true");cat.append(app.canvas);
+      app.canvas.addEventListener("webglcontextlost",()=>{broken=true;ready=false;hide();});
+     }
+     const target=wantedImage,r=wantedRear;
+     if(!target.complete||target.naturalWidth!==SIZE||target.naturalHeight!==SIZE)return;
+     drop();
+     let pair=layers.get(target);
+     if(!pair){const split=TailLayer.canvases(target,r);pair=[P.Texture.from(split.backing),P.Texture.from(split.tail)];layers.set(target,pair);}
+     grid=MotionLab.grid(r);backSprite=new P.Sprite(pair[0]);
+     mesh=new P.MeshSimple({texture:pair[1],vertices:new Float32Array(grid.vertices),uvs:grid.uvs,indices:grid.indices});
+     mesh.autoUpdate=true;app.stage.addChild(backSprite,mesh);
+     activeImage=target;activeRear=r;ready=true;
+    }catch{broken=true;ready=false;hide();}
+    finally{work=null;}
+   })();return work;
+  }
+  function draw(img,name,p,rear){
+   if(!ready||broken||activeImage!==img||activeRear!==rear||!MotionLab.CLIPS[name])return false;
+   try{
+    MotionLab.sample(grid,name,p,rear,mesh.vertices);mesh.geometry.getBuffer("aPosition").update();app.render();app.canvas.hidden=false;return true;
+   }catch{broken=true;ready=false;hide();return false;}
+  }
+  return {prepare,draw,hide,readyFor:(img,rear)=>ready&&!broken&&activeImage===img&&activeRear===rear};
+ }
+ return {PARTS,choosePart,partAt,bands,drawPart,createRenderer};
+})();
+if(typeof module!=="undefined")module.exports=CAT_BODY;
