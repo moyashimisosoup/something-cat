@@ -603,3 +603,37 @@ test("animated strips remain in tail region on both orientations",()=>{
   }
  }
 });
+
+const LAB_M6=require("../evaluation/motion-lab/motion-core.js");
+test("experimental rig is exactly neutral at clip endpoints",()=>{
+ for(const rear of [false,true])for(const n of Object.keys(LAB_M6.CLIPS)){
+  const g=LAB_M6.grid(rear);for(const p of [0,1])assert.deepEqual(LAB_M6.sample(g,n,p,rear),g.vertices);
+ }
+});
+test("experimental rig fixes head, ears, torso and boundary outside tail region",()=>{
+ for(const rear of [false,true]){
+  const g=LAB_M6.grid(rear);
+  for(const n of Object.keys(LAB_M6.CLIPS))for(let k=1;k<20;k++){
+   const v=LAB_M6.sample(g,n,k/20,rear);
+   for(let i=0;i<v.length;i+=2){const x=g.vertices[i],y=g.vertices[i+1];if(!LAB_M6.weight(rear?440-x:x,y)){assert.equal(v[i],x);assert.equal(v[i+1],y);}}
+  }
+ }
+});
+test("experimental rig does not invert triangles over sampled clips",()=>{
+ let min=Infinity;
+ for(const rear of [false,true])for(const n of Object.keys(LAB_M6.CLIPS)){
+  const g=LAB_M6.grid(rear);
+  for(let k=0;k<=100;k++){const v=LAB_M6.sample(g,n,k/100,rear);assert.ok(v.every(Number.isFinite));min=Math.min(min,LAB_M6.minAreaRatio(g,v));}
+ }
+ assert.ok(min>.1,"minimum area ratio "+min);
+ console.log("motion-lab minimum triangle area ratio:",min.toFixed(4));
+});
+test("experimental rig mirrors the same geometry across the canvas",()=>{
+ const front=LAB_M6.grid(),rear=LAB_M6.grid(true),fv=LAB_M6.sample(front,"soft",.37),rv=LAB_M6.sample(rear,"soft",.37,true);
+ const cols=15;
+ for(let i=0;i<fv.length/2;i++){const j=Math.floor(i/cols)*cols+cols-1-i%cols;assert.ok(Math.abs(fv[i*2]+rv[j*2]-440)<.0001);assert.ok(Math.abs(fv[i*2+1]-rv[j*2+1])<.0001);}
+});
+test("experimental joint response has a delayed tip and no continuous idle loop",()=>{
+ assert.notEqual(LAB_M6.angleAt("soft",.04,0),0);assert.equal(LAB_M6.angleAt("soft",.04,4),0);
+ assert.equal(LAB_M6.angleAt("soft",1,4),0);
+});
