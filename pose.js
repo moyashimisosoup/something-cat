@@ -75,15 +75,15 @@ const CAT_POSE=(()=>{
    const part=body?.choosePart({...input,resting},random);
    const name=part||chooseMotion({...input,resting},random);if(!name)return null;
    const duration=part?body.PARTS[name].duration:(typeof MotionLab!=="undefined"?MotionLab.CLIPS[name]?.duration:MOTIONS[name].duration)||MOTIONS[name].duration;
-   if(!part)rig?.prepare(source,rear);
+   const useRig=!part&&rig?.readyFor(source,rear);
+   if(!part&&!useRig)rig?.prepare(source,rear);
    last=now;activeImage=source;cat.dataset.motion=name;
    function frame(time){
     if(document.hidden||reduced?.matches){cancel();return;}
     const p=Math.max(0,(time-now)/duration);
     if(p>=1){cancel();return;}
     try{
-     const useRig=!part&&rig?.draw(source,name,p,rear);
-     if(useRig){canvas.hidden=true;cat.dataset.motionRenderer="rig";}
+     if(useRig){if(!rig.draw(source,name,p,rear)){cancel();return;}canvas.hidden=true;cat.dataset.motionRenderer="rig";}
      else{rig?.hide();if(part)body.drawPart(ctx,source,name,p,rear);else drawFrame(ctx,source,motionAt(name,p),rear);canvas.hidden=false;cat.dataset.motionRenderer=part?"part":"fallback";}
      source.style.visibility="hidden";
      raf=window.requestAnimationFrame(frame);

@@ -85,7 +85,7 @@ const CAT_BODY=(()=>{
     MotionLab.sample(grid,name,p,rear,mesh.vertices);mesh.geometry.getBuffer("aPosition").update();app.render();app.canvas.hidden=false;return true;
    }catch{broken=true;ready=false;hide();return false;}
   }
-  return {prepare,draw,hide,get ready(){return ready&&!broken;}};
+  return {prepare,draw,hide,readyFor:(img,rear)=>ready&&!broken&&activeImage===img&&activeRear===rear};
  }
  return {PARTS,choosePart,partAt,bands,drawPart,createRenderer};
 })();

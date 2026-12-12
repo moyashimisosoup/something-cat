@@ -21,7 +21,11 @@ try{
  checks.push("head-touch local ear motion and neutral return");
  await page.waitForTimeout(4000);
  await click(.85,.72);await page.waitForFunction(()=>document.getElementById("cat").dataset.motion==="soft");
- await page.waitForFunction(()=>document.getElementById("cat").dataset.motionRenderer==="rig",{},{timeout:15000});
+ await page.waitForFunction(()=>document.getElementById("cat").dataset.motionRenderer==="fallback");
+ await page.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
+ await page.waitForSelector("#cat-rig",{state:"attached",timeout:15000});
+ await page.waitForTimeout(4000);
+ await click(.85,.72);await page.waitForFunction(()=>document.getElementById("cat").dataset.motionRenderer==="rig",{},{timeout:15000});
  await page.screenshot({path:new URL("app-tail.png",dir).pathname});
  await page.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
  checks.push("lazy local Pixi independent-tail renderer and neutral return");
@@ -43,6 +47,16 @@ try{
  await page.waitForFunction(()=>document.getElementById("test-cat").dataset.motionRenderer==="part");
  assert.equal(await page.locator("#test-cat").getAttribute("data-motion"),"breath");
  await page.evaluate(()=>{window.testPose.cancel();document.getElementById("test-cat").remove();});checks.push("resting breathing clip");
- assert.deepEqual(errors,[]);
+ const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
+ fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
+ let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
+ await fallbackPage.goto("http://127.0.0.1:8766/_site/");
+ await fallbackPage.waitForFunction(()=>document.getElementById("cat").dataset.pose==="front");
+ const box=await fallbackPage.locator("#cat").boundingBox();await fallbackPage.mouse.click(box.x+box.width*.85,box.y+box.height*.72);
+ await fallbackPage.waitForFunction(()=>document.getElementById("cat").dataset.motionRenderer==="fallback");
+ await fallbackPage.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
+ assert.equal(blocked,1);assert.equal(await fallbackPage.locator("#cat-front").isVisible(),true);
+ checks.push("library load failure leaves the static original and bounded Canvas fallback working");
+ await fallbackPage.close();assert.deepEqual(errors,[]);
  console.log("APP_MOTION_CHECKS "+JSON.stringify(checks));
 }finally{await writeFile(new URL("app-results.json",dir),JSON.stringify({checks,errors},null,2));await browser.close();}
