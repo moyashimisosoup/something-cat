@@ -7,3 +7,6 @@ Next: browser/WebGL test; measure neutral and unaffected-pixel differences, tail
 
 ## Automated browser evaluation
 Separate PR-only workflow installs pinned evaluation dependencies, runs Chromium with software WebGL, checks real canvas pixels and captures comparison screenshots. Render timings are CPU-side event-handler duration, not GPU or phone frame rate. Report is a CI artifact; production Pages unchanged. Thresholds are preliminary: neutral RGB MAE <3, changed pixels outside tail <=20, exact return to neutral at RGB delta >8 threshold. Actual phone/GPU and subjective artwork review remain separate.
+
+## 2026-12-12: C independent alpha layer experiment
+Baseline A/B browser run 48980678994 succeeded: 10 pose/clip combinations, B outside-region pixels with RGB delta >8 = 0, endpoint exact equality to its neutral, neutral RGB MAE front .04134/rear .03245. CPU event-handler duration .3–4.9 ms, not GPU frame time. New C uses source raster scanline backing estimation and alpha decomposition, same fixed mesh, stationary backing. This is an experimental split, not an artist-approved transparent asset: shadow separation and visible seams require review. The workflow compares C neutral to original and C endpoints, records changed pixels and captures a four-way screenshot. No production load or publishing. C runtime/quality not yet confirmed at commit.
