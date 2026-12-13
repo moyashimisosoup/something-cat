@@ -480,7 +480,7 @@ test("first meeting recollection uses the recorded date, not an invented date",(
 
 const {ANECDOTES,anecdoteUtterance}=require("../cat.js");
 test("historical and legendary corpus has stable distinct IDs and exact approved line",()=>{
- assert.equal(ANECDOTES.length,93);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
+ assert.equal(ANECDOTES.length,105);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
  assert.ok(ANECDOTES.some(a=>a.text==="秦の始皇帝は不老長寿の仙薬だといって水銀を服用していたとか。おそろしい……"&&a.kind==="推測"));
  for(let i=0;i<ANECDOTES.length;i++){const a=ANECDOTES[i],p=anecdoteUtterance(()=>(i+.5)/ANECDOTES.length);assert.ok(a.source&&a.continuation&&a.review);assert.equal(p.next,a.text);assert.equal(p.meta.anecdoteId,a.id);}
 });
@@ -693,7 +693,7 @@ test("M7 vocabulary additions are genuinely distinct and usable",()=>{
  for(const w of ["竪樋","軒樋","縁台","踏み石","飛び石","霧除け"])assert.ok(WORDS.includes(w));
 });
 test("M7 new tales have distinct IDs, original Japanese wording and a source link",()=>{
- const newer=ANECDOTES.slice(60);assert.equal(newer.length,33);
+ const newer=ANECDOTES.slice(60);assert.equal(newer.length,45);
  for(const a of newer){assert.ok(["寓話","古典説話"].includes(a.kind));assert.match(a.url,/^https:\/\//);assert.ok(a.continuation&&a.source);}
 });
 test("M7 lean keeps the entire central raster at the original width and fixes the base",()=>{
@@ -783,7 +783,7 @@ test("M8 quiet drowsing is rare, resting only, and does not replace direct touch
 });
 test("M8 curated words and classic tales expand without duplicate IDs or invented history",()=>{
  assert.equal(WORDS.length,5509);assert.equal(new Set(WORDS).size,WORDS.length);
- assert.equal(ANECDOTES.length,93);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,93);
+ assert.equal(ANECDOTES.length,105);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,105);
  assert.ok(ANECDOTES.slice(81).every(x=>x.kind==="古典説話"&&x.source&&x.url&&x.continuation));
 });
 
@@ -797,4 +797,30 @@ test("M8 pose comparison uses bounded crops and a common baseline",()=>{
   assert.ok(Math.abs(g.dw/g.dh-g.sw/g.sh)<.0001);
  }
  assert.equal(REVIEW_M8.geometry("unknown"),null);
+});
+
+const M9=require("../evaluation/sleep-review.js");
+test("M9 rear ear ranges mirror the opposite front ear while retaining screen direction",()=>{
+ for(const side of ["left","right"]){
+  const f=BODY_M6.bands("ear-"+(side==="left"?"right":"left"),false)[0],r=BODY_M6.bands("ear-"+side,true)[0];
+  assert.equal(r.left,440-f.right);assert.equal(r.right,440-f.left);assert.equal(r.pivot,440-f.pivot);assert.equal(r.sign,-f.sign);
+ }
+});
+test("M9 isolated sleep sequence requires all decoded 440px images and preserves reduced motion",()=>{
+ const loaded=Object.fromEntries(Object.keys(M9.FRAME_SPECS).map(k=>[k,{naturalWidth:440,naturalHeight:440}]));
+ assert.equal(M9.FRAME_SPECS.sleep.review,"candidate");
+ assert.deepEqual(M9.plan("rest",loaded).map(f=>f.key),["front","rear","sleep"]);
+ assert.deepEqual(M9.plan("wake",loaded,{reduced:true}).map(f=>f.key),["front"]);
+ assert.equal(M9.plan("rest",{...loaded,sleep:{naturalWidth:439,naturalHeight:440}}),null);
+});
+test("M9 sleep sample player is finite and rejects stale callbacks after cancellation",()=>{
+ let queued,shown=[];const p=M9.create({show:k=>shown.push(k),schedule:f=>{queued=f;return 1;},unschedule:()=>{}});
+ const frames=[{key:"front",hold:650},{key:"rear",hold:650},{key:"sleep",hold:1100}];
+ assert.equal(p.start(frames),true);const old=queued;p.cancel();old();assert.deepEqual(shown,["front","front"]);
+ p.start(frames);queued();queued();assert.equal(p.active,false);assert.equal(shown.at(-1),"sleep");
+});
+test("M9 classical story references retain stable IDs and corrected volume numbering",()=>{
+ assert.equal(ANECDOTES.length,105);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,105);
+ assert.ok(ANECDOTES.find(x=>x.id==="uji-025").source.includes("巻2第7話"));
+ assert.ok(ANECDOTES.find(x=>x.id==="uji-038").source.includes("巻3第6話"));
 });

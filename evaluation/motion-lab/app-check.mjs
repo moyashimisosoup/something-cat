@@ -111,6 +111,18 @@ try{
  await drowsePage.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
  assert.equal(await drowsePage.locator("#cat-rear").isVisible(),true);assert.equal(await drowsePage.locator("#cat-motion").isVisible(),false);
  checks.push("M8 coordinated rest ear and breathing clip returns to original rear");await drowsePage.close();
+ // M9 candidate artwork is only available in the isolated review server, never staged.
+ const preview=await browser.newPage({viewport:{width:390,height:844}});
+ preview.on("pageerror",e=>errors.push(e.message));await preview.goto("http://127.0.0.1:8765/evaluation/sleep-review.html");
+ await preview.waitForFunction(()=>!document.getElementById("rest").disabled);
+ await preview.locator("#rest").click();await preview.waitForFunction(()=>document.getElementById("view").dataset.key==="sleep");
+ await preview.screenshot({path:new URL("m9-sleep-review.png",dir).pathname});
+ await preview.locator("#wake").click();await preview.waitForFunction(()=>document.getElementById("view").dataset.key==="front");
+ await preview.locator("#rest").click();await preview.locator("#stop").click();await preview.waitForTimeout(800);
+ assert.equal(await preview.locator("#view").getAttribute("data-key"),"front");
+ await preview.emulateMedia({reducedMotion:"reduce"});await preview.locator("#rest").click();
+ assert.equal(await preview.locator("#view").getAttribute("data-key"),"sleep");
+ checks.push("M9 isolated candidate image decode, rest/wake key playback, cancellation and reduced motion");await preview.close();
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
