@@ -2,7 +2,7 @@
    Static front/rear artwork is always the fallback. No external network. */
 const CAT_BODY=(()=>{
  const SIZE=440;
- const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400},"lean-left":{duration:1050},"lean-right":{duration:1050},"drowse-left":{duration:3400},"drowse-right":{duration:3400}});
+ const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400},"lean-left":{duration:1050},"lean-right":{duration:1050},"drowse-left":{duration:3400},"drowse-right":{duration:3400},stretch:{duration:1850}});
  function choosePart({trigger="idle",resting=false,gesture="tap",kind="",side="",reaction="",mood="normal"}={},random=Math.random){
   if(reaction==="rest_start"||reaction==="rest_warning"||gesture==="tail"||gesture==="rapid"||gesture==="belly")return null;
   if(trigger==="idle"&&resting){const roll=random();return roll<.18?"breath":roll<.24?(random()<.5?"drowse-left":"drowse-right"):null;}
@@ -12,12 +12,12 @@ const CAT_BODY=(()=>{
    return side==="right"?"ear-right":"ear-left";
   }
   if(!resting&&gesture==="head"&&random()<.42)return random()<.5?"ear-left":"ear-right";
-  if(trigger==="idle"&&!resting&&random()<.045)return random()<.5?"ear-left":"ear-right";
+  if(trigger==="idle"&&!resting){const roll=random();if(roll<.045)return random()<.5?"ear-left":"ear-right";if(roll<.075)return "stretch";}
   return null;
  }
  function partAt(name,p){
   if(!PARTS[name]||!Number.isFinite(p)||p<=0||p>=1)return 0;
-  return name==="breath"||name.startsWith("lean-")?Math.sin(Math.PI*p)**2:Math.sin(Math.PI*p)**2*Math.sin(2*Math.PI*p);
+  return name==="breath"||name==="stretch"||name.startsWith("lean-")?Math.sin(Math.PI*p)**2:Math.sin(Math.PI*p)**2*Math.sin(2*Math.PI*p);
  }
  function bands(name,rear=false){
   if(name==="breath")return [{left:35,pivot:79,right:172,top:258,bottom:395,sign:-1},{left:221,pivot:292,right:314,top:258,bottom:395,sign:1}].map(b=>rear?{...b,left:SIZE-b.right,right:SIZE-b.left,pivot:SIZE-b.pivot,sign:-b.sign}:b);
@@ -67,6 +67,13 @@ const CAT_BODY=(()=>{
    }
   }
  }
+ // Bounded vertical stretch: translate the whole face without changing its proportions.
+ // Keep all x coordinates and the bottom raster fixed. No new silhouette or pose.
+ function stretchBands(p){
+  const lift=6*partAt("stretch",p);
+  if(lift===0)return [];
+  return [{sy:0,sh:24,dy:0,dh:24-lift},{sy:24,sh:226,dy:24-lift,dh:226},{sy:250,sh:135,dy:250-lift,dh:135+lift}];
+ }
  function drawPart(ctx,img,name,p,rear=false){
   ctx.drawImage(img,0,0,SIZE,SIZE);
   if(name.startsWith("drowse-")){
@@ -75,6 +82,7 @@ const CAT_BODY=(()=>{
   }
   if(!partAt(name,p))return;
   if(name.startsWith("lean-")){drawLean(ctx,img,name,p);return;}
+  if(name==="stretch"){for(const {sy,sh,dy,dh} of stretchBands(p))ctx.drawImage(img,0,sy,SIZE,sh,0,dy,SIZE,dh);return;}
   drawBands(ctx,img,name,p,rear);
  }
  let libraryPromise;
@@ -126,6 +134,6 @@ const CAT_BODY=(()=>{
   }
   return {prepare,draw,hide,readyFor:(img,rear)=>ready&&!broken&&activeImage===img&&activeRear===rear};
  }
- return {PARTS,choosePart,partAt,bands,drawPart,leanOffset,coordinatedParts,createRenderer};
+ return {PARTS,choosePart,partAt,bands,drawPart,leanOffset,coordinatedParts,stretchBands,createRenderer};
 })();
 if(typeof module!=="undefined")module.exports=CAT_BODY;

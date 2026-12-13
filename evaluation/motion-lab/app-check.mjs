@@ -123,6 +123,25 @@ try{
  await preview.emulateMedia({reducedMotion:"reduce"});await preview.locator("#rest").click();
  assert.equal(await preview.locator("#view").getAttribute("data-key"),"sleep");
  checks.push("M9 isolated candidate image decode, rest/wake key playback, cancellation and reduced motion");await preview.close();
+ // M10 bounded stretch: check real raster in staged app and exact neutral return.
+ const stretchPage=await browser.newPage({viewport:{width:390,height:844}});
+ stretchPage.on("pageerror",e=>errors.push(e.message));await stretchPage.goto("http://127.0.0.1:8766/_site/");
+ await stretchPage.locator("#cat-front").evaluate(i=>i.decode());
+ await stretchPage.evaluate(()=>{window.stretchPose=CAT_POSE.createPoseController(document.getElementById("cat"));stretchPose.playClip("stretch");});
+ await stretchPage.waitForFunction(()=>document.getElementById("cat").dataset.motionRenderer==="part");
+ await stretchPage.waitForTimeout(800);
+ const stretchPixels=await stretchPage.evaluate(()=>{
+  const img=document.getElementById("cat-front"),canvas=document.getElementById("cat-motion"),ref=document.createElement("canvas");ref.width=ref.height=440;
+  const ctx=ref.getContext("2d");ctx.drawImage(img,0,0);
+  const a=ctx.getImageData(0,0,440,440).data,b=canvas.getContext("2d").getImageData(0,0,440,440).data;let changed=0,base=0;
+  for(let y=0;y<440;y++)for(let x=0;x<440;x++){const i=(y*440+x)*4;if(Math.max(...[0,1,2].map(c=>Math.abs(a[i+c]-b[i+c])))>8){changed++;if(y>=385)base++;}}return {changed,base};
+ });
+ assert.ok(stretchPixels.changed>0);assert.equal(stretchPixels.base,0);
+ await stretchPage.screenshot({path:new URL("app-stretch.png",dir).pathname});
+ await stretchPage.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
+ assert.equal(await stretchPage.locator("#cat-front").isVisible(),true);
+ assert.equal(await stretchPage.locator("#cat-motion").isVisible(),false);
+ checks.push("M10 source-preserving stretch, fixed base pixels, original neutral return");await stretchPage.close();
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
