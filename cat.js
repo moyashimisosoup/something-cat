@@ -12416,7 +12416,14 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   if(unfinished.length){
    const recent=state.events.filter(e=>e.text).slice(-SPEECH_RECENT_LIMIT).map(e=>e.text);
    const candidates=unfinished.map(e=>({e,text:anecdoteReaction(e.meta.anecdoteId,"later",random,{recent,frequency:t=>frequencies.get(speechKey(t))||0})})).filter(x=>x.text);
-   if(candidates.length){const {e,text}=pick(candidates,random);options.push({type:"anecdote",text,meta:{kind:"anecdote_followup",anecdoteId:e.meta.anecdoteId,originalTurn:e.meta.spokenTurn},follow:[]});}
+   if(candidates.length){
+    const {e,text}=pick(candidates,random),a=ANECDOTE_MAP.get(e.meta.anecdoteId);
+    // Preserve existing factual continuations separately from subjective reactions.
+    // For uncertain stories, include the qualification in the recalled line itself.
+    const qualified=a.kind==="推測"&&a.continuation?text+" "+a.continuation:text;
+    const detail=a.kind!=="推測"&&a.continuation&&!recent.includes(a.continuation)&&random()<.25?[{text:a.continuation,meta:{kind:"anecdote_detail",anecdoteId:a.id,originalTurn:e.meta.spokenTurn}}]:[];
+    options.push({type:"anecdote",text:qualified,meta:{kind:"anecdote_followup",anecdoteId:a.id,originalTurn:e.meta.spokenTurn},follow:detail});
+   }
   }
   const poems=older.filter(e=>e.meta.kind==="poem_created");
   if(poems.length){
