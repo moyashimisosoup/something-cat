@@ -30,7 +30,8 @@ const CAT_BODY=(()=>{
   if(!["lean-left","lean-right"].includes(name)||!Number.isFinite(y)||y<0||y>SIZE)return 0;
   const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
   const weight=smooth((y-8)/20)*smooth((378-y)/105);
-  return (name==="lean-left"?-1:1)*3*partAt(name,p)*weight;
+  const magnitude=3*partAt(name,p)*weight;
+  return magnitude===0?0:(name==="lean-left"?-magnitude:magnitude);
  }
  function drawLean(ctx,img,name,p){
   for(let y=8;y<378;y+=3){
