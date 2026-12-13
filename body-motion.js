@@ -2,10 +2,10 @@
    Static front/rear artwork is always the fallback. No external network. */
 const CAT_BODY=(()=>{
  const SIZE=440;
- const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400},"lean-left":{duration:1050},"lean-right":{duration:1050}});
+ const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400},"lean-left":{duration:1050},"lean-right":{duration:1050},"drowse-left":{duration:3400},"drowse-right":{duration:3400}});
  function choosePart({trigger="idle",resting=false,gesture="tap",kind="",side="",reaction="",mood="normal"}={},random=Math.random){
   if(reaction==="rest_start"||reaction==="rest_warning"||gesture==="tail"||gesture==="rapid"||gesture==="belly")return null;
-  if(trigger==="idle"&&resting)return random()<.24?"breath":null;
+  if(trigger==="idle"&&resting){const roll=random();return roll<.18?"breath":roll<.24?(random()<.5?"drowse-left":"drowse-right"):null;}
   if(trigger==="idle"&&(mood==="sleepy"||mood==="lazy"))return random()<.16?"breath":null;
   if(trigger==="environment"&&["mouse","butterfly","moth","feather","leaf"].includes(kind)){
    if(random()>=(resting?.08:.28))return null;
@@ -42,10 +42,15 @@ const CAT_BODY=(()=>{
    ctx.drawImage(img,415,y,25,h,415+dx,y,25-dx,h);
   }
  }
- function drawPart(ctx,img,name,p,rear=false){
-  ctx.drawImage(img,0,0,SIZE,SIZE);
+ function coordinatedParts(name,p){
+  if(!["drowse-left","drowse-right"].includes(name)||!Number.isFinite(p)||p<=0||p>=1)return [];
+  const earStart=.46,earEnd=.66;
+  const result=[{name:"breath",phase:p}];
+  if(p>earStart&&p<earEnd)result.push({name:name.endsWith("left")?"ear-left":"ear-right",phase:(p-earStart)/(earEnd-earStart)});
+  return result;
+ }
+ function drawBands(ctx,img,name,p,rear){
   const v=partAt(name,p);if(!v)return;
-  if(name.startsWith("lean-")){drawLean(ctx,img,name,p);return;}
   for(const b of bands(name,rear)){
    const {left,pivot,right,top,bottom,sign}=b;
    for(let y=top;y<bottom;y++){
@@ -56,6 +61,16 @@ const CAT_BODY=(()=>{
     ctx.drawImage(img,pivot,y,right-pivot,1,pivot+offset,y,right-pivot-offset,1);
    }
   }
+ }
+ function drawPart(ctx,img,name,p,rear=false){
+  ctx.drawImage(img,0,0,SIZE,SIZE);
+  if(name.startsWith("drowse-")){
+   for(const part of coordinatedParts(name,p))drawBands(ctx,img,part.name,part.phase,rear);
+   return;
+  }
+  if(!partAt(name,p))return;
+  if(name.startsWith("lean-")){drawLean(ctx,img,name,p);return;}
+  drawBands(ctx,img,name,p,rear);
  }
  let libraryPromise;
  function loadLibrary(){
@@ -106,6 +121,6 @@ const CAT_BODY=(()=>{
   }
   return {prepare,draw,hide,readyFor:(img,rear)=>ready&&!broken&&activeImage===img&&activeRear===rear};
  }
- return {PARTS,choosePart,partAt,bands,drawPart,leanOffset,createRenderer};
+ return {PARTS,choosePart,partAt,bands,drawPart,leanOffset,coordinatedParts,createRenderer};
 })();
 if(typeof module!=="undefined")module.exports=CAT_BODY;
