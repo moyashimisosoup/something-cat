@@ -21,7 +21,12 @@ const CAT_BODY=(()=>{
  }
  function bands(name,rear=false){
   if(name==="breath")return [{left:35,pivot:79,right:172,top:258,bottom:395,sign:-1},{left:221,pivot:292,right:314,top:258,bottom:395,sign:1}].map(b=>rear?{...b,left:SIZE-b.right,right:SIZE-b.left,pivot:SIZE-b.pivot,sign:-b.sign}:b);
-  if(name==="ear-left"||name==="ear-right")return [name==="ear-left"?{left:49,pivot:89,right:173,top:16,bottom:145,sign:1}:{left:218,pivot:305,right:346,top:16,bottom:145,sign:-1}];
+  if(name==="ear-left"||name==="ear-right"){
+   const left={left:49,pivot:89,right:173,top:16,bottom:145,sign:1},right={left:218,pivot:305,right:346,top:16,bottom:145,sign:-1};
+   // The back is a mirrored silhouette. Preserve screen-side intent but reflect the opposite front ear's actual position.
+   const band=name==="ear-left"?(rear?right:left):(rear?left:right);
+   return [rear?{...band,left:SIZE-band.right,right:SIZE-band.left,pivot:SIZE-band.pivot,sign:-band.sign}:band];
+  }
   return [];
  }
  // Rigid horizontal shift of the central raster, with fixed canvas borders and grounded base.

@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'evaluation/motion-lab/**'
+      - 'evaluation/sleep-review.*'
+      - 'evaluation/pose-candidates/**'
       - '.github/workflows/motion-lab.yml'
       - 'pose.js'
       - 'motion-director.js'
