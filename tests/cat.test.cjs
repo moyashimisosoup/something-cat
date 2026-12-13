@@ -386,7 +386,7 @@ test("new templates produce 1391 distinct complete sentences and vocabulary is e
  for(const [id,slots] of Object.entries(VARIETY_TEMPLATES))for(let i=0;i<slots[0].length;i++)for(let k=0;k<slots[1].length;k++)for(let l=0;l<slots[2].length;l++){
   const seq=[(i+.5)/slots[0].length,(k+.5)/slots[1].length,(l+.5)/slots[2].length];const text=composeVariety(id,()=>seq.shift());assert.ok(text.endsWith("。"));set.add(text);
  }
- assert.equal(set.size,1391);assert.equal(WORDS.length,4841);
+ assert.equal(set.size,1391);assert.equal(WORDS.length,5509);
  for(const word of ["水琴窟","黄泉比良坂","四諦","八甲田山"])assert.ok(WORDS.includes(word));
 });
 test("calendar remarks follow the actual local date and hour",()=>{
@@ -480,7 +480,7 @@ test("first meeting recollection uses the recorded date, not an invented date",(
 
 const {ANECDOTES,anecdoteUtterance}=require("../cat.js");
 test("historical and legendary corpus has stable distinct IDs and exact approved line",()=>{
- assert.equal(ANECDOTES.length,81);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
+ assert.equal(ANECDOTES.length,93);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
  assert.ok(ANECDOTES.some(a=>a.text==="秦の始皇帝は不老長寿の仙薬だといって水銀を服用していたとか。おそろしい……"&&a.kind==="推測"));
  for(let i=0;i<ANECDOTES.length;i++){const a=ANECDOTES[i],p=anecdoteUtterance(()=>(i+.5)/ANECDOTES.length);assert.ok(a.source&&a.continuation&&a.review);assert.equal(p.next,a.text);assert.equal(p.meta.anecdoteId,a.id);}
 });
@@ -689,11 +689,11 @@ test("director checks target validity before continuation and clears failed clip
 
 test("M7 vocabulary additions are genuinely distinct and usable",()=>{
  assert.equal(new Set(WORDS.slice(4204).map(x=>x.normalize("NFKC"))).size,WORDS.length-4204);
- assert.equal(WORDS.length,4841);assert.equal(new Set(WORDS).size,WORDS.length);
+ assert.equal(WORDS.length,5509);assert.equal(new Set(WORDS).size,WORDS.length);
  for(const w of ["竪樋","軒樋","縁台","踏み石","飛び石","霧除け"])assert.ok(WORDS.includes(w));
 });
 test("M7 new tales have distinct IDs, original Japanese wording and a source link",()=>{
- const newer=ANECDOTES.slice(60);assert.equal(newer.length,21);
+ const newer=ANECDOTES.slice(60);assert.equal(newer.length,33);
  for(const a of newer){assert.ok(["寓話","古典説話"].includes(a.kind));assert.match(a.url,/^https:\/\//);assert.ok(a.continuation&&a.source);}
 });
 test("M7 lean keeps the entire central raster at the original width and fixes the base",()=>{
@@ -759,4 +759,42 @@ test("M7.2 typer cancels old callbacks, preserves full text, and holds after rev
  assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);assert.equal(speech.dataset.typing,undefined);
  assert.ok([...jobs.values()].some(j=>j.ms===5200));assert.deepEqual(announced,["眠い。","猫です。"]);
  p.show("魚ではない。");p.finishTyping();assert.equal(speech.dataset.typing,undefined);assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);
+});
+
+test("M8 drowsy ear and breath overlap only in independent areas",()=>{
+ for(const name of ["drowse-left","drowse-right"]){
+  assert.deepEqual(BODY_M6.coordinatedParts(name,0),[]);assert.deepEqual(BODY_M6.coordinatedParts(name,1),[]);
+  assert.equal(BODY_M6.coordinatedParts(name,.3).length,1);
+  const parts=BODY_M6.coordinatedParts(name,.54);assert.equal(parts.length,2);
+  assert.equal(parts[0].name,"breath");assert.equal(parts[1].name,name.endsWith("left")?"ear-left":"ear-right");
+  for(const rear of [true,false]){
+   const calls=[],ctx={drawImage:(...args)=>calls.push(args)};BODY_M6.drawPart(ctx,{},name,.54,rear);
+   assert.ok(calls.slice(1).some(x=>x[2]<145));assert.ok(calls.slice(1).some(x=>x[2]>=258));
+   assert.ok(calls.slice(1).every(x=>x[2]<145||x[2]>=258&&x[2]<395));
+   const neutral=[];BODY_M6.drawPart({drawImage:(...x)=>neutral.push(x)},{},name,1,rear);assert.equal(neutral.length,1);
+  }
+ }
+});
+test("M8 quiet drowsing is rare, resting only, and does not replace direct touch",()=>{
+ assert.equal(BODY_M6.choosePart({trigger:"idle",resting:true},()=>.1),"breath");
+ const rolls=[.21,.75];assert.equal(BODY_M6.choosePart({trigger:"idle",resting:true},()=>rolls.shift()),"drowse-right");
+ assert.equal(BODY_M6.choosePart({trigger:"idle",resting:true},()=>.3),null);
+ assert.equal(BODY_M6.choosePart({gesture:"tail",resting:true},()=>.21),null);
+});
+test("M8 curated words and classic tales expand without duplicate IDs or invented history",()=>{
+ assert.equal(WORDS.length,5509);assert.equal(new Set(WORDS).size,WORDS.length);
+ assert.equal(ANECDOTES.length,93);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,93);
+ assert.ok(ANECDOTES.slice(81).every(x=>x.kind==="古典説話"&&x.source&&x.url&&x.continuation));
+});
+
+const REVIEW_M8=require("../evaluation/pose-review.js");
+test("M8 pose comparison uses bounded crops and a common baseline",()=>{
+ for(const key of Object.keys(REVIEW_M8.CROPS)){
+  const g=REVIEW_M8.geometry(key);
+  assert.ok(g.sx>=0&&g.sy>=0&&g.sx+g.sw<=512&&g.sy+g.sh<=512);
+  assert.ok(g.dx>=0&&g.dy>=0&&g.dx+g.dw<=440&&g.dy+g.dh<=440);
+  assert.ok(Math.abs(g.dy+g.dh-399)<.001);
+  assert.ok(Math.abs(g.dw/g.dh-g.sw/g.sh)<.0001);
+ }
+ assert.equal(REVIEW_M8.geometry("unknown"),null);
 });

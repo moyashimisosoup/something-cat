@@ -101,6 +101,16 @@ try{
  assert.equal(await typed.locator(".speech-unrevealed").count(),0);
  checks.push("M7.2 grapheme reveal, stable bubble layout, interrupted line, fish and reduced-motion accessibility");
  await typePage.close();
+ // M8 coordinated rest clip on staged DOM, including original neutral return.
+ const drowsePage=await browser.newPage({viewport:{width:390,height:844}});
+ drowsePage.on("pageerror",e=>errors.push(e.message));await drowsePage.goto("http://127.0.0.1:8766/_site/");
+ await drowsePage.locator("#cat-rear").evaluate(i=>i.decode());
+ await drowsePage.evaluate(()=>{const root=document.getElementById("cat");window.drowsePose=CAT_POSE.createPoseController(root);drowsePose.setResting(true);drowsePose.playClip("drowse-left");});
+ await drowsePage.waitForFunction(()=>document.getElementById("cat").dataset.motionRenderer==="part");
+ await drowsePage.waitForTimeout(1750);await drowsePage.screenshot({path:new URL("app-drowse.png",dir).pathname});
+ await drowsePage.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
+ assert.equal(await drowsePage.locator("#cat-rear").isVisible(),true);assert.equal(await drowsePage.locator("#cat-motion").isVisible(),false);
+ checks.push("M8 coordinated rest ear and breathing clip returns to original rear");await drowsePage.close();
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
