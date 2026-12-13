@@ -480,7 +480,7 @@ test("first meeting recollection uses the recorded date, not an invented date",(
 
 const {ANECDOTES,anecdoteUtterance}=require("../cat.js");
 test("historical and legendary corpus has stable distinct IDs and exact approved line",()=>{
- assert.equal(ANECDOTES.length,105);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
+ assert.equal(ANECDOTES.length,121);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
  assert.ok(ANECDOTES.some(a=>a.text==="秦の始皇帝は不老長寿の仙薬だといって水銀を服用していたとか。おそろしい……"&&a.kind==="推測"));
  for(let i=0;i<ANECDOTES.length;i++){const a=ANECDOTES[i],p=anecdoteUtterance(()=>(i+.5)/ANECDOTES.length);assert.ok(a.source&&a.continuation&&a.review);assert.equal(p.next,a.text);assert.equal(p.meta.anecdoteId,a.id);}
 });
@@ -693,7 +693,7 @@ test("M7 vocabulary additions are genuinely distinct and usable",()=>{
  for(const w of ["竪樋","軒樋","縁台","踏み石","飛び石","霧除け"])assert.ok(WORDS.includes(w));
 });
 test("M7 new tales have distinct IDs, original Japanese wording and a source link",()=>{
- const newer=ANECDOTES.slice(60);assert.equal(newer.length,45);
+ const newer=ANECDOTES.slice(60);assert.equal(newer.length,61);
  for(const a of newer){assert.ok(["寓話","古典説話"].includes(a.kind));assert.match(a.url,/^https:\/\//);assert.ok(a.continuation&&a.source);}
 });
 test("M7 lean keeps the entire central raster at the original width and fixes the base",()=>{
@@ -783,7 +783,7 @@ test("M8 quiet drowsing is rare, resting only, and does not replace direct touch
 });
 test("M8 curated words and classic tales expand without duplicate IDs or invented history",()=>{
  assert.equal(WORDS.length,5509);assert.equal(new Set(WORDS).size,WORDS.length);
- assert.equal(ANECDOTES.length,105);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,105);
+ assert.equal(ANECDOTES.length,121);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,121);
  assert.ok(ANECDOTES.slice(81).every(x=>x.kind==="古典説話"&&x.source&&x.url&&x.continuation));
 });
 
@@ -820,7 +820,35 @@ test("M9 sleep sample player is finite and rejects stale callbacks after cancell
  p.start(frames);queued();queued();assert.equal(p.active,false);assert.equal(shown.at(-1),"sleep");
 });
 test("M9 classical story references retain stable IDs and corrected volume numbering",()=>{
- assert.equal(ANECDOTES.length,105);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,105);
+ assert.equal(ANECDOTES.length,121);assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,121);
  assert.ok(ANECDOTES.find(x=>x.id==="uji-025").source.includes("巻2第7話"));
  assert.ok(ANECDOTES.find(x=>x.id==="uji-038").source.includes("巻3第6話"));
+});
+
+test("M10 stretch keeps head proportions and feet/base anchored at every sampled phase",()=>{
+ for(let k=0;k<=100;k++){
+  const p=k/100,parts=BODY_M6.stretchBands(p);
+  if(k===0||k===100){assert.deepEqual(parts,[]);continue;}
+  assert.equal(parts.length,3);assert.equal(parts[1].sh,parts[1].dh);
+  assert.ok(parts[1].sy-parts[1].dy>=0&&parts[1].sy-parts[1].dy<=6);
+  assert.equal(parts[2].dy+parts[2].dh,385);
+  for(let i=0;i<parts.length;i++){assert.ok(parts[i].dh>0);if(i)assert.ok(Math.abs(parts[i-1].dy+parts[i-1].dh-parts[i].dy)<1e-9);}
+ }
+ for(const p of [0,1]){const calls=[];BODY_M6.drawPart({drawImage:(...x)=>calls.push(x)},{}, "stretch",p);assert.equal(calls.length,1);}
+ assert.equal(BODY_M6.choosePart({trigger:"idle"},()=>.06),"stretch");
+ assert.notEqual(BODY_M6.choosePart({trigger:"idle",resting:true},()=>.06),"stretch");
+ assert.notEqual(BODY_M6.choosePart({trigger:"touch",gesture:"tail"},()=>.06),"stretch");
+});
+test("M10 Japanese classical tales retain unique stable IDs and traceable chapter-level sources",()=>{
+ const entries=ANECDOTES.slice(105);assert.equal(entries.length,16);
+ for(const x of entries){assert.equal(x.kind,"古典説話");assert.equal(x.review,"source-linked");assert.ok(x.theme&&x.source&&x.continuation);assert.match(x.url,/^https:\/\//);}
+ assert.equal(new Set(ANECDOTES.map(x=>x.id)).size,121);assert.equal(new Set(ANECDOTES.map(x=>x.text)).size,121);
+});
+test("M10 all three isolated pose frame files match their registered Git blob hashes",()=>{
+ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+ for(const spec of Object.values(M9.FRAME_SPECS)){
+  const bytes=fs.readFileSync(path.resolve(__dirname,"../evaluation",spec.path));
+  const sha=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
+  assert.equal(sha,spec.sha);
+ }
 });
