@@ -736,3 +736,27 @@ test("M7 pose sequence cancellation restores origin and rejects stale frame",()=
  assert.equal(p.start(seq),true);assert.equal(p.start(seq),false);const stale=queued;p.cancel();stale();
  assert.deepEqual(shown,["rear","rear"]);assert.equal(p.active,false);
 });
+
+const {speechGraphemes,speechTypingPlan}=require("../cat.js");
+test("M7.2 typewriter keeps graphemes together and punctuation pauses",()=>{
+ assert.deepEqual(speechGraphemes("か\u3099🐈‍⬛"),["か\u3099","🐈‍⬛"]);
+ const p=speechTypingPlan("猫、眠い。次");assert.equal(p.map(x=>x.glyph).join(""),"猫、眠い。次");
+ assert.equal(p[0].delay,0);assert.ok(p[2].delay>p[1].delay);assert.ok(p[5].delay>p[2].delay);
+ const long=speechTypingPlan("眠い。".repeat(120));assert.ok(long.reduce((n,x)=>n+x.delay,0)<=2800);
+});
+test("M7.2 typer cancels old callbacks, preserves full text, and holds after reveal",()=>{
+ let serial=0;const jobs=new Map(),run=id=>{const j=jobs.get(id);jobs.delete(id);j?.f();};
+ const node=()=>{const c=new Set();return {textContent:"",dataset:{},classList:{add:x=>c.add(x),remove:x=>c.delete(x),contains:x=>c.has(x)},style:{setProperty(){}},removeAttribute(){},setAttribute(){},remove(){},offsetWidth:1};};
+ const speech=node(),announced=[];let glyphs=[];
+ Object.defineProperty(speech,"textContent",{get:()=>glyphs.map(x=>x.textContent).join(""),set:v=>{glyphs=v?[{textContent:v}]:[];}});
+ speech.ownerDocument={createElement:node};speech.replaceChildren=(...x)=>{glyphs=x;};
+ speech.cloneNode=()=>node();
+ const p=createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{const id=++serial;jobs.set(id,{f,ms});return id;},cancel:id=>jobs.delete(id),reduced:()=>false,announce:x=>announced.push(x)});
+ p.show("眠い。");assert.equal(speech.textContent,"眠い。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,2);
+ const old=[...jobs.values()][0].f;p.show("猫です。");old();
+ assert.equal(speech.textContent,"猫です。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,3);
+ for(let i=0;i<3;i++){const id=[...jobs].find(([,j])=>j.ms<100)?.[0];assert.ok(id);run(id);}
+ assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);assert.equal(speech.dataset.typing,undefined);
+ assert.ok([...jobs.values()].some(j=>j.ms===5200));assert.deepEqual(announced,["眠い。","猫です。"]);
+ p.show("魚ではない。");p.finishTyping();assert.equal(speech.dataset.typing,undefined);assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);
+});

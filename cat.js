@@ -11963,11 +11963,24 @@ function createRestController({storage=null,clock=Date.now,random=Math.random}={
  return {touch,status,snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
 }
 
-function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTimeout}={}){
- let timer=null,leaveTimer=null,outgoing=null;
+// A grapheme, not a UTF-16 code unit, is one visible character.
+function speechGraphemes(text){
+ if(typeof Intl.Segmenter==="function")return Array.from(new Intl.Segmenter("ja",{granularity:"grapheme"}).segment(text),s=>s.segment);
+ return Array.from(text);
+}
+function speechTypingPlan(text){
+ const glyphs=speechGraphemes(text);
+ const weights=glyphs.map((g,i)=>i===0?0:/[。！？!?\n]/u.test(glyphs[i-1])?2.6:/[、，,・…]/u.test(glyphs[i-1])?1.65:1);
+ const total=weights.reduce((a,b)=>a+b,0),unit=Math.min(45,2800/Math.max(1,total));
+ return glyphs.map((glyph,i)=>({glyph,delay:i?Math.max(1,Math.floor(unit*weights[i])):0}));
+}
+function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTimeout,reduced=()=>typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,announce=()=>{}}={}){
+ let timer=null,leaveTimer=null,typingTimer=null,outgoing=null,epoch=0,activeGlyphs=[];
  function clearOutgoing(){if(leaveTimer!==null)cancel(leaveTimer);leaveTimer=null;if(outgoing)outgoing.remove();outgoing=null;}
+ function stopTyping(){epoch++;if(typingTimer!==null)cancel(typingTimer);typingTimer=null;activeGlyphs=[];delete speech.dataset.typing;}
  function show(next){
   if(timer!==null)cancel(timer);timer=null;
+  stopTyping();
   clearOutgoing();
   if(speech.textContent){
    outgoing=speech.cloneNode(true);
@@ -11982,16 +11995,46 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   speech.dataset.voice=speechStyle(next);
   speech.dataset.long=String([...next].length>70);
   speech.style.setProperty("--fish-length",String(fishSize(next)));
-  if(next){
-   // Force a new animation even when taps arrive before the last pop ends.
-   void speech.offsetWidth;
-   speech.classList.add("is-pop");
-   timer=schedule(()=>show(""),Math.max(5200,Math.min(12500,next.length*230)));
+  announce(next);
+  if(!next)return;
+  const plan=speechTypingPlan(next);
+  // Keep fish shout, single characters, reduced motion and non-DOM tests immediate.
+  // Hidden glyphs occupy their final layout space from the first frame.
+  const animated=plan.length>1&&speech.dataset.voice!=="fish"&&!reduced()&&speech.ownerDocument?.createElement&&speech.replaceChildren;
+  const hold=Math.max(5200,Math.min(12500,next.length*230));
+  function expire(token){timer=schedule(()=>{if(token===epoch)show("");},hold);}
+  if(animated){
+   activeGlyphs=plan.map(({glyph},i)=>{
+    const span=speech.ownerDocument.createElement("span");span.textContent=glyph;
+    if(i>0)span.classList.add("speech-unrevealed");
+    return span;
+   });
+   speech.replaceChildren(...activeGlyphs);speech.dataset.typing="true";
   }
+  void speech.offsetWidth;speech.classList.add("is-pop");
+  const token=epoch;
+  if(!animated){expire(token);return;}
+  let index=1;
+  function reveal(){
+   typingTimer=null;if(token!==epoch)return;
+   if(reduced()){
+    for(const n of activeGlyphs)n.classList.remove("speech-unrevealed");
+    index=plan.length;
+   }else activeGlyphs[index++].classList.remove("speech-unrevealed");
+   if(index>=plan.length){activeGlyphs=[];delete speech.dataset.typing;expire(token);return;}
+   typingTimer=schedule(reveal,plan[index].delay);
+  }
+  typingTimer=schedule(reveal,plan[index].delay);
  }
- return {show};
+ return {show,finishTyping:()=>{
+  if(!activeGlyphs.length)return;
+  for(const n of activeGlyphs)n.classList.remove("speech-unrevealed");
+  stopTyping();
+  if(timer!==null)cancel(timer);
+  const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},Math.max(5200,Math.min(12500,speech.textContent.length*230)));
+ }};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,anecdoteUtterance,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{speechGraphemes,speechTypingPlan,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,anecdoteUtterance,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
@@ -12023,10 +12066,11 @@ if (typeof document !== "undefined") {
  function blankTap(){if(!environmentLayer)return;showEnvironment(environment.spawn({resting:rest.status().resting}));}
  if(world&&environmentLayer){world.addEventListener("click",e=>{if(e.target===world||e.target===environmentLayer||e.target.classList?.contains("cat-place"))blankTap();});setInterval(()=>{if(!document.hidden&&!speech.textContent)showEnvironment(environment.spawn({resting:rest.status().resting,idle:true}));},45000);}
 
- const presenter=createSpeechPresenter(speech,stack||speech.parentNode),tracker=createTouchTracker(),rest=createRestController({storage}),pose=CAT_POSE.createPoseController(cat);let press=null,restTimer=null;
+ const liveSpeech=document.getElementById("speech-live");
+ const presenter=createSpeechPresenter(speech,stack||speech.parentNode,{announce:text=>{if(liveSpeech)liveSpeech.textContent=text;}}),tracker=createTouchTracker(),rest=createRestController({storage}),pose=CAT_POSE.createPoseController(cat);let press=null,restTimer=null;
  const director=CAT_DIRECTOR.create({play:pose.playClip,stop:()=>pose.cancel(),allowed:input=>!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rest.status().resting&&environment.current()?.id===input.id});
  function syncPose(){const s=rest.status();if(s.resting)director.cancel();cat.dataset.resting=String(s.resting);pose.setResting(s.resting);if(restTimer!==null)clearTimeout(restTimer);restTimer=s.resting?setTimeout(syncPose,Math.max(50,Math.min(2147483647,s.until-Date.now()+50))):null;}
- syncPose();window.addEventListener("storage",e=>{if(e.key===REST_KEY)syncPose();});document.addEventListener("visibilitychange",()=>{if(document.hidden){director.cancel();pose.cancel();}else syncPose();});
+ syncPose();window.addEventListener("storage",e=>{if(e.key===REST_KEY)syncPose();});document.addEventListener("visibilitychange",()=>{if(document.hidden){director.cancel();pose.cancel();presenter.finishTyping();}else syncPose();});
  setInterval(()=>{if(!document.hidden){syncPose();if(!director.active)pose.trigger({trigger:"idle",mood:memory.mood()});}},30000);
  cat.addEventListener("pointerdown",e=>{if(e.isPrimary!==false&&e.button===0)press={id:e.pointerId,at:performance.now()};});
  cat.addEventListener("pointercancel",()=>{press=null;});
