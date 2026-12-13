@@ -899,3 +899,14 @@ test("M11 recall requires elapsed time and four later records, survives reload a
  m.record(r.text,r.meta);m=createMemory({storage,clock:()=>now,limit:2});
  assert.equal(m.reflect(()=>0,"anecdote"),null);
 });
+
+test("M11 knowledge qualifications and optional previous details survive new subjective reactions",()=>{
+ let now=1000000;const m=createMemory({clock:()=>now});
+ const a=ANECDOTES.find(x=>x.id==="qin-mercury");m.record(a.text,{kind:"anecdote",anecdoteId:a.id});
+ for(let i=0;i<4;i++)m.record("にゃ。");
+ now+=600000;const r=m.reflect(()=>0,"anecdote");assert.ok(r.text.includes(a.continuation));
+ let time=1000000;const n=createMemory({clock:()=>time});
+ const b=ANECDOTES.find(x=>x.id==="konjaku-27-05");n.record(b.text,{kind:"anecdote",anecdoteId:b.id});
+ for(let i=0;i<4;i++)n.record("にゃ。");
+ time+=600000;const s=n.reflect(()=>0,"anecdote");assert.equal(s.follow[0].text,b.continuation);assert.equal(s.follow[0].meta.kind,"anecdote_detail");
+});
