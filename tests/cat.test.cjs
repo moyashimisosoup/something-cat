@@ -386,7 +386,7 @@ test("new templates produce 1391 distinct complete sentences and vocabulary is e
  for(const [id,slots] of Object.entries(VARIETY_TEMPLATES))for(let i=0;i<slots[0].length;i++)for(let k=0;k<slots[1].length;k++)for(let l=0;l<slots[2].length;l++){
   const seq=[(i+.5)/slots[0].length,(k+.5)/slots[1].length,(l+.5)/slots[2].length];const text=composeVariety(id,()=>seq.shift());assert.ok(text.endsWith("。"));set.add(text);
  }
- assert.equal(set.size,1391);assert.equal(WORDS.length,4204);
+ assert.equal(set.size,1391);assert.equal(WORDS.length,4841);
  for(const word of ["水琴窟","黄泉比良坂","四諦","八甲田山"])assert.ok(WORDS.includes(word));
 });
 test("calendar remarks follow the actual local date and hour",()=>{
@@ -480,7 +480,7 @@ test("first meeting recollection uses the recorded date, not an invented date",(
 
 const {ANECDOTES,anecdoteUtterance}=require("../cat.js");
 test("historical and legendary corpus has stable distinct IDs and exact approved line",()=>{
- assert.equal(ANECDOTES.length,60);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
+ assert.equal(ANECDOTES.length,81);assert.equal(new Set(ANECDOTES.map(a=>a.id)).size,ANECDOTES.length);assert.equal(new Set(ANECDOTES.map(a=>a.text)).size,ANECDOTES.length);
  assert.ok(ANECDOTES.some(a=>a.text==="秦の始皇帝は不老長寿の仙薬だといって水銀を服用していたとか。おそろしい……"&&a.kind==="推測"));
  for(let i=0;i<ANECDOTES.length;i++){const a=ANECDOTES[i],p=anecdoteUtterance(()=>(i+.5)/ANECDOTES.length);assert.ok(a.source&&a.continuation&&a.review);assert.equal(p.next,a.text);assert.equal(p.meta.anecdoteId,a.id);}
 });
@@ -685,4 +685,78 @@ test("director cancels on touch and never runs a stale second clip",()=>{
 test("director checks target validity before continuation and clears failed clips",()=>{
  const t=directorFixture(),i={kind:"mouse",phase:"appear"};t.d.start(i);t.finish();t.block();t.advance();assert.equal(t.calls.length,1);assert.equal(t.d.active,false);
  const u=directorFixture();u.d.start(i);u.finish(false);u.advance();assert.equal(u.calls.length,1);assert.equal(u.d.active,false);
+});
+
+test("M7 vocabulary additions are genuinely distinct and usable",()=>{
+ assert.equal(new Set(WORDS.slice(4204).map(x=>x.normalize("NFKC"))).size,WORDS.length-4204);
+ assert.equal(WORDS.length,4841);assert.equal(new Set(WORDS).size,WORDS.length);
+ for(const w of ["竪樋","軒樋","縁台","踏み石","飛び石","霧除け"])assert.ok(WORDS.includes(w));
+});
+test("M7 new tales have distinct IDs, original Japanese wording and a source link",()=>{
+ const newer=ANECDOTES.slice(60);assert.equal(newer.length,21);
+ for(const a of newer){assert.ok(["寓話","古典説話"].includes(a.kind));assert.match(a.url,/^https:\/\//);assert.ok(a.continuation&&a.source);}
+});
+test("M7 lean keeps the entire central raster at the original width and fixes the base",()=>{
+ for(const name of ["lean-left","lean-right"]){
+  for(const p of [0,1])assert.equal(BODY_M6.leanOffset(name,p,100),0);
+  assert.equal(BODY_M6.leanOffset(name,.5,100),BODY_M6.leanOffset(name,.5,200));
+  assert.equal(BODY_M6.leanOffset(name,.5,400),0);
+  const calls=[],ctx={drawImage:(...args)=>calls.push(args)};
+  BODY_M6.drawPart(ctx,{},name,.5);
+  for(const [,sx,sy,sw,sh,dx,dy,dw,dh] of calls.slice(1)){
+   assert.ok(dx>=0&&dx+dw<=440&&sy===dy&&sh===dh&&dw>0);
+   if(sx===25)assert.equal(sw,dw);
+  }
+ }
+ assert.equal(BODY_M6.leanOffset("lean-left",.5,100),-BODY_M6.leanOffset("lean-right",.5,100));
+});
+test("M7 weight shift is optional and follows object side",()=>{
+ const rolls=[0,0,.8],p=DIRECTOR_M6.plan({kind:"mouse",phase:"appear",side:"right"},()=>rolls.shift());
+ assert.deepEqual(p.steps.map(s=>s.clip),["ear-right","lean-right","curious"]);
+ const quiet=[0,0,.8];assert.equal(DIRECTOR_M6.plan({kind:"mouse",phase:"appear",mood:"sleepy"},()=>quiet.shift()).steps.length,2);
+});
+const M7=require("../evaluation/pose-sequence.js");
+const art=key=>({width:440,height:440,review:"approved",sourceSha:"a".repeat(40),path:"assets/"+key+".webp",ear:"ok",head:"ok",body:"ok",tail:"ok",color:"ok",expression:"ok"});
+test("M7 route refuses missing and unapproved view artwork",()=>{
+ const m={front:art("front"),rear:art("rear")};
+ const result=M7.build("front-to-rear-left",m);
+ assert.equal(result.ready,false);assert.deepEqual(result.missing,["three-quarter-left","side-left","rear-quarter-left"]);
+ assert.equal(M7.approved({...art("side-left"),review:"draft"}),false);
+ assert.equal(M7.approved({...art("side-left"),path:"https://x/y.webp"}),false);
+});
+test("M7 approved directional frames play in order and reduced motion selects only the destination",()=>{
+ const route="front-to-rear-left",m=Object.fromEntries(M7.ROUTES[route].map(k=>[k,art(k)]));
+ const seq=M7.build(route,m);assert.equal(seq.ready,true);assert.equal(M7.sample(seq,0).key,"front");
+ assert.equal(M7.sample(seq,160).key,"three-quarter-left");assert.equal(M7.sample(seq,99999).key,"rear");
+ assert.deepEqual(M7.build(route,m,{reduced:true}).frames.map(f=>f.key),["rear"]);
+});
+test("M7 pose sequence cancellation restores origin and rejects stale frame",()=>{
+ const route="rear-to-sleep",m=Object.fromEntries(M7.ROUTES[route].map(k=>[k,art(k)]));const seq=M7.build(route,m);
+ const shown=[];let queued;const p=M7.create({show:f=>shown.push(f.key),schedule:fn=>{queued=fn;return 1;},unschedule:()=>{}});
+ assert.equal(p.start(seq),true);assert.equal(p.start(seq),false);const stale=queued;p.cancel();stale();
+ assert.deepEqual(shown,["rear","rear"]);assert.equal(p.active,false);
+});
+
+const {speechGraphemes,speechTypingPlan}=require("../cat.js");
+test("M7.2 typewriter keeps graphemes together and punctuation pauses",()=>{
+ assert.deepEqual(speechGraphemes("か\u3099🐈‍⬛"),["か\u3099","🐈‍⬛"]);
+ const p=speechTypingPlan("猫、眠い。次");assert.equal(p.map(x=>x.glyph).join(""),"猫、眠い。次");
+ assert.equal(p[0].delay,0);assert.ok(p[2].delay>p[1].delay);assert.ok(p[5].delay>p[2].delay);
+ const long=speechTypingPlan("眠い。".repeat(120));assert.ok(long.reduce((n,x)=>n+x.delay,0)<=2800);
+});
+test("M7.2 typer cancels old callbacks, preserves full text, and holds after reveal",()=>{
+ let serial=0;const jobs=new Map(),run=id=>{const j=jobs.get(id);jobs.delete(id);j?.f();};
+ const node=()=>{const c=new Set();return {textContent:"",dataset:{},classList:{add:x=>c.add(x),remove:x=>c.delete(x),contains:x=>c.has(x)},style:{setProperty(){}},removeAttribute(){},setAttribute(){},remove(){},offsetWidth:1};};
+ const speech=node(),announced=[];let glyphs=[];
+ Object.defineProperty(speech,"textContent",{get:()=>glyphs.map(x=>x.textContent).join(""),set:v=>{glyphs=v?[{textContent:v}]:[];}});
+ speech.ownerDocument={createElement:node};speech.replaceChildren=(...x)=>{glyphs=x;};
+ speech.cloneNode=()=>node();
+ const p=createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{const id=++serial;jobs.set(id,{f,ms});return id;},cancel:id=>jobs.delete(id),reduced:()=>false,announce:x=>announced.push(x)});
+ p.show("眠い。");assert.equal(speech.textContent,"眠い。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,2);
+ const old=[...jobs.values()][0].f;p.show("猫です。");old();
+ assert.equal(speech.textContent,"猫です。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,3);
+ for(let i=0;i<3;i++){const id=[...jobs].find(([,j])=>j.ms<100)?.[0];assert.ok(id);run(id);}
+ assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);assert.equal(speech.dataset.typing,undefined);
+ assert.ok([...jobs.values()].some(j=>j.ms===5200));assert.deepEqual(announced,["眠い。","猫です。"]);
+ p.show("魚ではない。");p.finishTyping();assert.equal(speech.dataset.typing,undefined);assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);
 });

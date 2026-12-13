@@ -1,6 +1,6 @@
 /* Finite, interruptible behaviour sequences. No DOM, storage or renderer dependency. */
 const CAT_DIRECTOR=(()=>{
- const CLIPS=Object.freeze(["ear-left","ear-right","idle","soft","flick","curious","twitch","breath"]);
+ const CLIPS=Object.freeze(["ear-left","ear-right","idle","soft","flick","curious","twitch","breath","lean-left","lean-right"]);
  const interesting=new Set(["mouse","butterfly","moth","yarn","fish","feather","leaf","light"]);
  function plan({kind,side,phase,resting=false,mood="normal"}={},random=Math.random){
   if(resting||phase!=="appear"||!interesting.has(kind))return null;
@@ -9,7 +9,15 @@ const CAT_DIRECTOR=(()=>{
   if(random()>=chance*(quiet?.35:1))return null;
   const ear=side==="right"?"ear-right":"ear-left";
   const tail=kind==="leaf"||kind==="feather"?"idle":kind==="yarn"?"soft":"curious";
-  return {name:"notice-"+kind,steps:[{clip:ear,gap:0},{clip:tail,gap:180+Math.floor(random()*260)}]};
+  const steps=[{clip:ear,gap:0}];
+  const gap=180+Math.floor(random()*260);
+  // In a small fraction of lively encounters, shift weight toward the object before the tail.
+  // Keep the original two-step path for quiet moods and most encounters.
+  const roll=random();
+  if(!quiet&&["mouse","butterfly","moth"].includes(kind)&&roll>=.72&&roll<.88)
+   steps.push({clip:side==="right"?"lean-right":"lean-left",gap});
+  steps.push({clip:tail,gap});
+  return {name:"notice-"+kind,steps};
  }
  function create({play,stop,allowed=()=>true,schedule=setTimeout,unschedule=clearTimeout,random=Math.random}){
   let active=null,timer=null;

@@ -47,6 +47,60 @@ try{
  await page.waitForFunction(()=>document.getElementById("test-cat").dataset.motionRenderer==="part");
  assert.equal(await page.locator("#test-cat").getAttribute("data-motion"),"breath");
  await page.evaluate(()=>{window.testPose.cancel();document.getElementById("test-cat").remove();});checks.push("resting breathing clip");
+ // M7: exercise actual staged raster renderer and finite director in an isolated page.
+ const leanPage=await browser.newPage({viewport:{width:390,height:844}});
+ leanPage.on("pageerror",e=>errors.push(e.message));await leanPage.goto("http://127.0.0.1:8766/_site/");
+ await leanPage.locator("#cat-front").evaluate(i=>i.decode());
+ await leanPage.evaluate(()=>{
+  const root=document.getElementById("cat"),pose=CAT_POSE.createPoseController(root);
+  const rolls=[0,0,.8];
+  window.m7Director=CAT_DIRECTOR.create({play:pose.playClip,stop:()=>pose.cancel(),random:()=>rolls.shift()});
+  window.m7Director.start({kind:"mouse",phase:"appear",side:"right"});
+ });
+ await leanPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="lean-right"&&document.getElementById("cat").dataset.motionRenderer==="part");
+ await leanPage.waitForTimeout(300);
+ const pixels=await leanPage.evaluate(()=>{
+  const img=document.getElementById("cat-front"),canvas=document.getElementById("cat-motion"),ref=document.createElement("canvas");ref.width=ref.height=440;
+  const ctx=ref.getContext("2d");ctx.drawImage(img,0,0,440,440);
+  const a=ctx.getImageData(0,0,440,440).data,b=canvas.getContext("2d").getImageData(0,0,440,440).data;
+  let changed=0,base=0;
+  for(let y=0;y<440;y++)for(let x=0;x<440;x++){const i=(y*440+x)*4;if(Math.max(...[0,1,2].map(c=>Math.abs(a[i+c]-b[i+c])))>8){changed++;if(y>=378)base++;}}
+  return {changed,base};
+ });
+ assert.ok(pixels.changed>0);assert.equal(pixels.base,0);
+ await leanPage.screenshot({path:new URL("app-lean.png",dir).pathname});
+ await leanPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="curious");
+ await leanPage.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
+ assert.equal(await leanPage.locator("#cat-front").isVisible(),true);
+ assert.equal(await leanPage.locator("#cat-motion").isVisible(),false);
+ checks.push("M7 staged ear/lean/tail sequence, fixed base pixels and neutral return");
+ await leanPage.close();
+ // M7.2: real rendered typewriter, final-size bubble, replacement, fish and reduced motion.
+ const typePage=await browser.newPage({viewport:{width:390,height:844}});
+ typePage.on("pageerror",e=>errors.push(e.message));await typePage.goto("http://127.0.0.1:8766/_site/");
+ const typeLine="猫は、まだ窓の外を眺めていたい。";
+ await typePage.evaluate(line=>{
+  const s=document.getElementById("speech"),live=document.getElementById("speech-live");
+  window.typeSample=createSpeechPresenter(s,s.parentNode,{announce:text=>live.textContent=text});
+  window.typeSample.show(line);
+ },typeLine);
+ const typed=typePage.locator("#speech");
+ assert.equal(await typed.textContent(),typeLine);
+ assert.equal(await typePage.locator("#speech-live").textContent(),typeLine);
+ assert.ok(await typed.locator(".speech-unrevealed").count()>0);
+ const size1=await typed.evaluate(e=>[e.offsetWidth,e.offsetHeight]);
+ await typePage.screenshot({path:new URL("app-typewriter.png",dir).pathname});
+ await typePage.waitForFunction(()=>!document.getElementById("speech").dataset.typing);
+ assert.deepEqual(await typed.evaluate(e=>[e.offsetWidth,e.offsetHeight]),size1);
+ await typePage.evaluate(()=>{typeSample.show("古い手紙を読んでいる。");typeSample.show("もう眠い。");});
+ await typePage.waitForFunction(()=>!document.getElementById("speech").dataset.typing);
+ assert.equal(await typed.textContent(),"もう眠い。");
+ await typePage.evaluate(()=>typeSample.show("鰆"));assert.equal(await typed.getAttribute("data-voice"),"fish");
+ assert.equal(await typed.locator(".speech-unrevealed").count(),0);
+ await typePage.emulateMedia({reducedMotion:"reduce"});await typePage.evaluate(()=>typeSample.show("ゆっくり休む。"));
+ assert.equal(await typed.locator(".speech-unrevealed").count(),0);
+ checks.push("M7.2 grapheme reveal, stable bubble layout, interrupted line, fish and reduced-motion accessibility");
+ await typePage.close();
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});

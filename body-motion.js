@@ -2,7 +2,7 @@
    Static front/rear artwork is always the fallback. No external network. */
 const CAT_BODY=(()=>{
  const SIZE=440;
- const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400}});
+ const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400},"lean-left":{duration:1050},"lean-right":{duration:1050}});
  function choosePart({trigger="idle",resting=false,gesture="tap",kind="",side="",reaction="",mood="normal"}={},random=Math.random){
   if(reaction==="rest_start"||reaction==="rest_warning"||gesture==="tail"||gesture==="rapid"||gesture==="belly")return null;
   if(trigger==="idle"&&resting)return random()<.24?"breath":null;
@@ -17,16 +17,35 @@ const CAT_BODY=(()=>{
  }
  function partAt(name,p){
   if(!PARTS[name]||!Number.isFinite(p)||p<=0||p>=1)return 0;
-  return name==="breath"?Math.sin(Math.PI*p)**2:Math.sin(Math.PI*p)**2*Math.sin(2*Math.PI*p);
+  return name==="breath"||name.startsWith("lean-")?Math.sin(Math.PI*p)**2:Math.sin(Math.PI*p)**2*Math.sin(2*Math.PI*p);
  }
  function bands(name,rear=false){
   if(name==="breath")return [{left:35,pivot:79,right:172,top:258,bottom:395,sign:-1},{left:221,pivot:292,right:314,top:258,bottom:395,sign:1}].map(b=>rear?{...b,left:SIZE-b.right,right:SIZE-b.left,pivot:SIZE-b.pivot,sign:-b.sign}:b);
   if(name==="ear-left"||name==="ear-right")return [name==="ear-left"?{left:49,pivot:89,right:173,top:16,bottom:145,sign:1}:{left:218,pivot:305,right:346,top:16,bottom:145,sign:-1}];
   return [];
  }
+ // Rigid horizontal shift of the central raster, with fixed canvas borders and grounded base.
+ // All of the face/ear pixels travel together; only the empty side margins are rescaled.
+ function leanOffset(name,p,y){
+  if(!["lean-left","lean-right"].includes(name)||!Number.isFinite(y)||y<0||y>SIZE)return 0;
+  const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+  const weight=smooth((y-8)/20)*smooth((378-y)/105);
+  const magnitude=3*partAt(name,p)*weight;
+  return magnitude===0?0:(name==="lean-left"?-magnitude:magnitude);
+ }
+ function drawLean(ctx,img,name,p){
+  for(let y=8;y<378;y+=3){
+   const h=Math.min(3,378-y),dx=leanOffset(name,p,y+h/2);
+   if(Math.abs(dx)<.01)continue;
+   ctx.drawImage(img,0,y,25,h,0,y,25+dx,h);
+   ctx.drawImage(img,25,y,390,h,25+dx,y,390,h);
+   ctx.drawImage(img,415,y,25,h,415+dx,y,25-dx,h);
+  }
+ }
  function drawPart(ctx,img,name,p,rear=false){
   ctx.drawImage(img,0,0,SIZE,SIZE);
   const v=partAt(name,p);if(!v)return;
+  if(name.startsWith("lean-")){drawLean(ctx,img,name,p);return;}
   for(const b of bands(name,rear)){
    const {left,pivot,right,top,bottom,sign}=b;
    for(let y=top;y<bottom;y++){
@@ -87,6 +106,6 @@ const CAT_BODY=(()=>{
   }
   return {prepare,draw,hide,readyFor:(img,rear)=>ready&&!broken&&activeImage===img&&activeRear===rear};
  }
- return {PARTS,choosePart,partAt,bands,drawPart,createRenderer};
+ return {PARTS,choosePart,partAt,bands,drawPart,leanOffset,createRenderer};
 })();
 if(typeof module!=="undefined")module.exports=CAT_BODY;
