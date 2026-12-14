@@ -12392,7 +12392,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
    state.archive.push(event);state.archive=state.archive.slice(-1500);
   }
   if(state.events.length>limit){state.events.splice(0,state.events.length-limit);state.trimmed=true;}
-  save();
+  save();return event;
  }
  function reflect(random=Math.random,only=null){
   const now=clock(),day=localDay(now);
@@ -12412,8 +12412,19 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   if(originals.length){const e=pick(originals,random),p=WORLD_PROVERB_MAP.get(e.meta.proverbId);options.push({type:"world_proverb",text:proverbRecallText(p,e.at,now,e.text),meta:{kind:"world_proverb_explained",proverbId:p.id,originalTurn:e.meta.spokenTurn},follow:[]});}
   const anecdotes=new Map();for(const e of [...state.archive,...state.events])if(["anecdote","anecdote_followup"].includes(e.meta.kind)&&Number.isSafeInteger(e.meta.spokenTurn))anecdotes.set(e.meta.spokenTurn,e);
   const done=new Set([...anecdotes.values()].filter(e=>e.meta.kind==="anecdote_followup").map(e=>e.meta.originalTurn));
-  const unfinished=[...anecdotes.values()].filter(e=>e.meta.kind==="anecdote"&&ANECDOTE_MAP.has(e.meta.anecdoteId)&&!done.has(e.meta.spokenTurn)&&state.totalTaps-e.meta.spokenTurn>=4&&e.at<=now);
-  if(unfinished.length){const e=pick(unfinished,random),a=ANECDOTE_MAP.get(e.meta.anecdoteId);options.push({type:"anecdote",text:a.continuation,meta:{kind:"anecdote_followup",anecdoteId:a.id,originalTurn:e.meta.spokenTurn},follow:[]});}
+  const unfinished=[...anecdotes.values()].filter(e=>e.meta.kind==="anecdote"&&ANECDOTE_MAP.has(e.meta.anecdoteId)&&!done.has(e.meta.spokenTurn)&&state.totalTaps-e.meta.spokenTurn>=4&&now-e.at>=ANECDOTE_RECALL_DELAY);
+  if(unfinished.length){
+   const recent=state.events.filter(e=>e.text).slice(-SPEECH_RECENT_LIMIT).map(e=>e.text);
+   const candidates=unfinished.map(e=>({e,text:anecdoteReaction(e.meta.anecdoteId,"later",random,{recent,frequency:t=>frequencies.get(speechKey(t))||0})})).filter(x=>x.text);
+   if(candidates.length){
+    const {e,text}=pick(candidates,random),a=ANECDOTE_MAP.get(e.meta.anecdoteId);
+    // Preserve existing factual continuations separately from subjective reactions.
+    // For uncertain stories, include the qualification in the recalled line itself.
+    const qualified=a.kind==="推測"&&a.continuation?text+" "+a.continuation:text;
+    const detail=a.kind!=="推測"&&a.continuation&&!recent.includes(a.continuation)&&random()<.25?[{text:a.continuation,meta:{kind:"anecdote_detail",anecdoteId:a.id,originalTurn:e.meta.spokenTurn}}]:[];
+    options.push({type:"anecdote",text:qualified,meta:{kind:"anecdote_followup",anecdoteId:a.id,originalTurn:e.meta.spokenTurn},follow:detail});
+   }
+  }
   const poems=older.filter(e=>e.meta.kind==="poem_created");
   if(poems.length){
    const e=pick(poems,random),kind=e.meta.poemKind==="haiku"?"俳句":e.meta.poemKind==="senryu"?"川柳":"歌";
@@ -12456,20 +12467,1371 @@ const GESTURE_LINES=Object.freeze({long:["長い。","まだ触ってる。","�
 function createTouchTracker({clock=Date.now}={}){let last=null,belly=0,rapid=0;return {classify({x=null,y=null,duration=0}={}){const now=clock(),gap=last===null?Infinity:now-last;last=now;rapid=gap>=0&&gap<350?rapid+1:1;const has=Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=1&&y>=0&&y<=1;const onBelly=has&&x>.30&&x<.70&&y>.53&&y<.83;belly=onBelly&&gap>=0&&gap<2200?belly+1:onBelly?1:0;if(duration>=950)return "long";if(belly>=4&&belly%4===0)return "belly";if(rapid>=7&&rapid%7===0)return "rapid";if(has&&x>.72&&y>.55)return "tail";if(has&&y<.36)return "head";return "tap";}};}
 const ANECDOTES=Object.freeze([{"id":"qin-mercury","kind":"推測","source":"『史記』秦始皇本紀、Scientific Reports 2020, doi:10.1038/s41598-020-67305-x","url":"https://www.nature.com/articles/s41598-020-67305-x","review":"source-linked","text":"秦の始皇帝は不老長寿の仙薬だといって水銀を服用していたとか。おそろしい……","continuation":"実際に水銀の薬を飲んでいたか、死因が何だったかは、はっきりしないらしい。"},{"id":"qin-tomb","kind":"史料の記述","source":"『史記』秦始皇本紀","url":"https://ctext.org/shiji/qin-shi-huang-ben-ji","review":"source-linked","text":"始皇帝の墓の中には、水銀で川や海が作られたと史記に書いてあるんだよ。","continuation":"地下にもう一つの世界を作りたかったのかな。"},{"id":"xu-fu","kind":"史料の記述","source":"『史記』秦始皇本紀","url":"https://ctext.org/shiji/qin-shi-huang-ben-ji","review":"source-linked","text":"徐福は不老不死の薬を求めて海へ出たと、史記にある。","continuation":"帰ってきたかどうか。……日本にも徐福の伝説があるね。"},{"id":"diogenes-sun","kind":"古代の逸話","source":"プルタルコス『アレクサンドロス伝』14","url":"https://www.livius.org/sources/content/plutarch/plutarchs-alexander/alexander-and-diogenes?level=1","review":"source-linked","text":"ディオゲネスは大王に何でも願いをかなえると言われて、日なたを遮らないでくれと頼んだとか。","continuation":"日なたは大切だよ。"},{"id":"augustus-haste","kind":"史料の記述","source":"スエトニウス『アウグストゥス伝』25.4","url":"https://academic.oup.com/book/55330/chapter/428805545","review":"source-linked","text":"アウグストゥスは、急ぐときほどゆっくりやれ、という言葉を好んだらしい。","continuation":"Festina lente. とラテン語では言うね。"},{"id":"dumas-cook","kind":"史実","source":"フランス国立図書館書誌 Grand dictionnaire de cuisine","url":"https://catalogue.bnf.fr/ark%3A/12148/cb31610496q","review":"source-linked","text":"三銃士を書いた大デュマは、料理の大辞典も残したんだよ。","continuation":"私なら魚の項目から読む。"},{"id":"eratosthenes-shadow","kind":"史実","source":"NOAA History of Geodesy","url":"https://oceanservice.noaa.gov/education/tutorial_geodesy/geo02_hist.html","review":"source-linked","text":"エラトステネスは、太陽の影を使って地球の大きさを求めたんだよ。","continuation":"棒の影から地球を考えるなんてね。"},{"id":"tobiume","kind":"伝説","source":"太宰府市文化ふれあい館 飛梅伝説","url":"https://dazaifu-bunka.or.jp/info/legend/detail/1","review":"source-linked","text":"菅原道真を慕って、梅の木が京都から太宰府まで飛んできたという話がある。","continuation":"飛梅。梅の木も旅をするんだね。"},{"id":"jingoro-cat","kind":"伝説","source":"国際日本文化研究センター 怪異・妖怪伝承DB 0550197","url":"https://sekiei.nichibun.ac.jp/cgi-bin/YoukaiDB3/youkai_card.cgi?ID=0550197","review":"source-linked","text":"四天王寺には、元日の朝に鳴くという木彫りの猫の伝説がある。","continuation":"私も元日くらいは鳴こうかな。"},{"id":"sunomata","kind":"伝説","source":"大垣市 墨俣一夜城址公園","url":"https://www.city.ogaki.lg.jp/0000009547.html","review":"source-linked","text":"秀吉が一夜で城を築いたという伝説があるね。忙しい……。","continuation":"墨俣の一夜城。伝説だからね。"},{"id":"zhang-liang","kind":"古代の逸話","source":"『史記』留侯世家","url":"https://ja.wikisource.org/wiki/史記/卷055","review":"source-linked","text":"張良は老人の落とした履物を拾ったことがきっかけで、兵法の書を授かったという。","continuation":"老人は黄石公と呼ばれているね。"},{"id":"butterfly","kind":"寓話","source":"『荘子』斉物論","url":"https://ctext.org/zhuangzi/adjustment-of-controversies/ens","review":"source-linked","text":"荘周は蝶になった夢を見た。蝶が人間の夢を見ているのかもしれない、と。","continuation":"私は猫の夢を見ている何かかもしれない。"},{"id":"cook-ding","kind":"寓話","source":"『荘子』養生主","url":"https://ctext.org/wiki.pl?chapter=715795&if=en","review":"source-linked","text":"庖丁という料理人は、十九年も同じ包丁を使い続けたという話がある。","continuation":"荘子の話。刃を無理に骨へ当てなかったんだって。"},{"id":"rabbit-stump","kind":"寓話","source":"『韓非子』五蠹、台湾教育部成語典","url":"https://dict.idioms.moe.edu.tw/idiomView.jsp?ID=39&powerMode=1","review":"source-linked","text":"切り株にぶつかった兎を拾って以来、農夫はずっと切り株のそばで兎を待ったという。","continuation":"守株待兎。私なら昼寝する。"},{"id":"sky-fall","kind":"寓話","source":"『列子』天瑞","url":"https://ctext.org/text.pl?if=en&node=361975&show=parallel","review":"source-linked","text":"空が落ちてくることを心配して、寝食も忘れた人の話がある。","continuation":"杞憂っていう言葉のもとになった話だね。"},{"id":"seedling","kind":"寓話","source":"『孟子』公孫丑上","url":"https://ctext.org/wiki.pl?chapter=73819&if=gb&remap=gb","review":"source-linked","text":"苗が早く伸びるように一本ずつ引っぱって、全部枯らしてしまった人の話があるよ。","continuation":"助長。大きくなるには時間がかかる。"},{"id":"newton-apple","kind":"本人の回想","source":"Royal Society: Newton apple manuscript","url":"https://royalsociety.org/news/2010/apple-tree-gravity/","review":"source-linked","text":"ニュートンは、落ちる林檎を見て重力のことを考えたと友人に語ったそうだよ。","continuation":"頭に落ちたとは言っていないみたい。"},{"id":"herschel-uranus","kind":"史実","source":"Herschel Museum of Astronomy FAQ","url":"https://herschelmuseum.org.uk/about/faqs/","review":"source-linked","text":"天王星を発見したハーシェルは、最初は彗星かと思ったらしい。","continuation":"空には知らないものがまだあるね。"},{"id":"caroline-comets","kind":"史実","source":"Herschel Museum of Astronomy FAQ","url":"https://herschelmuseum.org.uk/about/faqs/","review":"source-linked","text":"カロライン・ハーシェルは彗星を八つ発見したんだって。","continuation":"一つ見つけるだけでも大変そう。"},{"id":"anning-fossil","kind":"史実","source":"Natural History Museum: What is an ichthyosaur?","url":"https://www.nhm.ac.uk/discover/what-is-an-ichthyosaur.html","review":"source-linked","text":"メアリー・アニングと兄は、海辺から魚竜の化石を見つけたんだよ。","continuation":"魚竜は魚じゃなくて爬虫類だね。"},{"id":"crab-monkey","kind":"昔話","source":"国際日本文化研究センター 怪異・妖怪画像DB U426_nichibunken_0106","url":"https://www.nichibun.ac.jp/cgi-bin/YoukaiGazou/card.cgi?identifier=U426_nichibunken_0106","review":"source-linked","text":"昔話では、蟹に味方するために蜂や臼まで出かけていくんだよ。","continuation":"猿蟹合戦。臼も歩くんだね。"},{"id":"murasaki-chinese","kind":"本人の記録","source":"『紫式部日記』学才についての段","url":"","review":"bibliographic-review-pending","text":"紫式部は漢字の一の字すら書けないふりをしていたと、日記に書いているね。","continuation":"本当は漢文をよく読めたらしい。"},{"id":"chang-e","kind":"神話","source":"『淮南子』覧冥訓","url":"","review":"bibliographic-review-pending","text":"中国の神話では、嫦娥は不死の薬を飲んで月へ行ったんだって。","continuation":"月に行ったら何を食べるんだろう。"},{"id":"kintaro","kind":"伝説","source":"金太郎伝説（足柄山）","url":"","review":"bibliographic-review-pending","text":"足柄山には、熊と相撲を取る子どもの伝説があるね。","continuation":"金太郎。"},{"id":"hanshan","kind":"伝説","source":"寒山・拾得伝承","url":"","review":"bibliographic-review-pending","text":"中国には、寒山と拾得という風変わりな二人の伝承がある。","continuation":"箒を持った拾得の絵を見たことがあるよ。"},{"id":"wangzi-you","kind":"古典説話","source":"『世説新語』任誕 王子猷雪夜訪戴","url":"","review":"bibliographic-review-pending","text":"雪の夜、友人に会いたくなって舟で出かけ、門の前まで来て会わずに帰った人がいるとか。","continuation":"王子猷。気が済んだから帰ったんだって。"},{"id":"kong-rong","kind":"古典説話","source":"『後漢書』孔融伝注引『融家伝』","url":"","review":"bibliographic-review-pending","text":"孔融は幼いころ、梨を分けるときに小さな梨を選んだという話があるね。","continuation":"私は大きい魚を選ぶかも。"},{"id":"cao-chong","kind":"古典説話","source":"『三国志』魏書 鄧哀王沖伝","url":"","review":"bibliographic-review-pending","text":"曹沖は象を舟に乗せて、沈んだ深さから重さを量ったという話があるよ。","continuation":"象を量る秤なんて、なかなかないものね。"},{"id":"han-xin","kind":"古代の逸話","source":"『史記』淮陰侯列伝","url":"","review":"bibliographic-review-pending","text":"韓信は若いころ、人の股の下をくぐらされたという話がある。","continuation":"ずいぶん後になって大将軍になった。"},{"id":"lin-xiangru","kind":"古代の逸話","source":"『史記』廉頗藺相如列伝","url":"","review":"bibliographic-review-pending","text":"藺相如は宝玉を無事に持ち帰ったという話がある。","continuation":"完璧という言葉の由来になった話だね。"},{"id":"bian-he","kind":"寓話","source":"『韓非子』和氏","url":"","review":"bibliographic-review-pending","text":"ただの石だと言われたものが、実はすばらしい玉だった、という卞和の話がある。","continuation":"石の中身は外からは見えないね。"},{"id":"horse-frontier","kind":"寓話","source":"『淮南子』人間訓","url":"","review":"bibliographic-review-pending","text":"馬が逃げていったのに、老人は悲しまなかったという話がある。","continuation":"塞翁が馬。戻ってきた馬が別の出来事を引き起こす。"},{"id":"carve-boat","kind":"寓話","source":"『呂氏春秋』察今","url":"","review":"bibliographic-review-pending","text":"舟から剣を落として、落とした場所を舟に刻みつけた人の話がある。","continuation":"舟は動くのにね。"},{"id":"snake-feet","kind":"寓話","source":"『戦国策』斉策","url":"","review":"bibliographic-review-pending","text":"蛇の絵を早く描き終えて、余った時間で足を描いた人の話があるよ。","continuation":"蛇足。"},{"id":"zhuangzi-fish","kind":"寓話","source":"『荘子』秋水","url":"","review":"bibliographic-review-pending","text":"荘子と恵子は橋の上で、魚が楽しいかどうかを議論したという。","continuation":"魚の気持ち……。"},{"id":"useless-tree","kind":"寓話","source":"『荘子』人間世","url":"","review":"bibliographic-review-pending","text":"木材にならないからこそ、伐られずに大きくなった木の話がある。","continuation":"役に立たないことにも、役に立つことがあるね。"},{"id":"yugong","kind":"寓話","source":"『列子』湯問","url":"","review":"bibliographic-review-pending","text":"家の前の山を代々掘り続ければ、いつかなくなると考えた老人の話があるよ。","continuation":"愚公移山。山は大きい。"},{"id":"gongshu","kind":"古典説話","source":"『墨子』公輸","url":"","review":"bibliographic-review-pending","text":"墨子は戦を止めるために、遠い国へ歩いていったという話がある。","continuation":"ずいぶん歩いたんだね。"},{"id":"archimedes","kind":"古代の逸話","source":"ウィトルウィウス『建築書』第9巻序文","url":"","review":"bibliographic-review-pending","text":"アルキメデスは風呂に入って、あることを思いついたという話があるね。","continuation":"エウレカ。"},{"id":"solon-croesus","kind":"古代の逸話","source":"ヘロドトス『歴史』第1巻30–33節","url":"","review":"bibliographic-review-pending","text":"大金持ちの王に、誰がいちばん幸福かと尋ねられて、別の人の名を挙げた賢者がいたとか。","continuation":"ソロンとクロイソスの話。"},{"id":"alexander-knot","kind":"古代の逸話","source":"プルタルコス『アレクサンドロス伝』18","url":"","review":"bibliographic-review-pending","text":"ほどけない結び目をどうにかしたという、アレクサンドロスの伝説がある。","continuation":"ゴルディアスの結び目。"},{"id":"aeso-wind","kind":"寓話","source":"イソップ寓話 北風と太陽","url":"","review":"bibliographic-review-pending","text":"旅人の上着を脱がせようと、風と太陽が競争したという話がある。","continuation":"風が強くなるほど、上着は手放さないよね。"},{"id":"aeso-crow","kind":"寓話","source":"イソップ寓話 カラスと水差し","url":"","review":"bibliographic-review-pending","text":"水差しに小石を落として、水を飲んだ烏の話があるよ。","continuation":"石が一つずつ沈んでいく。"},{"id":"aeso-mouse","kind":"寓話","source":"イソップ寓話 ライオンと鼠","url":"","review":"bibliographic-review-pending","text":"昔話では、捕らわれた獅子を鼠が助けたんだよ。","continuation":"小さい歯も役に立つんだね。"},{"id":"aeso-fox","kind":"寓話","source":"イソップ寓話 狐と葡萄","url":"","review":"bibliographic-review-pending","text":"届かない葡萄を、きっと酸っぱいに違いないと考えた狐の話がある。","continuation":"葡萄に聞いてみればいいのに。"},{"id":"aeso-dog","kind":"寓話","source":"イソップ寓話 犬と影","url":"","review":"bibliographic-review-pending","text":"水に映った自分の姿を見て、くわえていたものを落としてしまった犬の話。","continuation":"水の中の犬は何も持っていないよ。"},{"id":"aeso-bundle","kind":"寓話","source":"イソップ寓話 父と息子たち（束ねた棒）","url":"","review":"bibliographic-review-pending","text":"一本なら折れる棒も、束ねると折れにくいという昔話があるね。","continuation":"束ねる。"},{"id":"aeso-jackdaw","kind":"寓話","source":"イソップ寓話 鳥の羽を借りた烏の話（異本あり）","url":"","review":"bibliographic-review-pending","text":"ほかの鳥の羽を拾って飾った鳥の話がある。","continuation":"借りた羽は、自分の羽にはならなかった。"},{"id":"grimm-stars","kind":"昔話","source":"グリム童話 星の銀貨","url":"","review":"bibliographic-review-pending","text":"持っていたものを人に譲ってしまった子に、星が銀貨になって降ってきたという昔話。","continuation":"夜空から銀貨……。"},{"id":"grimm-musicians","kind":"昔話","source":"グリム童話 ブレーメンの音楽隊","url":"","review":"bibliographic-review-pending","text":"ロバと犬と猫と鶏が、音楽家になるために旅をしたという昔話がある。","continuation":"猫も楽器なのかな。"},{"id":"grimm-fisher","kind":"昔話","source":"グリム童話 漁師とおかみさん","url":"","review":"bibliographic-review-pending","text":"願いを何度もかなえる魚が出てくる昔話がある。","continuation":"魚のほうも大変だね。"},{"id":"grimm-shoemaker","kind":"昔話","source":"グリム童話 小人の靴屋","url":"","review":"bibliographic-review-pending","text":"靴屋が眠っている間に、小人たちが靴を作ったという昔話がある。","continuation":"一晩で仕事が終わったらいいね。"},{"id":"urashima","kind":"昔話","source":"浦島太郎伝承","url":"","review":"bibliographic-review-pending","text":"海の底で過ごした少しの時間が、陸ではずっと長かったという昔話。","continuation":"浦島太郎。時間の流れが違うね。"},{"id":"kaguya","kind":"古典説話","source":"『竹取物語』","url":"","review":"bibliographic-review-pending","text":"竹の中に小さな女の子がいたというお話がある。","continuation":"月から来た子だったね。"},{"id":"tanishi","kind":"昔話","source":"田螺長者伝承","url":"","review":"bibliographic-review-pending","text":"田螺が子どもとして生まれてくる昔話があるんだよ。","continuation":"田螺……。"},{"id":"tsuru","kind":"昔話","source":"鶴の恩返し伝承","url":"","review":"bibliographic-review-pending","text":"布を織っているところを見ないでほしい、と言った鶴の話があるね。","continuation":"見ないで、と言ったのに。"},{"id":"kasa-jizo","kind":"昔話","source":"笠地蔵伝承","url":"","review":"bibliographic-review-pending","text":"雪をかぶった地蔵に笠をかぶせた人の昔話がある。","continuation":"地蔵も寒そうだものね。"},{"id":"bunbuku","kind":"昔話","source":"分福茶釜伝承","url":"","review":"bibliographic-review-pending","text":"茶釜に変身した狸が出てくる昔話がある。","continuation":"茶釜になったらお湯を沸かされるね。"},{"id":"hanasaka","kind":"昔話","source":"花咲か爺伝承","url":"","review":"bibliographic-review-pending","text":"灰をまくと枯れ木に花が咲いた、という昔話がある。","continuation":"春が早く来るといいね。"},{"id":"hoichi","kind":"伝説","source":"小泉八雲『怪談』耳なし芳一","url":"","review":"bibliographic-review-pending","text":"体じゅうにお経を書いたのに、耳だけ書き忘れたという怪談があるよ。","continuation":"耳なし芳一。"},{"id":"aeso-town-country","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 町の鼠と田舎の鼠","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"町の鼠にごちそうを出された田舎の鼠は、落ち着いて食べられる家に帰ったという寓話がある。","continuation":"静かなごはんがいい。"},{"id":"aeso-hare-tortoise","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 兎と亀","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"兎が途中で眠っている間に、亀が先にゴールへ着く寓話があるね。","continuation":"眠らない亀はえらい。"},{"id":"aeso-bell-cat","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 猫の首に鈴","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"鼠たちが猫に鈴をつけようと相談したけれど、誰がつけるかで困ったという寓話。","continuation":"私に鈴をつけるのはやめて。"},{"id":"aeso-fox-stork","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 狐と鶴","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"狐は平皿に、鶴は口の細い壺に食べ物を出した、という寓話がある。","continuation":"器の形は大事だね。"},{"id":"aeso-reed","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 樫と葦","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"強風に耐えようとした大木と、風に身を任せた葦の寓話がある。","continuation":"風の強い日は寝ている。"},{"id":"aeso-goose","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 金の卵を産む鳥","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"金の卵を毎日産む鳥の中に、金がたくさんあると思い込む人の寓話。","continuation":"毎日一個でよかったのに。"},{"id":"aeso-milkmaid","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 乳搾りの娘","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"まだ売っていない牛乳のお金で何を買うか想像しているうちに、牛乳をこぼしたという寓話。","continuation":"想像だけならこぼれない。"},{"id":"aeso-pot","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 二つの壺","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"土の壺と金属の壺が川を流れ、土の壺がぶつからないよう離れたという寓話。","continuation":"割れものには距離がいる。"},{"id":"aeso-fox-cat","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 狐と猫","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"たくさんの逃げ方を知っている狐と、木に登る一つの方法を知っている猫の寓話がある。","continuation":"猫は木を知っている。"},{"id":"aeso-dog-wolf","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 犬と狼","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"よく食べている犬を羨んだ狼が、その首の跡を見て自由を選ぶ寓話がある。","continuation":"ごはんと自由。むずかしい。"},{"id":"aeso-mask","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 狐と仮面","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"きれいな顔の仮面を見つけた狐が、その中身が空っぽなのに気づく寓話があるよ。","continuation":"顔だけではわからない。"},{"id":"aeso-frog-ox","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 蛙と牛","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"大きな牛に負けまいと、体を膨らませ続けた蛙の寓話がある。","continuation":"私はこの大きさでいい。"},{"id":"aeso-fisher-small","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 漁師と小魚","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"もっと大きくなってから捕まえて、と漁師に頼む小魚の寓話がある。","continuation":"大きくなるまで待てるかな。"},{"id":"aeso-fox-goat","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 狐と山羊","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"井戸の中の狐が山羊を誘い込み、山羊の背を使って外へ出たという寓話。","continuation":"入る前に出方を考えよう。"},{"id":"aeso-miser","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 吝嗇家と金","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"金を土に埋めて眺めるだけだった人が、それを盗まれてしまう寓話がある。","continuation":"眺めるだけなら石でもいいね。"},{"id":"aeso-shepherd","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 羊飼いの少年","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"何度も狼が来たと叫んだ少年が、本当に狼が来たとき信じてもらえない寓話。","continuation":"狼。……今のは寓話。"},{"id":"aeso-fox-tail","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 尾のない狐","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"尾をなくした狐が、仲間にも尾をなくすよう勧める寓話がある。","continuation":"私の尾はいる。"},{"id":"aeso-eagle-arrow","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 鷲と矢","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"自分と同じ鳥の羽がついた矢に射られた鷲の寓話がある。","continuation":"羽のことを考えている。"},{"id":"aeso-old-death","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 老人と死神","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"重い荷物に疲れて死神を呼んだ老人が、荷物を担ぐのを手伝ってほしいと言う寓話。","continuation":"荷物は置いてもいい。"},{"id":"aeso-donkey-boy","kind":"寓話","source":"イソップ寓話（Joseph Jacobs編） 親子とロバ","url":"https://www.gutenberg.org/ebooks/28","review":"source-linked","text":"道行く人の意見を次々と聞いて、どうロバを連れていくか迷う親子の寓話がある。","continuation":"みんなの言うことは違うね。"},{"id":"tsurezure-52","kind":"古典説話","source":"『徒然草』第52段","url":"https://www.yatanavi.org/text/turezure/k_tsurezure052.txt","review":"source-linked","text":"仁和寺の法師は石清水八幡宮へ行ったつもりで、山のふもとだけ拝んで帰ったという話がある。","continuation":"山の上までは行かなかったのね。"},{"id":"tsurezure-51","source":"徒然草 第51段","url":"https://hgonzaemon.g1.xrea.com/turezuretext.html","text":"池に水を引く水車を作れなかった人たちがいたけれど、宇治の人々はたちまち作ったと兼好が書いている。","continuation":"水車が回るところ、見てみたい。","kind":"古典説話","review":"source-linked"},{"id":"tsurezure-53","source":"徒然草 第53段","url":"https://hgonzaemon.g1.xrea.com/turezuretext.html","text":"頭に鼎をかぶって踊った法師が、どうしても脱げなくなったという話がある。","continuation":"箱には入るけど、鼎には入らない。","kind":"古典説話","review":"source-linked"},{"id":"tsurezure-89","source":"徒然草 第89段","url":"https://www.s-live-juku.com/kobungendaigoyaku/tsurezuregusa/tsurezure3.html","text":"猫またがいるという話を聞いた人が、夜道で犬に飛びつかれて猫まただと思ったという話がある。","continuation":"私はまだ猫またではない。","kind":"古典説話","review":"source-linked"},{"id":"tsurezure-92","source":"徒然草 第92段","url":"https://classicstudies.jimdofree.com/%E5%BE%92%E7%84%B6%E8%8D%89/%E5%85%A8%E6%96%87/","text":"弓の師匠が、次の矢があると思わず一本の矢に集中しなさいと言った話がある。","continuation":"私は一度に一つのことを考える。","kind":"古典説話","review":"source-linked"},{"id":"tsurezure-109","source":"徒然草 第109段","url":"https://hgonzaemon.g1.xrea.com/turezuretext.html","text":"木登りの名人は、高い所では何も言わず、低い所まで降りてから注意したという。","continuation":"降りるほうが難しい木もある。","kind":"古典説話","review":"source-linked"},{"id":"tsurezure-110","source":"徒然草 第110段","url":"https://hgonzaemon.g1.xrea.com/turezuretext.html","text":"双六の名人が、勝とうとするより負けないように打つことだ、と言ったそうだよ。","continuation":"私は見ているだけ。","kind":"古典説話","review":"source-linked"},{"id":"tsurezure-236","source":"徒然草 第236段","url":"https://classicstudies.jimdofree.com/%E5%BE%92%E7%84%B6%E8%8D%89/%E5%85%A8%E6%96%87/","text":"丹波で狛犬の向きが珍しいと感動した人がいたけれど、事情を聞くとただ誰かが置き直しただけだったという。","continuation":"向きには理由があるとは限らない。","kind":"古典説話","review":"source-linked"},{"id":"uji-012","source":"『宇治拾遺物語』巻1第12話（通巻12）児の掻餅するに空寝入したる事","url":"https://www.koten.net/uji/","text":"僧たちがぼた餅を作るというので、起こしてもらうのを待って寝たふりをする稚児の話がある。","continuation":"寝たふりはほどほどに。","kind":"古典説話","review":"source-linked"},{"id":"uji-025","source":"『宇治拾遺物語』巻2第7話（通巻25）鼻長き僧の事","url":"https://www.koten.net/uji/","text":"鼻がとても長くて、食事のたびに弟子に鼻を支えてもらう僧の話があるよ。","continuation":"鼻は小さいほうが食べやすい。","kind":"古典説話","review":"source-linked"},{"id":"uji-038","source":"『宇治拾遺物語』巻3第6話（通巻38）絵仏師良秀家の焼くるを見て悦ぶ事","url":"https://www.koten.net/uji/","text":"絵仏師の良秀は家が焼けるのを見て、炎を描くための手がかりを得たという説話がある。","continuation":"絵のことばかり考えていたのね。","kind":"古典説話","review":"source-linked"},{"id":"uji-003","source":"『宇治拾遺物語』巻1第3話（通巻3）鬼に瘤取らるる事","url":"https://www.koten.net/uji/","text":"鬼たちの前で踊った老人が、顔の瘤を取ってもらう昔の話がある。","continuation":"踊りには思わぬ効き目があるらしい。","kind":"古典説話","review":"source-linked"},{"id":"uji-018","source":"『宇治拾遺物語』巻1第18話（通巻18）利仁芋粥の事","url":"https://www.koten.net/uji/","text":"芋粥をおなかいっぱい食べたいと思っていた侍が、本当に山ほどの芋粥を出された話がある。","continuation":"私は魚なら……いや、やっぱりほどほどに。","kind":"古典説話","review":"source-linked"},{"id":"uji-013","source":"『宇治拾遺物語』巻1第13話（通巻13）田舎の児桜散るを見て泣く事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"桜の花が散るのを見て泣いた田舎の子どもの話がある。","continuation":"花びらは落ちても花びら。"},{"id":"uji-015","source":"『宇治拾遺物語』巻1第15話（通巻15）大童子鮭盗みたる事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"鮭を盗んだ大童子の話が宇治拾遺物語にある。","continuation":"鮭。……盗んではいけない。"},{"id":"uji-017","source":"『宇治拾遺物語』巻1第17話（通巻17）修行者百鬼夜行に逢ふ事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"修行者が夜に鬼の行列に出会うという説話がある。","continuation":"夜道は静かなほうがいい。"},{"id":"uji-026","source":"『宇治拾遺物語』巻2第8話（通巻26）晴明蔵人少将を封ずる事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"安倍晴明がまじないで人を守るという話が古い説話集にある。","continuation":"見えないものの話だね。"},{"id":"uji-032","source":"『宇治拾遺物語』巻2第14話（通巻32）柿の木に仏現ずる事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"柿の木に仏が現れたという話がある。","continuation":"木の上には何がいるんだろう。"},{"id":"uji-047","source":"『宇治拾遺物語』巻3第15話（通巻47）長門前司の女葬送の時本所に帰る事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"葬送のときに娘がもとの住まいへ帰るという怪異譚がある。","continuation":"帰りたい場所があったのかな。"},{"id":"uji-048","source":"『宇治拾遺物語』巻3第16話（通巻48）雀報恩の事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"雀が恩返しをするという説話もあるんだよ。","continuation":"雀は小さいね。"},{"id":"uji-052","source":"『宇治拾遺物語』巻3第20話（通巻52）狐家に火つくる事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"狐が家に火をつけるという不思議な説話がある。","continuation":"火には近寄らない。"},{"id":"uji-057","source":"『宇治拾遺物語』巻4第5話（通巻57）石橋の下の蛇の事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"石橋の下にいる蛇についての昔の話がある。","continuation":"橋の下は涼しいかもしれない。"},{"id":"uji-076","source":"『宇治拾遺物語』巻5第7話（通巻76）仮名暦あつらへたる事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"仮名で書いた暦を頼む人の話が古い説話集に残っている。","continuation":"暦には昼寝の日もあるかな。"},{"id":"uji-092","source":"『宇治拾遺物語』巻7第1話（通巻92）五色鹿の事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"五色の鹿が登場する説話がある。","continuation":"五色の猫はいるのかな。"},{"id":"uji-095","source":"『宇治拾遺物語』巻7第4話（通巻95）検非違使忠明の事","url":"https://www.koten.net/uji/","review":"source-linked","kind":"古典説話","text":"清水寺の舞台から飛び降りて逃れた忠明という人の説話がある。","continuation":"高いところからは慎重に降りる。"},{"id":"konjaku-27-05","source":"今昔物語集 巻27第5話","url":"https://kotenlibrary.jp/konjaku/27-05/","text":"冷泉院にいたという水の精は、小さな老人の姿をしていたんだって。","continuation":"最後には水に紛れてしまったそうだよ。","kind":"古典説話","theme":"怪異","review":"source-linked"},{"id":"konjaku-27-19","source":"今昔物語集 巻27第19話","url":"https://kotenlibrary.jp/konjaku/27-19/","text":"藤原実資が、ひとりで跳ねていく油瓶を見たという怪談がある。","continuation":"油瓶にまで足があるのかな。","kind":"古典説話","theme":"怪異","review":"source-linked"},{"id":"konjaku-27-31","source":"今昔物語集 巻27第31話","url":"https://kotenlibrary.jp/konjaku/27-31/","text":"三善清行が化け物の出る家に引っ越したという話がある。","continuation":"天井にも変な顔が現れたそうだよ。","kind":"古典説話","theme":"怪異","review":"source-linked"},{"id":"konjaku-27-29","source":"今昔物語集 巻27第29話","url":"https://kotenlibrary.jp/konjaku/27-29/","text":"雅通中将の家で、子どもの乳母がまったく同じ姿の二人になったという説話がある。","continuation":"片方は姿を消したけど、何者だったのかはわからない。","kind":"古典説話","theme":"怪異","review":"source-linked"},{"id":"konjaku-27-43","source":"今昔物語集 巻27第43話","url":"https://kotenlibrary.jp/konjaku/27-43/","text":"夜の川で産女から赤子を預かったという平季武の話がある。","continuation":"持ち帰ってみると、木の葉だったというんだ。","kind":"古典説話","theme":"怪異","review":"source-linked"},{"id":"konjaku-27-18","source":"今昔物語集 巻27第18話","url":"https://kotenlibrary.jp/konjaku/27-18/","text":"今昔物語集には、板の姿で飛んでくる鬼の話もある。","continuation":"板が飛ぶのは風だけじゃない、というお話。","kind":"古典説話","theme":"怪異","review":"source-linked"},{"id":"konjaku-27-02","source":"今昔物語集 巻27第2話","url":"https://kotenlibrary.jp/konjaku/27-02/","text":"宇多院が河原院で源融の霊に会ったという説話があるよ。","continuation":"昔の屋敷にはいろいろな記憶が残っているのかな。","kind":"古典説話","theme":"怪異","review":"source-linked"},{"id":"konjaku-24-16","source":"今昔物語集 巻24第16話","url":"https://kotenlibrary.jp/konjaku/24-16/","text":"まだ若い安倍晴明が、師の賀茂忠行と夜道で鬼の行列に遭ったという話がある。","continuation":"晴明は師より先に異変に気づいたらしい。","kind":"古典説話","theme":"陰陽師","review":"source-linked"},{"id":"konjaku-28-29","source":"今昔物語集 巻28第29話","url":"https://kotenlibrary.jp/konjaku/28-29/","text":"紀長谷雄の家に鬼が出たと思ったら、器をかぶった犬だったという話がある。","continuation":"犬は器から頭を抜けなかったのかな。","kind":"古典説話","theme":"滑稽","review":"source-linked"},{"id":"konjaku-28-28","source":"今昔物語集 巻28第28話","url":"https://kotenlibrary.jp/konjaku/28-28/","text":"山で茸を食べた尼たちが、踊りを止められなくなる説話がある。","continuation":"知らない茸は食べないでおこう。","kind":"古典説話","theme":"滑稽","review":"source-linked"},{"id":"konjaku-28-01","source":"今昔物語集 巻28第1話","url":"https://kotenlibrary.jp/konjaku/28-01/","text":"稲荷に詣でた重方が、変装した自分の妻だと知らずに言い寄ったという話がある。","continuation":"よく知っている人でも、見間違えることはあるらしい。","kind":"古典説話","theme":"滑稽","review":"source-linked"},{"id":"konjaku-28-23","source":"今昔物語集 巻28第23話（宇治拾遺物語94話にも類話）","url":"https://kotenlibrary.jp/konjaku/28-23/","text":"水飯を食べるよう医師に言われた中納言が、あまりにたくさん食べたので医師があきれたという話。","continuation":"おかわりするなら、医師の見ていないところで。","kind":"古典説話","theme":"滑稽","review":"source-linked"},{"id":"jikkun-3-2","source":"十訓抄 第3・2話 小式部内侍の大江山","url":"https://honnyaku.okunohosomichi.net/genbun-jikkinshou.htm","text":"母に歌を頼んだのだろうとからかわれた小式部内侍が、その場で歌を詠んで相手を黙らせたという話がある。","continuation":"ふみ、という言葉に手紙と踏むことを重ねたんだね。","kind":"古典説話","theme":"和歌","review":"source-linked"},{"id":"makura-snow","source":"枕草子 雪のいと高う降りたるを","url":"https://kotenlibrary.jp/makura/278/hinshi/","text":"定子が香炉峰の雪について尋ねると、清少納言は御簾を上げたんだって。","continuation":"白居易の詩を知っていたから、言葉の続きがわかったのね。","kind":"古典説話","theme":"機知","review":"source-linked"},{"id":"ise-09-kakitsubata","source":"伊勢物語 第9段 東下り","url":"https://kotenlibrary.jp/ise/02/","text":"八橋で杜若を見た男が、その名の五文字を各句の頭に置いて歌を詠む話がある。","continuation":"か・き・つ・ば・た。花の名前が歌の仕掛けになった。","kind":"古典説話","theme":"和歌","review":"source-linked"},{"id":"ookagami-kimodameshi","source":"大鏡 道長の肝試し","url":"https://kotenlibrary.jp/ookagami/64/","text":"夜の宮中へ行く肝試しで、道長だけが奥まで出かけたという逸話が大鏡にある。","continuation":"暗いところへ行くなら猫も得意。","kind":"古典説話","theme":"人物","review":"source-linked"}].map(Object.freeze));
 const ANECDOTE_MAP=new Map(ANECDOTES.map(a=>[a.id,a]));
+// Subjective commentary, not additional historical claims. Stable IDs keep memory compatible.
+const ANECDOTE_REACTIONS=Object.freeze({
+ "qin-mercury": {
+  "label": "始皇帝の仙薬",
+  "immediate": [
+   "長生きしたくても、変なものは飲みたくない。",
+   "永遠というのも落ち着かないね。"
+  ],
+  "later": [
+   "長く生きるより、よく眠りたい。",
+   "不老不死を探す気持ちは少しわかる。"
+  ]
+ },
+ "qin-tomb": {
+  "label": "始皇帝の地下の海",
+  "immediate": [
+   "地面の下に海。変な感じ。",
+   "ずいぶん大きな箱庭だね。"
+  ],
+  "later": [
+   "地下の川には風が吹かないのかな。",
+   "海なら本物の海がいい。"
+  ]
+ },
+ "xu-fu": {
+  "label": "徐福の旅",
+  "immediate": [
+   "海は広すぎる。",
+   "帰りのことも考えていたのかな。"
+  ],
+  "later": [
+   "遠くへ行きたい日もある。",
+   "出発する前の夜は眠れただろうか。"
+  ]
+ },
+ "diogenes-sun": {
+  "label": "ディオゲネスの日なた",
+  "immediate": [
+   "日なたは譲れない。",
+   "私も同じお願いをするかも。"
+  ],
+  "later": [
+   "王様にも日なたは一つしかないね。",
+   "暖かい場所があれば、かなり満足。"
+  ]
+ },
+ "augustus-haste": {
+  "label": "急がばゆっくり",
+  "immediate": [
+   "急ぐと毛が乱れる。",
+   "ゆっくりなら得意。"
+  ],
+  "later": [
+   "急がないことにも技術がいるね。",
+   "焦っているときほど座りたい。"
+  ]
+ },
+ "dumas-cook": {
+  "label": "大デュマの料理辞典",
+  "immediate": [
+   "読むとおなかがすきそう。",
+   "辞典にも魚の匂いがしたらいいのに。"
+  ],
+  "later": [
+   "物語を書く人の台所はどんなだろう。",
+   "料理の名前だけでも楽しいね。"
+  ]
+ },
+ "eratosthenes-shadow": {
+  "label": "影で測る地球",
+  "immediate": [
+   "私の影からも何か測れるかな。",
+   "棒一本から地球とはね。"
+  ],
+  "later": [
+   "日なたの影も立派な手がかりなんだ。",
+   "世界の大きさより、ひなたの広さが気になる。"
+  ]
+ },
+ "tobiume": {
+  "label": "飛梅",
+  "immediate": [
+   "根っこまで飛ぶのかな。",
+   "梅も寂しかったのかもね。"
+  ],
+  "later": [
+   "花の香りだけなら遠くまで届きそう。",
+   "木が旅をするところを見てみたい。"
+  ]
+ },
+ "jingoro-cat": {
+  "label": "木彫りの猫",
+  "immediate": [
+   "木の猫は眠らないのかな。",
+   "私のほうが柔らかい。"
+  ],
+  "later": [
+   "木彫りの猫と並んで座ってみたい。",
+   "一年に一度だけ鳴くのも悪くないね。"
+  ]
+ },
+ "sunomata": {
+  "label": "一夜城",
+  "immediate": [
+   "一晩で？ 私は眠るよ。",
+   "夜の工事は眠れなさそう。"
+  ],
+  "later": [
+   "一晩だけでできる家があればなあ。",
+   "建物にも急いだ跡が残るのかな。"
+  ]
+ },
+ "zhang-liang": {
+  "label": "張良の履物",
+  "immediate": [
+   "履物を落とす老人も不思議だね。",
+   "拾うくらいなら私にもできるかも。"
+  ],
+  "later": [
+   "小さな親切が大きな話になるんだね。",
+   "靴より小さな箱をもらいたい。"
+  ]
+ },
+ "butterfly": {
+  "label": "胡蝶の夢",
+  "immediate": [
+   "今の私は夢なのかな。",
+   "蝶なら日なたを飛びたい。"
+  ],
+  "later": [
+   "目が覚めても夢のことが気になる。",
+   "蝶が猫の夢を見ることもあるかな。"
+  ]
+ },
+ "cook-ding": {
+  "label": "庖丁の包丁",
+  "immediate": [
+   "骨を避けるのは魚でも大事。",
+   "道具を大切にする人は好き。"
+  ],
+  "later": [
+   "上手な人の手元を眺めていたい。",
+   "無理に切らないというのがいいね。"
+  ]
+ },
+ "rabbit-stump": {
+  "label": "切り株の兎",
+  "immediate": [
+   "待っていると眠くなるね。",
+   "切り株は座るのに良さそう。"
+  ],
+  "later": [
+   "何も来ない日も悪くない。",
+   "兎が来なくても日なたはある。"
+  ]
+ },
+ "sky-fall": {
+  "label": "杞憂",
+  "immediate": [
+   "空は遠いね。",
+   "考えすぎて眠れないのは困る。"
+  ],
+  "later": [
+   "空を眺めるだけなら気持ちがいい。",
+   "心配事を一つ置いて眠りたい。"
+  ]
+ },
+ "seedling": {
+  "label": "苗を引く話",
+  "immediate": [
+   "そっとしておけばいいのに。",
+   "芽にも都合がある。"
+  ],
+  "later": [
+   "伸びるのを毎日眺めるのが好き。",
+   "急いでも季節は急がないね。"
+  ]
+ },
+ "newton-apple": {
+  "label": "ニュートンの林檎",
+  "immediate": [
+   "林檎より影が気になる。",
+   "落ちたものを眺めて考えるのね。"
+  ],
+  "later": [
+   "上から落ちるものには気をつけたい。",
+   "何でもない景色にも謎があるんだね。"
+  ]
+ },
+ "herschel-uranus": {
+  "label": "天王星の発見",
+  "immediate": [
+   "望遠鏡をのぞいてみたい。",
+   "夜は遠くが見えるのね。"
+  ],
+  "later": [
+   "見慣れた空にも知らない星がある。",
+   "暗い夜にだけ見えるものもあるね。"
+  ]
+ },
+ "caroline-comets": {
+  "label": "彗星を見つけた話",
+  "immediate": [
+   "八つも。よく見ていたんだね。",
+   "私は一つの光でも追いかけたい。"
+  ],
+  "later": [
+   "夜空を見続ける根気はすごい。",
+   "彗星の尾は猫の尾と違うね。"
+  ]
+ },
+ "anning-fossil": {
+  "label": "魚竜の化石",
+  "immediate": [
+   "昔の海はどんな匂いだったのかな。",
+   "石の中に生き物の形。"
+  ],
+  "later": [
+   "砂浜を歩くと何か見つかるかな。",
+   "食べられない魚の話も好きだよ。"
+  ]
+ },
+ "crab-monkey": {
+  "label": "猿蟹合戦",
+  "immediate": [
+   "臼が動くのはちょっと怖い。",
+   "蟹には変わった仲間がいるね。"
+  ],
+  "later": [
+   "道具が歩く昔話は面白い。",
+   "蟹も一人では心細かったのかな。"
+  ]
+ },
+ "murasaki-chinese": {
+  "label": "紫式部の漢文",
+  "immediate": [
+   "知っていて知らないふりか。",
+   "一の字くらい書きたいね。"
+  ],
+  "later": [
+   "黙って知っているのも格好いい。",
+   "本は好きなだけ読めるといいのに。"
+  ]
+ },
+ "chang-e": {
+  "label": "嫦娥と月",
+  "immediate": [
+   "月は寒そう。",
+   "月まで飛んだら帰りが大変。"
+  ],
+  "later": [
+   "月を見ながら思い出したよ。",
+   "月には昼寝に良い場所があるかな。"
+  ]
+ },
+ "kintaro": {
+  "label": "金太郎と熊",
+  "immediate": [
+   "熊とは相撲を取りたくない。",
+   "山で遊ぶのは楽しそう。"
+  ],
+  "later": [
+   "大きい相手と遊ぶ勇気はないな。",
+   "足柄の山にはいい木陰がありそう。"
+  ]
+ },
+ "hanshan": {
+  "label": "寒山と拾得",
+  "immediate": [
+   "二人で何を話したのかな。",
+   "箒の音は好き。"
+  ],
+  "later": [
+   "変わった友だちがいるのもいい。",
+   "山の静けさが似合う話だね。"
+  ]
+ },
+ "wangzi-you": {
+  "label": "雪の夜の訪問",
+  "immediate": [
+   "会わずに帰るんだ。",
+   "舟に乗るだけで満足したのかな。"
+  ],
+  "later": [
+   "用事がなくても出かけたい日がある。",
+   "雪の夜に水の音を聞きたい。"
+  ]
+ },
+ "kong-rong": {
+  "label": "孔融の梨",
+  "immediate": [
+   "小さい梨にも味がある。",
+   "私は選ぶ前に匂いをかぐ。"
+  ],
+  "later": [
+   "譲るときの気持ちが気になる。",
+   "大きさばかりで決めなくてもいいね。"
+  ]
+ },
+ "cao-chong": {
+  "label": "象を量る舟",
+  "immediate": [
+   "舟が沈まなくてよかった。",
+   "象は静かに乗れたのかな。"
+  ],
+  "later": [
+   "量る道具を工夫するのは面白い。",
+   "水が目盛りになるなんて不思議。"
+  ]
+ },
+ "han-xin": {
+  "label": "韓信の若いころ",
+  "immediate": [
+   "嫌なことを覚えていたのかな。",
+   "我慢にもいろいろある。"
+  ],
+  "later": [
+   "その時の気持ちは後になって変わるかも。",
+   "人の目を気にしすぎると疲れるね。"
+  ]
+ },
+ "lin-xiangru": {
+  "label": "藺相如の宝玉",
+  "immediate": [
+   "そんなに大事な石なのね。",
+   "なくさないように持つのは緊張する。"
+  ],
+  "later": [
+   "宝玉より小さな丸石が好き。",
+   "無事に帰れるのがいちばん。"
+  ]
+ },
+ "bian-he": {
+  "label": "卞和の玉",
+  "immediate": [
+   "石をじっと見てしまう。",
+   "中身は見えないね。"
+  ],
+  "later": [
+   "石にも人にも見えない部分がある。",
+   "拾った石はしばらく持っていたい。"
+  ]
+ },
+ "horse-frontier": {
+  "label": "塞翁が馬",
+  "immediate": [
+   "馬はどこへ行ったのかな。",
+   "すぐに喜んだり悲しんだりしないのね。"
+  ],
+  "later": [
+   "先のことはよくわからない。",
+   "帰ってきた馬の気分も聞きたい。"
+  ]
+ },
+ "carve-boat": {
+  "label": "舟に刻む話",
+  "immediate": [
+   "岸に印をつけたほうがよさそう。",
+   "舟はじっとしていないよ。"
+  ],
+  "later": [
+   "目印も場所が変わると困るね。",
+   "水の上に印を残せたら面白い。"
+  ]
+ },
+ "snake-feet": {
+  "label": "蛇足",
+  "immediate": [
+   "蛇に足は似合わない。",
+   "余った時間は昼寝でいい。"
+  ],
+  "later": [
+   "できた絵に手を加えたくなるのかな。",
+   "何もしないでおくのも一つの技。"
+  ]
+ },
+ "zhuangzi-fish": {
+  "label": "濠梁の魚",
+  "immediate": [
+   "魚は何を考えているかな。",
+   "水の中のことはわからない。"
+  ],
+  "later": [
+   "魚が楽しいなら、それでいいね。",
+   "私も魚から見たら謎かもしれない。"
+  ]
+ },
+ "useless-tree": {
+  "label": "役に立たない木",
+  "immediate": [
+   "日陰があれば十分だよ。",
+   "伐られない木のそばにいたい。"
+  ],
+  "later": [
+   "何の役にも立たないのは気楽。",
+   "大きな木の下で眠ってみたい。"
+  ]
+ },
+ "yugong": {
+  "label": "愚公移山",
+  "immediate": [
+   "山はずいぶん大きいね。",
+   "今日は一休みでもいい。"
+  ],
+  "later": [
+   "遠い未来を考える人もいるんだね。",
+   "山がなくなったら景色が変わる。"
+  ]
+ },
+ "gongshu": {
+  "label": "墨子の旅",
+  "immediate": [
+   "長い道だったろうね。",
+   "足が疲れそう。"
+  ],
+  "later": [
+   "誰かを止めるために歩くのか。",
+   "歩いている間も考えていたのかな。"
+  ]
+ },
+ "archimedes": {
+  "label": "アルキメデスの風呂",
+  "immediate": [
+   "湯につかるのは遠慮したい。",
+   "ふいに思いつくことはあるね。"
+  ],
+  "later": [
+   "水が動くところは見ていて飽きない。",
+   "考え事は風呂より布団でしたい。"
+  ]
+ },
+ "solon-croesus": {
+  "label": "ソロンと王",
+  "immediate": [
+   "幸せは数えにくいね。",
+   "お金だけで昼寝は上手にならない。"
+  ],
+  "later": [
+   "幸せな猫の条件って何だろう。",
+   "答えを聞く前に決めつけないほうがいい。"
+  ]
+ },
+ "alexander-knot": {
+  "label": "ゴルディアスの結び目",
+  "immediate": [
+   "紐は遊ぶものだよ。",
+   "ほどけないとむきになるね。"
+  ],
+  "later": [
+   "結び目を眺めるだけでも楽しい。",
+   "ほどき方にもいろいろあるんだね。"
+  ]
+ },
+ "aeso-wind": {
+  "label": "北風と太陽",
+  "immediate": [
+   "暖かいほうに行きたい。",
+   "風が強いと毛が逆立つ。"
+  ],
+  "later": [
+   "太陽のやり方は好きだよ。",
+   "無理に動かそうとしないのがいいね。"
+  ]
+ },
+ "aeso-crow": {
+  "label": "烏と水差し",
+  "immediate": [
+   "石を落とす音が聞きたい。",
+   "小石にも使い道がある。"
+  ],
+  "later": [
+   "水が少しずつ上がるのは楽しい。",
+   "烏の観察力はあなどれない。"
+  ]
+ },
+ "aeso-mouse": {
+  "label": "獅子と鼠",
+  "immediate": [
+   "鼠もなかなかやるね。",
+   "小さくても歯はある。"
+  ],
+  "later": [
+   "大きさだけでは決まらないね。",
+   "獅子は鼠のことを覚えているかな。"
+  ]
+ },
+ "aeso-fox": {
+  "label": "狐と葡萄",
+  "immediate": [
+   "届かないものは気になる。",
+   "葡萄の味は私にはわからない。"
+  ],
+  "later": [
+   "本当はどう思っていたのかな。",
+   "欲しくないふりは少し疲れそう。"
+  ]
+ },
+ "aeso-dog": {
+  "label": "水鏡の犬",
+  "immediate": [
+   "水面にはもう一匹いるね。",
+   "落としたものがもったいない。"
+  ],
+  "later": [
+   "水に映る自分を眺めてみたい。",
+   "影と本物を間違えることもあるか。"
+  ]
+ },
+ "aeso-bundle": {
+  "label": "束ねた棒",
+  "immediate": [
+   "一本ずつなら遊べるね。",
+   "紐で結ぶのが面白そう。"
+  ],
+  "later": [
+   "一緒にいると強いものもある。",
+   "私は一匹でものんびりできる。"
+  ]
+ },
+ "aeso-jackdaw": {
+  "label": "借りた羽",
+  "immediate": [
+   "羽はきれいだね。",
+   "飾りすぎると動きにくそう。"
+  ],
+  "later": [
+   "自分の毛並みで十分かな。",
+   "拾った羽はしまっておきたい。"
+  ]
+ },
+ "grimm-stars": {
+  "label": "星の銀貨",
+  "immediate": [
+   "星が落ちてきたら驚く。",
+   "空から音がしたのかな。"
+  ],
+  "later": [
+   "銀貨より星のままがきれい。",
+   "夜空を見上げるたび思い出しそう。"
+  ]
+ },
+ "grimm-musicians": {
+  "label": "ブレーメンの音楽隊",
+  "immediate": [
+   "猫の声も音楽かな。",
+   "鶏とは音量が違うね。"
+  ],
+  "later": [
+   "四匹で旅をするのも楽しそう。",
+   "練習は静かな時間にしてほしい。"
+  ]
+ },
+ "grimm-fisher": {
+  "label": "願いをかなえる魚",
+  "immediate": [
+   "魚にお願いをしすぎだよ。",
+   "私はごはんがあればいい。"
+  ],
+  "later": [
+   "魚は静かに泳ぎたかったかも。",
+   "願い事が増えると忙しいね。"
+  ]
+ },
+ "grimm-shoemaker": {
+  "label": "靴屋と小人",
+  "immediate": [
+   "寝ている間に仕事が終わるのか。",
+   "小さな靴も作るのかな。"
+  ],
+  "later": [
+   "夜中に働く音は聞こえなかったかな。",
+   "朝起きて驚く気持ちが好き。"
+  ]
+ },
+ "urashima": {
+  "label": "浦島太郎",
+  "immediate": [
+   "海の底では時計が違うのかな。",
+   "帰ったら誰もいないのは寂しい。"
+  ],
+  "later": [
+   "眠っている間も時間は不思議。",
+   "海から帰る道を考えてしまう。"
+  ]
+ },
+ "kaguya": {
+  "label": "竹取物語",
+  "immediate": [
+   "竹の中は狭そう。",
+   "光る竹を見てみたい。"
+  ],
+  "later": [
+   "月から地上を眺めたらどう見えるかな。",
+   "帰りたい場所があるのはいいね。"
+  ]
+ },
+ "tanishi": {
+  "label": "田螺の子",
+  "immediate": [
+   "小さな家を背負っているね。",
+   "田螺の暮らしは静かそう。"
+  ],
+  "later": [
+   "水辺の小さなものも気になる。",
+   "小さくても自分の居場所がある。"
+  ]
+ },
+ "tsuru": {
+  "label": "鶴の恩返し",
+  "immediate": [
+   "見ないでと言われたら見ないよ。",
+   "織物の音はきれいそう。"
+  ],
+  "later": [
+   "秘密のある友だちもいるね。",
+   "羽で布を織る姿は不思議だ。"
+  ]
+ },
+ "kasa-jizo": {
+  "label": "笠地蔵",
+  "immediate": [
+   "雪の日は頭が冷えるね。",
+   "笠が似合いそう。"
+  ],
+  "later": [
+   "石でも寒そうに見えることがある。",
+   "雪の積もった笠を眺めていたい。"
+  ]
+ },
+ "bunbuku": {
+  "label": "分福茶釜",
+  "immediate": [
+   "熱いお湯は苦手。",
+   "狸も大変だね。"
+  ],
+  "later": [
+   "茶釜の形に化けるのは難しそう。",
+   "湯気が立つ音は好き。"
+  ]
+ },
+ "hanasaka": {
+  "label": "花咲か爺",
+  "immediate": [
+   "枯れ木にも花が咲いたらなあ。",
+   "灰が風に舞うのかな。"
+  ],
+  "later": [
+   "春は待っている時間もいい。",
+   "花の下で座りたいね。"
+  ]
+ },
+ "hoichi": {
+  "label": "耳なし芳一",
+  "immediate": [
+   "耳は大切だよ。",
+   "忘れ物には気をつけたい。"
+  ],
+  "later": [
+   "耳を触るとあの話を思い出す。",
+   "夜に琵琶が聞こえたら静かにしている。"
+  ]
+ },
+ "aeso-town-country": {
+  "label": "町と田舎の鼠",
+  "immediate": [
+   "静かに食べられるのがいい。",
+   "ごちそうにも落ち着きが要るね。"
+  ],
+  "later": [
+   "小さな家のほうが安心する日もある。",
+   "鼠の気持ちが少しわかる。"
+  ]
+ },
+ "aeso-hare-tortoise": {
+  "label": "兎と亀",
+  "immediate": [
+   "眠るのは気持ちいいからね。",
+   "亀は休まなかったのか。"
+  ],
+  "later": [
+   "急がない歩き方もいい。",
+   "競争の途中に昼寝したくなる。"
+  ]
+ },
+ "aeso-bell-cat": {
+  "label": "猫の首の鈴",
+  "immediate": [
+   "鈴は遠慮しておくよ。",
+   "鼠たちも考えるね。"
+  ],
+  "later": [
+   "静かに歩けるのが猫のいいところ。",
+   "鈴の音で眠りが浅くなりそう。"
+  ]
+ },
+ "aeso-fox-stork": {
+  "label": "狐と鶴の食事",
+  "immediate": [
+   "食器は相手に合わせたいね。",
+   "壺の底まで届くかな。"
+  ],
+  "later": [
+   "ごはんの器にも思いやりがいる。",
+   "細い壺に鼻を入れてみたい。"
+  ]
+ },
+ "aeso-reed": {
+  "label": "樫と葦",
+  "immediate": [
+   "風に任せるのもいい。",
+   "葦の揺れる音を聞きたい。"
+  ],
+  "later": [
+   "強さにも柔らかい形があるね。",
+   "風の日は低いところで眠ろう。"
+  ]
+ },
+ "aeso-goose": {
+  "label": "金の卵",
+  "immediate": [
+   "一個ずつで十分なのに。",
+   "卵にも時間がいる。"
+  ],
+  "later": [
+   "明日の楽しみを残しておきたい。",
+   "大事なものを急いで失うのは寂しい。"
+  ]
+ },
+ "aeso-milkmaid": {
+  "label": "牛乳をこぼす話",
+  "immediate": [
+   "考え事で足元を忘れたのね。",
+   "牛乳の匂いがしそう。"
+  ],
+  "later": [
+   "先の楽しみもほどほどに。",
+   "こぼした後の気持ちが気になる。"
+  ]
+ },
+ "aeso-pot": {
+  "label": "二つの壺",
+  "immediate": [
+   "割れ物はそっと運びたい。",
+   "流れに逆らうのは大変。"
+  ],
+  "later": [
+   "近づきすぎない優しさもあるね。",
+   "川に壺が流れてきたら眺める。"
+  ]
+ },
+ "aeso-fox-cat": {
+  "label": "狐と猫の逃げ方",
+  "immediate": [
+   "木が一本あればいい。",
+   "狐は考えすぎたのかな。"
+  ],
+  "later": [
+   "覚えることより使えることが大切かも。",
+   "登る木を一つ見つけておきたい。"
+  ]
+ },
+ "aeso-dog-wolf": {
+  "label": "犬と狼",
+  "immediate": [
+   "首輪は少し苦手。",
+   "自由な昼寝がしたい。"
+  ],
+  "later": [
+   "ごはんと自由の両方がいいな。",
+   "どこで暮らすかは難しいね。"
+  ]
+ },
+ "aeso-mask": {
+  "label": "狐と仮面",
+  "immediate": [
+   "顔だけ置いてあるのは不思議。",
+   "中をのぞきたい。"
+  ],
+  "later": [
+   "仮面の裏側にも何かありそう。",
+   "表情を作る道具は面白い。"
+  ]
+ },
+ "aeso-frog-ox": {
+  "label": "蛙と牛",
+  "immediate": [
+   "無理に大きくならなくていい。",
+   "蛙は蛙でかわいい。"
+  ],
+  "later": [
+   "小さな体には小さな体の良さがある。",
+   "大きなものを羨むこともあるね。"
+  ]
+ },
+ "aeso-fisher-small": {
+  "label": "漁師と小魚",
+  "immediate": [
+   "小さい魚は泳がせておこう。",
+   "海で会える日もあるかな。"
+  ],
+  "later": [
+   "待つことができるかな。",
+   "魚の願いも聞きたいね。"
+  ]
+ },
+ "aeso-fox-goat": {
+  "label": "井戸の狐",
+  "immediate": [
+   "井戸には入らないでおく。",
+   "外へ出る道が気になる。"
+  ],
+  "later": [
+   "困ったときは助け合いたいね。",
+   "井戸の底はひんやりしていそう。"
+  ]
+ },
+ "aeso-miser": {
+  "label": "埋めた金",
+  "immediate": [
+   "眺めるだけなら丸石でいい。",
+   "土に埋めるのは猫も好き。"
+  ],
+  "later": [
+   "使わない宝物も宝物なのかな。",
+   "なくしたときの寂しさは本物だね。"
+  ]
+ },
+ "aeso-shepherd": {
+  "label": "狼を呼ぶ少年",
+  "immediate": [
+   "嘘の声は困るね。",
+   "遠くで声がしたら耳が動く。"
+  ],
+  "later": [
+   "本当の声を聞き分けたい。",
+   "信じてもらえるのは大切だね。"
+  ]
+ },
+ "aeso-fox-tail": {
+  "label": "尾のない狐",
+  "immediate": [
+   "尾は置いていかないよ。",
+   "自分の尾は気に入っている。"
+  ],
+  "later": [
+   "他の狐には他の尾があるね。",
+   "尾を振っていたら思い出した。"
+  ]
+ },
+ "aeso-eagle-arrow": {
+  "label": "鷲と羽",
+  "immediate": [
+   "羽が矢になるのは切ない。",
+   "羽は空を飛ぶためにあるのに。"
+  ],
+  "later": [
+   "拾った羽の元の持ち主を考える。",
+   "身近なものが違う形になるんだね。"
+  ]
+ },
+ "aeso-old-death": {
+  "label": "老人と重い荷物",
+  "immediate": [
+   "荷物を下ろして休めばいい。",
+   "疲れると変なことを言いたくなる。"
+  ],
+  "later": [
+   "助けが欲しいときはそう言いたい。",
+   "重い荷物のない散歩が好き。"
+  ]
+ },
+ "aeso-donkey-boy": {
+  "label": "親子とロバ",
+  "immediate": [
+   "みんな違うことを言うね。",
+   "ロバの意見も聞きたい。"
+  ],
+  "later": [
+   "気にしすぎると道が長くなる。",
+   "自分で歩く速さを決めたい。"
+  ]
+ },
+ "tsurezure-52": {
+  "label": "仁和寺の法師",
+  "immediate": [
+   "あと少し登ればよかったね。",
+   "山の下も悪くないけど。"
+  ],
+  "later": [
+   "行ったつもりになることはあるね。",
+   "山道なら途中で昼寝してしまいそう。"
+  ]
+ },
+ "tsurezure-51": {
+  "label": "宇治の水車",
+  "immediate": [
+   "水車の音は気持ちよさそう。",
+   "知っている人はすぐ作れるんだね。"
+  ],
+  "later": [
+   "水の力を眺めるのが好き。",
+   "上手な人の手つきには理由がある。"
+  ]
+ },
+ "tsurezure-53": {
+  "label": "鼎をかぶった法師",
+  "immediate": [
+   "箱と鼎は違うよ。",
+   "頭に何かかぶるのは怖い。"
+  ],
+  "later": [
+   "入ったら出られる場所がいいね。",
+   "踊りは頭を自由にして踊りたい。"
+  ]
+ },
+ "tsurezure-89": {
+  "label": "猫またと犬",
+  "immediate": [
+   "猫と犬を間違えたのね。",
+   "私の尾は一本だよ。"
+  ],
+  "later": [
+   "暗いと見慣れたものも変に見える。",
+   "猫またと思われたら少し困る。"
+  ]
+ },
+ "tsurezure-92": {
+  "label": "弓の二本の矢",
+  "immediate": [
+   "一つずつ考えたい。",
+   "予備があると安心するのもわかる。"
+  ],
+  "later": [
+   "集中したいときは静かなほうがいい。",
+   "二本目のことばかり考えないようにしたい。"
+  ]
+ },
+ "tsurezure-109": {
+  "label": "木登りの名人",
+  "immediate": [
+   "低くなってからも気をつけるんだね。",
+   "降りるのは難しいよ。"
+  ],
+  "later": [
+   "あと少しの場所で油断しそう。",
+   "木の上は落ち着くけど帰り道も考える。"
+  ]
+ },
+ "tsurezure-110": {
+  "label": "双六の名人",
+  "immediate": [
+   "勝つより長く遊びたい。",
+   "負けないという考え方もあるのね。"
+  ],
+  "later": [
+   "盤を眺めるだけでも楽しい。",
+   "勝ち負けのない遊びもいい。"
+  ]
+ },
+ "tsurezure-236": {
+  "label": "丹波の狛犬",
+  "immediate": [
+   "向きが違うと気になる。",
+   "誰かが動かしただけだったのか。"
+  ],
+  "later": [
+   "意味を探しすぎることもあるね。",
+   "狛犬はどちらを向きたかったのかな。"
+  ]
+ },
+ "uji-012": {
+  "label": "ぼた餅と稚児",
+  "immediate": [
+   "起きていると言えばいいのに。",
+   "寝たふりは得意だけど。"
+  ],
+  "later": [
+   "食べたいときは素直に言いたい。",
+   "寝ている間にごはんがなくなるのは困る。"
+  ]
+ },
+ "uji-025": {
+  "label": "鼻の長い僧",
+  "immediate": [
+   "鼻を支えるのも大変そう。",
+   "私の鼻は小さい。"
+  ],
+  "later": [
+   "食べるときは身軽でいたい。",
+   "人の鼻のことはあまり言わないでおこう。"
+  ]
+ },
+ "uji-038": {
+  "label": "絵仏師良秀",
+  "immediate": [
+   "炎を見る目が違うね。",
+   "私は火から離れていたい。"
+  ],
+  "later": [
+   "絵に夢中になる気持ちは不思議。",
+   "大切なものは人によって違うんだね。"
+  ]
+ },
+ "uji-003": {
+  "label": "瘤取りの老人",
+  "immediate": [
+   "鬼の前で踊れるなんて。",
+   "踊りが好きな鬼もいるのね。"
+  ],
+  "later": [
+   "楽しそうにしていると何か変わるかな。",
+   "音楽なしでも踊れる猫になりたい。"
+  ]
+ },
+ "uji-018": {
+  "label": "芋粥",
+  "immediate": [
+   "山ほど食べるのは無理かも。",
+   "一杯ずつでいいよ。"
+  ],
+  "later": [
+   "憧れていたものも多すぎると困る。",
+   "おなかがすいたときに思い出す話。"
+  ]
+ },
+ "uji-013": {
+  "label": "桜を見て泣く子",
+  "immediate": [
+   "花が散るのは寂しいね。",
+   "散るところもきれいだよ。"
+  ],
+  "later": [
+   "花びらが落ちる音は聞こえるかな。",
+   "春が来たらまた見られるね。"
+  ]
+ },
+ "uji-015": {
+  "label": "鮭を盗む話",
+  "immediate": [
+   "鮭には目がないけどね。",
+   "盗むのはよくないよ。"
+  ],
+  "later": [
+   "鮭の匂いがする話だね。",
+   "魚は正しくいただきたい。"
+  ]
+ },
+ "uji-017": {
+  "label": "百鬼夜行",
+  "immediate": [
+   "夜の道が急に賑やかになるのか。",
+   "私は物陰に隠れる。"
+  ],
+  "later": [
+   "夜には昼と違うものが見えるね。",
+   "鬼の足音はどんな音だろう。"
+  ]
+ },
+ "uji-026": {
+  "label": "晴明のまじない",
+  "immediate": [
+   "見えないものは少し気になる。",
+   "まじないの言葉を聞きたい。"
+  ],
+  "later": [
+   "不思議なことを考える人がいたんだね。",
+   "見えない気配には耳を澄ます。"
+  ]
+ },
+ "uji-032": {
+  "label": "柿の木の仏",
+  "immediate": [
+   "木を見上げてしまいそう。",
+   "柿の木には登れるかな。"
+  ],
+  "later": [
+   "何もない木にも何か見えることがある。",
+   "木の枝の間から光が差すのが好き。"
+  ]
+ },
+ "uji-047": {
+  "label": "葬送と帰る娘",
+  "immediate": [
+   "帰りたかったのかな。",
+   "少し寂しい話だね。"
+  ],
+  "later": [
+   "住み慣れた場所は忘れにくい。",
+   "帰る場所のことを考えてしまう。"
+  ]
+ },
+ "uji-048": {
+  "label": "雀の恩返し",
+  "immediate": [
+   "小さな雀も覚えていたのね。",
+   "雀の声が聞こえる気がする。"
+  ],
+  "later": [
+   "小さな親切を覚えておきたい。",
+   "雀は今日も飛んでいるかな。"
+  ]
+ },
+ "uji-052": {
+  "label": "火をつける狐",
+  "immediate": [
+   "火は怖いよ。",
+   "狐はどんな顔をしていたのかな。"
+  ],
+  "later": [
+   "夜に火の光が見えると気になる。",
+   "暖かいのと危ないのは違うね。"
+  ]
+ },
+ "uji-057": {
+  "label": "石橋の蛇",
+  "immediate": [
+   "橋の下は静かそう。",
+   "蛇にはそっとしておいてほしい。"
+  ],
+  "later": [
+   "水辺の影に何かいそうだね。",
+   "石橋を渡るとき思い出しそう。"
+  ]
+ },
+ "uji-076": {
+  "label": "仮名の暦",
+  "immediate": [
+   "読みやすい暦がいいね。",
+   "今日は何の日なのかな。"
+  ],
+  "later": [
+   "文字を選ぶのも暮らしの工夫だね。",
+   "暦を見なくても季節は感じる。"
+  ]
+ },
+ "uji-092": {
+  "label": "五色の鹿",
+  "immediate": [
+   "五色の毛並みはきれいそう。",
+   "鹿は静かに歩くね。"
+  ],
+  "later": [
+   "色のある夢を見たくなった。",
+   "森で出会ったら驚くだろうな。"
+  ]
+ },
+ "uji-095": {
+  "label": "清水寺の忠明",
+  "immediate": [
+   "高い場所は慎重にね。",
+   "舞台の下は遠そう。"
+  ],
+  "later": [
+   "怖いときの判断は難しいね。",
+   "私は安全な場所から景色を見たい。"
+  ]
+ },
+ "konjaku-27-05": {
+  "label": "冷泉院の水の精",
+  "immediate": [
+   "水のそばには何かいそう。",
+   "小さな老人というのが不思議。"
+  ],
+  "later": [
+   "水面に映るものを見ていたら思い出した。",
+   "水の精は静かな場所が好きなのかな。"
+  ]
+ },
+ "konjaku-27-19": {
+  "label": "跳ねる油瓶",
+  "immediate": [
+   "油瓶にも行きたい場所があるのかな。",
+   "私なら跳ねる瓶を追いかける。"
+  ],
+  "later": [
+   "夜中の物音を聞くと、あの油瓶を思い出す。",
+   "瓶が歩いていたら見送ってみたい。"
+  ]
+ },
+ "konjaku-27-31": {
+  "label": "清行と怪異の家",
+  "immediate": [
+   "家の中に何かいるのは落ち着かない。",
+   "私は安全な箱がいい。"
+  ],
+  "later": [
+   "天井をじっと見ていたら思い出した。",
+   "怖くても平気な人がいるのは不思議。"
+  ]
+ },
+ "konjaku-27-29": {
+  "label": "二人になった乳母",
+  "immediate": [
+   "同じ顔が二つ。",
+   "匂いは同じだったのかな。"
+  ],
+  "later": [
+   "鏡の中の私も私なのかな。",
+   "二人を見分ける手がかりが気になる。"
+  ]
+ },
+ "konjaku-27-43": {
+  "label": "産女の赤子",
+  "immediate": [
+   "夜の川は怖いね。",
+   "抱いたものが変わるなんて。"
+  ],
+  "later": [
+   "葉っぱを見るとあの話が浮かぶ。",
+   "不思議な頼み事をされたら困るな。"
+  ]
+ },
+ "konjaku-27-18": {
+  "label": "飛ぶ板の鬼",
+  "immediate": [
+   "板が飛んできたら逃げる。",
+   "風の音がしそう。"
+  ],
+  "later": [
+   "板のきしむ音で思い出した。",
+   "道具が何かに見える夜もあるね。"
+  ]
+ },
+ "konjaku-27-02": {
+  "label": "河原院の源融",
+  "immediate": [
+   "古い屋敷は静かそう。",
+   "誰かの気配を感じたのかな。"
+  ],
+  "later": [
+   "誰もいない部屋にも思い出は残るのかも。",
+   "古い家の庭を眺めてみたい。"
+  ]
+ },
+ "konjaku-24-16": {
+  "label": "晴明と鬼の行列",
+  "immediate": [
+   "先に気づくのはすごい。",
+   "耳がいいだけでは無理かな。"
+  ],
+  "later": [
+   "夜の気配に耳を澄ませていたら思い出した。",
+   "人には見えないものがあるという話は好き。"
+  ]
+ },
+ "konjaku-28-29": {
+  "label": "器をかぶった犬",
+  "immediate": [
+   "犬も困っていたのかな。",
+   "器は頭にかぶらないでおこう。"
+  ],
+  "later": [
+   "夜に器が動いたらまず犬を疑うね。",
+   "怖いと思ったものが犬なら少し安心。"
+  ]
+ },
+ "konjaku-28-28": {
+  "label": "茸と踊る尼",
+  "immediate": [
+   "踊りたくても知らない茸は食べないよ。",
+   "勝手に体が動くのは困る。"
+  ],
+  "later": [
+   "山の茸は眺めるだけにする。",
+   "踊りは自分の気分で踊りたい。"
+  ]
+ },
+ "konjaku-28-01": {
+  "label": "重方と変装した妻",
+  "immediate": [
+   "見間違えるなんてね。",
+   "匂いでわからなかったのかな。"
+  ],
+  "later": [
+   "姿が変わると知っている人もわからないのか。",
+   "私は目だけで判断しないことにする。"
+  ]
+ },
+ "konjaku-28-23": {
+  "label": "中納言の水飯",
+  "immediate": [
+   "量も大切だったのね。",
+   "少しずつ食べるのがいい。"
+  ],
+  "later": [
+   "おかわりの気持ちはわかるけど。",
+   "食べることと体のことは両方大切。"
+  ]
+ },
+ "jikkun-3-2": {
+  "label": "小式部内侍の大江山",
+  "immediate": [
+   "返事が歌になるんだね。",
+   "言葉の切り返しが鮮やか。"
+  ],
+  "later": [
+   "一つの言葉に二つの道があるのが好き。",
+   "からかわれても言葉で返すのは格好いい。"
+  ]
+ },
+ "makura-snow": {
+  "label": "香炉峰の雪",
+  "immediate": [
+   "雪を見たい気持ちが伝わったのね。",
+   "言葉を全部言わなくても通じるんだ。"
+  ],
+  "later": [
+   "御簾の向こうの白さを想像している。",
+   "詩が日常の仕草になるのは素敵だね。"
+  ]
+ },
+ "ise-09-kakitsubata": {
+  "label": "杜若の折句",
+  "immediate": [
+   "花の名前が歌になるのか。",
+   "五文字を並べてみたくなる。"
+  ],
+  "later": [
+   "花を見たときの気持ちが歌に残るね。",
+   "私も猫の名前で折句を作れるかな。"
+  ]
+ },
+ "ookagami-kimodameshi": {
+  "label": "道長の肝試し",
+  "immediate": [
+   "暗い廊下は得意だよ。",
+   "一人で行くのは心細くないのかな。"
+  ],
+  "later": [
+   "夜の宮中にはどんな音がしたのかな。",
+   "勇気があっても無理はしたくない。"
+  ]
+ }
+});
+const ANECDOTE_RECALL_DELAY=10*60*1000, ANECDOTE_IMMEDIATE_WINDOW=90*1000;
+function anecdoteReaction(id,phase,random=Math.random,{recent=[],frequency=()=>0}={}){
+ const a=ANECDOTE_MAP.get(id),r=ANECDOTE_REACTIONS[id];
+ if(!a||!r||!["immediate","later"].includes(phase))return null;
+ const lines=phase==="immediate"?r.immediate:r.later.map(t=>"そういえば、"+r.label+"の話。"+t);
+ const seen=new Set(recent.map(speechKey)),available=lines.filter(t=>!seen.has(speechKey(t)));
+ if(!available.length)return null;
+ const min=Math.min(...available.map(frequency)),choices=available.filter(t=>frequency(t)===min);
+ return pick(choices,random);
+}
 function anecdoteUtterance(random=Math.random,select=null){const a=select?select(ANECDOTES):pick(ANECDOTES,random);return a?{next:a.text,meta:{kind:"anecdote",anecdoteId:a.id},follow:[]}:null;}
-function createSpeaker(random=Math.random, memory=null){
- let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null;
+function createSpeaker(random=Math.random, memory=null,{clock=Date.now}={}){
+ let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null;
  const pool=PHRASES.concat(EXTRA);
  const recent=(memory?.recentTexts?.(SPEECH_RECENT_LIMIT)||[]).map(speechKey).filter(Boolean).slice(-SPEECH_RECENT_LIMIT);
  function fresh(text){return !!text&&!recent.includes(speechKey(text));}
- function emit(text,meta={kind:"ordinary"}){last=text;if(text){recent.push(speechKey(text));if(recent.length>SPEECH_RECENT_LIMIT)recent.shift();}memory?.record(text,meta);return text;}
+ function emit(text,meta={kind:"ordinary"}){last=text;if(text){recent.push(speechKey(text));if(recent.length>SPEECH_RECENT_LIMIT)recent.shift();}const event=memory?.record(text,meta);
+  if(meta.kind==="anecdote"&&random()<.72){
+   const reaction=anecdoteReaction(meta.anecdoteId,"immediate",random,{recent,frequency:t=>memory?.speechFrequency?.(t)||0});
+   if(reaction)immediate={text:reaction,id:meta.anecdoteId,originalTurn:event?.meta?.spokenTurn,at:clock()};
+  }
+  return text;
+ }
  function freshPick(list){const available=list.filter(fresh),choices=available.length?available:list.filter(x=>x!==last);return memory?.speechFrequency?weightedFreshPick(choices,memory.speechFrequency,random):pick(choices,random);}
  function entry(text,meta={kind:"ordinary"}){return {text,meta};}
  function chainEntries(c){return c.lines.slice(1).map(text=>entry(text,{kind:"chain"}));}
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
- return {interject(text,meta={kind:"ordinary"}){return emit(text,meta);},next(gesture="tap"){
+ return {interject(text,meta={kind:"ordinary"}){immediate=null;return emit(text,meta);},next(gesture="tap"){
   turn++;
   const mood=memory?memory.mood(random):"normal";
+  if(immediate){const v=immediate;immediate=null;const elapsed=clock()-v.at;if(elapsed>=0&&elapsed<=ANECDOTE_IMMEDIATE_WINDOW&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"&&fresh(v.text))return emit(v.text,{kind:"anecdote_immediate",anecdoteId:v.id,...(Number.isSafeInteger(v.originalTurn)?{originalTurn:v.originalTurn}:{})});}
   if(fishRecall&&turn>=fishRecall.due){
    const recall=fishRecall;fishRecall=null;
    const text=fishRecallText(recall.fish,recall.delay,random);
@@ -12702,7 +14064,7 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},Math.max(5200,Math.min(12500,speech.textContent.length*230)));
  }};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{speechGraphemes,speechTypingPlan,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,anecdoteUtterance,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{speechGraphemes,speechTypingPlan,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}

@@ -490,7 +490,7 @@ test("anecdote continuations require an actual recorded first line and survive r
  assert.equal(m.reflect(()=>0,"anecdote"),null);
  for(let i=0;i<4;i++)m.record("にゃ。");
  now=new Date(2026,9,1,12).getTime();m=createMemory({storage,clock:()=>now,limit:2});
- const r=m.reflect(()=>0,"anecdote");assert.equal(r.text,ANECDOTES[0].continuation);assert.equal(r.meta.anecdoteId,ANECDOTES[0].id);m.record(r.text,r.meta);
+ const r=m.reflect(()=>0,"anecdote");assert.ok(r.text.startsWith("そういえば、始皇帝の仙薬の話。"));assert.equal(r.meta.anecdoteId,ANECDOTES[0].id);m.record(r.text,r.meta);
  m=createMemory({storage,clock:()=>now,limit:2});assert.equal(m.reflect(()=>0,"anecdote"),null);
 });
 test("mixed moods can produce anecdotes and poetry without waiting for their dedicated day",()=>{
@@ -851,4 +851,62 @@ test("M10 all three isolated pose frame files match their registered Git blob ha
   const sha=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");
   assert.equal(sha,spec.sha);
  }
+});
+
+const {ANECDOTE_REACTIONS,anecdoteReaction}=require("../cat.js");
+test("M11 every tale has two different immediate and two different delayed opinions",()=>{
+ assert.equal(Object.keys(ANECDOTE_REACTIONS).length,ANECDOTES.length);
+ for(const a of ANECDOTES){
+  const v=ANECDOTE_REACTIONS[a.id];assert.ok(v.label);
+  assert.equal(v.immediate.length,2);assert.equal(v.later.length,2);
+  assert.equal(new Set([...v.immediate,...v.later]).size,4);
+  for(const phase of ["immediate","later"]){
+   const p=anecdoteReaction(a.id,phase,()=>0),q=anecdoteReaction(a.id,phase,()=>.999);
+   assert.ok(p&&q&&p!==q);assert.equal(anecdoteReaction(a.id,phase,()=>0,{recent:[p]}),q);
+   assert.equal(anecdoteReaction(a.id,phase,()=>0,{recent:[p,q]}),null);
+   assert.equal(anecdoteReaction(a.id,phase,()=>0,{frequency:x=>x===p?5:0}),q);
+  }
+ }
+});
+test("M11 next touch may give an immediate opinion and records original story link",()=>{
+ let now=1000;const events=[];
+ const memory={mood:()=>"normal",reflect:()=>null,record:(text,meta)=>{const e={text,meta:{...meta,spokenTurn:events.length+1}};events.push(e);return e;}};
+ const rolls=[.5,.999,0,0,0,0];const speaker=createSpeaker(()=>rolls.shift()??.5,memory,{clock:()=>now});
+ speaker.next();assert.equal(events[0].meta.kind,"anecdote");
+ now+=1000;speaker.next();assert.equal(events[1].meta.kind,"anecdote_immediate");
+ assert.equal(events[1].meta.anecdoteId,events[0].meta.anecdoteId);assert.equal(events[1].meta.originalTurn,1);
+});
+test("M11 expired or interrupted immediate opinion never leaks into another conversation",()=>{
+ for(const reason of ["timeout","interrupt","rapid"]){
+  let now=1000;const events=[];
+  const memory={mood:()=>"normal",reflect:()=>null,record:(text,meta)=>{const e={text,meta:{...meta,spokenTurn:events.length+1}};events.push(e);return e;}};
+  const rolls=[.5,.999,0,0,0,0];const speaker=createSpeaker(()=>rolls.shift()??.5,memory,{clock:()=>now});
+  speaker.next();assert.equal(events[0].meta.kind,"anecdote");
+  if(reason==="timeout")now+=91000;
+  if(reason==="interrupt")speaker.interject("眠い。",{kind:"rest_notice"});
+  speaker.next(reason==="rapid"?"rapid":"tap");
+  assert.ok(!events.some(e=>e.meta.kind==="anecdote_immediate"));
+ }
+});
+test("M11 recall requires elapsed time and four later records, survives reload and is once per telling",()=>{
+ let now=1000000;const storage=mockStorage();let m=createMemory({storage,clock:()=>now,limit:2});
+ const a=ANECDOTES.find(x=>x.id==="konjaku-27-19"),e=m.record(a.text,{kind:"anecdote",anecdoteId:a.id});
+ m.record(ANECDOTE_REACTIONS[a.id].immediate[0],{kind:"anecdote_immediate",anecdoteId:a.id,originalTurn:e.meta.spokenTurn});
+ for(let i=0;i<3;i++)m.record("にゃ。");
+ assert.equal(m.reflect(()=>0,"anecdote"),null);
+ now+=600000;m=createMemory({storage,clock:()=>now,limit:2});
+ const r=m.reflect(()=>0,"anecdote");assert.ok(r.text.includes("跳ねる油瓶"));assert.equal(r.meta.originalTurn,e.meta.spokenTurn);
+ m.record(r.text,r.meta);m=createMemory({storage,clock:()=>now,limit:2});
+ assert.equal(m.reflect(()=>0,"anecdote"),null);
+});
+
+test("M11 knowledge qualifications and optional previous details survive new subjective reactions",()=>{
+ let now=1000000;const m=createMemory({clock:()=>now});
+ const a=ANECDOTES.find(x=>x.id==="qin-mercury");m.record(a.text,{kind:"anecdote",anecdoteId:a.id});
+ for(let i=0;i<4;i++)m.record("にゃ。");
+ now+=600000;const r=m.reflect(()=>0,"anecdote");assert.ok(r.text.includes(a.continuation));
+ let time=1000000;const n=createMemory({clock:()=>time});
+ const b=ANECDOTES.find(x=>x.id==="konjaku-27-05");n.record(b.text,{kind:"anecdote",anecdoteId:b.id});
+ for(let i=0;i<4;i++)n.record("にゃ。");
+ time+=600000;const s=n.reflect(()=>0,"anecdote");assert.equal(s.follow[0].text,b.continuation);assert.equal(s.follow[0].meta.kind,"anecdote_detail");
 });
