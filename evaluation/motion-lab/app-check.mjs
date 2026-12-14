@@ -156,7 +156,8 @@ try{
  // Select the target anecdote through the production speaker's next() path.
  await lookupPage.evaluate(()=>{
   const i=ANECDOTES.findIndex(a=>a.id==="konjaku-27-19");
-  window.lookupRolls=[.5,.999,(i+.5)/ANECDOTES.length,.99];
+  const slot=(i+.5)/ANECDOTES.length;
+  window.lookupRolls=[.5,.999,slot,slot,slot,slot,.5,.99];
  });
  await lookupPage.locator("#cat").press("Enter");
  await lookupPage.waitForFunction(()=>document.getElementById("lookup-label").textContent==="跳ねる油瓶");
