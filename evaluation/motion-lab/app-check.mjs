@@ -78,6 +78,11 @@ try{
  // M7.2: real rendered typewriter, final-size bubble, replacement, fish and reduced motion.
  const typePage=await browser.newPage({viewport:{width:390,height:844}});
  typePage.on("pageerror",e=>errors.push(e.message));await typePage.goto("http://127.0.0.1:8766/_site/");
+ const font=await typePage.evaluate(async()=>{
+  const faces=await document.fonts.load('16px "DotGothic16"',"猫古典物語");
+  return {loaded:faces.some(f=>f.family.replace(/"/g,"")==="DotGothic16"&&f.status==="loaded"),family:getComputedStyle(document.getElementById("speech")).fontFamily};
+ });
+ assert.equal(font.loaded,true);assert.ok(font.family.includes("DotGothic16"));
  const typeLine="猫は、まだ窓の外を眺めていたい。";
  await typePage.evaluate(line=>{
   const s=document.getElementById("speech"),live=document.getElementById("speech-live");
@@ -171,8 +176,19 @@ try{
  assert.deepEqual(external,[]);
  await lookupPage.screenshot({path:new URL("app-lookup.png",dir).pathname});
  await lookupPage.keyboard.press("Escape");assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
- await lookupPage.evaluate(()=>{window.lookupRolls=[.5,.5,0,.2];});
+ // Real input: repeated contact must not replace the current anecdote or increment spoken count.
+ const firstLine=await lookupPage.locator("#speech").textContent();
+ const spoken=await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).totalSpoken);
+ for(let i=0;i<4;i++)await lookupPage.locator("#cat").press("Enter");
+ assert.equal(await lookupPage.locator("#speech").textContent(),firstLine);
+ assert.equal(await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).totalSpoken),spoken);
+ await lookupPage.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:35000});
  await lookupPage.locator("#cat").press("Enter");
+ assert.equal(await lookupPage.locator("#speech").textContent(),"");
+ await lookupPage.waitForTimeout(3150);
+ await lookupPage.evaluate(()=>{window.lookupRolls=[.5,.5,.5,0,.2];});
+ await lookupPage.locator("#cat").press("Enter");
+ checks.push("M13 rapid contacts preserve current line, silent pause, then new eligible speech");
  await lookupPage.waitForFunction(()=>document.getElementById("lookup").hidden);
  assert.equal(await lookupPage.locator("#lookup").isVisible(),false);
  checks.push("M12 optional lookup panel, source label, no external request until link, keyboard close and clear");await lookupPage.close();
