@@ -142,6 +142,26 @@ try{
  assert.equal(await stretchPage.locator("#cat-front").isVisible(),true);
  assert.equal(await stretchPage.locator("#cat-motion").isVisible(),false);
  checks.push("M10 source-preserving stretch, fixed base pixels, original neutral return");await stretchPage.close();
+ // M12 lookup stays separate from the cat, opens only on user action and never sends history.
+ const lookupPage=await browser.newPage({viewport:{width:390,height:844}});
+ lookupPage.on("pageerror",e=>errors.push(e.message));const external=[];
+ lookupPage.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:8766/"))external.push(r.url());});
+ await lookupPage.goto("http://127.0.0.1:8766/_site/");
+ assert.equal(await lookupPage.locator("#lookup").isVisible(),false);
+ await lookupPage.evaluate(()=>{const root=document.getElementById("lookup");window.reviewLookup=createLookupPanel(root);reviewLookup.update(lookupForSpeech("sample",{kind:"anecdote",anecdoteId:"konjaku-27-19"}));});
+ assert.equal(await lookupPage.locator("#lookup-toggle").isVisible(),true);
+ assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
+ await lookupPage.locator("#lookup-toggle").click();
+ assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),true);
+ assert.ok((await lookupPage.locator("#lookup-source").textContent()).includes("今昔物語集"));
+ assert.equal(new URL(await lookupPage.locator("#lookup-search").getAttribute("href")).origin,"https://www.google.com");
+ assert.equal(await lookupPage.locator("#lookup-search").getAttribute("target"),"_blank");
+ assert.deepEqual(external,[]);
+ await lookupPage.screenshot({path:new URL("app-lookup.png",dir).pathname});
+ await lookupPage.keyboard.press("Escape");assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
+ await lookupPage.evaluate(()=>reviewLookup.update(lookupForSpeech("にゃ。",{kind:"ordinary"})));
+ assert.equal(await lookupPage.locator("#lookup").isVisible(),false);
+ checks.push("M12 optional lookup panel, source label, no external request until link, keyboard close and clear");await lookupPage.close();
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});

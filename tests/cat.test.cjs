@@ -910,3 +910,26 @@ test("M11 knowledge qualifications and optional previous details survive new sub
  for(let i=0;i<4;i++)n.record("にゃ。");
  time+=600000;const s=n.reflect(()=>0,"anecdote");assert.equal(s.follow[0].text,b.continuation);assert.equal(s.follow[0].meta.kind,"anecdote_detail");
 });
+
+const {lookupForSpeech}=require("../cat.js");
+test("M12 every anecdote and opinion resolves to the same public topic, never a private utterance",()=>{
+ for(const a of ANECDOTES){
+  const normal=lookupForSpeech(a.text,{kind:"anecdote",anecdoteId:a.id});
+  const opinion=lookupForSpeech("private unrelated text",{kind:"anecdote_immediate",anecdoteId:a.id});
+  assert.ok(normal.label&&normal.source&&normal.note);
+  assert.equal(normal.category,a.kind);assert.equal(opinion.voice,"猫の感想");
+  assert.equal(normal.search,opinion.search);assert.ok(!opinion.search.includes("private"));
+  assert.equal(new URL(normal.search).origin,"https://www.google.com");
+  if(normal.reference)assert.equal(new URL(normal.reference).protocol,"https:");
+ }
+ assert.equal(lookupForSpeech("private personal text",{kind:"ordinary"}),null);
+ assert.equal(lookupForSpeech("private personal text",{kind:"word"}),null);
+ assert.equal(lookupForSpeech("",{kind:"anecdote",anecdoteId:ANECDOTES[0].id}),null);
+ assert.ok(lookupForSpeech(WORDS[0],{kind:"word"}).search);
+ assert.equal(lookupForSpeech(FISH[0].name,{kind:"fish_shout"}).label,FISH[0].name);
+});
+test("M12 speaker metadata callback tracks the actual speech without changing its return",()=>{
+ const events=[];const s=createSpeaker(()=>0,null,{onEmit:(text,meta)=>events.push({text,meta})});
+ assert.equal(s.interject("にゃ。",{kind:"ordinary"}),"にゃ。");
+ assert.deepEqual(events,[{text:"にゃ。",meta:{kind:"ordinary"}}]);
+});
