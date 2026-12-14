@@ -28,6 +28,17 @@
       <canvas id="cat-motion" width="440" height="440" aria-hidden="true" hidden></canvas>
     </button>
   </div>
+  <aside class="lookup" id="lookup" aria-label="発言の調べもの" hidden>
+    <section class="lookup-panel" id="lookup-panel" aria-labelledby="lookup-label" hidden>
+      <div class="lookup-head"><strong id="lookup-label"></strong><button id="lookup-close" type="button" aria-label="閉じる">×</button></div>
+      <p class="lookup-kind"><span id="lookup-category"></span> · <span id="lookup-voice"></span></p>
+      <p id="lookup-note"></p><p id="lookup-source"></p>
+      <a id="lookup-reference" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>参照候補を見る ↗</a>
+      <a id="lookup-search" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Googleで調べる ↗</a>
+      <small>外部サイトを開きます。</small>
+    </section>
+    <button class="lookup-toggle" id="lookup-toggle" type="button" aria-expanded="false" aria-controls="lookup-panel">⌕ 調べる</button>
+  </aside>
 </main>
 </body>
 </html>

@@ -142,6 +142,40 @@ try{
  assert.equal(await stretchPage.locator("#cat-front").isVisible(),true);
  assert.equal(await stretchPage.locator("#cat-motion").isVisible(),false);
  checks.push("M10 source-preserving stretch, fixed base pixels, original neutral return");await stretchPage.close();
+ // M12 lookup stays separate from the cat, opens only on user action and never sends history.
+ const lookupPage=await browser.newPage({viewport:{width:390,height:844}});
+ lookupPage.on("pageerror",e=>errors.push(e.message));const external=[];
+ lookupPage.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:8766/"))external.push(r.url());});
+ await lookupPage.addInitScript(()=>{
+  const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+  localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));
+  window.lookupRolls=[];Math.random=()=>window.lookupRolls.shift()??.5;
+ });
+ await lookupPage.goto("http://127.0.0.1:8766/_site/");
+ assert.equal(await lookupPage.locator("#lookup").isVisible(),false);
+ // Select the target anecdote through the production speaker's next() path.
+ await lookupPage.evaluate(()=>{
+  const i=ANECDOTES.findIndex(a=>a.id==="konjaku-27-19");
+  const slot=(i+.5)/ANECDOTES.length;
+  window.lookupRolls=[.5,.999,slot,slot,slot,slot,.5,.99];
+ });
+ await lookupPage.locator("#cat").press("Enter");
+ await lookupPage.waitForFunction(()=>document.getElementById("lookup-label").textContent==="跳ねる油瓶");
+ assert.equal(await lookupPage.locator("#lookup-toggle").isVisible(),true);
+ assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
+ await lookupPage.locator("#lookup-toggle").click();
+ assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),true);
+ assert.ok((await lookupPage.locator("#lookup-source").textContent()).includes("今昔物語集"));
+ assert.equal(new URL(await lookupPage.locator("#lookup-search").getAttribute("href")).origin,"https://www.google.com");
+ assert.equal(await lookupPage.locator("#lookup-search").getAttribute("target"),"_blank");
+ assert.deepEqual(external,[]);
+ await lookupPage.screenshot({path:new URL("app-lookup.png",dir).pathname});
+ await lookupPage.keyboard.press("Escape");assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
+ await lookupPage.evaluate(()=>{window.lookupRolls=[.5,.5,0,.2];});
+ await lookupPage.locator("#cat").press("Enter");
+ await lookupPage.waitForFunction(()=>document.getElementById("lookup").hidden);
+ assert.equal(await lookupPage.locator("#lookup").isVisible(),false);
+ checks.push("M12 optional lookup panel, source label, no external request until link, keyboard close and clear");await lookupPage.close();
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
