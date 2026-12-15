@@ -1163,3 +1163,49 @@ test("M20 anatomical replies favor the touched region, remain fresh and preserve
  const generic=createSpeaker(()=>0,{mood:()=>"normal",record(){},reflect:()=>null});
  assert.equal(generic.catReply("tap",null),"にゃ。");
 });
+
+const {TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,createTouchSequence}=require("../cat.js");
+test("M21 every ordered anatomical pair including same-region pairs has distinct authored responses",()=>{
+ const regions=Object.keys(BODY_CONTACT_LINES);
+ for(const a of regions)for(const b of regions)assert.equal(TOUCH_SEQUENCE_LINES[a+">"+b].length,2);
+ const lines=[...Object.values(TOUCH_SEQUENCE_LINES).flat(),...Object.values(TOUCH_PATTERN_LINES).flat()];
+ assert.equal(lines.length,90);assert.equal(new Set(lines).size,90);
+});
+test("M21 touch history recognizes repeats, returns, tours and resets at unknown/rest/long gap",()=>{
+ let now=0;const s=createTouchSequence({clock:()=>now});
+ const tap=(r,opts)=>{now+=500;return s.record(r,opts);};
+ assert.equal(tap("ear").pair,null);assert.equal(tap("tail").pair,"ear>tail");assert.equal(tap("ear").pattern,"return");
+ assert.equal(tap("face").pattern,"tour");tap("face");assert.equal(tap("face").pattern,"repeat");
+ assert.equal(tap(null).pair,null);assert.equal(tap("paw").pair,null);now+=6000;assert.equal(tap("tail").pair,null);
+ assert.equal(tap("ear",{resting:true}).pair,null);assert.equal(tap("ear").pair,null);assert.equal(tap("tail",{rear:true}).pair,null);
+});
+test("M21 command order, near miss, cooldown and expiry are truthful",()=>{
+ let now=0;const s=createTouchSequence({clock:()=>now});
+ const tap=r=>{now+=600;return s.record(r);};
+ const cmd=TOUCH_COMMANDS.find(x=>x.id==="long_story");
+ for(const r of cmd.steps.slice(0,-1))assert.equal(tap(r).command,null);
+ const miss=tap("face");assert.equal(miss.command,null);assert.equal(miss.near,"long_story");
+ s.clearNear();assert.equal(tap("belly").near,null);
+ s.reset();for(const r of cmd.steps.slice(0,-1))tap(r);
+ assert.equal(tap(cmd.steps.at(-1)).command,"long_story");
+ for(const r of cmd.steps)assert.equal(tap(r).command,null);
+ now+=61000;for(const r of cmd.steps.slice(0,-1))tap(r);
+ assert.equal(tap(cmd.steps.at(-1)).command,"long_story");
+ for(const q of TOUCH_COMMANDS){let at=0;const v=createTouchSequence({clock:()=>at});let result;for(const r of q.steps){at+=500;result=v.record(r);}assert.equal(result.command,q.id);}
+});
+test("M21 ordered replies, near hints and complete clues can be selected",()=>{
+ const memory={mood:()=>"normal",record(){},reflect:()=>null};
+ const a=createSpeaker(()=>0,memory);
+ assert.ok(TOUCH_SEQUENCE_LINES["ear>tail"].includes(a.catReply("tap","tail",{pair:"ear>tail"})));
+ assert.match(a.catReply("tap","face",{pair:"ear>face",near:"long_story"}),/惜しかった.*耳、前足、耳、しっぽ/);
+ const rolls=[.99,0,0];const b=createSpeaker(()=>rolls.shift()??0,memory);
+ assert.equal(b.catReply("tap","tail",{pair:"ear>tail"}),TOUCH_COMMANDS[0].hint);
+});
+test("M21 commands produce actual long fictional story, metrical poems and a fish shout",()=>{
+ const events=[],memory={mood:()=>"normal",record:(text,meta)=>events.push({text,meta}),reflect:()=>null};
+ const s=createSpeaker(()=>0,memory);
+ assert.ok(s.command("long_story").length>=120);assert.equal(events.at(-1).meta.fiction,true);
+ for(const kind of ["tanka","haiku"]){const text=s.command(kind);assert.equal(text.split("　").length,kind==="tanka"?5:3);assert.equal(events.at(-1).meta.kind,"poem_created");assert.equal(events.at(-1).meta.commandId,kind);}
+ const fish=s.command("fish");assert.ok(FISH.some(f=>f.name===fish));assert.equal(events.at(-1).meta.kind,"fish_shout");
+ assert.equal(s.command("not-a-command"),"");
+});
