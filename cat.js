@@ -12543,7 +12543,7 @@ const ADVANCED_TOUCH_COMMANDS=Object.freeze([
 ]);
 const DIALOGUE_TOUCH_COMMANDS=Object.freeze([
  Object.freeze({id:"quiet_wait",label:"待つ猫",hint:"顔、胴、前足の順に触って、あとは六秒くらい何もしないでみて。",lines:Object.freeze(["待ってくれたね。言葉が出てくるまで、少し時間がかかることもある。","さっきの続き。何も起こらない時間も、私はわりと好きだよ。","もう触らないのかと思った。……それもいいね。","静かになったので、窓の外のことを考えていた。"])}),
- Object.freeze({id:"answer_paw",label:"猫からの握手",hint:"耳、胴、耳の順に触ると、私からお願いすることがある。言葉が消えてから前足を一度触ってね。",prompt:"お願いがある。これが消えたら、前足を一度触ってみて。",lines:Object.freeze(["どうも。握手したことにしよう。","今度は私から頼んだんだよ。ありがとう。","なるほど。今日は猫の手を借りたのは私だね。","返事をもらった気分。"])}),
+ Object.freeze({id:"answer_paw",label:"猫からの握手",hint:"耳、胴、顔の順に触ると、私からお願いすることがある。言葉が消えてから前足を一度触ってね。",prompt:"お願いがある。これが消えたら、前足を一度触ってみて。",lines:Object.freeze(["どうも。握手したことにしよう。","今度は私から頼んだんだよ。ありがとう。","なるほど。今日は猫の手を借りたのは私だね。","返事をもらった気分。"])}),
 ]);
 const ALL_TOUCH_COMMANDS=Object.freeze([...TOUCH_COMMANDS,...ADVANCED_TOUCH_COMMANDS,...DIALOGUE_TOUCH_COMMANDS]);
 // Deliberately separate the act of recognizing a recipe from its eventual effect.
@@ -12582,7 +12582,7 @@ function advancedTouchCommand(history,{environment=null}={}){
  if(five.length===5&&five.every(isTap)&&five.map(x=>x.region).join(",")==="ear,face,belly,paw,tail"&&five.slice(1).every((x,i)=>x.at-five[i].at>=1050&&x.at-five[i].at<=2800))return "slow_tour";
  const three=history.slice(-3);
  if(environment==="butterfly"&&three.length===3&&three.every(isTap)&&three.map(x=>x.region).join(",")==="ear,face,ear")return "butterfly_verse";
- if(three.length===3&&three.every(isTap)){const recipe=three.map(x=>x.region).join(",");if(recipe==="face,body,paw")return "quiet_wait";if(recipe==="ear,body,ear")return "answer_paw";}
+ if(three.length===3&&three.every(isTap)){const recipe=three.map(x=>x.region).join(",");if(recipe==="face,body,paw")return "quiet_wait";if(recipe==="ear,body,face")return "answer_paw";}
  return null;
 }
 
