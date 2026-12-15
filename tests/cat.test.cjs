@@ -757,7 +757,7 @@ test("M7.2 typer cancels old callbacks, preserves full text, and holds after rev
  assert.equal(speech.textContent,"猫です。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,3);
  for(let i=0;i<3;i++){const id=[...jobs].find(([,j])=>j.ms<170)?.[0];assert.ok(id);run(id);}
  assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);assert.equal(speech.dataset.typing,undefined);
- assert.ok([...jobs.values()].some(j=>j.ms===3000));assert.deepEqual(announced,["眠い。","猫です。"]);
+ assert.ok([...jobs.values()].some(j=>j.ms===2400));assert.deepEqual(announced,["眠い。","猫です。"]);
  p.show("魚ではない。");p.finishTyping();assert.equal(speech.dataset.typing,undefined);assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);
 });
 
@@ -1155,7 +1155,7 @@ test("M20 anatomical replies favor the touched region, remain fresh and preserve
  for(const region of Object.keys(BODY_CONTACT_LINES)){
   const events=[],memory={mood:()=>"normal",reflect:()=>null,record:(text,meta)=>events.push({text,meta})};
   const s=createSpeaker(()=>0,memory);
-  for(let i=0;i<50;i++){const text=s.catReply("rapid",region);assert.ok(BODY_CONTACT_LINES[region].includes(text));assert.equal(events.at(-1).meta.region,region);}
+  let run=0,maxRun=0,specific=0;for(let i=0;i<50;i++){const text=s.catReply("rapid",region);assert.ok(text);const e=events.at(-1);if(e.meta.region){assert.equal(e.meta.region,region);assert.ok(BODY_CONTACT_LINES[region].includes(text));specific++;}if(!e.meta.generic){run++;maxRun=Math.max(run,maxRun);}else run=0;}assert.ok(specific>0&&specific<50);assert.ok(maxRun<=3);
   assert.equal(new Set(events.slice(0,41).map(e=>e.text)).size,41);
   const v=createSpeaker(()=>0,memory).next("tap",region);
   assert.ok(BODY_CONTACT_LINES[region].includes(v));
@@ -1320,4 +1320,27 @@ test("M24 command replays an actual poem before revision; no false composition o
  assert.equal(s.next(),p.text);assert.equal(stats.snapshot().total.revision,0);
  const revised=s.next();assert.notEqual(revised,p.text);assert.equal(stats.snapshot().total.revision,1);assert.equal(stats.snapshot().total.tanka,0);assert.equal(stats.snapshot().commands.revise_memory.used,1);
  assert.match(s.next(),/一か所だけ/);assert.match(s.command("revise_memory"),/まだ見つからない/);
+});
+
+test("M25 shorter pauses do not interrupt visible text or cut long reading time",()=>{
+ let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.5});
+ assert.equal(g.permit(),true);g.display("長い話。","other");now+=10000;assert.equal(g.permit(),false);
+ g.display("");now+=1124;assert.equal(g.permit(),false);now++;assert.equal(g.permit(),true);
+ assert.equal(speechHold("にゃ。","cat"),1000);assert.equal(speechHold("猫です。"),2400);assert.equal(speechHold("あ".repeat(200)),10000);
+});
+test("M25 seeded contact speech samples retain literature and avoid touch dominance",()=>{
+ for(const mood of ["normal","buddhist","history"]){
+  let seed=20261215;const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const stats={n:0,contact:0,poems:0,anecdotes:0,run:0,maxRun:0};
+  const m={mood:()=>mood,reflect:()=>null,record:(text,meta)=>{if(!text)return;stats.n++;if(meta.kind==="gesture"||meta.kind==="contact_murmur"&&!meta.generic){stats.contact++;stats.run++;stats.maxRun=Math.max(stats.maxRun,stats.run);}else stats.run=0;if(meta.kind==="poem_created"||meta.kind==="waka_quote")stats.poems++;if(meta.kind==="anecdote")stats.anecdotes++;}};
+  const s=createSpeaker(random,m);
+  for(let i=0;i<3000;i++)s.next("tail","tail",{pair:"ear>tail"});
+  assert.ok(stats.contact/stats.n<.30,JSON.stringify({mood,...stats}));assert.ok(stats.poems>20);assert.ok(stats.anecdotes>10);
+  console.log("M25 speech distribution",mood,JSON.stringify(stats));
+ }
+});
+test("M25 prevents independently repeating the same Buddhist catchphrase in dreams",()=>{
+ const m={mood:()=>"normal",record(){},reflect:()=>null,recentTexts:()=>["色即是空。"]};
+ const s=createSpeaker(()=>0,m);
+ const v=s.interject("……色即是空……。",{kind:"rest_dream"});assert.ok(v);assert.doesNotMatch(v,/色即是空|空即是色/);
 });
