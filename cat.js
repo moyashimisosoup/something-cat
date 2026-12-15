@@ -13910,11 +13910,11 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
   const s=memory.snapshot(),choices=[];
   const add=(metric,value,text,detail=null)=>{if(fresh(text))choices.push({metric,value,text,detail});};
   const t=s.total,d=s.today;
-  if(t.touch>=5)add("touch",t.touch,"数え始めてから、きみに"+t.touch+"回触られた。", "きみがここで私に触った回数。");
+  if(t.touch>=5)add("touch",t.touch,"数え始めてから、きみに"+t.touch+"回触られた。", "さっきまでに、きみがここで私に触った回数。");
   if(d.touch>=5)add("today_touch",d.touch,"今日は"+d.touch+"回も触られてるんだけど。");
-  if(t.speech>=3)add("speech",t.speech+1,"数え始めてから、きみに何か言うのはこれで"+(t.speech+1)+"回目。","今の言葉も入れて、きみへの発言回数。");
+  if(t.speech>=3)add("speech",t.speech+1,"数え始めてから、きみに何か言うのはこれで"+(t.speech+1)+"回目。","さっきの言葉までの、きみへの発言回数。");
   if(d.quiet>=3)add("quiet",d.quiet,"今日は"+d.quiet+"回、触られても何も言わなかった。");
-  if(d.rest>=1)add("rest",d.rest,"今日、もう"+d.rest+"回も休んだ。");
+  if(d.rest>=1)add("rest",d.rest,"今日、もう"+d.rest+"回も休憩に入った。");
   if(s.last?.count>=2&&s.last.text.length<=36)add("word",s.last.count,"「"+s.last.text+"」は、数え始めてから"+s.last.count+"回言った。","きみに言った回数だよ。");
   for(const [kind,label,unit] of [["haiku","俳句","句"],["senryu","川柳","句"],["tanka","短歌","首"],["waka","和歌","首"]]){
    const verb=kind==="waka"?"紹介した":"詠んだ";
