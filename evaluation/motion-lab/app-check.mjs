@@ -209,6 +209,20 @@ try{
  await lively.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:35000});
  await lively.waitForTimeout(3800);await livelyCat.press("Enter");await lively.waitForFunction(()=>!!document.getElementById("speech").textContent);
  await lively.close();checks.push("M19 actual keyboard contact visible feedback, unbroken text and subsequent response");
+
+ // M20: exercise actual pointer coordinates, not just the region helper.
+ for(const [x,y,region] of [[.24,.19,"ear"],[.85,.65,"tail"],[.44,.68,"belly"],[.25,.84,"paw"],[.45,.44,"face"],[.16,.73,"body"]]){
+  const regionPage=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  regionPage.on("pageerror",e=>errors.push(e.message));
+  await regionPage.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
+  await regionPage.goto("http://127.0.0.1:8766/_site/");await regionPage.locator("#cat-front").evaluate(i=>i.decode());
+  const box=await regionPage.locator("#cat").boundingBox();await regionPage.mouse.click(box.x+box.width*x,box.y+box.height*y);
+  const event=await regionPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.at(-1));
+  assert.equal(event.meta.region,region);assert.equal(event.meta.kind,"contact_murmur");
+  assert.ok(await regionPage.evaluate(({region,text})=>BODY_CONTACT_LINES[region].includes(text),{region,text:event.text}));
+  await regionPage.close();
+ }
+ checks.push("M20 actual mobile viewport pointer coordinates select six distinct anatomical reply banks");
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
