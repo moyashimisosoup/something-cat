@@ -1034,3 +1034,59 @@ test("M15 a storage write failure cannot reload stale counters over in-memory ac
  const map=new Map();let fail=false;const storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>{if(fail)throw Error("quota");map.set(k,v);}};
  const m=createMetaMemory({storage});m.touch();fail=true;m.touch();m.touch();assert.equal(m.snapshot().total.touch,3);
 });
+
+const {revisePoem}=require("../cat.js");
+test("M16 poem revision preserves meter, season and every other line",()=>{
+ let seed=275;const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ const forms=new Set();
+ for(const kind of ["haiku","senryu","tanka"])for(let i=0;i<300;i++){
+  const p=makePoem(kind,rng),event={text:p.text,at:1000,meta:{kind:"poem_created",poemKind:kind,kigo:p.kigo,poemSeason:p.season,spokenTurn:1}};
+  const v=revisePoem(event,rng);assert.ok(v);assert.notEqual(v.text,p.text);
+  const changes=v.text.split("　").map((x,j)=>x!==p.parts[j].text?j:-1).filter(x=>x>=0);
+  assert.deepEqual(changes,[v.changedLine]);assert.deepEqual(v.readings.map(mora),kind==="tanka"?[5,7,5,7,7]:[5,7,5]);
+  assert.equal(v.meta.kigo,p.kigo);assert.equal(v.meta.originalTurn,1);
+  if(kind==="haiku"){forms.add(p.form);assert.notEqual(v.changedLine,p.form==="kana"?2:0);}
+ }
+ assert.equal(forms.size,3);
+});
+test("M16 unknown historical quotes and older unverified verses are never rewritten",()=>{
+ assert.equal(revisePoem({text:"古い歌",at:1,meta:{kind:"waka_quote",poemKind:"tanka",spokenTurn:1}}),null);
+ const p=makePoem("haiku",()=>0);assert.equal(revisePoem({text:p.text,at:1,meta:{kind:"poem_created",poemKind:"haiku",spokenTurn:1}}),null);
+});
+test("M16 recollection retains original, records revision separately and prevents repeated revision after reload",()=>{
+ let now=new Date(2026,11,10,10).getTime();const map=new Map(),storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
+ let m=createMemory({storage,clock:()=>now,limit:2});const p=makePoem("haiku",()=>0);
+ const e=m.record(p.text,{kind:"poem_created",poemKind:"haiku",kigo:p.kigo,poemSeason:p.season});
+ assert.equal(m.reflect(()=>0,"poem_revision"),null);now+=2*86400000;
+ const r=m.reflect(()=>0,"poem_revision");assert.ok(r);assert.equal(r.follow[0].text,p.text);assert.equal(r.follow[1].meta.originalTurn,e.meta.spokenTurn);assert.notEqual(r.follow[1].text,p.text);
+ for(const x of r.follow)m.record(x.text,x.meta);
+ m=createMemory({storage,clock:()=>now,limit:2});assert.equal(m.reflect(()=>0,"poem_revision"),null);assert.ok(m.snapshot().archive.some(x=>x.meta.kind==="poem_revised"));
+ const counts=createMetaMemory();counts.speech(p.text,e.meta);for(const x of r.follow)counts.speech(x.text,x.meta);
+ assert.equal(counts.snapshot().total.haiku,1);assert.equal(counts.snapshot().total.revision,1);
+});
+test("M16 silent contacts do not accelerate delayed anecdote recollection",()=>{
+ let now=1000000;const m=createMemory({clock:()=>now});const a=ANECDOTES[0];m.record(a.text,{kind:"anecdote",anecdoteId:a.id});
+ for(let i=0;i<100;i++)m.record("",{kind:"quiet_touch"});
+ now+=600000;assert.equal(m.reflect(()=>0,"anecdote"),null);
+ for(let i=0;i<4;i++)m.record("にゃ。");assert.ok(m.reflect(()=>0,"anecdote"));
+});
+
+const {createAggregateLab}=require("../evaluation/shared-memory-contract.cjs");
+test("M16 shared counter lab accepts allowlisted aggregate events and deduplicates retries",()=>{
+ let now=Date.parse("2026-12-15T14:59:59Z");const lab=createAggregateLab({clock:()=>now,topicIds:["known-story"]});
+ const batch={version:1,batchId:"a".repeat(32),events:[{metric:"touch",topic:null},{metric:"anecdote",topic:"known-story"},{metric:"anecdote_lookup",topic:"known-story"}]};
+ assert.deepEqual(lab.submit(batch),{ok:true,duplicate:false});assert.deepEqual(lab.submit(batch),{ok:true,duplicate:true});
+ assert.equal(lab.read("touch").total,1);assert.equal(lab.read("anecdote_lookup","known-story").today,1);
+ now+=2000;assert.equal(lab.read("touch").today,0);assert.equal(lab.read("touch").total,1);assert.equal(lab.read("touch").scope,"lab");
+ assert.equal(lab.submit({...batch,events:[{metric:"speech",topic:null}]}).reason,"id_conflict");assert.equal(lab.read("speech").total,0);
+});
+test("M16 shared counter lab rejects arbitrary fields, unknown topics and invalid batches atomically",()=>{
+ const lab=createAggregateLab({topicIds:["known-story"]});const base={version:1,batchId:"b".repeat(32)};
+ const touch={metric:"touch",topic:null};
+ for(const bad of [{metric:"touch",topic:null,text:"private"},{metric:"anecdote",topic:"unknown"},{metric:"ip",topic:null},{metric:"touch",topic:"known-story"}]){
+  assert.equal(lab.submit({...base,events:[touch,bad]}).ok,false);assert.equal(lab.read("touch").total,0);
+ }
+ assert.equal(lab.submit({...base,events:[touch],userId:"private"}).ok,false);
+ assert.equal(lab.submit({...base,events:Array(41).fill(touch)}).ok,false);assert.equal(lab.read("anecdote","unknown"),null);
+ assert.equal(lab.submit({...base,events:[touch]}).ok,true);
+});
