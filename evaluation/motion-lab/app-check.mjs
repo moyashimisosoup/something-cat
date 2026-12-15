@@ -162,7 +162,7 @@ try{
  await lookupPage.evaluate(()=>{
   const i=ANECDOTES.findIndex(a=>a.id==="konjaku-27-19");
   const slot=(i+.5)/ANECDOTES.length;
-  window.lookupRolls=[.5,.999,slot,slot,slot,slot,.5,.99];
+  window.lookupRolls=[.5,.5,.999,slot,slot,slot,slot,.5,.99];
  });
  await lookupPage.locator("#cat").press("Enter");
  await lookupPage.waitForFunction(()=>document.getElementById("lookup-label").textContent==="跳ねる油瓶");
@@ -174,6 +174,8 @@ try{
  assert.equal(new URL(await lookupPage.locator("#lookup-search").getAttribute("href")).origin,"https://www.google.com");
  assert.equal(await lookupPage.locator("#lookup-search").getAttribute("target"),"_blank");
  assert.deepEqual(external,[]);
+ const localStats=await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem(META_MEMORY_KEY)));
+ assert.equal(localStats.total.touch,1);assert.equal(localStats.total.speech,1);assert.equal(localStats.total.lookup,1);assert.equal(localStats.total.search,0);
  await lookupPage.screenshot({path:new URL("app-lookup.png",dir).pathname});
  await lookupPage.keyboard.press("Escape");assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
  // Real input: repeated contact must not replace the current anecdote or increment spoken count.
@@ -182,11 +184,14 @@ try{
  for(let i=0;i<4;i++)await lookupPage.locator("#cat").press("Enter");
  assert.equal(await lookupPage.locator("#speech").textContent(),firstLine);
  assert.equal(await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).totalSpoken),spoken);
+ const afterRapid=await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem(META_MEMORY_KEY)).total);
+ assert.equal(afterRapid.touch,5);assert.equal(afterRapid.speech,1);assert.equal(afterRapid.quiet,4);
+ checks.push("M14 actual keyboard contacts, speech, quiet contacts and lookup opens are separate local counters");
  await lookupPage.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:35000});
  await lookupPage.locator("#cat").press("Enter");
  assert.equal(await lookupPage.locator("#speech").textContent(),"");
  await lookupPage.waitForTimeout(3150);
- await lookupPage.evaluate(()=>{window.lookupRolls=[.5,.5,.5,0,.2];});
+ await lookupPage.evaluate(()=>{window.lookupRolls=[.5,.5,.5,.5,0,.2];});
  await lookupPage.locator("#cat").press("Enter");
  checks.push("M13 rapid contacts preserve current line, silent pause, then new eligible speech");
  await lookupPage.waitForFunction(()=>document.getElementById("lookup").hidden);
