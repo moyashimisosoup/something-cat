@@ -1209,3 +1209,38 @@ test("M21 commands produce actual long fictional story, metrical poems and a fis
  const fish=s.command("fish");assert.ok(FISH.some(f=>f.name===fish));assert.equal(events.at(-1).meta.kind,"fish_shout");
  assert.equal(s.command("not-a-command"),"");
 });
+
+const {ADVANCED_TOUCH_COMMANDS,advancedTouchCommand}=require("../cat.js");
+test("M22 advanced commands distinguish hold length, left/right, rhythm, slow tour and butterfly",()=>{
+ const simulate=(steps,opts={})=>{let now=0;const s=createTouchSequence({clock:()=>now});let v;for(const step of steps){now+=step.gap??1000;v=s.record(step.region,{...step,...opts});}return v.command;};
+ assert.equal(simulate([{region:"ear",duration:1499}]),null);
+ assert.equal(simulate([{region:"ear",duration:1500}]),"ear_secret");
+ assert.equal(simulate([{region:"ear",duration:1500}],{resting:true}),null);
+ const paws=["left","right","left","right"].map(side=>({region:"paw",side}));
+ assert.equal(simulate(paws),"paw_song");assert.equal(simulate(paws.map(x=>({...x,side:"left"}))),null);
+ assert.equal(simulate(paws.map(x=>({...x,side:null}))),null);
+ const rhythm=[1000,900,1050,1000].map(gap=>({region:"body",gap}));
+ assert.equal(simulate(rhythm),"body_rhythm");assert.equal(simulate(rhythm.map((x,i)=>({...x,gap:i===2?1300:x.gap}))),null);
+ const tour=["ear","face","belly","paw","tail"].map(region=>({region,gap:1500}));
+ assert.equal(simulate(tour),"slow_tour");assert.equal(simulate(tour.map(x=>({...x,gap:500}))),null);
+ const butterfly=["ear","face","ear"].map(region=>({region}));
+ assert.equal(simulate(butterfly),null);assert.equal(simulate(butterfly,{environment:"butterfly"}),"butterfly_verse");
+ assert.equal(simulate(butterfly,{environment:"moth"}),null);
+});
+test("M22 advanced commands emit actual content, with unique IDs and real instructions",()=>{
+ const ids=[...TOUCH_COMMANDS,...ADVANCED_TOUCH_COMMANDS].map(x=>x.id);assert.equal(ids.length,9);assert.equal(new Set(ids).size,9);
+ const events=[],s=createSpeaker(()=>0,{mood:()=>"normal",record:(text,meta)=>events.push({text,meta}),reflect:()=>null});
+ for(const q of ADVANCED_TOUCH_COMMANDS){assert.ok(q.hint.length>15);assert.ok(q.lines.includes(s.command(q.id)));assert.equal(events.at(-1).meta.commandId,q.id);}
+ assert.ok(s.command("slow_tour").length>=120);
+});
+test("M22 command knowledge is counted only on actual hint or effect emission and survives reload",()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
+ let m=createMetaMemory({storage});const q=ADVANCED_TOUCH_COMMANDS[0];
+ m.speech("惜しかった。",{kind:"contact_murmur",sequenceHint:q.id});
+ assert.equal(m.snapshot().commands[q.id].taught,0);
+ m.speech(q.lines[0],{kind:"touch_command",commandId:q.id});assert.equal(m.snapshot().commands[q.id].usedAfterHint,0);
+ m.speech(q.hint,{kind:"contact_murmur",sequenceHint:q.id});
+ m.speech(q.lines[1],{kind:"touch_command",commandId:q.id});
+ m=createMetaMemory({storage});assert.deepEqual(m.snapshot().commands[q.id],{taught:1,used:2,usedAfterHint:1});
+ assert.ok(createMetaSpeaker(m,{random:()=>0,chance:1}).next({fresh:t=>t.includes("猫の秘密")&&t.includes("2回")}));
+});

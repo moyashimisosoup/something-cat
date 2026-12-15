@@ -241,6 +241,20 @@ try{
  assert.equal(await commandPage.locator("#speech").textContent(),commands[0].text);
  await commandPage.screenshot({path:new URL("app-touch-command-story.png",dir).pathname});await commandPage.close();
  checks.push("M21 ordered pointer command recognized during speech, one deferred long story, no interruption");
+
+ // M22: actual pointer hold and left/right alternation.
+ for(const id of ["ear_secret","paw_song"]){
+  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});p.on("pageerror",e=>errors.push(e.message));
+  await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
+  await p.goto("http://127.0.0.1:8766/_site/");await p.locator("#cat-front").evaluate(i=>i.decode());
+  const box=await p.locator("#cat").boundingBox(),hit=(x,y)=>p.mouse.click(box.x+box.width*x,box.y+box.height*y);
+  if(id==="ear_secret"){await p.mouse.move(box.x+box.width*.24,box.y+box.height*.19);await p.mouse.down();await p.waitForTimeout(1600);await p.mouse.up();}
+  else for(const x of [.25,.57,.25,.57])await hit(x,.84);
+  await p.waitForFunction(id=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.commandId===id),id,{timeout:18000});
+  const row=await p.evaluate(id=>JSON.parse(localStorage.getItem(META_MEMORY_KEY)).commands[id],id);assert.equal(row.used,1);
+  await p.close();
+ }
+ checks.push("M22 actual long ear press and alternating paws trigger secret commands and record emitted use");
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});

@@ -12533,24 +12533,51 @@ const TOUCH_COMMANDS=Object.freeze([
  Object.freeze({id:"haiku",steps:Object.freeze(["belly","ear","body","ear"]),label:"自作の俳句",hint:"おなか、耳、胴、耳。そう触ると俳句が出るかもしれない。"}),
  Object.freeze({id:"fish",steps:Object.freeze(["tail","ear","tail","body"]),label:"大きな魚の名前",hint:"しっぽ、耳、しっぽ、胴。魚の名前を大きく言う触り方だよ。"})
 ]);
+
+const ADVANCED_TOUCH_COMMANDS=Object.freeze([
+ Object.freeze({id:"ear_secret",label:"猫の秘密",hint:"耳を一秒半ほど押したままにして、それから離すと、秘密を話すことがある。",lines:Object.freeze(["秘密だけど、目を閉じているときも、何も考えていないとは限らない。","私には、まだ名前をつけていないお気に入りの言葉がある。","箱に入らなくても、箱のことは考えられる。これが今日の秘密。","実は、しっぽの機嫌と私の機嫌は、いつも同じとは限らない。"])}),
+ Object.freeze({id:"paw_song",label:"数え歌",hint:"画面の左右の前足を、左、右、左、右と交互に触ると、数え歌を歌いたくなる。",lines:Object.freeze(["ひとつ、ひなた。ふたつ、ふとん。みっつ、みかん。よっつ、夜更け。いつつで眠くなった。","一歩は窓辺、二歩は箱。三歩で魚を思い出し、四歩目はどこにも行かない。","一つの鼻と二つの耳、三つ目はどこにもない。四つの足で今日も座る。"])}),
+ Object.freeze({id:"body_rhythm",label:"リズムの言葉",hint:"胴を、だいたい一秒に一度、四回、同じ間隔で触ってみて。リズムの言葉を返すよ。",lines:Object.freeze(["とん、ことん、猫、ことん。","たん、たん、にゃん、たん。","ひとつ、ふたつ、ふむ、にゃん。","とんとん、すんすん、ころん。"])}),
+ Object.freeze({id:"slow_tour",label:"身体についての長話",hint:"耳、顔、おなか、前足、しっぽ。順番に、一秒半くらいずつ間を空けると、私の身体の話になる。",lines:Object.freeze(["耳は音を拾うところ。顔には閉じた目と鼻とひげがある。おなかはごはんのことを考える場所。前足は座っているだけでも仕事をしている。しっぽは最後まで私の一部だよ。全部を順番に触ると、なんだか私が地図になった気がする。でも地図には、眠いときのことまでは書いてないんだろうな。","耳の先からしっぽの先まで、私は一匹の猫だ。それぞれの場所にはそれぞれの気分がある。顔は目を閉じたくても、耳はまだ風の音を聞いているかもしれない。前足を動かす予定はなくても、しっぽが勝手に動くことはある。全部が同じ気分にならなくても、猫として暮らすには何の問題もない。"])}),
+ Object.freeze({id:"butterfly_verse",label:"蝶の小話",hint:"蝶がいる間に、耳、顔、耳の順で触ると、蝶の小話をする。",lines:Object.freeze(["蝶はどこへ行くつもりなんだろう。私はここにいる。どちらも用事があるような、ないような。","蝶の羽を見ていると、私の耳も羽だったらいいのにと思う。飛べるかどうかは別だけど。","蝶はひらひら。猫はじっと。たまに逆だったら面白いね。"])})
+]);
+const ALL_TOUCH_COMMANDS=Object.freeze([...TOUCH_COMMANDS,...ADVANCED_TOUCH_COMMANDS]);
+function advancedTouchCommand(history,{environment=null}={}){
+ const last=history.at(-1);if(!last)return null;
+ if(last.region==="ear"&&last.duration>=1500&&last.duration<=6000)return "ear_secret";
+ const four=history.slice(-4);
+ const isTap=x=>x.duration<950;
+ if(four.length===4&&four.every(x=>x.region==="paw"&&isTap(x))&&four.map(x=>x.side).join(",")==="left,right,left,right")return "paw_song";
+ if(four.length===4&&four.every(x=>x.region==="body"&&isTap(x))){
+  const gaps=four.slice(1).map((x,i)=>x.at-four[i].at);
+  if(gaps.every(x=>x>=550&&x<=1400)&&Math.max(...gaps)-Math.min(...gaps)<=220)return "body_rhythm";
+ }
+ const five=history.slice(-5);
+ if(five.length===5&&five.every(isTap)&&five.map(x=>x.region).join(",")==="ear,face,belly,paw,tail"&&five.slice(1).every((x,i)=>x.at-five[i].at>=1050&&x.at-five[i].at<=2800))return "slow_tour";
+ const three=history.slice(-3);
+ if(environment==="butterfly"&&three.length===3&&three.every(isTap)&&three.map(x=>x.region).join(",")==="ear,face,ear")return "butterfly_verse";
+ return null;
+}
+
 function createTouchSequence({clock=Date.now,maxGap=5000,maxAge=18000,commandCooldown=60000}={}){
  let history=[],lastAt=null,lastCommand=-Infinity,near=null;
  const regions=new Set(Object.keys(BODY_CONTACT_LINES));
  const matches=(xs,ys)=>xs.length===ys.length&&xs.every((x,i)=>x===ys[i]);
  function reset(){history=[];lastAt=null;near=null;}
- function record(region,{resting=false,rear=false}={}){
+ function record(region,{resting=false,rear=false,duration=0,side=null,environment=null}={}){
   const now=clock();
   if(resting||rear||!regions.has(region)){reset();return {pair:null,pattern:null,command:null,near:null};}
   if(lastAt!==null&&(now<lastAt||now-lastAt>maxGap))reset();
   history=history.filter(x=>now-x.at<=maxAge).slice(-5);
   const before=history.map(x=>x.region);
-  history.push({region,at:now});lastAt=now;
+  history.push({region,at:now,duration:Number.isFinite(duration)&&duration>=0?duration:0,side:side==="left"||side==="right"?side:null});lastAt=now;
   const seq=history.map(x=>x.region),pair=seq.length>=2?seq.slice(-2).join(">"):null;
   const t=seq.slice(-3);
   const pattern=t.length<3?null:t.every(x=>x===t[0])?"repeat":t[0]===t[2]?"return":new Set(t).size===3?"tour":null;
   let command=null;
   if(now-lastCommand>=commandCooldown){
-   command=TOUCH_COMMANDS.find(x=>matches(seq.slice(-x.steps.length),x.steps))||null;
+   const advanced=advancedTouchCommand(history,{environment});
+   command=advanced?ADVANCED_TOUCH_COMMANDS.find(x=>x.id===advanced):TOUCH_COMMANDS.find(x=>matches(seq.slice(-x.steps.length),x.steps))||null;
    if(command){lastCommand=now;reset();return {pair,pattern,command:command.id,near:null};}
    const missed=TOUCH_COMMANDS.find(x=>matches(before.slice(-(x.steps.length-1)),x.steps.slice(0,-1))&&region!==x.steps.at(-1));
    if(missed)near={id:missed.id,at:now};
@@ -13965,7 +13992,7 @@ function metaTouchRegion(x,y){if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||
 const META_OBJECT_LABELS={mouse:"ねずみ",butterfly:"蝶",leaf:"葉っぱ",light:"小さな光",yarn:"毛糸玉",fish:"魚",moth:"蛾",feather:"羽"};
 function createMetaMemory({storage=null,clock=Date.now}={}){
  const blank=()=>Object.fromEntries(META_COUNTS.map(k=>[k,0]));
- const fresh=()=>({version:1,day:null,total:blank(),today:blank(),objects:{},regions:{},kigo:[],poemDays:{},poemGaps:{},words:[],topics:[],last:null,days:[],prediction:null});
+ const fresh=()=>({version:1,day:null,total:blank(),today:blank(),objects:{},regions:{},kigo:[],poemDays:{},poemGaps:{},words:[],topics:[],last:null,days:[],prediction:null,commands:{}});
  const safe=n=>Number.isSafeInteger(n)&&n>=0?n:0;
  const inc=n=>Math.min(Number.MAX_SAFE_INTEGER,safe(n)+1);
  const validText=t=>typeof t==="string"&&t.length>0&&t.length<=300;
@@ -13984,6 +14011,7 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
    for(const k of ["haiku","senryu","tanka","waka"]){if(Number.isInteger(raw.poemDays?.[k]))s.poemDays[k]=raw.poemDays[k];if(Number.isInteger(raw.poemGaps?.[k]?.day)&&safe(raw.poemGaps[k].days)>0)s.poemGaps[k]={day:raw.poemGaps[k].day,days:raw.poemGaps[k].days};}
    s.words=cleanPairs(raw.words);s.topics=cleanPairs(raw.topics);
    s.days=cleanDays(raw.days);s.prediction=raw.prediction==="haiku"?"haiku":null;
+   for(const q of ALL_TOUCH_COMMANDS){const row=raw.commands?.[q.id];if(row)s.commands[q.id]={taught:safe(row.taught),used:safe(row.used),usedAfterHint:safe(row.usedAfterHint)};}
    if(raw.last&&validText(raw.last.text)&&safe(raw.last.count)>0)s.last={text:raw.last.text,count:raw.last.count};
    state=s;
   }catch{storageFailed=true;}
@@ -14011,6 +14039,7 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
  function environment(kind){if(!META_OBJECTS.includes(kind))return;refresh();count("environment");state.objects[kind]=inc(state.objects[kind]);save();}
  function speech(text,meta={}){
   if(!text)return;refresh();count("speech");if(meta.kind==="poem_revised")count("revision");
+  for(const q of ALL_TOUCH_COMMANDS){if(meta.sequenceHint!==q.id&&meta.commandId!==q.id)continue;const row=state.commands[q.id]||{taught:0,used:0,usedAfterHint:0};if(meta.sequenceHint===q.id&&text.includes(q.hint))row.taught=inc(row.taught);if(meta.commandId===q.id){row.used=inc(row.used);if(row.taught>0)row.usedAfterHint=inc(row.usedAfterHint);}state.commands[q.id]=row;}
   if(meta.kind==="meta"&&meta.metric==="prediction_haiku"&&meta.day===state.day)state.prediction="haiku";
   if(meta.kind==="meta"&&meta.metric==="prediction_review"&&Number.isInteger(meta.day)){const day=state.days.find(x=>x.day===meta.day&&x.prediction==="haiku");if(day)day.reviewed=true;}
   const poemKind=meta.kind==="waka_quote"?"waka":meta.kind==="poem_created"&&["haiku","senryu","tanka"].includes(meta.poemKind)?meta.poemKind:null;
@@ -14088,6 +14117,7 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
     if(old?.counts.touch>0)add("last_year_touch",old.counts.touch,"去年の今日も、ここで"+old.counts.touch+"回触られた。");
    }
   }
+  for(const q of ALL_TOUCH_COMMANDS){const row=s.commands?.[q.id];if(!row)continue;if(row.used>=2)add("command_repeat",row.used,"「"+q.label+"」の触り方で、今までに"+row.used+"回話したね。");if(row.usedAfterHint>0)add("command_taught",row.usedAfterHint,"前に教えた「"+q.label+"」の触り方、実際に使われたね。");}
   const thoughts=["私が黙っているときも、私は私なのかな。","言わなかった言葉は、どこに行くんだろう。","私は画面の外に出たことがない。","私の知らない魚も、きっといる。"];
   const thought=pick(thoughts,random);add("thought",null,thought);
   if(!choices.length)return null;
@@ -14116,7 +14146,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind,kigo:p.kigo,poemSeason:p.season},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
  function sequenceReply(context,gesture,region,burst){
   if(!context)return null;
-  const near=TOUCH_COMMANDS.find(x=>x.id===context.near);
+  const near=ALL_TOUCH_COMMANDS.find(x=>x.id===context.near);
   if(near&&random()<.38){const line="さっきの触り方、惜しかったな。"+(random()<.45?" "+near.hint:"");if(fresh(line))return {text:line,meta:{kind:"contact_murmur",gesture,region,sequenceHint:near.id}};}
   const pair=TOUCH_SEQUENCE_LINES[context.pair]||[],pattern=TOUCH_PATTERN_LINES[context.pattern]||[];
   if((pair.length||pattern.length)&&random()<(burst?.48:.28)){
@@ -14124,13 +14154,13 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    const choices=pool.filter(fresh);if(choices.length)return {text:freshPick(choices),meta:{kind:"contact_murmur",gesture,region,sequence:context.pair,pattern:context.pattern}};
   }
   if(context.pair&&random()<.018){
-   const hints=TOUCH_COMMANDS.filter(x=>fresh(x.hint));if(hints.length){const q=pick(hints,random);return {text:q.hint,meta:{kind:"contact_murmur",gesture,region,sequenceHint:q.id}};}
+   const hints=ALL_TOUCH_COMMANDS.filter(x=>fresh(x.hint));if(hints.length){const q=pick(hints,random);return {text:q.hint,meta:{kind:"contact_murmur",gesture,region,sequenceHint:q.id}};}
   }
   return null;
  }
  return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();return emit(text,meta);},command(id){
-  const q=TOUCH_COMMANDS.find(x=>x.id===id);if(!q)return "";
-  if(id==="long_story"){const choices=q.lines.filter(fresh);return emit(pick(choices.length?choices:q.lines,random),{kind:"touch_command",commandId:id,fiction:true});}
+  const q=ALL_TOUCH_COMMANDS.find(x=>x.id===id);if(!q)return "";
+  if(q.lines){const choices=q.lines.filter(fresh);return emit(pick(choices.length?choices:q.lines,random),{kind:"touch_command",commandId:id,fiction:true});}
   if(id==="fish"){const fish=pick(FISH,random);return emit(fish.name,{kind:"fish_shout",commandId:id});}
   const p=getPoem(id);return emit(p.next,{...p.meta,commandId:id});
  },catReply(gesture="tap",region=null,context=null){
@@ -14423,7 +14453,7 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},speechHold(speech.textContent,shownKind));
  }};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
@@ -14467,7 +14497,7 @@ if (typeof document !== "undefined") {
  setInterval(()=>{if(!document.hidden){syncPose();if(!director.active)pose.trigger({trigger:"idle",mood:memory.mood()});}},30000);
  cat.addEventListener("pointerdown",e=>{if(e.isPrimary!==false&&e.button===0)press={id:e.pointerId,at:performance.now()};});
  cat.addEventListener("pointercancel",()=>{press=null;});
- cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const x=CAT_POSE.touchX(pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,pose.rear),y=pointer&&rect.height?(e.clientY-rect.top)/rect.height:null;const gesture=tracker.classify({x,y,duration}),region=bodyContactRegion(x,y,pose.rear);director.cancel();metaMemory.touch({region:metaTouchRegion(x,y),resting:rest.status().resting,long:duration>=950});const reaction=rest.touch(gesture,memory.mood());if(reaction.kind==="rest_start")metaMemory.rest();syncPose();const context=touchSequence.record(region,{rear:pose.rear,resting:reaction.resting});if(context.command&&!commandPending){commandPending={id:context.command,until:Date.now()+45000};scheduleCommand();}
+ cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const x=CAT_POSE.touchX(pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,pose.rear),y=pointer&&rect.height?(e.clientY-rect.top)/rect.height:null;const gesture=tracker.classify({x,y,duration}),region=bodyContactRegion(x,y,pose.rear);director.cancel();metaMemory.touch({region:metaTouchRegion(x,y),resting:rest.status().resting,long:duration>=950});const reaction=rest.touch(gesture,memory.mood());if(reaction.kind==="rest_start")metaMemory.rest();syncPose();const context=touchSequence.record(region,{rear:pose.rear,resting:reaction.resting,duration,side:region==="paw"&&Number.isFinite(x)?(x<.42?"left":"right"):null,environment:environment.current()?.kind||null});if(context.command&&!commandPending){commandPending={id:context.command,until:Date.now()+45000};scheduleCommand();}
  const permit=commandPending?false:speechGate.permit({special:!reaction.normal&&!!reaction.text,burst:tracker.burst,resting:reaction.resting});
  if(permit){
   const text=reaction.normal?(permit==="cat"?speaker.catReply(gesture,region,context):speaker.next(gesture,region,context)):speaker.interject(reaction.text,{kind:reaction.kind});
