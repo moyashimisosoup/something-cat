@@ -27,7 +27,7 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,"http://l
   await page.emulateMedia({reducedMotion:"reduce"});await page.waitForFunction(()=>window.catButterflyEvaluation.snapshot()?.state.clip===null);
   assert.deepEqual(await page.evaluate(()=>[...catButterflyEvaluation.snapshot().state.pixels]),await page.evaluate(()=>[...PixelPuppet.compile(PIXEL_BUTTERFLY_SAMPLE).original]));
   await page.emulateMedia({reducedMotion:"no-preference"});await page.waitForFunction(()=>catButterflyEvaluation.snapshot()?.state.clip==="flutter");
-  await obj.focus();await obj.click();await obj.waitFor({state:"detached"});await page.waitForFunction(()=>catButterflyEvaluation.snapshot()===null);
+  await obj.focus();await obj.press("Enter");await obj.waitFor({state:"detached"});await page.waitForFunction(()=>catButterflyEvaluation.snapshot()===null);
   await page.close();
  }
  // Missing asset/bootstrap preserves the original SVG and its normal interaction.
@@ -36,7 +36,7 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,"http://l
  await fallback.route("**/pixel-eval/asset.js",route=>route.fulfill({status:200,contentType:"text/javascript",body:"/* absent sample */"}));
  await fallback.goto(url);await fallback.locator("#cat-front").evaluate(i=>i.decode());await fallback.evaluate(()=>window.rolls=[0,.4,.1,0,.99]);await fallback.mouse.click(12,120);
  const obj=fallback.locator('.environment-object[data-kind="butterfly"]');await obj.waitFor();assert.equal(await obj.locator("svg").isVisible(),true);assert.equal(await obj.locator("canvas").count(),0);
- await obj.click();await obj.waitFor({state:"detached"});await fallback.close();
+ await fallback.emulateMedia({reducedMotion:"reduce"});await obj.click();await obj.waitFor({state:"detached"});await fallback.close();
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log("M17 delivered butterfly: staged APP-041 mobile/desktop animation, reduced motion, removal, SVG fallback, no external requests, original cat bytes PASS");
  }finally{await browser?.close();if(server.listening)await new Promise(r=>server.close(r));}
