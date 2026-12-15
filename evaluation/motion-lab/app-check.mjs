@@ -289,8 +289,8 @@ try{
  const literaryBox=await literary.locator("#cat").boundingBox();
  for(const [x,y] of [[.85,.65],[.45,.44],[.16,.73]])await literary.mouse.click(literaryBox.x+literaryBox.width*x,literaryBox.y+literaryBox.height*y);
  await literary.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.commandId==="time_season"),{},{timeout:18000});
- const line=await literary.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.find(e=>e.meta.commandId==="time_season").text);
- assert.match(line,/^[春夏秋冬]の(?:朝|昼|夕方|夜)。/);await literary.close();
+ const seasonalLine=await literary.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.find(e=>e.meta.commandId==="time_season").text);
+ assert.match(seasonalLine,/^[春夏秋冬]の(?:朝|昼|夕方|夜)。/);await literary.close();
  checks.push("M24 actual pointer season command emits current local calendar reflection");
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
