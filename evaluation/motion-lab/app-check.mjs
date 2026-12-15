@@ -281,6 +281,17 @@ try{
   assert.equal((await events()).filter(e=>e.meta.commandId===id).length,1);await p.close();
  }
  checks.push("M23 waiting, cancelled wait and actual response after invitation complete");
+
+ // M24 actual pointer command for the current local time/season.
+ const literary=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});literary.on("pageerror",e=>errors.push(e.message));
+ await literary.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
+ await literary.goto("http://127.0.0.1:8766/_site/");await literary.locator("#cat-front").evaluate(i=>i.decode());
+ const literaryBox=await literary.locator("#cat").boundingBox();
+ for(const [x,y] of [[.85,.65],[.45,.44],[.16,.73]])await literary.mouse.click(literaryBox.x+literaryBox.width*x,literaryBox.y+literaryBox.height*y);
+ await literary.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.commandId==="time_season"),{},{timeout:18000});
+ const line=await literary.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.find(e=>e.meta.commandId==="time_season").text);
+ assert.match(line,/^[春夏秋冬]の(?:朝|昼|夕方|夜)。/);await literary.close();
+ checks.push("M24 actual pointer season command emits current local calendar reflection");
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
