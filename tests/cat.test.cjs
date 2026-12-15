@@ -1247,7 +1247,7 @@ test("M22 command knowledge is counted only on actual hint or effect emission an
 
 const {DIALOGUE_TOUCH_COMMANDS,createQuietDialogue}=require("../cat.js");
 test("M23 recognizes two distinct dialogue recipes while preserving old commands",()=>{
- for(const [steps,id] of [[["face","body","paw"],"quiet_wait"],[["ear","body","ear"],"answer_paw"]]){
+ for(const [steps,id] of [[["face","body","paw"],"quiet_wait"],[["ear","body","face"],"answer_paw"]]){
   let now=0;const s=createTouchSequence({clock:()=>now});let v;
   for(const region of steps){now+=800;v=s.record(region);}
   assert.equal(v.command,id);
