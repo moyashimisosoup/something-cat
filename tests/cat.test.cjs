@@ -1090,3 +1090,34 @@ test("M16 shared counter lab rejects arbitrary fields, unknown topics and invali
  assert.equal(lab.submit({...base,events:Array(41).fill(touch)}).ok,false);assert.equal(lab.read("anecdote","unknown"),null);
  assert.equal(lab.submit({...base,events:[touch]}).ok,true);
 });
+
+test("M18 day history stores active dates only and survives reload",()=>{
+ let now=new Date(2026,11,10,12).getTime();const map=new Map(),storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
+ let m=createMetaMemory({storage,clock:()=>now});m.touch();m.touch();m.speech("句",{kind:"poem_created",poemKind:"haiku"});
+ now+=3*86400000;m.touch();m=createMetaMemory({storage,clock:()=>now});
+ let s=m.snapshot();assert.equal(s.days.length,1);assert.equal(s.days[0].counts.touch,2);assert.equal(s.days[0].counts.haiku,1);assert.equal(s.today.touch,1);
+ const noYesterday=createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1}).next({fresh:t=>t.startsWith("昨日は")});assert.equal(noYesterday,null);
+ now+=86400000;m.touch();s=m.snapshot();assert.equal(s.days.length,2);
+ const yesterday=createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1}).next({fresh:t=>t.startsWith("昨日は")});
+ assert.equal(yesterday.text,"昨日は1回触られた。");
+});
+test("M18 prediction is fiction, stored only on actual emission and reviewed once",()=>{
+ let now=new Date(2026,11,10,12).getTime();const m=createMetaMemory({clock:()=>now});
+ for(let i=0;i<3;i++){m.touch();now+=86400000;}m.touch();
+ const make=()=>createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1});
+ const p=make().next({fresh:t=>t==="今日は俳句を詠む気がする。"});assert.equal(p.meta.scope,"fiction");assert.equal(m.snapshot().prediction,null);m.speech(p.text,p.meta);assert.equal(m.snapshot().prediction,"haiku");
+ assert.equal(make().next({fresh:t=>t===p.text}),null);
+ m.speech("句",{kind:"poem_created",poemKind:"haiku"});now+=86400000;m.touch();
+ const v=make().next({fresh:t=>t.includes("俳句を詠む気がすると言ったね")});assert.equal(v.meta.value,1);assert.match(v.text,/1句詠んだ/);m.speech(v.text,v.meta);assert.equal(make().next({fresh:t=>t.includes("俳句を詠む気がすると言ったね")}),null);
+});
+test("M18 calendar rollback clears ambiguous days while keeping totals; history expires",()=>{
+ let now=new Date(2026,11,10,12).getTime();const m=createMetaMemory({clock:()=>now});m.touch();now+=86400000;m.touch();assert.equal(m.snapshot().days.length,1);
+ now-=2*86400000;m.touch();assert.equal(m.snapshot().days.length,0);assert.equal(m.snapshot().total.touch,3);
+ now+=401*86400000;m.touch();assert.equal(m.snapshot().days.length,0);assert.equal(m.snapshot().total.touch,4);
+});
+test("M18 one-year memory needs the exact retained calendar date",()=>{
+ let now=new Date(2025,11,15,12).getTime();const m=createMetaMemory({clock:()=>now});m.speech("句",{kind:"poem_created",poemKind:"haiku"});
+ now=new Date(2026,11,15,12).getTime();m.touch();
+ const v=createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1}).next({fresh:t=>t.startsWith("去年の今日も")});
+ assert.equal(v.text,"去年の今日も、俳句を1句詠んでいた。");
+});
