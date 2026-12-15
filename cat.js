@@ -14229,7 +14229,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    pending.unshift(
     {text:e.text,meta:{kind:"poem_replayed",poemKind:e.meta.poemKind,originalAt:e.at,originalTurn:e.meta.spokenTurn}},
     {text:v.revision.text,meta:{...v.revision.meta,commandId:id}},
-    {text:"一か所だけ、前の言葉を置き換えてみた。",{kind:"reflection"}});
+    {text:"一か所だけ、前の言葉を置き換えてみた。",meta:{kind:"reflection"}});
    return emit("以前詠んだ"+kind+"を、少し直してみようかな。",{kind:"touch_command_intro",requestedCommand:id});
   }
   // Keep the actual verse/fish unchanged; acknowledgement can accompany narrative effects.
