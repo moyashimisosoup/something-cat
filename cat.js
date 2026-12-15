@@ -14057,7 +14057,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind,kigo:p.kigo,poemSeason:p.season},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
  return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();return emit(text,meta);},catReply(gesture="tap"){
   const choices=[...(GESTURE_LINES[gesture]||[]),...["にゃ。","ん。","む。","ふにゃ。","……。","なに。","ちょっと。","もう。","ぴく。","そこ。","ふむ。","ごろごろ。","むにゃ。","んにゃ。","ふー。","やめて。"]].filter(fresh);
-  return choices.length?emit(freshPick(choices),{kind:"contact_murmur",gesture}):"";
+  return choices.length?emit(freshPick(choices),{kind:"contact_murmur",gesture}):emit("",{kind:"silence"});
  },next(gesture="tap"){
   turn++;
   const mood=memory?memory.mood(random):"normal";
@@ -14077,7 +14077,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    const recalled=memory.reflect(random);
    if(recalled&&recalled.text!==last){pending=recalled.follow;return emit(recalled.text,recalled.meta||{kind:"reflection",reflectionType:recalled.type});}
   }
-  if(mood==="quiet"&&!fishRecall&&random()<.90)return emit("",{kind:"silence"});
+  if(mood==="quiet"&&!fishRecall&&random()<.60)return emit("",{kind:"silence"});
   if(memory&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&GESTURE_LINES[gesture]&&random()<(gesture==="long"||gesture==="belly"?.90:.30)){const choices=GESTURE_LINES[gesture].filter(fresh);if(choices.length)return emit(freshPick(choices),{kind:"gesture",gesture});}
   // A little literature or strange history may interrupt any ordinary mixed mood.
   if(memory&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)){
@@ -14164,7 +14164,7 @@ function createRestController({storage=null,clock=Date.now,random=Math.random}={
   const s={...fresh(),...raw};
   for(const k of ["lastAt","startedAt","until","warningAt","noticeAt"])if(!validTime(s[k]))s[k]=null;
   s.fatigue=Number.isFinite(s.fatigue)?Math.max(0,Math.min(60,s.fatigue)):0;
-  s.taps=Array.isArray(s.taps)?s.taps.filter(t=>validTime(t)&&t<=now&&now-t<=10000).slice(-20):[];
+  s.taps=Array.isArray(s.taps)?s.taps.filter(t=>validTime(t)&&t<=now&&now-t<=10000).slice(-24):[];
   s.restTouches=Number.isSafeInteger(s.restTouches)?Math.max(0,Math.min(1000000,s.restTouches)):0;
   s.wakePending=!!s.wakePending;
   s.patience=Number.isInteger(s.patience)&&s.patience>=8&&s.patience<=24?s.patience:null;
