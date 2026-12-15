@@ -1,0 +1,20 @@
+"use strict";
+// Evaluation-only staging, never called by production Pages.
+const fs=require("node:fs"),path=require("node:path"),cp=require("node:child_process"),assert=require("node:assert/strict");
+const root=path.resolve(__dirname,"../.."),pixel=path.resolve(process.argv[2]||".pixel-checkout");
+const pin="327c737ec1d21744eb18541e1c07abaeaa0916f1";
+assert.equal(cp.execFileSync("git",["-C",pixel,"rev-parse","HEAD"],{encoding:"utf8"}).trim(),pin);
+require("./verify.cjs");
+const production=path.join(root,"_site"),target=path.join(root,"_pixel_eval");
+assert.ok(fs.existsSync(path.join(production,"index.html")));
+assert.ok(!fs.existsSync(path.join(production,"pixel-eval")));
+fs.rmSync(target,{recursive:true,force:true});fs.cpSync(production,target,{recursive:true});
+const dir=path.join(target,"pixel-eval");fs.mkdirSync(dir);
+for(const [from,to] of [["src/core.js","core.js"],["src/runtime.js","runtime.js"],["evaluation/something-cat-pilot.js","pilot.js"]])fs.copyFileSync(path.join(pixel,from),path.join(dir,to));
+const asset=fs.readFileSync(path.join(__dirname,"butterfly-flutter.puppet.json"),"utf8");
+fs.writeFileSync(path.join(dir,"asset.js"),"globalThis.PIXEL_BUTTERFLY_SAMPLE="+JSON.stringify(JSON.parse(asset))+";\n");
+fs.copyFileSync(path.join(__dirname,"mount-butterfly.js"),path.join(dir,"mount.js"));
+const page=path.join(target,"index.html"),html=fs.readFileSync(page,"utf8");
+assert.equal(html.split("</head>").length,2);
+fs.writeFileSync(page,html.replace("</head>",["core.js","runtime.js","pilot.js","asset.js","mount.js"].map(x=>'<script src="pixel-eval/'+x+'" defer></script>').join("\n")+"\n</head>"));
+console.log("PIXEL evaluation stage only:",target);

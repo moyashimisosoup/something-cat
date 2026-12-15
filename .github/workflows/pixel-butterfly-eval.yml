@@ -1,0 +1,38 @@
+name: Pixel butterfly consumer evaluation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'evaluation/pixel-puppet/**'
+      - '.github/workflows/pixel-butterfly-eval.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  butterfly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: moyashimisosoup/pixel-puppet
+          ref: 327c737ec1d21744eb18541e1c07abaeaa0916f1
+          path: .pixel-checkout
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm --prefix evaluation/motion-lab install --ignore-scripts --no-audit --no-fund
+      - run: evaluation/motion-lab/node_modules/.bin/playwright install --with-deps chromium
+      - run: bash scripts/stage-site.sh
+      - run: node evaluation/pixel-puppet/stage-evaluation.cjs .pixel-checkout
+      - run: node evaluation/pixel-puppet/browser-check.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pixel-butterfly-preview
+          path: evaluation/pixel-puppet/reports/
+          if-no-files-found: warn

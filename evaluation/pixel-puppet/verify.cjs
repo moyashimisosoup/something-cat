@@ -1,0 +1,14 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto"),assert=require("node:assert/strict");
+const read=name=>fs.readFileSync(path.join(__dirname,name));
+const sha=b=>crypto.createHash("sha256").update(b).digest("hex");
+const raw=read("butterfly-flutter.puppet.json"),gif=read("butterfly-flutter.gif"),p=JSON.parse(raw);
+assert.equal(sha(raw),"e7d492d234e8a11896c8322ec98d060dc264395bf7872480d71b9b975130916d");
+assert.equal(sha(JSON.stringify(p)),"2a8f3b38f64f3ba80d1ac45f2f4bd582f36a580cfb7438c4d46cb65a896183fc");
+assert.equal(sha(gif),"c8e10f1e82784c0f0d8499d15fb4c9d5178c2513c16de0da5a5b50f42f581567");
+assert.equal(gif.subarray(0,6).toString(),"GIF89a");
+assert.deepEqual([p.version,p.width,p.height,p.palette.length],[1,16,16,4]);
+assert.deepEqual(Object.keys(p.clips),["flutter"]);
+assert.deepEqual(p.clips.flutter.frames.map(f=>f.ms),[120,90,120,120]);
+assert.equal(p.clips.flutter.loop,true);assert.equal(p.clips.flutter.returnToBase,true);
+console.log("PIXEL E28a butterfly delivery hashes and structure PASS");
