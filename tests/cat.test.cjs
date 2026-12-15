@@ -1244,3 +1244,36 @@ test("M22 command knowledge is counted only on actual hint or effect emission an
  m=createMetaMemory({storage});assert.deepEqual(m.snapshot().commands[q.id],{taught:1,used:2,usedAfterHint:1});
  assert.ok(createMetaSpeaker(m,{random:()=>0,chance:1}).next({fresh:t=>t.includes("猫の秘密")&&t.includes("2回")}));
 });
+
+const {DIALOGUE_TOUCH_COMMANDS,createQuietDialogue}=require("../cat.js");
+test("M23 recognizes two distinct dialogue recipes while preserving old commands",()=>{
+ for(const [steps,id] of [[["face","body","paw"],"quiet_wait"],[["ear","body","ear"],"answer_paw"]]){
+  let now=0;const s=createTouchSequence({clock:()=>now});let v;
+  for(const region of steps){now+=800;v=s.record(region);}
+  assert.equal(v.command,id);
+ }
+ assert.equal(new Set([...TOUCH_COMMANDS,...ADVANCED_TOUCH_COMMANDS,...DIALOGUE_TOUCH_COMMANDS].map(q=>q.id)).size,11);
+});
+test("M23 quiet waiting requires real elapsed time and is cancelled by further contact",()=>{
+ let now=100;const d=createQuietDialogue({clock:()=>now,random:()=>0});
+ assert.equal(d.begin("quiet_wait"),4000);now+=3999;assert.equal(d.poll(),null);now++;assert.equal(d.poll(),"quiet_wait");assert.equal(d.poll(),null);
+ d.begin("quiet_wait");now+=1000;assert.equal(d.interruptWait(),"quiet_wait");now+=5000;assert.equal(d.poll(),null);
+ d.begin("quiet_wait");assert.equal(d.touch("paw").near,"quiet_wait");assert.equal(d.phase,null);
+ d.begin("quiet_wait");d.reset();now+=5000;assert.equal(d.poll(),null);
+});
+test("M23 invitation accepts an answer only after the speech has ended and before deadline",()=>{
+ let now=0;const d=createQuietDialogue({clock:()=>now});
+ d.begin("answer_paw");assert.equal(d.touch("paw").command,null);assert.equal(d.phase,"prompt");
+ d.speechEnded();now+=5000;assert.equal(d.touch("paw").command,"answer_paw");assert.equal(d.phase,null);assert.equal(d.touch("paw").command,null);
+ d.begin("answer_paw");d.speechEnded();assert.equal(d.touch("ear").near,"answer_paw");
+ d.begin("answer_paw");d.speechEnded();now+=12001;assert.deepEqual(d.touch("paw"),{command:null,near:null});
+});
+test("M23 actual instruction and outcome are distinct; prior hint acknowledgement is grounded",()=>{
+ const events=[],m={mood:()=>"normal",record:(text,meta)=>events.push({text,meta}),reflect:()=>null};
+ const s=createSpeaker(()=>0,m,{commandKnowledge:id=>id==="quiet_wait"?{taught:1,used:1}:null});
+ const invite=s.invite("answer_paw");assert.match(invite,/前足/);assert.equal(events.at(-1).meta.kind,"touch_invitation");assert.equal(events.at(-1).meta.commandId,undefined);
+ assert.match(s.command("quiet_wait"),/^前にもこの触り方をしたね。/);
+ const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id==="answer_paw");assert.ok(q.lines.includes(s.command(q.id)));
+ const stats=createMetaMemory();stats.speech(invite,{kind:"touch_invitation",invitationId:q.id});assert.equal(stats.snapshot().commands[q.id],undefined);
+ stats.speech(q.lines[0],{kind:"touch_command",commandId:q.id});assert.equal(stats.snapshot().commands[q.id].used,1);
+});
