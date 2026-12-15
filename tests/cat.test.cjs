@@ -1134,3 +1134,32 @@ test("M18 one-year memory needs the exact retained calendar date",()=>{
  const v=createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1}).next({fresh:t=>t.startsWith("去年の今日も")});
  assert.equal(v.text,"去年の今日も、俳句を1句詠んでいた。");
 });
+
+const {BODY_CONTACT_LINES,bodyContactRegion}=require("../cat.js");
+test("M20 six region banks contain 372 distinct authored replies",()=>{
+ assert.deepEqual(Object.keys(BODY_CONTACT_LINES),["ear","tail","belly","paw","face","body"]);
+ const lines=Object.values(BODY_CONTACT_LINES).flat();
+ assert.equal(lines.length,372);assert.equal(new Set(lines).size,372);
+ assert.ok(Object.values(BODY_CONTACT_LINES).every(xs=>xs.length===62&&Object.isFrozen(xs)));
+});
+test("M20 hit regions follow original front and mirrored rear without claiming hidden anatomy",()=>{
+ for(const [x,y,region] of [[.24,.19,"ear"],[.63,.19,"ear"],[.85,.65,"tail"],[.44,.68,"belly"],[.25,.84,"paw"],[.57,.84,"paw"],[.45,.44,"face"],[.16,.73,"body"]])assert.equal(bodyContactRegion(x,y),region,x+","+y);
+ assert.equal(bodyContactRegion(null,null),null);assert.equal(bodyContactRegion(.02,.02),null);
+ assert.equal(bodyContactRegion(POSE_M6.touchX(.15,true),.65,true),"tail");
+ assert.equal(bodyContactRegion(POSE_M6.touchX(.76,true),.19,true),"ear");
+ assert.equal(bodyContactRegion(.44,.68,true),"body");
+ assert.equal(bodyContactRegion(.25,.84,true),"body");
+ assert.equal(bodyContactRegion(.45,.44,true),"body");
+});
+test("M20 anatomical replies favor the touched region, remain fresh and preserve general fallback",()=>{
+ for(const region of Object.keys(BODY_CONTACT_LINES)){
+  const events=[],memory={mood:()=>"normal",reflect:()=>null,record:(text,meta)=>events.push({text,meta})};
+  const s=createSpeaker(()=>0,memory);
+  for(let i=0;i<50;i++){const text=s.catReply("rapid",region);assert.ok(BODY_CONTACT_LINES[region].includes(text));assert.equal(events.at(-1).meta.region,region);}
+  assert.equal(new Set(events.slice(0,41).map(e=>e.text)).size,41);
+  const v=createSpeaker(()=>0,memory).next("tap",region);
+  assert.ok(BODY_CONTACT_LINES[region].includes(v));
+ }
+ const generic=createSpeaker(()=>0,{mood:()=>"normal",record(){},reflect:()=>null});
+ assert.equal(generic.catReply("tap",null),"にゃ。");
+});
