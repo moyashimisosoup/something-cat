@@ -12494,7 +12494,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   if(out.type==="visit"){visitMentioned=true;state.visitMentionDay=day;}
   lastReflectionTurn=turns;state.lastReflectionAt=now;save();return out;
  }
- return {record,reflect,mood,calendar:random=>calendarUtterance(clock(),random),speechFrequency:text=>frequencies.get(speechKey(text))||0,recentTexts:(limit=40)=>state.events.filter(e=>e.text).slice(-limit).map(e=>e.text),snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
+ return {record,reflect,mood,calendar:random=>calendarUtterance(clock(),random),speechFrequency:text=>frequencies.get(speechKey(text))||0,recentTexts:(limit=40)=>state.events.filter(e=>e.text).slice(-limit).map(e=>e.text),recentContactRun:()=>{let n=0;for(let i=state.events.length-1;i>=0;i--){const e=state.events[i];if(!e.text)continue;if((e.meta.kind!=="contact_murmur"||e.meta.generic)&&e.meta.kind!=="gesture")break;n++;if(n>=3)break;}return n;},snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
 }
 
 const SPEECH_RECENT_LIMIT=40;
@@ -14186,10 +14186,11 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
 
 function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null}={}){
  let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null;
+ let contactRun=memory?.recentContactRun?.()||0;
  const pool=PHRASES.concat(EXTRA);
  const recent=(memory?.recentTexts?.(SPEECH_RECENT_LIMIT)||[]).map(speechKey).filter(Boolean).slice(-SPEECH_RECENT_LIMIT);
- function fresh(text){return !!text&&!recent.includes(speechKey(text));}
- function emit(text,meta={kind:"ordinary"}){last=text;if(text){recent.push(speechKey(text));if(recent.length>SPEECH_RECENT_LIMIT)recent.shift();}const event=memory?.record(text,meta);onEmit(text,meta);
+ function fresh(text){if(!text)return false;const key=speechKey(text);return !recent.includes(key)&&(!/色即是空|空即是色/.test(key)||!recent.some(t=>/色即是空|空即是色/.test(t)));}
+ function emit(text,meta={kind:"ordinary"}){last=text;if(text){contactRun=(meta.kind==="contact_murmur"&&!meta.generic)||meta.kind==="gesture"?contactRun+1:0;recent.push(speechKey(text));if(recent.length>SPEECH_RECENT_LIMIT)recent.shift();}const event=memory?.record(text,meta);onEmit(text,meta);
   if(meta.kind==="anecdote"&&random()<.72){
    const reaction=anecdoteReaction(meta.anecdoteId,"immediate",random,{recent,frequency:t=>memory?.speechFrequency?.(t)||0});
    if(reaction)immediate={text:reaction,id:meta.anecdoteId,originalTurn:event?.meta?.spokenTurn,at:clock()};
@@ -14205,7 +14206,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   const near=ALL_TOUCH_COMMANDS.find(x=>x.id===context.near);
   if(near&&random()<.38){const line="さっきの触り方、惜しかったな。"+(random()<.45?" "+near.hint:"");if(fresh(line))return {text:line,meta:{kind:"contact_murmur",gesture,region,sequenceHint:near.id}};}
   const pair=TOUCH_SEQUENCE_LINES[context.pair]||[],pattern=TOUCH_PATTERN_LINES[context.pattern]||[];
-  if((pair.length||pattern.length)&&random()<(burst?.48:.28)){
+  if(contactRun<(burst?3:2)&&(pair.length||pattern.length)&&random()<(burst?.23:.08)){
    const pool=pattern.length&&random()<.35?pattern:pair;
    const choices=pool.filter(fresh);if(choices.length)return {text:freshPick(choices),meta:{kind:"contact_murmur",gesture,region,sequence:context.pair,pattern:context.pattern}};
   }
@@ -14214,7 +14215,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   }
   return null;
  }
- return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();return emit(text,meta);},invite(id){const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id===id);return q?.prompt?emit(q.prompt,{kind:"touch_invitation",invitationId:id}):"";},command(id){
+ return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();if(meta.kind==="rest_dream"&&!fresh(text)){const choices=REST_LINES.dream.filter(fresh);text=choices.length?freshPick(choices):"";}return emit(text,meta);},invite(id){const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id===id);return q?.prompt?emit(q.prompt,{kind:"touch_invitation",invitationId:id}):"";},command(id){
   const q=ALL_TOUCH_COMMANDS.find(x=>x.id===id);if(!q)return "";
   const knowledge=commandKnowledge(id);
   if(id==="time_season"){
@@ -14241,12 +14242,15 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  },catReply(gesture="tap",region=null,context=null){
   const seq=sequenceReply(context,gesture,region,true);if(seq)return emit(seq.text,seq.meta);
   const specific=(BODY_CONTACT_LINES[region]||[]).filter(fresh);
-  if(specific.length&&random()<.80)return emit(freshPick(specific),{kind:"contact_murmur",gesture,region});
-  const choices=[...(GESTURE_LINES[gesture]||[]),...["にゃ。","ん。","む。","ふにゃ。","……。","なに。","ちょっと。","もう。","ぴく。","そこ。","ふむ。","ごろごろ。","むにゃ。","んにゃ。","ふー。","やめて。"]].filter(fresh);
-  return choices.length?emit(freshPick(choices),{kind:"contact_murmur",gesture}):emit("",{kind:"silence"});
+  if(contactRun<3&&specific.length&&random()<.35)return emit(freshPick(specific),{kind:"contact_murmur",gesture,region});
+  const gestureChoices=contactRun<3?(GESTURE_LINES[gesture]||[]):[];
+  const choices=[...new Set([...gestureChoices,"にゃ。","ん。","む。","ふにゃ。","……。","なに。","ちょっと。","もう。","ぴく。","そこ。","ふむ。","ごろごろ。","むにゃ。","んにゃ。","ふー。","やめて。",...CAT_MURMURS])].filter(fresh);
+  const text=choices.length?freshPick(choices):"";
+  return text?emit(text,{kind:"contact_murmur",gesture,generic:!gestureChoices.includes(text)}):emit("",{kind:"silence"});
  },next(gesture="tap",region=null,context=null){
   turn++;
-  const mood=memory?memory.mood(random):"normal";
+  const dailyMood=memory?memory.mood(random):"normal";
+  const mood=dailyMood!=="normal"&&!STRICT_MOODS.has(dailyMood)&&random()<.50?"normal":dailyMood;
   if(immediate){const v=immediate;immediate=null;const elapsed=clock()-v.at;if(elapsed>=0&&elapsed<=ANECDOTE_IMMEDIATE_WINDOW&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"&&fresh(v.text))return emit(v.text,{kind:"anecdote_immediate",anecdoteId:v.id,...(Number.isSafeInteger(v.originalTurn)?{originalTurn:v.originalTurn}:{})});}
   if(fishRecall&&turn>=fishRecall.due){
    const recall=fishRecall;fishRecall=null;
@@ -14258,7 +14262,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   if(pending.length){const e=pending.shift();return emit(e.text,e.meta);}
   if(!fishRecall&&!teachingRecall){const seq=sequenceReply(context,gesture,region,false);if(seq)return emit(seq.text,seq.meta);}
   // A region can be acknowledged without replacing an already pending literary reply.
-  if(region&&!fishRecall&&!teachingRecall&&BODY_CONTACT_LINES[region]&&random()<(mood==="quiet"?.36:gesture==="long"?.62:.43)){
+  if(contactRun<2&&region&&!fishRecall&&!teachingRecall&&BODY_CONTACT_LINES[region]&&random()<(mood==="quiet"?.10:gesture==="long"?.24:.13)){
    const specific=BODY_CONTACT_LINES[region].filter(fresh);
    if(specific.length)return emit(freshPick(specific),{kind:"contact_murmur",gesture,region});
   }
@@ -14270,7 +14274,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    if(recalled&&recalled.text!==last){pending=recalled.follow;return emit(recalled.text,recalled.meta||{kind:"reflection",reflectionType:recalled.type});}
   }
   if(mood==="quiet"&&!fishRecall&&random()<.60)return emit("",{kind:"silence"});
-  if(memory&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&GESTURE_LINES[gesture]&&random()<(gesture==="long"||gesture==="belly"?.90:.30)){const choices=GESTURE_LINES[gesture].filter(fresh);if(choices.length)return emit(freshPick(choices),{kind:"gesture",gesture});}
+  if(contactRun<2&&memory&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&GESTURE_LINES[gesture]&&random()<(gesture==="long"||gesture==="belly"?.35:.08)){const choices=GESTURE_LINES[gesture].filter(fresh);if(choices.length)return emit(freshPick(choices),{kind:"gesture",gesture});}
   // A little literature or strange history may interrupt any ordinary mixed mood.
   if(memory&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)){
    const r=random();
@@ -14437,26 +14441,26 @@ function createSpeechGate({clock=Date.now,random=Math.random}={}){
  const range=(a,b)=>a+Math.floor(random()*(b-a));
  function display(text,kind="other"){
   if(text){visible=true;lastKind=kind;return;}
-  if(visible){visible=false;const now=clock();readyAt=now+(lastKind==="cat"?range(350,1600):range(1000,3600));catAt=now+range(180,800);}
+  if(visible){visible=false;const now=clock();readyAt=now+(lastKind==="cat"?range(180,850):range(450,1800));catAt=now+range(100,500);}
  }
  function permit({special=false,burst=false,resting=false}={}){
   const now=clock();
   if(visible)return false;
-  if(first){first=false;readyAt=now+range(600,1800);catAt=readyAt;return true;}
-  if(special&&now>=catAt){catAt=now+range(450,1800);return true;}
+  if(first){first=false;readyAt=now+range(300,1000);catAt=readyAt;return true;}
+  if(special&&now>=catAt){catAt=now+range(250,1000);return true;}
   if(burst&&!resting&&now>=catAt&&now<readyAt){
-   catAt=now+range(450,1600);return random()<.68?"cat":false;
+   catAt=now+range(250,850);return random()<.58?"cat":false;
   }
   if(now<readyAt)return false;
-  const chance=resting?.50:burst?.82:.86;
-  readyAt=now+range(450,2200);catAt=now+range(300,1200);
-  if(random()<chance||(!resting&&misses>=2)){misses=0;return burst&&!resting&&random()<.70?"cat":true;}
+  const chance=resting?.55:burst?.88:.92;
+  readyAt=now+range(250,1150);catAt=now+range(180,700);
+  if(random()<chance||(!resting&&misses>=2)){misses=0;return burst&&!resting&&random()<.45?"cat":true;}
   misses++;return false;
  }
  return {display,permit};
 }
 function speechHold(text,kind="other"){
- return kind==="cat"?Math.max(1400,Math.min(3600,text.length*180)):Math.max(3000,Math.min(10000,text.length*190));
+ return kind==="cat"?Math.max(1000,Math.min(2800,text.length*150)):Math.max(2400,Math.min(10000,text.length*190));
 }
 function createContactPulse({clock=Date.now,random=Math.random}={}){
  let last=-Infinity;
