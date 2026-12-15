@@ -162,7 +162,7 @@ try{
  await lookupPage.evaluate(()=>{
   const i=ANECDOTES.findIndex(a=>a.id==="konjaku-27-19");
   const slot=(i+.5)/ANECDOTES.length;
-  window.lookupRolls=[.5,.5,.999,slot,slot,slot,slot,.5,.99];
+  window.lookupRolls=[.5,.5,.5,.5,.999,slot,slot,slot,slot,.5,.99];
  });
  await lookupPage.locator("#cat").press("Enter");
  await lookupPage.waitForFunction(()=>document.getElementById("lookup-label").textContent==="跳ねる油瓶");
@@ -188,15 +188,27 @@ try{
  assert.equal(afterRapid.touch,5);assert.equal(afterRapid.speech,1);assert.equal(afterRapid.quiet,4);
  checks.push("M14 actual keyboard contacts, speech, quiet contacts and lookup opens are separate local counters");
  await lookupPage.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:35000});
+ await lookupPage.waitForTimeout(3750);
+ await lookupPage.evaluate(()=>{window.lookupRolls=[.1,.1,.1,.1,.1,.1,.1,.1,.1,.1];});
  await lookupPage.locator("#cat").press("Enter");
- assert.equal(await lookupPage.locator("#speech").textContent(),"");
- await lookupPage.waitForTimeout(3150);
- await lookupPage.evaluate(()=>{window.lookupRolls=[.5,.5,.5,.5,0,.2];});
- await lookupPage.locator("#cat").press("Enter");
- checks.push("M13 rapid contacts preserve current line, silent pause, then new eligible speech");
+ await lookupPage.waitForFunction(()=>!!document.getElementById("speech").textContent);
+ checks.push("M19 visible line preserved; new eligible speech follows variable pause");
  await lookupPage.waitForFunction(()=>document.getElementById("lookup").hidden);
  assert.equal(await lookupPage.locator("#lookup").isVisible(),false);
  checks.push("M12 optional lookup panel, source label, no external request until link, keyboard close and clear");await lookupPage.close();
+
+ // M19: actual contact feedback without waiting for a speech, including stored rest.
+ const lively=await browser.newPage({viewport:{width:390,height:844}});
+ lively.on("pageerror",e=>errors.push(e.message));
+ await lively.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
+ await lively.goto("http://127.0.0.1:8766/_site/");await lively.locator("#cat-front").evaluate(i=>i.decode());
+ const livelyCat=lively.locator("#cat");await livelyCat.press("Enter");await lively.waitForFunction(()=>!!document.getElementById("speech").textContent);
+ const line=await lively.locator("#speech").textContent();await lively.waitForTimeout(250);await livelyCat.press("Enter");
+ assert.equal(await lively.locator("#speech").textContent(),line);
+ await lively.waitForFunction(()=>!!document.getElementById("cat").dataset.motion||document.getElementById("cat").classList.contains("contact-pulse"));
+ await lively.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:35000});
+ await lively.waitForTimeout(3800);await livelyCat.press("Enter");await lively.waitForFunction(()=>!!document.getElementById("speech").textContent);
+ await lively.close();checks.push("M19 actual keyboard contact visible feedback, unbroken text and subsequent response");
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});

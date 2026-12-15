@@ -502,28 +502,28 @@ test("rapid taps warn then start rest; gentle spaced taps do not",()=>{
  let now=1000000;let r=createRestController({clock:()=>now,random:()=>0});
  for(let i=0;i<6;i++){now+=200;assert.equal(r.touch().normal,true);}
  now+=200;assert.equal(r.touch().kind,"rest_warning");
- for(let i=0;i<5;i++){now+=200;r.touch();}
+ for(let i=0;i<4;i++){now+=200;r.touch();}
  now+=200;const start=r.touch();assert.equal(start.kind,"rest_start");assert.equal(start.text,"やめてやめて。しばらく放っておいて。");assert.equal(start.resting,true);
  r=createRestController({clock:()=>now,random:()=>0});for(let i=0;i<100;i++){now+=12000;assert.equal(r.touch().normal,true);}
 });
 test("rest survives reload and reports elapsed and remaining minutes accurately",()=>{
  const storage=mockStorage();let now=1000000;let r=createRestController({storage,clock:()=>now,random:()=>.93});
- for(let i=0;i<13;i++){now+=200;r.touch();}
+ for(let i=0;i<24&&!r.status().resting;i++){now+=200;r.touch();}
  const before=r.snapshot();assert.ok(before.until>now);
- now+=180000;r=createRestController({storage,clock:()=>now,random:()=>0});assert.equal(r.status().resting,true);
- const n=r.touch();assert.equal(n.kind,"rest_notice");assert.ok(n.text.includes("まだ3分しかたってない"));assert.ok(n.text.includes("あと"+Math.ceil((before.until-now)/60000)+"分"));
+ now+=30000;r=createRestController({storage,clock:()=>now,random:()=>0});assert.equal(r.status().resting,true);
+ const n=r.touch();assert.equal(n.kind,"rest_notice");assert.ok(n.text.includes("まだ30秒しかたってない"));assert.ok(n.text.includes("あと"+Math.ceil((before.until-now)/60000)+"分"));
  assert.equal(r.touch().kind,"rest_silence");
  now=before.until+1;r=createRestController({storage,clock:()=>now,random:()=>0});assert.equal(r.status().resting,false);assert.equal(r.touch().kind,"rest_wake");assert.equal(r.touch().normal,true);
 });
 test("rest can dream, rarely speak normally or spontaneously recover after a pause",()=>{
  const storage=mockStorage();let now=1000000,roll=0;
  const r=createRestController({storage,clock:()=>now,random:()=>roll});for(let i=0;i<13;i++){now+=200;r.touch();}
- roll=.90;assert.equal(r.touch().kind,"rest_dream");roll=.96;assert.equal(r.touch().normal,true);roll=.60;assert.equal(r.touch().text,"……。");roll=.78;assert.equal(r.touch().kind,"rest_annoyed");
- roll=.999;now+=90000;assert.equal(r.touch().kind,"rest_notice");now+=20000;assert.equal(r.touch().kind,"rest_wake");assert.equal(r.status().resting,false);
+ roll=.85;assert.equal(r.touch().kind,"rest_dream");roll=.96;assert.equal(r.touch().normal,true);roll=.50;assert.equal(r.touch().text,"……。");roll=.70;assert.equal(r.touch().kind,"rest_annoyed");
+ roll=.999;now+=14000;assert.equal(r.touch().kind,"rest_wake");assert.equal(r.status().resting,false);
 });
 test("persistent rest cannot be extended indefinitely by repeated tapping",()=>{
  const storage=mockStorage();let now=1000000;const r=createRestController({storage,clock:()=>now,random:()=>0});for(let i=0;i<13;i++){now+=200;r.touch();}
- const until=r.snapshot().until;for(let i=0;i<200;i++){now+=100;r.touch();assert.equal(r.snapshot().until,until);}
+ const until=r.snapshot().until;for(let i=0;i<200&&now+100<until;i++){now+=100;r.touch();assert.equal(r.snapshot().until,until);}
  now=until+1;assert.equal(r.status().resting,false);
 });
 test("rest interjections record real words without consuming an ordinary speech turn",()=>{
@@ -742,7 +742,7 @@ test("M7.2 typewriter keeps graphemes together and punctuation pauses",()=>{
  assert.deepEqual(speechGraphemes("か\u3099🐈‍⬛"),["か\u3099","🐈‍⬛"]);
  const p=speechTypingPlan("猫、眠い。次");assert.equal(p.map(x=>x.glyph).join(""),"猫、眠い。次");
  assert.equal(p[0].delay,0);assert.ok(p[2].delay>p[1].delay);assert.ok(p[5].delay>p[2].delay);
- const long=speechTypingPlan("眠い。".repeat(120));assert.ok(long.reduce((n,x)=>n+x.delay,0)<=9000);assert.equal(speechTypingPlan("猫です。")[1].delay,105);
+ const long=speechTypingPlan("眠い。".repeat(120));assert.ok(long.reduce((n,x)=>n+x.delay,0)<=9000);assert.equal(speechTypingPlan("猫です。")[1].delay,85);
 });
 test("M7.2 typer cancels old callbacks, preserves full text, and holds after reveal",()=>{
  let serial=0;const jobs=new Map(),run=id=>{const j=jobs.get(id);jobs.delete(id);j?.f();};
@@ -757,7 +757,7 @@ test("M7.2 typer cancels old callbacks, preserves full text, and holds after rev
  assert.equal(speech.textContent,"猫です。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,3);
  for(let i=0;i<3;i++){const id=[...jobs].find(([,j])=>j.ms<170)?.[0];assert.ok(id);run(id);}
  assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);assert.equal(speech.dataset.typing,undefined);
- assert.ok([...jobs.values()].some(j=>j.ms===5200));assert.deepEqual(announced,["眠い。","猫です。"]);
+ assert.ok([...jobs.values()].some(j=>j.ms===3000));assert.deepEqual(announced,["眠い。","猫です。"]);
  p.show("魚ではない。");p.finishTyping();assert.equal(speech.dataset.typing,undefined);assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);
 });
 
@@ -935,19 +935,32 @@ test("M12 speaker metadata callback tracks the actual speech without changing it
 });
 
 const {createSpeechGate}=require("../cat.js");
-test("M13 speech gate never interrupts a visible line or queues rapid touches",()=>{
- let now=0,draws=0;const g=createSpeechGate({clock:()=>now,random:()=>{draws++;return .2;}});
- assert.equal(g.permit(),true);g.display("猫は話している。");
- for(let i=0;i<100;i++){now+=100;assert.equal(g.permit(),false);assert.equal(g.permit({special:true}),false);}
- assert.equal(draws,0);g.display("");assert.equal(g.permit(),false);now+=2999;assert.equal(g.permit(),false);
- now++;assert.equal(g.permit(),true);assert.equal(draws,1);
+test("M19 speech gate preserves visible text, permits short burst reply before ordinary cooldown",()=>{
+ let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.1});
+ assert.equal(g.permit(),true);g.display("長い話。","other");
+ for(let i=0;i<100;i++){now+=100;assert.equal(g.permit({burst:true}),false);}
+ g.display("");assert.equal(g.permit(),false);now+=500;
+ assert.equal(g.permit({burst:true}),"cat");g.display("にゃ。","cat");now+=10000;assert.equal(g.permit({special:true}),false);
+ g.display("");now+=600;assert.ok(g.permit({burst:true}));
 });
-test("M13 silent choices impose their own cooldown and rest reactions respect display",()=>{
- let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.9});
- assert.equal(g.permit(),true);now+=3000;assert.equal(g.permit(),false);
- now+=2999;assert.equal(g.permit({special:true}),false);now++;assert.equal(g.permit({special:true}),true);
- g.display("眠い。");now+=60000;assert.equal(g.permit({special:true}),false);
- g.display("");now+=3000;assert.equal(g.permit({special:true}),true);
+test("M19 variable pauses and bounded misses recover even with unlucky random draws",()=>{
+ let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.99});
+ assert.equal(g.permit(),true);g.display("猫。");g.display("");
+ now+=1000;assert.equal(g.permit(),false);
+ now+=3000;assert.equal(g.permit(),false);now+=3000;assert.equal(g.permit(),false);now+=3000;assert.equal(g.permit(),true);
+});
+const {speechHold,createContactPulse}=require("../cat.js");
+test("M19 cat murmurs are shorter and pulse is throttled even during rest",()=>{
+ assert.ok(speechHold("にゃ。","cat")<speechHold("にゃ。","other"));
+ let now=0;const p=createContactPulse({clock:()=>now,random:()=>0});
+ assert.equal(p.next(),"twitch");assert.equal(p.next({burst:true}),null);now+=200;assert.equal(p.next({burst:true}),"twitch");
+ now+=300;assert.equal(p.next({resting:true}),null);now+=300;assert.equal(p.next({resting:true}),"twitch");
+});
+test("M19 patience varies between rest cycles and resting never extends from taps",()=>{
+ let now=1000;let roll=0;const r=createRestController({clock:()=>now,random:()=>roll});
+ r.touch();const a=r.snapshot().patience;for(let i=0;i<24&&!r.status().resting;i++){now+=100;r.touch();}
+ const until=r.snapshot().until;assert.ok(until>now);r.touch();assert.equal(r.snapshot().until,until);
+ now=until+1;r.touch();roll=.99;now+=60000;r.touch();assert.ok(r.snapshot().patience>a);
 });
 test("M13 bundled font is the unmodified upstream file and carries OFL notice",()=>{
  const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");

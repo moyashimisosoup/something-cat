@@ -176,3 +176,11 @@ body { margin: 0; }
 .speech:not([data-voice="fish"]){font-family:"DotGothic16","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:400;font-size:clamp(16px,4.1vw,20px)}
 .speech[data-long="true"]:not([data-voice="fish"]){font-size:clamp(14px,3.6vw,16px)}
 @media(max-height:480px){.speech:not([data-voice="fish"]){font-size:16px}.speech[data-long="true"]:not([data-voice="fish"]){font-size:14px}}
+
+/* Small contact acknowledgement when the local pose renderer has no clip.
+   Independent translate/rotate properties preserve the original artwork and resting pose. */
+.cat.contact-pulse[data-pulse="nudge"] {animation:cat-contact-nudge 220ms ease-out both!important;}
+.cat.contact-pulse[data-pulse="twitch"] {animation:cat-contact-twitch 260ms ease-out both!important;}
+@keyframes cat-contact-nudge {0%,100%{translate:0 0;rotate:0deg;}38%{translate:0 1.5px;rotate:-.45deg;}}
+@keyframes cat-contact-twitch {0%,100%{translate:0 0;rotate:0deg;}24%{translate:-1.4px 0;rotate:-.65deg;}52%{translate:1px 0;rotate:.45deg;}75%{translate:-.4px 0;}}
+@media (prefers-reduced-motion:reduce){.cat.contact-pulse[data-pulse]{animation:none!important;translate:none;rotate:none;}}
