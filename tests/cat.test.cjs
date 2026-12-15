@@ -955,3 +955,51 @@ test("M13 bundled font is the unmodified upstream file and carries OFL notice",(
  assert.equal(crypto.createHash("sha1").update("blob "+font.length+"\0").update(font).digest("hex"),"844fc6373c3d5716eb9bde1d0663d8fffa4f8f06");
  assert.match(fs.readFileSync(path.join(dir,"OFL.txt"),"utf8"),/SIL OPEN FONT LICENSE Version 1\.1/);
 });
+
+const {createMetaMemory,createMetaSpeaker,META_MEMORY_KEY}=require("../cat.js");
+test("M14 counts actual cat touches separately from environment speech and silence",()=>{
+ let now=new Date(2026,11,15,12).getTime();const m=createMetaMemory({clock:()=>now});
+ m.touch();m.silent();m.touch();m.speech("鰆",{kind:"fish_shout"});m.environment("fish");m.speech("魚が来た。",{kind:"environment"});m.speech("",{kind:"silence"});m.rest();
+ const s=m.snapshot();assert.equal(s.total.touch,2);assert.equal(s.total.speech,2);assert.equal(s.total.quiet,1);assert.equal(s.total.rest,1);assert.equal(s.objects.fish,1);
+ now+=86400000;assert.equal(m.snapshot().today.touch,0);assert.equal(m.snapshot().total.touch,2);assert.deepEqual(m.snapshot().objects,{});
+});
+test("M14 poems distinguish new compositions, quotations and replays",()=>{
+ const m=createMetaMemory();
+ for(const poemKind of ["haiku","senryu","tanka"])m.speech("作品",{kind:"poem_created",poemKind});
+ m.speech("古歌",{kind:"waka_quote"});m.speech("作品",{kind:"poem_replayed",poemKind:"haiku"});
+ const t=m.snapshot().total;assert.equal(t.haiku,1);assert.equal(t.senryu,1);assert.equal(t.tanka,1);assert.equal(t.waka,1);assert.equal(t.speech,5);
+});
+test("M14 local lookup opens and external link clicks are different events",()=>{
+ const m=createMetaMemory();m.lookup("lookup","鰆");m.lookup("lookup","鰆");m.lookup("search","鰆");m.lookup("reference","鰆");m.lookup("invalid","鰆");
+ const s=m.snapshot();assert.equal(s.total.lookup,2);assert.equal(s.total.search,1);assert.equal(s.total.reference,1);assert.deepEqual(s.topics,[["鰆",2]]);
+});
+test("M14 persists separate counters without migrating ambiguous legacy totals",()=>{
+ const map=new Map([["something-cat.memory.v1",JSON.stringify({totalTaps:999})]]);const storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
+ let m=createMetaMemory({storage});assert.equal(m.snapshot().total.touch,0);
+ m.touch();m.speech("鰆");m.speech("鰆");m=createMetaMemory({storage});
+ assert.equal(m.snapshot().total.touch,1);assert.deepEqual(m.snapshot().last,{text:"鰆",count:2});assert.ok(map.has(META_MEMORY_KEY));assert.equal(JSON.parse(map.get("something-cat.memory.v1")).totalTaps,999);
+});
+test("M14 two-part observation freezes its value and expires",()=>{
+ let now=10000;const m=createMetaMemory({clock:()=>now});for(let i=0;i<5;i++)m.touch();
+ const s=createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1});
+ const a=s.next();assert.equal(a.text,"5回目。");assert.equal(a.meta.value,5);m.touch();now+=10000;
+ const b=s.next();assert.equal(b.meta.value,5);assert.equal(b.meta.kind,"meta_detail");assert.match(b.text,/触った回数/);
+ assert.equal(s.next(),null);
+ now+=120000;const c=s.next();assert.equal(c.meta.value,6);now+=91000;assert.equal(s.next(),null);
+});
+test("M14 poem meta observations use actual counts without changing poem generator",()=>{
+ const m=createMetaMemory();m.speech("作品",{kind:"poem_created",poemKind:"tanka"});
+ const s=createMetaSpeaker(m,{random:()=>0,chance:1});const v=s.next({fresh:t=>t.startsWith("今日は短歌")});
+ assert.equal(v.text,"今日は短歌を1首詠んだ。");assert.equal(v.meta.value,1);
+});
+test("M14 empty or unavailable shared statistics never fabricate a global number",()=>{
+ const m=createMetaMemory();const s=createMetaSpeaker(m,{random:()=>0,chance:1});
+ const v=s.next({fresh:t=>t.includes("みんな")});assert.equal(v,null);
+ const unavailable=createMetaMemory({storage:{getItem(){throw Error("disabled")},setItem(){throw Error("disabled")}}});
+ unavailable.touch();assert.equal(unavailable.snapshot().total.touch,1);
+});
+test("M14 optional meta speaker is invoked only through normal speaker selection",()=>{
+ const m={mood:()=> "normal",recentTexts:()=>[],record:()=>{}};
+ let calls=0,cancels=0;const metaSpeaker={next:()=>{calls++;return {text:"5回目。",meta:{kind:"meta"}};},cancel:()=>cancels++};
+ const s=createSpeaker(()=>.5,m,{metaSpeaker});assert.equal(s.next(),"5回目。");assert.equal(calls,1);s.interject("眠い。");assert.equal(cancels,1);
+});

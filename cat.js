@@ -13831,11 +13831,13 @@ function lookupForSpeech(text,meta={}){
  if(fish)return {label:fish.name,category:"魚",voice:"魚の名前",note:"魚の特徴や名前の由来を検索できます。",source:null,reference:null,search:google(fish.name+" 魚")};
  return null;
 }
-function createLookupPanel(root,{focusCat=()=>{}}={}){
+function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{}}={}){
  if(!root)return {update(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
  function hide(restore=false){panel.hidden=true;toggle.setAttribute("aria-expanded","false");if(restore&&!root.hidden)toggle.focus();}
+ let current=null;
  function update(data){
+  current=data;
   const hadFocus=root.contains(root.ownerDocument.activeElement);
   hide();root.hidden=!data;
   reference.removeAttribute("href");search.removeAttribute("href");
@@ -13846,12 +13848,98 @@ function createLookupPanel(root,{focusCat=()=>{}}={}){
   search.href=data.search;
   if(hadFocus)toggle.focus();
  }
- toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();});
+ toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();if(current)onUse("lookup",current.label);});
  close.addEventListener("click",()=>hide(true));
+ search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
+ reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
  root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();hide(true);}});
  return {update};
 }
-function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{}}={}){
+
+ // M14: local observations only, never a shared-user estimate.
+const META_MEMORY_KEY="something-cat.meta.v1";
+const META_COUNTS=["touch","speech","quiet","rest","lookup","search","reference","environment","haiku","senryu","tanka","waka"];
+const META_OBJECTS=["mouse","butterfly","leaf","light","yarn","fish","moth","feather"];
+const META_OBJECT_LABELS={mouse:"ねずみ",butterfly:"蝶",leaf:"葉っぱ",light:"小さな光",yarn:"毛糸玉",fish:"魚",moth:"蛾",feather:"羽"};
+function createMetaMemory({storage=null,clock=Date.now}={}){
+ const blank=()=>Object.fromEntries(META_COUNTS.map(k=>[k,0]));
+ const fresh=()=>({version:1,day:null,total:blank(),today:blank(),objects:{},words:[],topics:[],last:null});
+ const safe=n=>Number.isSafeInteger(n)&&n>=0?n:0;
+ const inc=n=>Math.min(Number.MAX_SAFE_INTEGER,safe(n)+1);
+ const validText=t=>typeof t==="string"&&t.length>0&&t.length<=300;
+ let state=fresh();
+ function cleanPairs(list){return Array.isArray(list)?list.filter(p=>Array.isArray(p)&&validText(p[0])&&safe(p[1])>0).slice(0,1024):[];}
+ function load(){
+  if(!storage)return;
+  try{const raw=JSON.parse(storage.getItem(META_MEMORY_KEY));if(!raw||raw.version!==1)return;
+   const s=fresh();s.day=Number.isInteger(raw.day)?raw.day:null;
+   for(const k of META_COUNTS){s.total[k]=safe(raw.total?.[k]);s.today[k]=safe(raw.today?.[k]);}
+   for(const k of META_OBJECTS)s.objects[k]=safe(raw.objects?.[k]);
+   s.words=cleanPairs(raw.words);s.topics=cleanPairs(raw.topics);
+   if(raw.last&&validText(raw.last.text)&&safe(raw.last.count)>0)s.last={text:raw.last.text,count:raw.last.count};
+   state=s;
+  }catch{}
+ }
+ function save(){try{storage?.setItem(META_MEMORY_KEY,JSON.stringify(state));}catch{}}
+ function refresh(){load();const day=localDay(clock());if(state.day!==day){state.day=day;state.today=blank();state.objects={};}}
+ function count(k){state.total[k]=inc(state.total[k]);state.today[k]=inc(state.today[k]);}
+ // Retain exact tracked counts; do not evict and later report a false first occurrence.
+ function add(list,key){if(!validText(key))return null;const p=list.find(x=>x[0]===key);if(p){p[1]=inc(p[1]);return p[1];}if(list.length>=1024)return null;list.push([key,1]);return 1;}
+ function touch(){refresh();count("touch");save();}
+ function silent(){refresh();count("quiet");save();}
+ function rest(){refresh();count("rest");save();}
+ function environment(kind){if(!META_OBJECTS.includes(kind))return;refresh();count("environment");state.objects[kind]=inc(state.objects[kind]);save();}
+ function speech(text,meta={}){
+  if(!text)return;refresh();count("speech");
+  if(meta.kind==="poem_created"&&["haiku","senryu","tanka"].includes(meta.poemKind))count(meta.poemKind);
+  if(meta.kind==="waka_quote")count("waka");
+  if(meta.kind!=="meta"&&meta.kind!=="meta_detail"){const n=add(state.words,text);state.last=n===null?null:{text,count:n};}
+  save();
+ }
+ function lookup(action,topic){if(!["lookup","search","reference"].includes(action)||!validText(topic))return;refresh();count(action);if(action==="lookup")add(state.topics,topic);save();}
+ function snapshot(){refresh();return JSON.parse(JSON.stringify(state));}
+ return {touch,silent,rest,environment,speech,lookup,snapshot};
+}
+function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025}={}){
+ let pending=null,lastAt=-Infinity;
+ function cancel(){pending=null;}
+ function next({fresh=()=>true}={}){
+  const now=clock();
+  if(pending){const p=pending;pending=null;if(now>=p.at&&now-p.at<=90000&&fresh(p.text)&&random()<.75)return {text:p.text,meta:{kind:"meta_detail",metric:p.metric,scope:"local",value:p.value}};}
+  if(now-lastAt<120000||random()>=chance)return null;
+  const s=memory.snapshot(),choices=[];
+  const add=(metric,value,text,detail=null)=>{if(fresh(text))choices.push({metric,value,text,detail});};
+  const t=s.total,d=s.today;
+  if(t.touch>=5)add("touch",t.touch,"数え始めてから、きみに"+t.touch+"回触られた。", "さっきまでに、きみがここで私に触った回数。");
+  if(d.touch>=5)add("today_touch",d.touch,"今日は"+d.touch+"回も触られてるんだけど。");
+  if(t.speech>=3)add("speech",t.speech+1,"数え始めてから、きみに何か言うのはこれで"+(t.speech+1)+"回目。","さっきの言葉までの、きみへの発言回数。");
+  if(d.quiet>=3)add("quiet",d.quiet,"今日は"+d.quiet+"回、触られても何も言わなかった。");
+  if(d.rest>=1)add("rest",d.rest,"今日、もう"+d.rest+"回も休憩に入った。");
+  if(s.last?.count>=2&&s.last.text.length<=36)add("word",s.last.count,"「"+s.last.text+"」は、数え始めてから"+s.last.count+"回言った。","きみに言った回数だよ。");
+  for(const [kind,label,unit] of [["haiku","俳句","句"],["senryu","川柳","句"],["tanka","短歌","首"],["waka","和歌","首"]]){
+   const verb=kind==="waka"?"紹介した":"詠んだ";
+   if(d[kind]>0)add("today_"+kind,d[kind],"今日は"+label+"を"+d[kind]+unit+verb+"。");
+   if(t[kind]>0)add(kind,t[kind],"数え始めてから"+label+"を"+t[kind]+unit+verb+"。","きみの前でね。");
+  }
+  if(d.lookup>0)add("lookup",d.lookup,"今日は"+d.lookup+"回、調べものを開いたね。");
+  if(d.search>0)add("search",d.search,"今日は検索を"+d.search+"回開こうとしたね。");
+  const topic=s.topics.filter(p=>p[1]>=2&&p[0].length<=45);
+  if(topic.length){const [label,n]=pick(topic,random);add("topic_lookup",n,"「"+label+"」の調べもの、数え始めてから"+n+"回開いたね。");}
+  for(const k of META_OBJECTS){const n=s.objects[k]||0;if(n>0)add("environment_"+k,n,"今日は"+META_OBJECT_LABELS[k]+"が"+n+"回来た。");}
+  add("dictionary_words",WORDS.length,"私の一般語彙は、"+WORDS.length+"件あるらしい。");
+  add("dictionary_fish",FISH.length,"魚の名前を"+FISH.length+"種類覚えている。");
+  add("dictionary_anecdotes",ANECDOTES.length,"昔の話を"+ANECDOTES.length+"個覚えている。");
+  const thoughts=["私が黙っているときも、私は私なのかな。","言わなかった言葉は、どこに行くんだろう。","私は画面の外に出たことがない。","私の知らない魚も、きっといる。"];
+  const thought=pick(thoughts,random);add("thought",null,thought);
+  if(!choices.length)return null;
+  const q=pick(choices,random);let text=q.text;
+  if(q.detail&&random()<.35){const first=q.value+"回目。";if(["touch","speech","word"].includes(q.metric)&&fresh(first)){text=first;pending={text:q.detail,metric:q.metric,value:q.value,at:now};if(q.metric==="word")pending.text="「"+s.last.text+"」を、数え始めてからきみに言った回数。";}}
+  lastAt=now;return {text,meta:{kind:"meta",metric:q.metric,scope:q.metric.startsWith("dictionary_")?"dictionary":q.metric==="thought"?"fiction":"local",value:q.value}};
+ }
+ return {next,cancel};
+}
+
+function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null}={}){
  let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null;
  const pool=PHRASES.concat(EXTRA);
  const recent=(memory?.recentTexts?.(SPEECH_RECENT_LIMIT)||[]).map(speechKey).filter(Boolean).slice(-SPEECH_RECENT_LIMIT);
@@ -13867,7 +13955,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  function entry(text,meta={kind:"ordinary"}){return {text,meta};}
  function chainEntries(c){return c.lines.slice(1).map(text=>entry(text,{kind:"chain"}));}
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
- return {interject(text,meta={kind:"ordinary"}){immediate=null;return emit(text,meta);},next(gesture="tap"){
+ return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();return emit(text,meta);},next(gesture="tap"){
   turn++;
   const mood=memory?memory.mood(random):"normal";
   if(immediate){const v=immediate;immediate=null;const elapsed=clock()-v.at;if(elapsed>=0&&elapsed<=ANECDOTE_IMMEDIATE_WINDOW&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"&&fresh(v.text))return emit(v.text,{kind:"anecdote_immediate",anecdoteId:v.id,...(Number.isSafeInteger(v.originalTurn)?{originalTurn:v.originalTurn}:{})});}
@@ -13879,6 +13967,9 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   }
   if(teachingRecall&&turn>=teachingRecall.due){const t=teachingRecall;teachingRecall=null;return emit("……思い出した。"+t.text,{kind:"teaching_recalled",mood:t.mood});}
   if(pending.length){const e=pending.shift();return emit(e.text,e.meta);}
+  if(metaSpeaker&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
+   const metaLine=metaSpeaker.next({fresh});if(metaLine)return emit(metaLine.text,metaLine.meta);
+  }
   if(memory&&!fishRecall&&!teachingRecall&&!["foreign","old","quiet","fish","haiku","senryu","tanka"].includes(mood)&&random()<.06){
    const recalled=memory.reflect(random);
    if(recalled&&recalled.text!==last){pending=recalled.follow;return emit(recalled.text,recalled.meta||{kind:"reflection",reflectionType:recalled.type});}
@@ -14119,11 +14210,11 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},Math.max(5200,Math.min(12500,speech.textContent.length*230)));
  }};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{speechGraphemes,speechTypingPlan,createSpeechGate,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,speechGraphemes,speechTypingPlan,createSpeechGate,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
- const memory=createMemory({storage}),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true})}),speaker=createSpeaker(Math.random,memory,{onEmit:(text,meta)=>lookupPanel.update(lookupForSpeech(text,meta))});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),speaker=createSpeaker(Math.random,memory,{metaSpeaker,onEmit:(text,meta)=>{metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment();
  let environmentTimer=null,environmentNode=null;
  function clearEnvironment(){if(environmentTimer!==null)clearTimeout(environmentTimer);environmentTimer=null;if(environmentNode)environmentNode.remove();environmentNode=null;}
@@ -14145,7 +14236,7 @@ if (typeof document !== "undefined") {
   const hadFocus=()=>document.activeElement===node;
   function remove(){const focus=hadFocus();clearEnvironment();if(focus)cat.focus({preventScroll:true});}
   node.addEventListener("click",e=>{e.stopPropagation();const result=environment.interact(v.id,{resting:rest.status().resting});if(!result){remove();return;}environmentSpeech(result);node.classList.add("departing");node.disabled=true;if(environmentTimer!==null)clearTimeout(environmentTimer);environmentTimer=setTimeout(remove,450);});
-  environmentNode=node;environmentLayer.appendChild(node);environmentSpeech(reaction);
+  environmentNode=node;environmentLayer.appendChild(node);metaMemory.environment(v.kind);environmentSpeech(reaction);
   environmentTimer=setTimeout(remove,Math.max(0,v.until-Date.now()));
  }
  function blankTap(){if(!environmentLayer)return;showEnvironment(environment.spawn({resting:rest.status().resting}));}
@@ -14159,7 +14250,7 @@ if (typeof document !== "undefined") {
  setInterval(()=>{if(!document.hidden){syncPose();if(!director.active)pose.trigger({trigger:"idle",mood:memory.mood()});}},30000);
  cat.addEventListener("pointerdown",e=>{if(e.isPrimary!==false&&e.button===0)press={id:e.pointerId,at:performance.now()};});
  cat.addEventListener("pointercancel",()=>{press=null;});
- cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const gesture=tracker.classify({x:CAT_POSE.touchX(pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,pose.rear),y:pointer&&rect.height?(e.clientY-rect.top)/rect.height:null,duration});director.cancel();const reaction=rest.touch(gesture,memory.mood());syncPose();if(speechGate.permit({special:!reaction.normal&&!!reaction.text})){
-  const text=reaction.normal?speaker.next(gesture):speaker.interject(reaction.text,{kind:reaction.kind});presenter.show(text);
- }else{memory.record("",{kind:"quiet_touch"});}cat.classList.remove("reacting");const movement=pose.trigger({trigger:"touch",gesture,mood:memory.mood(),reaction:reaction.kind});if(!movement&&!reaction.resting&&gesture!=="tap"&&gesture!=="tail"){cat.dataset.gesture=gesture;cat.classList.remove("reacting");void cat.offsetWidth;cat.classList.add("reacting");}});
+ cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const gesture=tracker.classify({x:CAT_POSE.touchX(pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,pose.rear),y:pointer&&rect.height?(e.clientY-rect.top)/rect.height:null,duration});director.cancel();metaMemory.touch();const reaction=rest.touch(gesture,memory.mood());if(reaction.kind==="rest_start")metaMemory.rest();syncPose();if(speechGate.permit({special:!reaction.normal&&!!reaction.text})){
+  const text=reaction.normal?speaker.next(gesture):speaker.interject(reaction.text,{kind:reaction.kind});presenter.show(text);if(!text)metaMemory.silent();
+ }else{memory.record("",{kind:"quiet_touch"});metaMemory.silent();}cat.classList.remove("reacting");const movement=pose.trigger({trigger:"touch",gesture,mood:memory.mood(),reaction:reaction.kind});if(!movement&&!reaction.resting&&gesture!=="tap"&&gesture!=="tail"){cat.dataset.gesture=gesture;cat.classList.remove("reacting");void cat.offsetWidth;cat.classList.add("reacting");}});
 }
