@@ -256,6 +256,20 @@ try{
  }
  checks.push("M22 actual long ear press and alternating paws trigger secret commands and record emitted use");
 
+ // Mobile touch input: artwork is never the hit target; context menu is scoped to the cat.
+ const touchPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+ touchPage.on("pageerror",e=>errors.push(e.message));
+ await touchPage.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
+ await touchPage.goto("http://127.0.0.1:8766/_site/");await touchPage.locator("#cat-front").evaluate(i=>i.decode());
+ const policy=await touchPage.evaluate(()=>{const cat=document.getElementById("cat"),front=document.getElementById("cat-front"),rear=document.getElementById("cat-rear"),b=cat.getBoundingClientRect();const menu=()=>new MouseEvent("contextmenu",{bubbles:true,cancelable:true});return {hit:document.elementFromPoint(b.x+b.width*.24,b.y+b.height*.19)?.id,front:getComputedStyle(front).pointerEvents,rear:getComputedStyle(rear).pointerEvents,catMenu:cat.dispatchEvent(menu()),outsideMenu:document.querySelector(".world").dispatchEvent(menu()),selection:getComputedStyle(cat).userSelect};});
+ assert.deepEqual(policy,{hit:"cat",front:"none",rear:"none",catMenu:false,outsideMenu:true,selection:"none"});
+ const tb=await touchPage.locator("#cat").boundingBox(),tx=Math.round(tb.x+tb.width*.24),ty=Math.round(tb.y+tb.height*.19);
+ const cdp=await touchPage.context().newCDPSession(touchPage);
+ await cdp.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[{x:tx,y:ty}]});await touchPage.waitForTimeout(1600);await cdp.send("Input.dispatchTouchEvent",{type:"touchEnd",touchPoints:[]});
+ await touchPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.commandId==="ear_secret"),{},{timeout:18000});
+ const touchResult=await touchPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem(META_MEMORY_KEY));return {used:s.commands.ear_secret.used,touches:s.total.touch,long:s.total.long_touch};});assert.deepEqual(touchResult,{used:1,touches:1,long:1});
+ await cdp.detach();await touchPage.close();checks.push("Mobile touch hold reaches cat button exactly once; scoped context menu suppression");
+
  // M23 actual pointer sequences: wait without another click, and respond to the cat.
  for(const id of ["quiet_wait","answer_paw","cancel_wait"]){
   const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});p.on("pageerror",e=>errors.push(e.message));
