@@ -264,7 +264,7 @@ try{
   const box=await p.locator("#cat").boundingBox(),hit=(x,y)=>p.mouse.click(box.x+box.width*x,box.y+box.height*y);
   const events=()=>p.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events);
   if(id==="answer_paw"){
-   await hit(.24,.19);await hit(.16,.73);await hit(.24,.19);
+   await hit(.24,.19);await hit(.16,.73);await hit(.45,.44);
    await p.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.invitationId==="answer_paw"),{},{timeout:18000});
    assert.equal((await events()).some(e=>e.meta.commandId==="answer_paw"),false);
    await p.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:15000});
