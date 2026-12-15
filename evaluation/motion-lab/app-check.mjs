@@ -223,6 +223,24 @@ try{
   await regionPage.close();
  }
  checks.push("M20 actual mobile viewport pointer coordinates select six distinct anatomical reply banks");
+
+ // M21: actual sequence still recognized while the initial speech is visible.
+ const commandPage=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ commandPage.on("pageerror",e=>errors.push(e.message));
+ await commandPage.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
+ await commandPage.goto("http://127.0.0.1:8766/_site/");await commandPage.locator("#cat-front").evaluate(i=>i.decode());
+ const commandBox=await commandPage.locator("#cat").boundingBox();
+ const hit=async(x,y)=>commandPage.mouse.click(commandBox.x+commandBox.width*x,commandBox.y+commandBox.height*y);
+ await hit(.24,.19);await commandPage.waitForFunction(()=>!!document.getElementById("speech").textContent);
+ const originalLine=await commandPage.locator("#speech").textContent();
+ await hit(.25,.84);await hit(.24,.19);await hit(.85,.65);
+ assert.equal(await commandPage.locator("#speech").textContent(),originalLine);
+ await commandPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.commandId==="long_story"),{},{timeout:18000});
+ const commands=await commandPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.filter(e=>e.meta.commandId==="long_story"));
+ assert.equal(commands.length,1);assert.ok(commands[0].text.length>=120);assert.equal(commands[0].meta.fiction,true);
+ assert.equal(await commandPage.locator("#speech").textContent(),commands[0].text);
+ await commandPage.screenshot({path:new URL("app-touch-command-story.png",dir).pathname});await commandPage.close();
+ checks.push("M21 ordered pointer command recognized during speech, one deferred long story, no interruption");
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
