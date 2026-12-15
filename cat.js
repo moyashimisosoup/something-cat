@@ -14243,8 +14243,10 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   const seq=sequenceReply(context,gesture,region,true);if(seq)return emit(seq.text,seq.meta);
   const specific=(BODY_CONTACT_LINES[region]||[]).filter(fresh);
   if(contactRun<3&&specific.length&&random()<.35)return emit(freshPick(specific),{kind:"contact_murmur",gesture,region});
-  const choices=[...(GESTURE_LINES[gesture]||[]),...["にゃ。","ん。","む。","ふにゃ。","……。","なに。","ちょっと。","もう。","ぴく。","そこ。","ふむ。","ごろごろ。","むにゃ。","んにゃ。","ふー。","やめて。"]].filter(fresh);
-  return choices.length?emit(freshPick(choices),{kind:"contact_murmur",gesture,generic:true}):emit("",{kind:"silence"});
+  const gestureChoices=contactRun<3?(GESTURE_LINES[gesture]||[]):[];
+  const choices=[...new Set([...gestureChoices,"にゃ。","ん。","む。","ふにゃ。","……。","なに。","ちょっと。","もう。","ぴく。","そこ。","ふむ。","ごろごろ。","むにゃ。","んにゃ。","ふー。","やめて。",...CAT_MURMURS])].filter(fresh);
+  const text=choices.length?freshPick(choices):"";
+  return text?emit(text,{kind:"contact_murmur",gesture,generic:!gestureChoices.includes(text)}):emit("",{kind:"silence"});
  },next(gesture="tap",region=null,context=null){
   turn++;
   const dailyMood=memory?memory.mood(random):"normal";
