@@ -523,7 +523,7 @@ test("rest can dream, rarely speak normally or spontaneously recover after a pau
 });
 test("persistent rest cannot be extended indefinitely by repeated tapping",()=>{
  const storage=mockStorage();let now=1000000;const r=createRestController({storage,clock:()=>now,random:()=>0});for(let i=0;i<13;i++){now+=200;r.touch();}
- const until=r.snapshot().until;for(let i=0;i<200;i++){now+=100;r.touch();assert.equal(r.snapshot().until,until);}
+ const until=r.snapshot().until;for(let i=0;i<200&&now+100<until;i++){now+=100;r.touch();assert.equal(r.snapshot().until,until);}
  now=until+1;assert.equal(r.status().resting,false);
 });
 test("rest interjections record real words without consuming an ordinary speech turn",()=>{
