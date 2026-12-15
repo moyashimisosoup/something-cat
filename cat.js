@@ -13899,17 +13899,21 @@ const META_MEMORY_KEY="something-cat.meta.v1";
 const META_COUNTS=["touch","speech","quiet","rest","lookup","search","reference","environment","haiku","senryu","tanka","waka","rest_touch","long_touch","revision"];
 const META_OBJECTS=["mouse","butterfly","leaf","light","yarn","fish","moth","feather"];
 const META_REGIONS=["head","tail","belly","body"];
+const META_DAILY_LIMIT=400;
+const META_DAILY_COUNTS=["touch","speech","quiet","environment","haiku","senryu","tanka","waka","revision","lookup"];
 const META_REGION_LABELS={head:"頭のあたり",tail:"しっぽのあたり",belly:"お腹のあたり",body:"胴のあたり"};
 function metaTouchRegion(x,y){if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>1||y<0||y>1)return null;if(x>.72&&y>.55)return "tail";if(y<.36)return "head";if(x>.30&&x<.70&&y>.53&&y<.83)return "belly";return "body";}
 const META_OBJECT_LABELS={mouse:"ねずみ",butterfly:"蝶",leaf:"葉っぱ",light:"小さな光",yarn:"毛糸玉",fish:"魚",moth:"蛾",feather:"羽"};
 function createMetaMemory({storage=null,clock=Date.now}={}){
  const blank=()=>Object.fromEntries(META_COUNTS.map(k=>[k,0]));
- const fresh=()=>({version:1,day:null,total:blank(),today:blank(),objects:{},regions:{},kigo:[],poemDays:{},poemGaps:{},words:[],topics:[],last:null});
+ const fresh=()=>({version:1,day:null,total:blank(),today:blank(),objects:{},regions:{},kigo:[],poemDays:{},poemGaps:{},words:[],topics:[],last:null,days:[],prediction:null});
  const safe=n=>Number.isSafeInteger(n)&&n>=0?n:0;
  const inc=n=>Math.min(Number.MAX_SAFE_INTEGER,safe(n)+1);
  const validText=t=>typeof t==="string"&&t.length>0&&t.length<=300;
  let state=fresh(),storageFailed=false;
  function cleanPairs(list){return Array.isArray(list)?list.filter(p=>Array.isArray(p)&&validText(p[0])&&safe(p[1])>0).slice(0,1024):[];}
+ function dayCounts(raw){return Object.fromEntries(META_DAILY_COUNTS.map(k=>[k,safe(raw?.[k])]));}
+ function cleanDays(list){const out=new Map();if(Array.isArray(list))for(const row of list){if(!row||!Number.isInteger(row.day)||!row.counts)continue;const counts=dayCounts(row.counts);if(Object.values(counts).some(n=>n>0))out.set(row.day,{day:row.day,counts,prediction:row.prediction==="haiku"?"haiku":null,reviewed:row.reviewed===true});}return [...out.values()].sort((a,b)=>a.day-b.day).slice(-META_DAILY_LIMIT); }
  function load(){
   if(!storage||storageFailed)return;
   try{const raw=JSON.parse(storage.getItem(META_MEMORY_KEY));if(!raw||raw.version!==1)return;
@@ -13920,12 +13924,25 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
    s.kigo=cleanPairs(raw.kigo).filter(p=>KIGO.some(k=>k.text===p[0]));
    for(const k of ["haiku","senryu","tanka","waka"]){if(Number.isInteger(raw.poemDays?.[k]))s.poemDays[k]=raw.poemDays[k];if(Number.isInteger(raw.poemGaps?.[k]?.day)&&safe(raw.poemGaps[k].days)>0)s.poemGaps[k]={day:raw.poemGaps[k].day,days:raw.poemGaps[k].days};}
    s.words=cleanPairs(raw.words);s.topics=cleanPairs(raw.topics);
+   s.days=cleanDays(raw.days);s.prediction=raw.prediction==="haiku"?"haiku":null;
    if(raw.last&&validText(raw.last.text)&&safe(raw.last.count)>0)s.last={text:raw.last.text,count:raw.last.count};
    state=s;
   }catch{storageFailed=true;}
  }
  function save(){if(storageFailed)return;try{storage?.setItem(META_MEMORY_KEY,JSON.stringify(state));}catch{storageFailed=true;}}
- function refresh(){load();const day=localDay(clock());if(state.day!==day){state.day=day;state.today=blank();state.objects={};state.regions={};}}
+ function refresh(){
+  load();const day=localDay(clock());if(!Number.isInteger(day))return;
+  if(state.day!==day){
+   if(Number.isInteger(state.day)&&day>state.day&&Object.values(state.today).some(n=>n>0)){
+    state.days=cleanDays([...state.days,{day:state.day,counts:state.today,prediction:state.prediction,reviewed:false}]);
+   }else if(Number.isInteger(state.day)&&day<state.day){
+    // Clock/zone rollback: preserve cumulative counts, discard ambiguous calendar history.
+    state.days=[];
+   }
+   state.day=day;state.today=blank();state.objects={};state.regions={};state.prediction=null;
+  }
+  state.days=state.days.filter(x=>x.day<day&&day-x.day<=META_DAILY_LIMIT);
+ }
  function count(k){state.total[k]=inc(state.total[k]);state.today[k]=inc(state.today[k]);}
  // Retain exact tracked counts; do not evict and later report a false first occurrence.
  function add(list,key){if(!validText(key))return null;const p=list.find(x=>x[0]===key);if(p){p[1]=inc(p[1]);return p[1];}if(list.length>=1024)return null;list.push([key,1]);return 1;}
@@ -13935,6 +13952,8 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
  function environment(kind){if(!META_OBJECTS.includes(kind))return;refresh();count("environment");state.objects[kind]=inc(state.objects[kind]);save();}
  function speech(text,meta={}){
   if(!text)return;refresh();count("speech");if(meta.kind==="poem_revised")count("revision");
+  if(meta.kind==="meta"&&meta.metric==="prediction_haiku"&&meta.day===state.day)state.prediction="haiku";
+  if(meta.kind==="meta"&&meta.metric==="prediction_review"&&Number.isInteger(meta.day)){const day=state.days.find(x=>x.day===meta.day&&x.prediction==="haiku");if(day)day.reviewed=true;}
   const poemKind=meta.kind==="waka_quote"?"waka":meta.kind==="poem_created"&&["haiku","senryu","tanka"].includes(meta.poemKind)?meta.poemKind:null;
   if(poemKind){count(poemKind);const previous=state.poemDays[poemKind];if(Number.isInteger(previous)&&state.day>previous)state.poemGaps[poemKind]={day:state.day,days:state.day-previous};state.poemDays[poemKind]=state.day;
    if(poemKind==="haiku"&&KIGO.some(k=>k.text===meta.kigo))add(state.kigo,meta.kigo);
@@ -13954,7 +13973,7 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
   if(pending){const p=pending;pending=null;if(now>=p.at&&now-p.at<=90000&&fresh(p.text)&&random()<.75)return {text:p.text,meta:{kind:"meta_detail",metric:p.metric,scope:"local",value:p.value}};}
   if(now-lastAt<120000||random()>=chance)return null;
   const s=memory.snapshot(),choices=[];
-  const add=(metric,value,text,detail=null)=>{if(fresh(text))choices.push({metric,value,text,detail});};
+  const add=(metric,value,text,detail=null,extra={})=>{if(fresh(text))choices.push({metric,value,text,detail,extra});};
   const t=s.total,d=s.today;
   if(t.touch>=5)add("touch",t.touch,"数え始めてから、きみに"+t.touch+"回触られた。", "さっきまでに、きみがここで私に触った回数。");
   if(d.touch>=5)add("today_touch",d.touch,"今日は"+d.touch+"回も触られてるんだけど。");
@@ -13983,12 +14002,39 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
   add("dictionary_words",WORDS.length,"私の一般語彙は、"+WORDS.length+"件あるらしい。");
   add("dictionary_fish",FISH.length,"魚の名前を"+FISH.length+"種類覚えている。");
   add("dictionary_anecdotes",ANECDOTES.length,"昔の話を"+ANECDOTES.length+"個覚えている。");
+  // Calendar observations use only actually retained active days, not invented zero days.
+  const yesterday=s.days?.find(x=>x.day===s.day-1);
+  if(yesterday){
+   const y=yesterday.counts;
+   if(y.touch>=1)add("yesterday_touch",y.touch,"昨日は"+y.touch+"回触られた。");
+   if(y.speech>=1)add("yesterday_speech",y.speech,"昨日は"+y.speech+"回、何か言ったね。");
+   if(y.touch>=3&&d.touch>y.touch)add("today_more_touch",d.touch,"今日はもう昨日より多く触られている。");
+   if(y.haiku>=1)add("yesterday_haiku",y.haiku,"昨日は俳句を"+y.haiku+"句詠んだ。");
+  }
+  const recentDays=(s.days||[]).filter(x=>s.day-x.day<=7);
+  if(recentDays.length>=3){
+   const n=recentDays.reduce((sum,row)=>sum+row.counts.haiku+row.counts.senryu+row.counts.tanka,0);
+   if(n>0)add("week_poems",n,"昨日までの7日間、記録では歌や句を"+n+"作詠んでいた。");
+   if(!s.prediction&&!d.haiku)add("prediction_haiku",null,"今日は俳句を詠む気がする。",null,{day:s.day,scope:"fiction"});
+  }
+  const due=(s.days||[]).filter(x=>x.prediction==="haiku"&&!x.reviewed&&s.day-x.day<=7).at(-1);
+  if(due){const date=due.day===s.day-1?"昨日":(s.day-due.day)+"日前",n=due.counts.haiku;
+   add("prediction_review",n,date+"、俳句を詠む気がすると言ったね。"+(n?"記録では"+n+"句詠んだ。":"結局、記録には残っていない。"),null,{day:due.day});
+  }
+  if(Number.isInteger(s.day)){
+   const nowDate=new Date(s.day*86400000),lastYear=new Date(Date.UTC(nowDate.getUTCFullYear()-1,nowDate.getUTCMonth(),nowDate.getUTCDate()));
+   if(lastYear.getUTCMonth()===nowDate.getUTCMonth()&&lastYear.getUTCDate()===nowDate.getUTCDate()){
+    const old=(s.days||[]).find(x=>x.day===lastYear.getTime()/86400000);
+    if(old?.counts.haiku>0)add("last_year_haiku",old.counts.haiku,"去年の今日も、俳句を"+old.counts.haiku+"句詠んでいた。");
+    if(old?.counts.touch>0)add("last_year_touch",old.counts.touch,"去年の今日も、ここで"+old.counts.touch+"回触られた。");
+   }
+  }
   const thoughts=["私が黙っているときも、私は私なのかな。","言わなかった言葉は、どこに行くんだろう。","私は画面の外に出たことがない。","私の知らない魚も、きっといる。"];
   const thought=pick(thoughts,random);add("thought",null,thought);
   if(!choices.length)return null;
   const q=pick(choices,random);let text=q.text;
   if(q.detail&&random()<.35){const first=q.value+"回目。";if(["touch","speech","word"].includes(q.metric)&&fresh(first)){text=first;pending={text:q.detail,metric:q.metric,value:q.value,at:now};if(q.metric==="word")pending.text="「"+s.last.text+"」を、数え始めてからきみに言った回数。";}}
-  lastAt=now;return {text,meta:{kind:"meta",metric:q.metric,scope:q.metric.startsWith("dictionary_")?"dictionary":q.metric==="thought"?"fiction":"local",value:q.value}};
+  lastAt=now;return {text,meta:{kind:"meta",metric:q.metric,scope:q.metric.startsWith("dictionary_")?"dictionary":q.metric==="thought"?"fiction":"local",value:q.value,...q.extra}};
  }
  return {next,cancel};
 }
