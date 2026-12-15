@@ -12223,6 +12223,34 @@ function makePoem(kind,rng=Math.random,season=null){
  else throw new Error("unknown poem");
  return {kind,form,season:used?.season??null,kigo:used?.text??null,text:parts.map(x=>x.text).join("　"),readings:parts.map(x=>x.reading),parts};
 }
+
+ // Rework only a recognized generated verse, preserving its form and seasonal word.
+function revisePoem(event,random=Math.random){
+ const meta=event?.meta,kind=meta?.poemKind;
+ if(meta?.kind!=="poem_created"||!["haiku","senryu","tanka"].includes(kind)||typeof event.text!=="string"||!Number.isSafeInteger(meta.spokenTurn)||!Number.isFinite(event.at))return null;
+ const lines=event.text.split("　"),l=POEM_LINES;
+ let pools,index,kigoIndex=-1;
+ if(kind==="haiku"){
+  const k=KIGO.find(x=>x.text===meta.kigo&&x.season===meta.poemSeason);if(!k)return null;
+  const form=k.mora===4?"ya":k.mora===5?"bare":k.mora===3?"kana":null;if(!form)return null;
+  const seasonal={text:k.text+(form==="ya"?"や":form==="kana"?"かな":""),reading:k.reading+(form==="ya"?"や":form==="kana"?"かな":"")};
+  const start=l.neutral5.filter(x=>!x.text.endsWith("けり")),end=l.end5.filter(x=>!x.text.endsWith("けり"));
+  if(form==="kana"){pools=[start,l.neutral7,[seasonal]];index=1;kigoIndex=2;}
+  else{pools=[[seasonal],l.neutral7,end];index=2;kigoIndex=0;}
+ }else if(kind==="senryu"){pools=[l.sen5,l.sen7,l.senEnd];index=2;}
+ else{pools=[l.neutral5.filter(x=>!x.text.endsWith("けり")),l.neutral7,l.end5,l.lower7a,l.lower7b];index=4;}
+ if(lines.length!==pools.length)return null;
+ const parts=lines.map((line,i)=>pools[i].find(p=>p.text===line));
+ if(parts.some(p=>!p))return null;
+ const candidates=pools[index].filter(p=>p.text!==parts[index].text&&mora(p.reading)===mora(parts[index].reading));
+ if(!candidates.length||index===kigoIndex)return null;
+ const original=parts[index].text;parts[index]=pick(candidates,random);
+ if(!parts[index])return null;
+ const readings=parts.map(p=>p.reading),expected=kind==="tanka"?[5,7,5,7,7]:[5,7,5];
+ if(readings.some((reading,i)=>mora(reading)!==expected[i]))return null;
+ return {text:parts.map(p=>p.text).join("　"),readings,changedLine:index,originalLine:original,newLine:parts[index].text,meta:{kind:"poem_revised",poemKind:kind,kigo:meta.kigo??null,poemSeason:meta.poemSeason??null,originalTurn:meta.spokenTurn,originalAt:event.at}};
+}
+
 const FISH_COMMENTS = Object.freeze([
  "食べたい。","いい名前だ。","おなかがすいた。","海を思い出す。","もう一度言いたくなった。",
  "魚はいいね。","覚えておいて。","とくに理由はない。","響きが好きだ。","おいしそうな名前だ。",
@@ -12350,7 +12378,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
    if(o.version===1&&Array.isArray(o.events)){
     const es=o.events.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&typeof e.meta.kind==="string");
     state={...fresh(),...o,events:es.slice(-limit),trimmed:!!o.trimmed||es.length>limit};
-    state.archive=Array.isArray(o.archive)?o.archive.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&["poem_created","lesson","fish_recall","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(e.meta.kind)).slice(-1500):es.filter(e=>["poem_created","lesson","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(e.meta.kind)||(e.meta.kind==="fish_recall"&&e.meta.comment==="食べたい。")).slice(-1500);
+    state.archive=Array.isArray(o.archive)?o.archive.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&["poem_created","poem_revised","lesson","fish_recall","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(e.meta.kind)).slice(-1500):es.filter(e=>["poem_created","poem_revised","lesson","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(e.meta.kind)||(e.meta.kind==="fish_recall"&&e.meta.comment==="食べたい。")).slice(-1500);
     if(!Number.isFinite(state.previousActiveAt))state.previousActiveAt=null;
     state.moods=Array.isArray(o.moods)?o.moods.filter(m=>m&&Number.isInteger(m.day)&&MOOD_BAG.includes(m.mood)).slice(-3660):[];
     state.bag=o.bagVersion===MOOD_BAG_VERSION&&Array.isArray(o.bag)?[...new Set(o.bag.filter(m=>MOOD_MAP.has(m)))].slice(0,100):[];state.bagVersion=MOOD_BAG_VERSION;
@@ -12387,8 +12415,8 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   }
   turns++;if(state.firstAt===null)state.firstAt=at;state.lastAt=at;state.totalTaps++;if(text)state.totalSpoken++;
   if(text&&text.length<=300){const k=speechKey(text),n=frequencies.get(k)||0;frequencies.delete(k);frequencies.set(k,Math.min(Number.MAX_SAFE_INTEGER,n+1));if(frequencies.size>FREQUENCY_LIMIT)frequencies.delete(frequencies.keys().next().value);}
-  const event={text,at,meta:{...meta,spokenTurn:state.totalTaps}};state.events.push(event);
-  if(["poem_created","lesson","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(meta.kind)||(meta.kind==="fish_recall"&&meta.comment==="食べたい。")){
+  const event={text,at,meta:{...meta,spokenTurn:state.totalTaps,...(text?{speechOrdinal:state.totalSpoken}:{})}};state.events.push(event);
+  if(["poem_created","poem_revised","lesson","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(meta.kind)||(meta.kind==="fish_recall"&&meta.comment==="食べたい。")){
    state.archive.push(event);state.archive=state.archive.slice(-1500);
   }
   if(state.events.length>limit){state.events.splice(0,state.events.length-limit);state.trimmed=true;}
@@ -12412,7 +12440,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   if(originals.length){const e=pick(originals,random),p=WORLD_PROVERB_MAP.get(e.meta.proverbId);options.push({type:"world_proverb",text:proverbRecallText(p,e.at,now,e.text),meta:{kind:"world_proverb_explained",proverbId:p.id,originalTurn:e.meta.spokenTurn},follow:[]});}
   const anecdotes=new Map();for(const e of [...state.archive,...state.events])if(["anecdote","anecdote_followup"].includes(e.meta.kind)&&Number.isSafeInteger(e.meta.spokenTurn))anecdotes.set(e.meta.spokenTurn,e);
   const done=new Set([...anecdotes.values()].filter(e=>e.meta.kind==="anecdote_followup").map(e=>e.meta.originalTurn));
-  const unfinished=[...anecdotes.values()].filter(e=>e.meta.kind==="anecdote"&&ANECDOTE_MAP.has(e.meta.anecdoteId)&&!done.has(e.meta.spokenTurn)&&state.totalTaps-e.meta.spokenTurn>=4&&now-e.at>=ANECDOTE_RECALL_DELAY);
+  const unfinished=[...anecdotes.values()].filter(e=>e.meta.kind==="anecdote"&&ANECDOTE_MAP.has(e.meta.anecdoteId)&&!done.has(e.meta.spokenTurn)&&now-e.at>=ANECDOTE_RECALL_DELAY&&(Number.isSafeInteger(e.meta.speechOrdinal)?state.totalSpoken-e.meta.speechOrdinal>=4:state.events.filter(x=>x.text&&x.meta.spokenTurn>e.meta.spokenTurn).length>=4));
   if(unfinished.length){
    const recent=state.events.filter(e=>e.text).slice(-SPEECH_RECENT_LIMIT).map(e=>e.text);
    const candidates=unfinished.map(e=>({e,text:anecdoteReaction(e.meta.anecdoteId,"later",random,{recent,frequency:t=>frequencies.get(speechKey(t))||0})})).filter(x=>x.text);
@@ -12431,6 +12459,16 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
    options.push({type:"poem",text:dateLabel(e.at,now)+"に詠んだ"+kind+"、覚えてる？",follow:[
     {text:e.text,meta:{kind:"poem_replayed",poemKind:e.meta.poemKind,originalAt:e.at}},
     {text:pick(["あれは少し気に入っている。","今なら、別の言葉を選ぶかもしれない。","あのときの私も、私だ。","自分で詠んだのに、なんだか懐かしい。","もう少し推敲してもよかった。"],random),meta:{kind:"reflection"}}]});
+  }
+  // A revision is a separate recollection, not a new composition or a claim of quality.
+  const revisedIds=new Set([...state.archive,...state.events].filter(e=>e.meta.kind==="poem_revised").map(e=>e.meta.originalTurn));
+  const revisionCandidates=poems.filter(e=>!revisedIds.has(e.meta.spokenTurn)&&now-e.at>=86400000).map(e=>({e,revision:revisePoem(e,()=>0)})).filter(x=>x.revision);
+  if(revisionCandidates.length&&(!only||only==="poem_revision")){
+   const {e}=pick(revisionCandidates,random),v=revisePoem(e,random),kind=e.meta.poemKind==="haiku"?"句":e.meta.poemKind==="senryu"?"川柳":"歌";
+   if(v)options.push({type:"poem_revision",text:dateLabel(e.at,now)+"に詠んだ"+kind+"、少し直してみようかな。",follow:[
+    {text:e.text,meta:{kind:"poem_replayed",poemKind:e.meta.poemKind,originalAt:e.at,originalTurn:e.meta.spokenTurn}},
+    {text:v.text,meta:v.meta},
+    {text:pick(["今のは一か所だけ変えてみた。","前の言葉も、捨てがたいけど。","どちらの方がいいかは、まだ考えている。"],random),meta:{kind:"reflection"}}]});
   }
   const lessons=older.filter(e=>e.meta.kind==="lesson"&&LESSON_MAP.has(e.meta.word));
   if(lessons.length){
@@ -13858,7 +13896,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{}}={}){
 
  // M14: local observations only, never a shared-user estimate.
 const META_MEMORY_KEY="something-cat.meta.v1";
-const META_COUNTS=["touch","speech","quiet","rest","lookup","search","reference","environment","haiku","senryu","tanka","waka","rest_touch","long_touch"];
+const META_COUNTS=["touch","speech","quiet","rest","lookup","search","reference","environment","haiku","senryu","tanka","waka","rest_touch","long_touch","revision"];
 const META_OBJECTS=["mouse","butterfly","leaf","light","yarn","fish","moth","feather"];
 const META_REGIONS=["head","tail","belly","body"];
 const META_REGION_LABELS={head:"頭のあたり",tail:"しっぽのあたり",belly:"お腹のあたり",body:"胴のあたり"};
@@ -13896,7 +13934,7 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
  function rest(){refresh();count("rest");save();}
  function environment(kind){if(!META_OBJECTS.includes(kind))return;refresh();count("environment");state.objects[kind]=inc(state.objects[kind]);save();}
  function speech(text,meta={}){
-  if(!text)return;refresh();count("speech");
+  if(!text)return;refresh();count("speech");if(meta.kind==="poem_revised")count("revision");
   const poemKind=meta.kind==="waka_quote"?"waka":meta.kind==="poem_created"&&["haiku","senryu","tanka"].includes(meta.poemKind)?meta.poemKind:null;
   if(poemKind){count(poemKind);const previous=state.poemDays[poemKind];if(Number.isInteger(previous)&&state.day>previous)state.poemGaps[poemKind]={day:state.day,days:state.day-previous};state.poemDays[poemKind]=state.day;
    if(poemKind==="haiku"&&KIGO.some(k=>k.text===meta.kigo))add(state.kigo,meta.kigo);
@@ -13935,6 +13973,8 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
   }
   const repeatedKigo=s.kigo.filter(p=>p[1]>=3).sort((a,b)=>b[1]-a[1])[0];
   if(repeatedKigo)add("kigo",repeatedKigo[1],"「"+repeatedKigo[0]+"」を季語にして"+repeatedKigo[1]+"句詠んだ。");
+  if(d.revision>0)add("today_revision",d.revision,"今日は前に詠んだ歌や句を"+d.revision+"回直した。");
+  if(t.revision>=2)add("revision",t.revision,"数え始めてから、"+t.revision+"回も推敲した。");
   if(d.lookup>0)add("lookup",d.lookup,"今日は"+d.lookup+"回、調べものを開いたね。");
   if(d.search>0)add("search",d.search,"今日は検索を"+d.search+"回開こうとしたね。");
   const topic=s.topics.filter(p=>p[1]>=2&&p[0].length<=45);
@@ -14224,7 +14264,7 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},Math.max(5200,Math.min(12500,speech.textContent.length*230)));
  }};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,metaTouchRegion,speechGraphemes,speechTypingPlan,createSpeechGate,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
