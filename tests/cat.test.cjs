@@ -1003,3 +1003,34 @@ test("M14 optional meta speaker is invoked only through normal speaker selection
  let calls=0,cancels=0;const metaSpeaker={next:()=>{calls++;return {text:"5回目。",meta:{kind:"meta"}};},cancel:()=>cancels++};
  const s=createSpeaker(()=>.5,m,{metaSpeaker});assert.equal(s.next(),"5回目。");assert.equal(calls,1);s.interject("眠い。");assert.equal(cancels,1);
 });
+
+const {metaTouchRegion}=require("../cat.js");
+test("M15 only coarse on-image regions, never raw coordinates or keyboard location",()=>{
+ assert.equal(metaTouchRegion(null,null),null);assert.equal(metaTouchRegion(1.1,.6),null);
+ assert.equal(metaTouchRegion(.3,.2),"head");assert.equal(metaTouchRegion(.85,.7),"tail");assert.equal(metaTouchRegion(.5,.7),"belly");assert.equal(metaTouchRegion(.5,.45),"body");
+ let now=new Date(2026,11,15,12).getTime();const m=createMetaMemory({clock:()=>now});
+ m.touch({region:"head",resting:true,long:true});m.touch({region:"head"});m.touch();m.touch({region:"bad"});
+ let s=m.snapshot();assert.equal(s.total.touch,4);assert.equal(s.today.rest_touch,1);assert.equal(s.today.long_touch,1);assert.deepEqual(s.regions,{head:2});
+ now+=86400000;s=m.snapshot();assert.deepEqual(s.regions,{});assert.equal(s.total.rest_touch,1);assert.equal(s.today.rest_touch,0);
+});
+test("M15 haiku metadata tracks known seasonal words and skips replays",()=>{
+ let now=new Date(2026,11,10,12).getTime();const m=createMetaMemory({clock:()=>now});const p=makePoem("haiku",()=>0);
+ const meta={kind:"poem_created",poemKind:"haiku",kigo:p.kigo};
+ m.speech(p.text,meta);m.speech(p.text,{kind:"poem_replayed",poemKind:"haiku",kigo:p.kigo});
+ now+=5*86400000;m.speech(p.text,meta);m.speech(p.text,meta);
+ const s=m.snapshot();assert.equal(s.total.haiku,3);assert.deepEqual(s.kigo,[[p.kigo,3]]);assert.equal(s.poemGaps.haiku.days,5);
+ const v=createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1}).next({fresh:t=>t.includes("日ぶりに俳句")});
+ assert.equal(v.text,"今日、5日ぶりに俳句を詠んだ。");
+ const k=createMetaSpeaker(m,{clock:()=>now,random:()=>0,chance:1}).next({fresh:t=>t.includes("を季語にして")});
+ assert.equal(k.meta.value,3);
+});
+test("M15 actual poetry paths attach metadata without changing the verse",()=>{
+ const m={mood:()=> "haiku",record(){},recentTexts:()=>[]};let event;
+ const s=createSpeaker(()=>.1,m,{onEmit:(text,meta)=>{event={text,meta};}});
+ s.next();assert.equal(event.meta.kind,"poem_created");assert.equal(event.meta.poemKind,"haiku");assert.ok(KIGO.some(k=>k.text===event.meta.kigo&&k.season===event.meta.poemSeason));assert.equal(event.text.split("　").length,3);
+ const q=moodUtterance("waka_quote",()=>0,null);assert.equal(q.meta.kind,"waka_quote");assert.ok(q.follow.length>0);
+});
+test("M15 a storage write failure cannot reload stale counters over in-memory activity",()=>{
+ const map=new Map();let fail=false;const storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>{if(fail)throw Error("quota");map.set(k,v);}};
+ const m=createMetaMemory({storage});m.touch();fail=true;m.touch();m.touch();assert.equal(m.snapshot().total.touch,3);
+});
