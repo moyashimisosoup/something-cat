@@ -255,6 +255,32 @@ try{
   await p.close();
  }
  checks.push("M22 actual long ear press and alternating paws trigger secret commands and record emitted use");
+
+ // M23 actual pointer sequences: wait without another click, and respond to the cat.
+ for(const id of ["quiet_wait","answer_paw","cancel_wait"]){
+  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});p.on("pageerror",e=>errors.push(e.message));
+  await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
+  await p.goto("http://127.0.0.1:8766/_site/");await p.locator("#cat-front").evaluate(i=>i.decode());
+  const box=await p.locator("#cat").boundingBox(),hit=(x,y)=>p.mouse.click(box.x+box.width*x,box.y+box.height*y);
+  const events=()=>p.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events);
+  if(id==="answer_paw"){
+   await hit(.24,.19);await hit(.16,.73);await hit(.45,.44);
+   await p.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.invitationId==="answer_paw"),{},{timeout:18000});
+   assert.equal((await events()).some(e=>e.meta.commandId==="answer_paw"),false);
+   await p.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:15000});
+   await hit(.25,.84);
+  }else{
+   await hit(.45,.44);await hit(.16,.73);await hit(.25,.84);
+   if(id==="cancel_wait"){
+    await p.waitForTimeout(500);await hit(.45,.44);await p.waitForTimeout(7000);
+    assert.equal((await events()).some(e=>e.meta.commandId==="quiet_wait"),false);await p.close();continue;
+   }
+   await p.waitForTimeout(1500);assert.equal((await events()).some(e=>e.meta.commandId===id),false);
+  }
+  await p.waitForFunction(id=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.meta.commandId===id),id,{timeout:18000});
+  assert.equal((await events()).filter(e=>e.meta.commandId===id).length,1);await p.close();
+ }
+ checks.push("M23 waiting, cancelled wait and actual response after invitation complete");
  const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
