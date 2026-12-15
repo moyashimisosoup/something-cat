@@ -1070,3 +1070,23 @@ test("M16 silent contacts do not accelerate delayed anecdote recollection",()=>{
  now+=600000;assert.equal(m.reflect(()=>0,"anecdote"),null);
  for(let i=0;i<4;i++)m.record("にゃ。");assert.ok(m.reflect(()=>0,"anecdote"));
 });
+
+const {createAggregateLab}=require("../evaluation/shared-memory-contract.cjs");
+test("M16 shared counter lab accepts allowlisted aggregate events and deduplicates retries",()=>{
+ let now=Date.parse("2026-12-15T14:59:59Z");const lab=createAggregateLab({clock:()=>now,topicIds:["known-story"]});
+ const batch={version:1,batchId:"a".repeat(32),events:[{metric:"touch",topic:null},{metric:"anecdote",topic:"known-story"},{metric:"anecdote_lookup",topic:"known-story"}]};
+ assert.deepEqual(lab.submit(batch),{ok:true,duplicate:false});assert.deepEqual(lab.submit(batch),{ok:true,duplicate:true});
+ assert.equal(lab.read("touch").total,1);assert.equal(lab.read("anecdote_lookup","known-story").today,1);
+ now+=2000;assert.equal(lab.read("touch").today,0);assert.equal(lab.read("touch").total,1);assert.equal(lab.read("touch").scope,"lab");
+ assert.equal(lab.submit({...batch,events:[{metric:"speech",topic:null}]}).reason,"id_conflict");assert.equal(lab.read("speech").total,0);
+});
+test("M16 shared counter lab rejects arbitrary fields, unknown topics and invalid batches atomically",()=>{
+ const lab=createAggregateLab({topicIds:["known-story"]});const base={version:1,batchId:"b".repeat(32)};
+ const touch={metric:"touch",topic:null};
+ for(const bad of [{metric:"touch",topic:null,text:"private"},{metric:"anecdote",topic:"unknown"},{metric:"ip",topic:null},{metric:"touch",topic:"known-story"}]){
+  assert.equal(lab.submit({...base,events:[touch,bad]}).ok,false);assert.equal(lab.read("touch").total,0);
+ }
+ assert.equal(lab.submit({...base,events:[touch],userId:"private"}).ok,false);
+ assert.equal(lab.submit({...base,events:Array(41).fill(touch)}).ok,false);assert.equal(lab.read("anecdote","unknown"),null);
+ assert.equal(lab.submit({...base,events:[touch]}).ok,true);
+});
