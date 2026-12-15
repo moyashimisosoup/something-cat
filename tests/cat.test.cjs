@@ -1277,3 +1277,47 @@ test("M23 actual instruction and outcome are distinct; prior hint acknowledgemen
  const stats=createMetaMemory();stats.speech(invite,{kind:"touch_invitation",invitationId:q.id});assert.equal(stats.snapshot().commands[q.id],undefined);
  stats.speech(q.lines[0],{kind:"touch_command",commandId:q.id});assert.equal(stats.snapshot().commands[q.id].used,1);
 });
+
+const {LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision}=require("../cat.js");
+test("M24 literary recipes do not preempt existing 11 recipes",()=>{
+ const cases=[...TOUCH_COMMANDS.map(q=>({id:q.id,steps:q.steps.map(region=>({region}))})),
+ {id:"ear_secret",steps:[{region:"ear",duration:1600}]},
+ {id:"paw_song",steps:["left","right","left","right"].map(side=>({region:"paw",side}))},
+ {id:"body_rhythm",steps:Array.from({length:4},()=>({region:"body"}))},
+ {id:"slow_tour",steps:["ear","face","belly","paw","tail"].map(region=>({region,gap:1500}))},
+ {id:"butterfly_verse",steps:["ear","face","ear"].map(region=>({region,environment:"butterfly"}))},
+ {id:"quiet_wait",steps:["face","body","paw"].map(region=>({region}))},
+ {id:"answer_paw",steps:["ear","body","face"].map(region=>({region}))},
+ ...LITERARY_TOUCH_COMMANDS.map(q=>({id:q.id,steps:q.steps.map(region=>({region}))}))];
+ assert.equal(cases.length,13);assert.equal(new Set(cases.map(x=>x.id)).size,13);
+ for(const q of cases){let now=0;const s=createTouchSequence({clock:()=>now});for(let i=0;i<q.steps.length;i++){const step=q.steps[i];now+=step.gap??1000;assert.equal(s.record(step.region,step).command,i===q.steps.length-1?q.id:null,q.id+" step "+i);}}
+});
+test("M24 local season and time determine 16 different lines without claiming weather",()=>{
+ const values=new Set();for(const [month,season] of [[2,"春"],[5,"夏"],[8,"秋"],[11,"冬"]])for(const [hour,part] of [[8,"朝"],[12,"昼"],[17,"夕方"],[22,"夜"]]){
+  const at=new Date(2026,month,15,hour).getTime(),line=seasonTouchLine(at);
+  assert.ok(line.startsWith(season+"の"+part+"。"));values.add(line);
+  const events=[],s=createSpeaker(()=>0,{record:(text,meta)=>events.push({text,meta})},{clock:()=>at});
+  assert.equal(s.command("time_season"),line);assert.equal(events.at(-1).meta.commandId,"time_season");
+ }
+ assert.equal(values.size,16);assert.equal(seasonTouchLine(NaN),null);
+});
+test("M24 revision selects only genuine eligible originals and never revises a quote",()=>{
+ let now=Date.UTC(2026,11,10);const m=createMemory({clock:()=>now});const p=makePoem("tanka",()=>0);
+ const e=m.record(p.text,{kind:"poem_created",poemKind:"tanka"});
+ m.record("古い歌",{kind:"waka_quote",poemKind:"tanka"});
+ assert.equal(commandRevision(m.snapshot(),now,()=>0),null);now+=86400000;
+ const v=commandRevision(m.snapshot(),now,()=>0);assert.equal(v.original.text,p.text);assert.notEqual(v.revision.text,p.text);
+ assert.equal(v.revision.meta.originalTurn,e.meta.spokenTurn);assert.deepEqual(v.revision.readings.map(mora),[5,7,5,7,7]);
+ assert.equal(commandRevision(m.snapshot(),now,()=>0,[e.meta.spokenTurn]),null);
+ m.record(v.revision.text,v.revision.meta);assert.equal(commandRevision(m.snapshot(),now,()=>0),null);
+});
+test("M24 command replays an actual poem before revision; no false composition or use count",()=>{
+ let now=Date.UTC(2026,11,10);const m=createMemory({clock:()=>now}),stats=createMetaMemory({clock:()=>now});
+ const s=createSpeaker(()=>0,m,{clock:()=>now,onEmit:(text,meta)=>stats.speech(text,meta)});
+ assert.match(s.command("revise_memory"),/まだ見つからない/);assert.equal(stats.snapshot().commands.revise_memory,undefined);
+ const p=makePoem("tanka",()=>0);m.record(p.text,{kind:"poem_created",poemKind:"tanka"});now+=86400000;
+ assert.match(s.command("revise_memory"),/以前詠んだ短歌/);assert.equal(stats.snapshot().commands.revise_memory,undefined);
+ assert.equal(s.next(),p.text);assert.equal(stats.snapshot().total.revision,0);
+ const revised=s.next();assert.notEqual(revised,p.text);assert.equal(stats.snapshot().total.revision,1);assert.equal(stats.snapshot().total.tanka,0);assert.equal(stats.snapshot().commands.revise_memory.used,1);
+ assert.match(s.next(),/一か所だけ/);assert.match(s.command("revise_memory"),/まだ見つからない/);
+});

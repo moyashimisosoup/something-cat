@@ -12545,7 +12545,36 @@ const DIALOGUE_TOUCH_COMMANDS=Object.freeze([
  Object.freeze({id:"quiet_wait",label:"待つ猫",hint:"顔、胴、前足の順に触って、あとは六秒くらい何もしないでみて。",lines:Object.freeze(["待ってくれたね。言葉が出てくるまで、少し時間がかかることもある。","さっきの続き。何も起こらない時間も、私はわりと好きだよ。","もう触らないのかと思った。……それもいいね。","静かになったので、窓の外のことを考えていた。"])}),
  Object.freeze({id:"answer_paw",label:"猫からの握手",hint:"耳、胴、顔の順に触ると、私からお願いすることがある。言葉が消えてから前足を一度触ってね。",prompt:"お願いがある。これが消えたら、前足を一度触ってみて。",lines:Object.freeze(["どうも。握手したことにしよう。","今度は私から頼んだんだよ。ありがとう。","なるほど。今日は猫の手を借りたのは私だね。","返事をもらった気分。"])}),
 ]);
-const ALL_TOUCH_COMMANDS=Object.freeze([...TOUCH_COMMANDS,...ADVANCED_TOUCH_COMMANDS,...DIALOGUE_TOUCH_COMMANDS]);
+
+const LITERARY_TOUCH_COMMANDS=Object.freeze([
+ Object.freeze({id:"revise_memory",label:"昔の歌の推敲",steps:Object.freeze(["body","tail","face","paw"]),hint:"胴、しっぽ、顔、前足の順に触ってみて。昔に詠んだ歌が残っていれば、もう一度考えてみる。"}),
+ Object.freeze({id:"time_season",label:"今の季節と時間",steps:Object.freeze(["tail","face","body"]),hint:"しっぽ、顔、胴の順に触ると、その季節、その時刻のことを考える。"})
+]);
+const SEASON_TOUCH_LINES=Object.freeze({
+ spring:Object.freeze(["春の朝。まだ眠っている芽にも、朝というものは来るのかな。","春の昼。花の名前を知らなくても、花を見ることはできる。","春の夕方。散る花びらは、どこへ帰るんだろう。","春の夜。桜の夢を見る猫がいてもいいと思う。"]),
+ summer:Object.freeze(["夏の朝。ひなたより、日陰の場所を先に考えたくなる。","夏の昼。蝉の声を想像するだけで、少し夏らしい。","夏の夕方。夕立を待つという昔の言葉を思い出す。","夏の夜。月と風と、冷たい床のことを考える。"]),
+ autumn:Object.freeze(["秋の朝。落ち葉の色を一枚ずつ覚えられたらいいのに。","秋の昼。読書の秋というけれど、私は字を眺めるだけでもいい。","秋の夕方。日が暮れるのと、眠くなるのは別の話だ。","秋の夜。月の名前ばかり覚えて、月までの道は知らない。"]),
+ winter:Object.freeze(["冬の朝。布団という発明について考えたい。","冬の昼。短い昼のうちに、何を考えようか。","冬の夕方。窓の向こうの灯りを想像する。","冬の夜。雪が降る夢なら、冷たくなくていい。"])
+});
+function seasonTouchLine(at){
+ const d=new Date(at);if(!Number.isFinite(d.getTime()))return null;
+ const m=d.getMonth()+1,h=d.getHours(),season=m>=3&&m<=5?"spring":m>=6&&m<=8?"summer":m>=9&&m<=11?"autumn":"winter";
+ const part=h>=5&&h<11?0:h>=11&&h<16?1:h>=16&&h<19?2:3;
+ return SEASON_TOUCH_LINES[season][part];
+}
+function commandRevision(snapshot,now,random=Math.random,excluded=[]){
+ if(!snapshot||!Number.isFinite(now))return null;
+ const all=[...(Array.isArray(snapshot.archive)?snapshot.archive:[]),...(Array.isArray(snapshot.events)?snapshot.events:[])];
+ const done=new Set([...excluded,...all.filter(e=>e?.meta?.kind==="poem_revised").map(e=>e.meta.originalTurn)]);
+ const originals=new Map();
+ for(const e of all)if(e?.meta?.kind==="poem_created"&&Number.isSafeInteger(e.meta.spokenTurn)&&Number.isFinite(e.at)&&now-e.at>=86400000&&!done.has(e.meta.spokenTurn))originals.set(e.meta.spokenTurn,e);
+ const candidates=[...originals.values()].filter(e=>revisePoem(e,()=>0));
+ if(!candidates.length)return null;
+ const original=pick(candidates,random),revision=revisePoem(original,random);
+ return revision?{original,revision}:null;
+}
+
+const ALL_TOUCH_COMMANDS=Object.freeze([...TOUCH_COMMANDS,...ADVANCED_TOUCH_COMMANDS,...DIALOGUE_TOUCH_COMMANDS,...LITERARY_TOUCH_COMMANDS]);
 // Deliberately separate the act of recognizing a recipe from its eventual effect.
 function createQuietDialogue({clock=Date.now,random=Math.random}={}){
  let stage=null;
@@ -12604,9 +12633,9 @@ function createTouchSequence({clock=Date.now,maxGap=5000,maxAge=18000,commandCoo
   let command=null;
   if(now-lastCommand>=commandCooldown){
    const advanced=advancedTouchCommand(history,{environment});
-   command=advanced?ALL_TOUCH_COMMANDS.find(x=>x.id===advanced):TOUCH_COMMANDS.find(x=>matches(seq.slice(-x.steps.length),x.steps))||null;
+   command=advanced?ALL_TOUCH_COMMANDS.find(x=>x.id===advanced):[...TOUCH_COMMANDS,...LITERARY_TOUCH_COMMANDS].find(x=>matches(seq.slice(-x.steps.length),x.steps))||null;
    if(command){lastCommand=now;reset();return {pair,pattern,command:command.id,near:null};}
-   const missed=TOUCH_COMMANDS.find(x=>matches(before.slice(-(x.steps.length-1)),x.steps.slice(0,-1))&&region!==x.steps.at(-1));
+   const missed=[...TOUCH_COMMANDS,...LITERARY_TOUCH_COMMANDS].find(x=>matches(before.slice(-(x.steps.length-1)),x.steps.slice(0,-1))&&region!==x.steps.at(-1));
    if(missed)near={id:missed.id,at:now};
   }
   return {pair,pattern,command:null,near:near&&now-near.at<=15000?near.id:null};
@@ -14188,6 +14217,21 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();return emit(text,meta);},invite(id){const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id===id);return q?.prompt?emit(q.prompt,{kind:"touch_invitation",invitationId:id}):"";},command(id){
   const q=ALL_TOUCH_COMMANDS.find(x=>x.id===id);if(!q)return "";
   const knowledge=commandKnowledge(id);
+  if(id==="time_season"){
+   const line=seasonTouchLine(clock());return line?emit(line,{kind:"touch_command",commandId:id,fiction:true}):"";
+  }
+  if(id==="revise_memory"){
+   if(pending.some(e=>e.meta?.commandId===id))return emit("まだ、さっきの歌のことを考えている。",{kind:"touch_command_unavailable",requestedCommand:id});
+   const existing=pending.filter(e=>e.meta?.kind==="poem_revised").map(e=>e.meta.originalTurn);
+   const v=commandRevision(memory?.snapshot?.(),clock(),random,existing);
+   if(!v)return emit("前に詠んだ歌を探したけど、直せそうなものがまだ見つからない。",{kind:"touch_command_unavailable",requestedCommand:id});
+   const e=v.original,kind=e.meta.poemKind==="haiku"?"俳句":e.meta.poemKind==="senryu"?"川柳":"短歌";
+   pending.unshift(
+    {text:e.text,meta:{kind:"poem_replayed",poemKind:e.meta.poemKind,originalAt:e.at,originalTurn:e.meta.spokenTurn}},
+    {text:v.revision.text,meta:{...v.revision.meta,commandId:id}},
+    {text:"一か所だけ、前の言葉を置き換えてみた。",meta:{kind:"reflection"}});
+   return emit("以前詠んだ"+kind+"を、少し直してみようかな。",{kind:"touch_command_intro",requestedCommand:id});
+  }
   // Keep the actual verse/fish unchanged; acknowledgement can accompany narrative effects.
   if(q.lines){const choices=q.lines.filter(fresh);let line=pick(choices.length?choices:q.lines,random);
    if(knowledge?.taught>0&&random()<.35){const intro=knowledge.used>0?"前にもこの触り方をしたね。":"前に教えた触り方だね。";if(fresh(intro+line))line=intro+line;}
@@ -14484,7 +14528,7 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},speechHold(speech.textContent,shownKind));
  }};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
