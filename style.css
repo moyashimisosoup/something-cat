@@ -170,3 +170,9 @@ body { margin: 0; }
 .lookup-panel a{display:flex;align-items:center;min-height:44px;color:#514d45;text-decoration:underline;text-underline-offset:3px}
 .lookup-panel small{display:block}
 .lookup button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
+
+/* Local, licensed retro Japanese face: only the cat's normal speech. */
+@font-face{font-family:"DotGothic16";src:url("assets/fonts/DotGothic16-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+.speech:not([data-voice="fish"]){font-family:"DotGothic16","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;font-weight:400;font-size:clamp(16px,4.1vw,20px)}
+.speech[data-long="true"]:not([data-voice="fish"]){font-size:clamp(14px,3.6vw,16px)}
+@media(max-height:480px){.speech:not([data-voice="fish"]){font-size:16px}.speech[data-long="true"]:not([data-voice="fish"]){font-size:14px}}

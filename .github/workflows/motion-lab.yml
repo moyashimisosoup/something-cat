@@ -15,6 +15,7 @@ on:
       - 'style.css'
       - 'scripts/stage-site.sh'
       - 'assets/cat*.webp'
+      - 'assets/fonts/**'
   workflow_dispatch:
 permissions:
   contents: read

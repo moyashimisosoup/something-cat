@@ -742,7 +742,7 @@ test("M7.2 typewriter keeps graphemes together and punctuation pauses",()=>{
  assert.deepEqual(speechGraphemes("か\u3099🐈‍⬛"),["か\u3099","🐈‍⬛"]);
  const p=speechTypingPlan("猫、眠い。次");assert.equal(p.map(x=>x.glyph).join(""),"猫、眠い。次");
  assert.equal(p[0].delay,0);assert.ok(p[2].delay>p[1].delay);assert.ok(p[5].delay>p[2].delay);
- const long=speechTypingPlan("眠い。".repeat(120));assert.ok(long.reduce((n,x)=>n+x.delay,0)<=2800);
+ const long=speechTypingPlan("眠い。".repeat(120));assert.ok(long.reduce((n,x)=>n+x.delay,0)<=9000);assert.equal(speechTypingPlan("猫です。")[1].delay,105);
 });
 test("M7.2 typer cancels old callbacks, preserves full text, and holds after reveal",()=>{
  let serial=0;const jobs=new Map(),run=id=>{const j=jobs.get(id);jobs.delete(id);j?.f();};
@@ -755,7 +755,7 @@ test("M7.2 typer cancels old callbacks, preserves full text, and holds after rev
  p.show("眠い。");assert.equal(speech.textContent,"眠い。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,2);
  const old=[...jobs.values()][0].f;p.show("猫です。");old();
  assert.equal(speech.textContent,"猫です。");assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,3);
- for(let i=0;i<3;i++){const id=[...jobs].find(([,j])=>j.ms<100)?.[0];assert.ok(id);run(id);}
+ for(let i=0;i<3;i++){const id=[...jobs].find(([,j])=>j.ms<170)?.[0];assert.ok(id);run(id);}
  assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);assert.equal(speech.dataset.typing,undefined);
  assert.ok([...jobs.values()].some(j=>j.ms===5200));assert.deepEqual(announced,["眠い。","猫です。"]);
  p.show("魚ではない。");p.finishTyping();assert.equal(speech.dataset.typing,undefined);assert.equal(glyphs.filter(x=>x.classList.contains("speech-unrevealed")).length,0);
@@ -932,4 +932,26 @@ test("M12 speaker metadata callback tracks the actual speech without changing it
  const events=[];const s=createSpeaker(()=>0,null,{onEmit:(text,meta)=>events.push({text,meta})});
  assert.equal(s.interject("にゃ。",{kind:"ordinary"}),"にゃ。");
  assert.deepEqual(events,[{text:"にゃ。",meta:{kind:"ordinary"}}]);
+});
+
+const {createSpeechGate}=require("../cat.js");
+test("M13 speech gate never interrupts a visible line or queues rapid touches",()=>{
+ let now=0,draws=0;const g=createSpeechGate({clock:()=>now,random:()=>{draws++;return .2;}});
+ assert.equal(g.permit(),true);g.display("猫は話している。");
+ for(let i=0;i<100;i++){now+=100;assert.equal(g.permit(),false);assert.equal(g.permit({special:true}),false);}
+ assert.equal(draws,0);g.display("");assert.equal(g.permit(),false);now+=2999;assert.equal(g.permit(),false);
+ now++;assert.equal(g.permit(),true);assert.equal(draws,1);
+});
+test("M13 silent choices impose their own cooldown and rest reactions respect display",()=>{
+ let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.9});
+ assert.equal(g.permit(),true);now+=3000;assert.equal(g.permit(),false);
+ now+=2999;assert.equal(g.permit({special:true}),false);now++;assert.equal(g.permit({special:true}),true);
+ g.display("眠い。");now+=60000;assert.equal(g.permit({special:true}),false);
+ g.display("");now+=3000;assert.equal(g.permit({special:true}),true);
+});
+test("M13 bundled font is the unmodified upstream file and carries OFL notice",()=>{
+ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypto");
+ const dir=path.resolve(__dirname,"../assets/fonts"),font=fs.readFileSync(path.join(dir,"DotGothic16-Regular.ttf"));
+ assert.equal(crypto.createHash("sha1").update("blob "+font.length+"\0").update(font).digest("hex"),"844fc6373c3d5716eb9bde1d0663d8fffa4f8f06");
+ assert.match(fs.readFileSync(path.join(dir,"OFL.txt"),"utf8"),/SIL OPEN FONT LICENSE Version 1\.1/);
 });
