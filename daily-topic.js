@@ -26,7 +26,25 @@
  ["iphone",2007,1,9,"event","初代iPhone","初代iPhoneが発表された","Apple：アップル、iPhoneで携帯電話を再定義","https://www.apple.com/jp/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone/"],
  ["webb",2021,12,25,"event","ジェイムズ・ウェッブ宇宙望遠鏡","ジェイムズ・ウェッブ宇宙望遠鏡が打ち上げられた","NASA: Webb Launch","https://science.nasa.gov/mission/webb/launch/"],
  ["bennu",2023,9,24,"event","ベンヌの試料帰還","小惑星ベンヌの試料を載せたカプセルが地球に帰還した","NASA: OSIRIS-REx Mission","https://science.nasa.gov/mission/osiris-rex/"],
- ["slim",2024,1,20,"event","SLIMの月面着陸","日本のSLIMが月面に着陸した","JAXA：小型月着陸実証機（SLIM）の月面着陸の結果・成果等（日本標準時）","https://www.jaxa.jp/press/2024/01/20240125-1_j.html"]
+ ["slim",2024,1,20,"event","SLIMの月面着陸","日本のSLIMが月面に着陸した","JAXA：小型月着陸実証機（SLIM）の月面着陸の結果・成果等（日本標準時）","https://www.jaxa.jp/press/2024/01/20240125-1_j.html"],
+ ["akutagawa",1892,3,1,"birth","芥川龍之介","芥川龍之介が生まれた","国立国会図書館：近代日本人の肖像・芥川龍之介","https://www.ndl.go.jp/portrait/datas/224/"],
+ ["ogai",1862,2,17,"birth","森鴎外","森鴎外が生まれた","国立国会図書館：近代日本人の肖像・森鴎外","https://www.ndl.go.jp/portrait/datas/342/"],
+ ["ichiyo",1872,5,2,"birth","樋口一葉","樋口一葉が生まれた","国立国会図書館：近代日本人の肖像・樋口一葉","https://www.ndl.go.jp/portrait/datas/315/"],
+ ["shiki",1867,10,14,"birth","正岡子規","正岡子規が生まれた","国立国会図書館：近代日本人の肖像・正岡子規","https://www.ndl.go.jp/portrait/datas/329/"],
+ ["umeko",1864,12,31,"birth","津田梅子","津田梅子が生まれた","国立国会図書館：近代日本人の肖像・津田梅子","https://www.ndl.go.jp/portrait/datas/292/"],
+ ["nitobe",1862,9,1,"birth","新渡戸稲造","新渡戸稲造が生まれた","国立国会図書館：近代日本人の肖像・新渡戸稲造","https://www.ndl.go.jp/portrait/datas/311/"],
+ ["takuboku",1886,2,20,"birth","石川啄木","石川啄木が生まれた","国立国会図書館：近代日本人の肖像・石川啄木","https://www.ndl.go.jp/portrait/datas/6251/"],
+ ["akiko",1878,12,7,"birth","与謝野晶子","与謝野晶子が生まれた","国立国会図書館：近代日本人の肖像・与謝野晶子","https://www.ndl.go.jp/portrait/datas/347/"],
+ ["fukuzawa",1835,1,10,"birth","福沢諭吉","福沢諭吉が生まれた","国立国会図書館：近代日本人の肖像・福沢諭吉","https://www.ndl.go.jp/portrait/datas/185/"],
+ ["landsat1",1972,7,23,"event","Landsat 1","地球観測衛星Landsat 1が打ち上げられた","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["blue_marble",1972,12,7,"event","ブルー・マーブル","アポロ17号の乗組員が地球の写真「ブルー・マーブル」を撮影した","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["skylab",1973,5,14,"event","スカイラブ","米国の宇宙ステーション・スカイラブが打ち上げられた","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["apollo_soyuz",1975,7,17,"event","アポロ・ソユーズ","アポロとソユーズの宇宙船がドッキングした","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["viking1",1976,7,20,"event","バイキング1号","バイキング1号が火星に着陸した","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["sts1",1981,4,12,"event","スペースシャトル初飛行","スペースシャトルの初の軌道飛行が始まった","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["sally_ride",1983,6,18,"event","サリー・ライド","サリー・ライドが米国の女性として初めて宇宙に飛び立った","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["cobe",1989,11,18,"event","COBE","宇宙背景放射を観測するCOBEが打ち上げられた","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"],
+ ["hubble_deploy",1990,4,25,"event","ハッブル宇宙望遠鏡の展開","ハッブル宇宙望遠鏡がシャトルから放出された","NASA: 60 Moments in NASA History","https://www.nasa.gov/specials/timeline/"]
  ];
  const TOPICS=Object.freeze(rows.map(([id,year,month,date,kind,label,verb,source,url])=>Object.freeze({id,year,month,date,kind,label,verb,source,url})));
  const byId=new Map(TOPICS.map(x=>[x.id,x]));
