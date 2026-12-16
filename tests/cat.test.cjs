@@ -1344,3 +1344,34 @@ test("M25 prevents independently repeating the same Buddhist catchphrase in drea
  const s=createSpeaker(()=>0,m);
  const v=s.interject("……色即是空……。",{kind:"rest_dream"});assert.ok(v);assert.doesNotMatch(v,/色即是空|空即是色/);
 });
+
+// M26a: calendar greeting is deliberately independent of ordinary speaker randomness.
+const DailyTopic=require("../daily-topic.js");
+test("M26a curated dates are unique, valid and sourced",()=>{
+ const ids=new Set();for(const t of DailyTopic.TOPICS){assert.ok(!ids.has(t.id));ids.add(t.id);const d=new Date(Date.UTC(t.year,t.month-1,t.date));assert.equal(d.getUTCFullYear(),t.year);assert.equal(d.getUTCMonth()+1,t.month);assert.equal(d.getUTCDate(),t.date);assert.equal(new URL(t.url).protocol,"https:");assert.ok(t.source&&t.label&&t.verb);}
+ assert.equal(ids.size,19);
+});
+test("M26a correct anniversary, birthday and elapsed civil days including leap day",()=>{
+ const a=DailyTopic.choose(new Date(2026,11,16,10));assert.equal(a.meta.dailyTopicId,"austen");assert.equal(a.meta.dailyForm,"birthday");assert.match(a.text,/251年前/);
+ const b=DailyTopic.choose(new Date(2026,8,24,10));assert.equal(b.meta.dailyTopicId,"bennu");assert.match(b.text,/3年前の今日/);
+ const w=DailyTopic.TOPICS.find(t=>t.id==="windows");const others=DailyTopic.TOPICS.filter(t=>t.id!==w.id).map(t=>t.id);
+ const c=DailyTopic.choose(new Date(2026,11,15,10),others);assert.equal(c.meta.dailyTopicId,"windows");assert.equal(c.meta.elapsedDays,(Date.UTC(2026,11,15)-Date.UTC(1985,10,20))/86400000);assert.equal(c.meta.dailyForm,"elapsed");
+ const l=DailyTopic.choose(new Date(2024,1,29,10),others);assert.equal(l.meta.dailyTopicId,"windows");assert.equal(l.meta.elapsedDays,(Date.UTC(2024,1,29)-Date.UTC(1985,10,20))/86400000);
+ assert.equal(DailyTopic.choose(NaN),null);assert.equal(DailyTopic.choose(new Date(1600,0,1)),null);
+});
+test("M26a one greeting per civil day survives reload and storage failure",()=>{
+ let now=new Date(2026,11,16,10).getTime();const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const first=DailyTopic.create({storage,clock:()=>now});assert.ok(first.next());assert.equal(first.next(),null);assert.equal(DailyTopic.create({storage,clock:()=>now}).next(),null);
+ now=new Date(2026,11,17,10).getTime();assert.equal(first.next().meta.dailyTopicId,"wright");assert.equal(DailyTopic.create({storage,clock:()=>now}).next(),null);
+ now=new Date(2026,11,16,10).getTime();assert.equal(first.next(),null);
+ const blocked=DailyTopic.create({storage:{getItem(){throw Error("blocked");},setItem(){throw Error("blocked");}},clock:()=>now});assert.ok(blocked.next());assert.equal(blocked.next(),null);
+});
+test("M26a all dates have a sourced line, recent elapsed topics rotate",()=>{
+ const ids=[];for(let i=0;i<366;i++){const at=new Date(2024,0,i+1,12);const q=DailyTopic.choose(at,ids.slice(-10));assert.ok(q?.text);const detail=DailyTopic.lookup(q.meta);assert.ok(detail.reference.startsWith("https://"));if(q.meta.dailyForm==="elapsed")assert.ok(!ids.slice(-10).includes(q.meta.dailyTopicId));ids.push(q.meta.dailyTopicId);}
+});
+test("M26a speaker preserves pending literary chain and never consumes greeting on long input",()=>{
+ let calls=0;const q={text:"今日の話。",meta:{kind:"daily_topic",dailyTopicId:"windows"}};const dailyTopic={next(){calls++;return q;}};
+ const s=createSpeaker(()=>.04,null,{dailyTopic});assert.equal(s.next("long"),CHAINS[0].lines[0]);assert.equal(calls,0);
+ for(const line of CHAINS[0].lines.slice(1))assert.equal(s.next(),line);assert.equal(calls,0);
+ assert.equal(s.next(),q.text);assert.equal(calls,1);assert.equal(require("../cat.js").lookupForSpeech(q.text,q.meta).reference,DailyTopic.TOPICS.find(t=>t.id==="windows").url);
+});
