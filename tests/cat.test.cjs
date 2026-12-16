@@ -1377,3 +1377,6 @@ test("M26a speaker preserves pending literary chain and never consumes greeting 
 });
 
 test("M26b added literary birthdays use Gregorian dates and source pages",()=>{for(const [id,y,m,d] of [["akutagawa",1892,3,1],["ichiyo",1872,5,2],["shiki",1867,10,14],["umeko",1864,12,31],["fukuzawa",1835,1,10]]){const q=DailyTopic.choose(new Date(2026,m-1,d,12));assert.equal(q.meta.dailyTopicId,id);assert.equal(q.meta.dailyForm,"birthday");assert.equal(q.meta.elapsedDays,(Date.UTC(2026,m-1,d)-Date.UTC(y,m-1,d))/86400000);assert.match(DailyTopic.lookup(q.meta).reference,/^https:\/\/www\.ndl\.go\.jp\//);}});
+
+// Isolated feed contract tests: synthetic input only; no network or production wiring.
+require("../evaluation/daily-feed/snapshot.test.cjs");
