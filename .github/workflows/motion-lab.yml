@@ -11,6 +11,7 @@ on:
       - 'motion-director.js'
       - 'body-motion.js'
       - 'cat.js'
+      - 'daily-topic.js'
       - 'index.html'
       - 'style.css'
       - 'scripts/stage-site.sh'
