@@ -14582,6 +14582,8 @@ if (typeof document !== "undefined") {
  syncPose();window.addEventListener("storage",e=>{if(e.key===REST_KEY)syncPose();});document.addEventListener("visibilitychange",()=>{if(document.hidden){touchSequence.reset();clearCommand();resetDialogue();director.cancel();pose.cancel();presenter.finishTyping();}else syncPose();});
  setInterval(()=>{if(!document.hidden){syncPose();if(!director.active)pose.trigger({trigger:"idle",mood:memory.mood()});}},30000);
  document.addEventListener("pointerdown",interruptQuiet,{capture:true});
+ // Suppress the native context menu only on the cat, not on the reference panel or page.
+ cat.addEventListener("contextmenu",e=>e.preventDefault());
  cat.addEventListener("pointerdown",e=>{if(e.isPrimary!==false&&e.button===0)press={id:e.pointerId,at:performance.now()};});
  cat.addEventListener("pointercancel",()=>{press=null;});
  cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const x=CAT_POSE.touchX(pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,pose.rear),y=pointer&&rect.height?(e.clientY-rect.top)/rect.height:null;const gesture=tracker.classify({x,y,duration}),region=bodyContactRegion(x,y,pose.rear);director.cancel();metaMemory.touch({region:metaTouchRegion(x,y),resting:rest.status().resting,long:duration>=950});const reaction=rest.touch(gesture,memory.mood());if(reaction.kind==="rest_start")metaMemory.rest();syncPose();const answer=dialogue.touch(region);
