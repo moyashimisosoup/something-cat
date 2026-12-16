@@ -13995,6 +13995,7 @@ function anecdoteUtterance(random=Math.random,select=null){const a=select?select
 // Only catalogued speech metadata can become a lookup. No memory history is sent.
 function lookupForSpeech(text,meta={}){
  if(!text)return null;
+ if(meta.kind==="daily_topic"){const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;return daily?.lookup(meta)||null;}
  const a=ANECDOTE_MAP.get(meta.anecdoteId);
  const google=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
  if(a&&["anecdote","anecdote_immediate","anecdote_followup","anecdote_detail"].includes(meta.kind)){
@@ -14184,7 +14185,7 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
  return {next,cancel};
 }
 
-function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null}={}){
+function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null}={}){
  let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null;
  let contactRun=memory?.recentContactRun?.()||0;
  const pool=PHRASES.concat(EXTRA);
@@ -14260,6 +14261,9 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   }
   if(teachingRecall&&turn>=teachingRecall.due){const t=teachingRecall;teachingRecall=null;return emit("……思い出した。"+t.text,{kind:"teaching_recalled",mood:t.mood});}
   if(pending.length){const e=pending.shift();return emit(e.text,e.meta);}
+  // One calendar greeting on an eligible ordinary touch. Never interrupt a chain,
+  // pending recall, near-command hint, rapid/long gesture or resting response.
+  if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emit(q.text,q.meta);}
   if(!fishRecall&&!teachingRecall){const seq=sequenceReply(context,gesture,region,false);if(seq)return emit(seq.text,seq.meta);}
   // A region can be acknowledged without replacing an already pending literary reply.
   if(contactRun<2&&region&&!fishRecall&&!teachingRecall&&BODY_CONTACT_LINES[region]&&random()<(mood==="quiet"?.10:gesture==="long"?.24:.13)){
@@ -14537,7 +14541,7 @@ if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  let lastSpeechKind="other";
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),speaker=createSpeaker(Math.random,memory,{metaSpeaker,commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),speaker=createSpeaker(Math.random,memory,{metaSpeaker,dailyTopic:globalThis.CAT_DAILY?.create({storage}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment();
  let environmentTimer=null,environmentNode=null;
  function clearEnvironment(){if(environmentTimer!==null)clearTimeout(environmentTimer);environmentTimer=null;if(environmentNode)environmentNode.remove();environmentNode=null;}
