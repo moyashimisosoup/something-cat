@@ -1349,7 +1349,7 @@ test("M25 prevents independently repeating the same Buddhist catchphrase in drea
 const DailyTopic=require("../daily-topic.js");
 test("M26a curated dates are unique, valid and sourced",()=>{
  const ids=new Set();for(const t of DailyTopic.TOPICS){assert.ok(!ids.has(t.id));ids.add(t.id);const d=new Date(Date.UTC(t.year,t.month-1,t.date));assert.equal(d.getUTCFullYear(),t.year);assert.equal(d.getUTCMonth()+1,t.month);assert.equal(d.getUTCDate(),t.date);assert.equal(new URL(t.url).protocol,"https:");assert.ok(t.source&&t.label&&t.verb);}
- assert.equal(ids.size,19);
+ assert.equal(ids.size,37);
 });
 test("M26a correct anniversary, birthday and elapsed civil days including leap day",()=>{
  const a=DailyTopic.choose(new Date(2026,11,16,10));assert.equal(a.meta.dailyTopicId,"austen");assert.equal(a.meta.dailyForm,"birthday");assert.match(a.text,/251年前/);
@@ -1375,3 +1375,5 @@ test("M26a speaker preserves pending literary chain and never consumes greeting 
  for(const line of CHAINS[0].lines.slice(1))assert.equal(s.next(),line);assert.equal(calls,0);
  assert.equal(s.next(),q.text);assert.equal(calls,1);assert.equal(require("../cat.js").lookupForSpeech(q.text,q.meta).reference,DailyTopic.TOPICS.find(t=>t.id==="windows").url);
 });
+
+test("M26b added literary birthdays use Gregorian dates and source pages",()=>{for(const [id,y,m,d] of [["akutagawa",1892,3,1],["ichiyo",1872,5,2],["shiki",1867,10,14],["umeko",1864,12,31],["fukuzawa",1835,1,10]]){const q=DailyTopic.choose(new Date(2026,m-1,d,12));assert.equal(q.meta.dailyTopicId,id);assert.equal(q.meta.dailyForm,"birthday");assert.equal(q.meta.elapsedDays,(Date.UTC(2026,m-1,d)-Date.UTC(y,m-1,d))/86400000);assert.match(DailyTopic.lookup(q.meta).reference,/^https:\/\/www\.ndl\.go\.jp\//);}});
