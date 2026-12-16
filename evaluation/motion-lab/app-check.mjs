@@ -4,8 +4,23 @@ import {mkdir,writeFile} from "node:fs/promises";
 const dir=new URL("./reports/",import.meta.url);await mkdir(dir,{recursive:true});
 const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 const errors=[],checks=[];
+// Existing focused regressions start after today's greeting; a separate real
+// page below exercises the greeting and persistence without this fixture.
+async function regressionPage(options){const p=await browser.newPage(options);await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.daily-topic.v1",JSON.stringify({version:1,history:[{day,id:"skipped"}]}));});return p;}
 try{
- const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
+ const dailyPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+ dailyPage.on("pageerror",e=>errors.push(e.message));
+ await dailyPage.addInitScript(()=>{Math.random=()=>.1;});
+ await dailyPage.goto("http://127.0.0.1:8766/_site/");await dailyPage.locator("#cat-front").evaluate(i=>i.decode());
+ await dailyPage.locator("#cat").tap();
+ await dailyPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1"))?.events.some(e=>e.meta.kind==="daily_topic"));
+ const greeting=await dailyPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.find(e=>e.meta.kind==="daily_topic"));assert.ok(greeting.text.length);
+ assert.equal(await dailyPage.locator("#speech").textContent(),greeting.text);assert.equal(await dailyPage.locator("#lookup-toggle").isVisible(),true);
+ await dailyPage.locator("#lookup-toggle").tap();assert.match(await dailyPage.locator("#lookup-reference").getAttribute("href"),/^https:/);
+ await dailyPage.reload();await dailyPage.locator("#cat").tap();
+ assert.equal(await dailyPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.filter(e=>e.meta.kind==="daily_topic").length),1);
+ await dailyPage.close();checks.push("M26a first real mobile tap presents sourced daily greeting once across reload");
+ const page=await regressionPage({viewport:{width:390,height:844},deviceScaleFactor:1});
  page.on("pageerror",e=>errors.push(e.message));await page.addInitScript(()=>{Math.random=()=>0;});
  await page.goto("http://127.0.0.1:8766/_site/");
  const cat=page.locator("#cat");await page.locator("#cat-front").evaluate(i=>i.decode());await page.locator("#cat-rear").evaluate(i=>i.decode());
@@ -48,7 +63,7 @@ try{
  assert.equal(await page.locator("#test-cat").getAttribute("data-motion"),"breath");
  await page.evaluate(()=>{window.testPose.cancel();document.getElementById("test-cat").remove();});checks.push("resting breathing clip");
  // M7: exercise actual staged raster renderer and finite director in an isolated page.
- const leanPage=await browser.newPage({viewport:{width:390,height:844}});
+ const leanPage=await regressionPage({viewport:{width:390,height:844}});
  leanPage.on("pageerror",e=>errors.push(e.message));await leanPage.goto("http://127.0.0.1:8766/_site/");
  await leanPage.locator("#cat-front").evaluate(i=>i.decode());
  await leanPage.evaluate(()=>{
@@ -76,7 +91,7 @@ try{
  checks.push("M7 staged ear/lean/tail sequence, fixed base pixels and neutral return");
  await leanPage.close();
  // M7.2: real rendered typewriter, final-size bubble, replacement, fish and reduced motion.
- const typePage=await browser.newPage({viewport:{width:390,height:844}});
+ const typePage=await regressionPage({viewport:{width:390,height:844}});
  typePage.on("pageerror",e=>errors.push(e.message));await typePage.goto("http://127.0.0.1:8766/_site/");
  const font=await typePage.evaluate(async()=>{
   const faces=await document.fonts.load('16px "DotGothic16"',"猫古典物語");
@@ -107,7 +122,7 @@ try{
  checks.push("M7.2 grapheme reveal, stable bubble layout, interrupted line, fish and reduced-motion accessibility");
  await typePage.close();
  // M8 coordinated rest clip on staged DOM, including original neutral return.
- const drowsePage=await browser.newPage({viewport:{width:390,height:844}});
+ const drowsePage=await regressionPage({viewport:{width:390,height:844}});
  drowsePage.on("pageerror",e=>errors.push(e.message));await drowsePage.goto("http://127.0.0.1:8766/_site/");
  await drowsePage.locator("#cat-rear").evaluate(i=>i.decode());
  await drowsePage.evaluate(()=>{const root=document.getElementById("cat");window.drowsePose=CAT_POSE.createPoseController(root);drowsePose.setResting(true);drowsePose.playClip("drowse-left");});
@@ -117,7 +132,7 @@ try{
  assert.equal(await drowsePage.locator("#cat-rear").isVisible(),true);assert.equal(await drowsePage.locator("#cat-motion").isVisible(),false);
  checks.push("M8 coordinated rest ear and breathing clip returns to original rear");await drowsePage.close();
  // M9 candidate artwork is only available in the isolated review server, never staged.
- const preview=await browser.newPage({viewport:{width:390,height:844}});
+ const preview=await regressionPage({viewport:{width:390,height:844}});
  preview.on("pageerror",e=>errors.push(e.message));await preview.goto("http://127.0.0.1:8765/evaluation/sleep-review.html");
  await preview.waitForFunction(()=>!document.getElementById("rest").disabled);
  await preview.locator("#rest").click();await preview.waitForFunction(()=>document.getElementById("view").dataset.key==="sleep");
@@ -129,7 +144,7 @@ try{
  assert.equal(await preview.locator("#view").getAttribute("data-key"),"sleep");
  checks.push("M9 isolated candidate image decode, rest/wake key playback, cancellation and reduced motion");await preview.close();
  // M10 bounded stretch: check real raster in staged app and exact neutral return.
- const stretchPage=await browser.newPage({viewport:{width:390,height:844}});
+ const stretchPage=await regressionPage({viewport:{width:390,height:844}});
  stretchPage.on("pageerror",e=>errors.push(e.message));await stretchPage.goto("http://127.0.0.1:8766/_site/");
  await stretchPage.locator("#cat-front").evaluate(i=>i.decode());
  await stretchPage.evaluate(()=>{window.stretchPose=CAT_POSE.createPoseController(document.getElementById("cat"));stretchPose.playClip("stretch");});
@@ -148,7 +163,7 @@ try{
  assert.equal(await stretchPage.locator("#cat-motion").isVisible(),false);
  checks.push("M10 source-preserving stretch, fixed base pixels, original neutral return");await stretchPage.close();
  // M12 lookup stays separate from the cat, opens only on user action and never sends history.
- const lookupPage=await browser.newPage({viewport:{width:390,height:844}});
+ const lookupPage=await regressionPage({viewport:{width:390,height:844}});
  lookupPage.on("pageerror",e=>errors.push(e.message));const external=[];
  lookupPage.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:8766/"))external.push(r.url());});
  await lookupPage.addInitScript(()=>{
@@ -198,7 +213,7 @@ try{
  checks.push("M12 optional lookup panel, source label, no external request until link, keyboard close and clear");await lookupPage.close();
 
  // M19: actual contact feedback without waiting for a speech, including stored rest.
- const lively=await browser.newPage({viewport:{width:390,height:844}});
+ const lively=await regressionPage({viewport:{width:390,height:844}});
  lively.on("pageerror",e=>errors.push(e.message));
  await lively.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
  await lively.goto("http://127.0.0.1:8766/_site/");await lively.locator("#cat-front").evaluate(i=>i.decode());
@@ -212,7 +227,7 @@ try{
 
  // M20: exercise actual pointer coordinates, not just the region helper.
  for(const [x,y,region] of [[.24,.19,"ear"],[.85,.65,"tail"],[.44,.68,"belly"],[.25,.84,"paw"],[.45,.44,"face"],[.16,.73,"body"]]){
-  const regionPage=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+  const regionPage=await regressionPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
   regionPage.on("pageerror",e=>errors.push(e.message));
   await regionPage.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
   await regionPage.goto("http://127.0.0.1:8766/_site/");await regionPage.locator("#cat-front").evaluate(i=>i.decode());
@@ -225,7 +240,7 @@ try{
  checks.push("M20 actual mobile viewport pointer coordinates select six distinct anatomical reply banks");
 
  // M21: actual sequence still recognized while the initial speech is visible.
- const commandPage=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ const commandPage=await regressionPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
  commandPage.on("pageerror",e=>errors.push(e.message));
  await commandPage.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
  await commandPage.goto("http://127.0.0.1:8766/_site/");await commandPage.locator("#cat-front").evaluate(i=>i.decode());
@@ -244,7 +259,7 @@ try{
 
  // M22: actual pointer hold and left/right alternation.
  for(const id of ["ear_secret","paw_song"]){
-  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});p.on("pageerror",e=>errors.push(e.message));
+  const p=await regressionPage({viewport:{width:390,height:844},reducedMotion:"reduce"});p.on("pageerror",e=>errors.push(e.message));
   await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
   await p.goto("http://127.0.0.1:8766/_site/");await p.locator("#cat-front").evaluate(i=>i.decode());
   const box=await p.locator("#cat").boundingBox(),hit=(x,y)=>p.mouse.click(box.x+box.width*x,box.y+box.height*y);
@@ -257,7 +272,7 @@ try{
  checks.push("M22 actual long ear press and alternating paws trigger secret commands and record emitted use");
 
  // Mobile touch input: artwork is never the hit target; context menu is scoped to the cat.
- const touchPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
+ const touchPage=await regressionPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
  touchPage.on("pageerror",e=>errors.push(e.message));
  await touchPage.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
  await touchPage.goto("http://127.0.0.1:8766/_site/");await touchPage.locator("#cat-front").evaluate(i=>i.decode());
@@ -272,7 +287,7 @@ try{
 
  // M23 actual pointer sequences: wait without another click, and respond to the cat.
  for(const id of ["quiet_wait","answer_paw","cancel_wait"]){
-  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});p.on("pageerror",e=>errors.push(e.message));
+  const p=await regressionPage({viewport:{width:390,height:844},reducedMotion:"reduce"});p.on("pageerror",e=>errors.push(e.message));
   await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
   await p.goto("http://127.0.0.1:8766/_site/");await p.locator("#cat-front").evaluate(i=>i.decode());
   const box=await p.locator("#cat").boundingBox(),hit=(x,y)=>p.mouse.click(box.x+box.width*x,box.y+box.height*y);
@@ -297,7 +312,7 @@ try{
  checks.push("M23 waiting, cancelled wait and actual response after invitation complete");
 
  // M24 actual pointer command for the current local time/season.
- const literary=await browser.newPage({viewport:{width:390,height:844},reducedMotion:"reduce"});literary.on("pageerror",e=>errors.push(e.message));
+ const literary=await regressionPage({viewport:{width:390,height:844},reducedMotion:"reduce"});literary.on("pageerror",e=>errors.push(e.message));
  await literary.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));Math.random=()=>.1;});
  await literary.goto("http://127.0.0.1:8766/_site/");await literary.locator("#cat-front").evaluate(i=>i.decode());
  const literaryBox=await literary.locator("#cat").boundingBox();
@@ -306,7 +321,7 @@ try{
  const seasonalLine=await literary.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.find(e=>e.meta.commandId==="time_season").text);
  assert.match(seasonalLine,/^[春夏秋冬]の(?:朝|昼|夕方|夜)。/);await literary.close();
  checks.push("M24 actual pointer season command emits current local calendar reflection");
- const fallbackPage=await browser.newPage({viewport:{width:390,height:844}});
+ const fallbackPage=await regressionPage({viewport:{width:390,height:844}});
  fallbackPage.on("pageerror",e=>errors.push(e.message));await fallbackPage.addInitScript(()=>{Math.random=()=>0;});
  let blocked=0;await fallbackPage.route("**/vendor/pixi.min.js",route=>{blocked++;return route.abort();});
  await fallbackPage.goto("http://127.0.0.1:8766/_site/");
@@ -317,7 +332,7 @@ try{
  assert.equal(blocked,1);assert.equal(await fallbackPage.locator("#cat-front").isVisible(),true);
  checks.push("library load failure leaves the static original and bounded Canvas fallback working");
  await fallbackPage.close();
- const worldPage=await browser.newPage({viewport:{width:390,height:844}});
+ const worldPage=await regressionPage({viewport:{width:390,height:844}});
  worldPage.on("pageerror",e=>errors.push(e.message));await worldPage.addInitScript(()=>{Math.random=()=>0;});
  await worldPage.goto("http://127.0.0.1:8766/_site/");
  await worldPage.locator("#cat-front").evaluate(i=>i.decode());
