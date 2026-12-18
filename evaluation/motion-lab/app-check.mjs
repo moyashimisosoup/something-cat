@@ -212,6 +212,44 @@ try{
  assert.equal(await lookupPage.locator("#lookup").isVisible(),false);
  checks.push("M12 optional lookup panel, source label, no external request until link, keyboard close and clear");await lookupPage.close();
 
+ // M27 staged lookup UI and daily bonus provider with a deterministic fixture.
+ const wakaPage=await regressionPage({viewport:{width:320,height:568},reducedMotion:"reduce"});
+ wakaPage.on("pageerror",e=>errors.push(e.message));const wakaExternal=[];
+ wakaPage.on("request",r=>{if(!r.url().startsWith("http://127.0.0.1:8766/"))wakaExternal.push(r.url());});
+ await wakaPage.goto("http://127.0.0.1:8766/_site/");
+ // Replace the lookup root for an isolated fixture so the real app's listener
+ // is not bound twice. The actual DOM, lookup renderer and speech selector are reused.
+ await wakaPage.evaluate(()=>{
+  const old=document.getElementById("lookup"),root=old.cloneNode(true);old.replaceWith(root);
+  const panel=createLookupPanel(root);window.wakaFixture=createSpeaker(()=>.04,null,{onEmit:(text,meta)=>panel.update(lookupForSpeech(text,meta))});
+  window.wakaFixture.next();
+ });
+ for(let i=0;i<4;i++){
+  if(i)await wakaPage.evaluate(()=>window.wakaFixture.next());
+  assert.equal(await wakaPage.locator("#lookup-label").textContent(),"百人一首 9番・小野小町");
+  assert.equal(await wakaPage.locator("#lookup-panel").isVisible(),false);
+  await wakaPage.locator("#lookup-toggle").click();
+  assert.equal(await wakaPage.locator("#lookup-panel").isVisible(),true);
+  assert.match(await wakaPage.locator("#lookup-note").textContent(),/花の色は/);
+  assert.match(decodeURIComponent(await wakaPage.locator("#lookup-search").getAttribute("href")),/百人一首 9番 小野小町/);
+  assert.ok((await wakaPage.locator("#lookup-panel").boundingBox()).width<=320);
+  await wakaPage.keyboard.press("Escape");
+ }
+ assert.deepEqual(wakaExternal,[]);
+ await wakaPage.evaluate(()=>{
+  const root=document.getElementById("lookup"),copy=root.cloneNode(true);root.replaceWith(copy);
+  const panel=createLookupPanel(copy),daily=CAT_DAILY.create({clock:()=>new Date(2026,11,18,12),random:()=>0});
+  daily.next();let q;for(let i=0;i<CAT_DAILY.EXTRA_GAP;i++)q=daily.extra();
+  if(q?.meta.dailyForm!=="word")throw Error("expected daily word fixture");
+  panel.update(lookupForSpeech(q.text,q.meta));
+ });
+ await wakaPage.locator("#lookup-toggle").click();assert.match(await wakaPage.locator("#lookup-label").textContent(),/^今日の言葉：/);
+ assert.equal(await wakaPage.locator("#lookup-reference").isVisible(),false);
+ assert.match(decodeURIComponent(await wakaPage.locator("#lookup-search").getAttribute("href")),/意味$/);
+ assert.deepEqual(wakaExternal,[]);
+ await wakaPage.screenshot({path:new URL("app-daily-word-lookup.png",dir).pathname});
+ await wakaPage.close();checks.push("M27 mobile-sized waka chain and daily word lookup panel; external requests remain opt-in");
+
  // M19: actual contact feedback without waiting for a speech, including stored rest.
  const lively=await regressionPage({viewport:{width:390,height:844}});
  lively.on("pageerror",e=>errors.push(e.message));

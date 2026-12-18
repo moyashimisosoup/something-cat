@@ -5,7 +5,11 @@
  if(typeof module!=="undefined"&&module.exports)module.exports=api;
  else root.CAT_DAILY=api;
 })(typeof globalThis!=="undefined"?globalThis:this,()=>{
- const KEY="something-cat.daily-topic.v1",DAY=86400000;
+ const KEY="something-cat.daily-topic.v1",EXTRA_KEY="something-cat.daily-extra.v1",DAY=86400000;
+ const EXTRA_LIMIT=4,EXTRA_GAP=4,EXTRA_CHANCE=.20;
+ const DAILY_WORDS=Object.freeze(["余白","静寂","花鳥風月","木漏れ日","温故知新","知足","無常","小春日和","風雅","徒然","一期一会","月白","山紫水明","薄明","微睡み","逍遥","日和","余韻","閑寂","凪","朧","清風","風待ち","遠景","心地","水鏡","暁","風音","小夜","空蝉","灯火"]);
+ const EXTRA_IDS=new Set(["calendar-date","calendar-year","calendar-nextyear","daily-word"]);
+ const wordFor=day=>DAILY_WORDS[((day%DAILY_WORDS.length)+DAILY_WORDS.length)%DAILY_WORDS.length];
  // Dates use the calendar date recorded by the source, not an inferred UTC timestamp.
  const rows=[
  ["austen",1775,12,16,"birth","ジェイン・オースティン","ジェイン・オースティンが生まれた","Jane Austen's House: A Timeline of Jane Austen's Life and Works","https://janeaustens.house/jane-austen/timeline/"],
@@ -65,22 +69,62 @@
   const fresh=bank.filter(x=>!recent.includes(x.id)),pool=fresh.length?fresh:bank;
   const n=exact.length?c.year:c.day;
   const t=pool[((n%pool.length)+pool.length)%pool.length];
+  return describe(t,c,exact.length>0);
+ }
+ function describe(t,c,anniversary){
   const elapsed=c.day-serial(t.year,t.month,t.date);
   let text;
-  if(exact.length){
+  if(anniversary){
    const years=c.year-t.year;
    text=t.kind==="birth"?"今日は、"+t.label+"が生まれた日。"+years+"年前だね。":years+"年前の今日、"+t.verb+"んだって。";
   }else{
    text=t.verb+"日から、今日で"+elapsed.toLocaleString("ja-JP")+"日。";
   }
-  return {text,meta:{kind:"daily_topic",dailyTopicId:t.id,dailyForm:exact.length?(t.kind==="birth"?"birthday":"anniversary"):"elapsed",day:c.day,elapsedDays:elapsed}};
+  return {text,meta:{kind:"daily_topic",dailyTopicId:t.id,dailyForm:anniversary?(t.kind==="birth"?"birthday":"anniversary"):"elapsed",day:c.day,elapsedDays:elapsed}};
+ }
+ // The bonus pool is computed from the local civil date, never from network
+ // data. Extra anniversaries are preferred; then categories rotate with date.
+ function bonusCandidates(at,used=[],recent=[]){
+  const c=civil(at);if(!c)return [];
+  const eligible=TOPICS.filter(x=>serial(x.year,x.month,x.date)<c.day);
+  const exact=eligible.filter(x=>x.month===c.month&&x.date===c.date&&!used.includes(x.id)).map(x=>describe(x,c,true));
+  const calendar=(id,text)=>({text,meta:{kind:"daily_topic",dailyTopicId:id,dailyForm:id==="daily-word"?"word":"calendar",day:c.day}});
+  const weekday=["日","月","火","水","木","金","土"][new Date(c.day*DAY).getUTCDay()];
+  const yearDay=c.day-serial(c.year,1,1)+1;
+  const remaining=serial(c.year+1,1,1)-c.day;
+  const bank=[
+   calendar("daily-word","今日の言葉は「"+wordFor(c.day)+"」。"),
+   calendar("calendar-date","今日は"+c.month+"月"+c.date+"日、"+weekday+"曜日。"),
+   calendar("calendar-year","今日は今年の"+yearDay+"日目。"),
+   calendar("calendar-nextyear",remaining===1?"明日は新しい年だね。":"新しい年まで、今日からあと"+remaining+"日。")
+  ];
+  const events=eligible.filter(x=>x.kind==="event"&&(x.month!==c.month||x.date!==c.date)&&x.id!==used[0]&&!recent.includes(x.id));
+  if(events.length)bank.splice(1,0,describe(events[((c.day%events.length)+events.length)%events.length],c,false));
+  const word=bank.shift(),offset=((c.day%bank.length)+bank.length)%bank.length;
+  return [...exact,word,...bank.slice(offset),...bank.slice(0,offset)].filter(x=>!used.includes(x.meta.dailyTopicId));
  }
  function lookup(meta){
+  if(meta?.kind==="daily_topic"&&meta.dailyTopicId==="daily-word"&&meta.dailyForm==="word"&&Number.isSafeInteger(meta.day)){
+   const word=wordFor(meta.day);
+   return {label:"今日の言葉："+word,category:"今日の話",voice:"猫が選んだ言葉",note:"今日の暦日から選んだ言葉です。意味や用例を調べられます。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(word+" 意味")};
+  }
   const t=meta?.kind==="daily_topic"?byId.get(meta.dailyTopicId):null;
   return t?{label:t.label,category:"今日の話",voice:"史実・日付の紹介",note:"資料に記された暦日を基準に、今日との日数・年数を計算しています。時差がある出来事もあります。",source:t.source,reference:t.url,search:"https://www.google.com/search?q="+encodeURIComponent(t.label)}:null;
  }
- function create({storage=null,clock=Date.now}={}){
-  let seen=[];
+ function create({storage=null,clock=Date.now,random=Math.random}={}){
+  let seen=[],extras=[],gap=0,gapDay=null;
+  const validExtraId=id=>typeof id==="string"&&(EXTRA_IDS.has(id)||byId.has(id));
+  function mergeExtras(rows){
+   const days=new Map();
+   for(const row of rows){if(!row||!Number.isSafeInteger(row.day)||!Array.isArray(row.ids))continue;
+    const ids=[...new Set([...(days.get(row.day)||[]),...row.ids.filter(validExtraId)])].slice(0,EXTRA_LIMIT);
+    if(ids.length)days.set(row.day,ids);
+   }
+   return [...days].sort((a,b)=>a[0]-b[0]).slice(-62).map(([day,ids])=>({day,ids}));
+  }
+  function refreshExtras(){
+   try{const v=JSON.parse(storage?.getItem(EXTRA_KEY)||"null");if(v?.version===1&&Array.isArray(v.history))extras=mergeExtras([...extras,...v.history.slice(-62)]);}catch{}
+  }
   const clean=value=>Array.isArray(value)?value.filter(x=>x&&Number.isSafeInteger(x.day)&&typeof x.id==="string"&&(byId.has(x.id)||x.id==="skipped")).slice(-62):[];
   function refresh(){
    try{const v=JSON.parse(storage?.getItem(KEY)||"null");if(v?.version===1){
@@ -95,7 +139,25 @@
    try{storage?.setItem(KEY,JSON.stringify({version:1,history:seen}));}catch{}
    return topic;
   }
-  return {next};
+  function extra({fresh=()=>true}={}){
+   refresh();refreshExtras();
+   const at=clock(),c=civil(at);
+   if(!c||!seen.some(x=>x.day===c.day&&byId.has(x.id)))return null;
+   if(gapDay!==c.day){gapDay=c.day;gap=0;}
+   const today=extras.find(x=>x.day===c.day)?.ids||[];
+   if(today.length>=EXTRA_LIMIT)return null;
+   gap=Math.min(EXTRA_GAP,gap+1);
+   if(gap<EXTRA_GAP)return null;
+   const draw=random();if(!Number.isFinite(draw)||draw<0||draw>=EXTRA_CHANCE)return null;
+   const primary=seen.find(x=>x.day===c.day).id;
+   const recent=[...seen.filter(x=>x.day<c.day).slice(-10).map(x=>x.id),...extras.filter(x=>x.day<c.day).slice(-10).flatMap(x=>x.ids)];
+   const q=bonusCandidates(at,[primary,...today],recent).find(x=>fresh(x.text));
+   if(!q)return null;
+   extras=mergeExtras([...extras,{day:c.day,ids:[...today,q.meta.dailyTopicId]}]);gap=0;
+   try{storage?.setItem(EXTRA_KEY,JSON.stringify({version:1,history:extras}));}catch{}
+   return q;
+  }
+  return {next,extra};
  }
- return Object.freeze({KEY,TOPICS,civil,choose,lookup,create});
+ return Object.freeze({KEY,EXTRA_KEY,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,TOPICS,civil,choose,lookup,bonusCandidates,create});
 });

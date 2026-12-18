@@ -323,6 +323,8 @@ const GROUPS = Object.freeze([
 const CHAINS = Object.freeze([
   {
     "kind": "waka",
+    "wakaNumber": 9,
+    "wakaAuthor": "小野小町",
     "lines": [
       "花の色は うつりにけりな いたづらに わが身世にふる ながめせしまに",
       "この歌は、小野小町。",
@@ -332,6 +334,8 @@ const CHAINS = Object.freeze([
   },
   {
     "kind": "waka",
+    "wakaNumber": 10,
+    "wakaAuthor": "蝉丸",
     "lines": [
       "これやこの 行くも帰るも 別れては 知るも知らぬも 逢坂の関",
       "この歌は、蝉丸。",
@@ -341,6 +345,8 @@ const CHAINS = Object.freeze([
   },
   {
     "kind": "waka",
+    "wakaNumber": 33,
+    "wakaAuthor": "紀友則",
     "lines": [
       "久方の 光のどけき 春の日に しづ心なく 花の散るらむ",
       "紀友則の歌。",
@@ -349,6 +355,8 @@ const CHAINS = Object.freeze([
   },
   {
     "kind": "waka",
+    "wakaNumber": 57,
+    "wakaAuthor": "紫式部",
     "lines": [
       "めぐり逢ひて 見しやそれとも わかぬ間に 雲がくれにし 夜半の月かな",
       "紫式部の歌。",
@@ -357,6 +365,8 @@ const CHAINS = Object.freeze([
   },
   {
     "kind": "waka",
+    "wakaNumber": 5,
+    "wakaAuthor": "猿丸太夫",
     "lines": [
       "奥山に 紅葉踏み分け 鳴く鹿の 声聞く時ぞ 秋は悲しき",
       "百人一首では猿丸太夫の歌とされている。",
@@ -12312,7 +12322,7 @@ function moodUtterance(id,random,memory,selectFresh=null){
  if(id==="memory"){const old=memory?.reflect(random);return old?{next:old.text,meta:old.meta||{kind:"reflection",reflectionType:old.type},follow:old.follow}:simple("まだ思い出は少ないね。");}
  if(id==="buddhist"||id==="psychology"){const choices=[FACT_CHAINS[id==="buddhist"?1:0],...VERIFIED_KNOWLEDGE.filter(k=>k.mood===id).map(k=>k.lines)];return chain(choose(choices));}
  if(id==="proverb"&&random()<.65)return worldProverbUtterance(random);
- if(id==="proverb"||id==="waka_quote"){const c=choose(CHAINS.filter(c=>id==="proverb"?c.kind==="proverb":c.kind==="waka"&&c.lines[1]!=="今のは、私の自作。"));const result=chain(c.lines);if(id==="waka_quote")result.meta={kind:"waka_quote"};return result;}
+ if(id==="proverb"||id==="waka_quote"){const c=choose(CHAINS.filter(c=>id==="proverb"?c.kind==="proverb":c.kind==="waka"&&c.lines[1]!=="今のは、私の自作。"));const result=chain(c.lines);if(id==="waka_quote"){result.meta=wakaMeta(c);result.follow=result.follow.map((e,i)=>({...e,meta:wakaMeta(c,i+1)}));}return result;}
  if(id==="definition"){const l=choose(LESSONS);return {next:l.word,meta:{kind:"word"},follow:[entry(l.language+"で「"+l.meaning+"」。",{kind:"lesson",word:l.word})]};}
  if(id==="senryu"||id==="tanka"){const poem=makePoem(id,random);return simple(poem.text,{kind:"poem_created",poemKind:id});}
  if(id==="riddle")return chain(choose([["逆さにしても数字のままなのは？","8。"],["使うほど短くなるものは？","鉛筆。"],["開けると世界が広がるものは？","本。猫にとっては窓。"],...EXTRA_MOOD_CHAINS.riddle]));
@@ -13993,11 +14003,25 @@ function anecdoteReaction(id,phase,random=Math.random,{recent=[],frequency=()=>0
 }
 function anecdoteUtterance(random=Math.random,select=null){const a=select?select(ANECDOTES):pick(ANECDOTES,random);return a?{next:a.text,meta:{kind:"anecdote",anecdoteId:a.id},follow:[]}:null;}
 // Only catalogued speech metadata can become a lookup. No memory history is sent.
+// Quoted poems and their authored follow-ups share one catalog identity.
+function wakaMeta(c,part=0){
+ return c.wakaNumber?{kind:part===0?"waka_quote":part===3?"waka_comment":"waka_detail",wakaNumber:c.wakaNumber,wakaPart:part}:null;
+}
 function lookupForSpeech(text,meta={}){
  if(!text)return null;
  if(meta.kind==="daily_topic"){const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;return daily?.lookup(meta)||null;}
  const a=ANECDOTE_MAP.get(meta.anecdoteId);
  const google=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+ if(["waka_quote","waka_detail","waka_comment"].includes(meta.kind)){
+  const c=CHAINS.find(x=>x.wakaNumber&&x.wakaNumber===meta.wakaNumber);
+  const part=meta.wakaPart;
+  if(!c||!Number.isInteger(part)||c.lines[part]!==text||wakaMeta(c,part).kind!==meta.kind)return null;
+  const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
+  return {label,category:"和歌",voice:part===0?"引用":part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介",
+   note:c.lines[0]+"\n"+(part===3?"猫の感想は歌意とは別です。":"原歌・作者・歌意を調べられます。"),
+   source:"小倉百人一首（"+c.wakaAuthor+"）",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
+   search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")};
+ }
  if(a&&["anecdote","anecdote_immediate","anecdote_followup","anecdote_detail"].includes(meta.kind)){
   const label=ANECDOTE_REACTIONS[a.id]?.label||a.source;
   const opinion=meta.kind==="anecdote_immediate"||meta.kind==="anecdote_followup";
@@ -14200,7 +14224,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  }
  function freshPick(list){const available=list.filter(fresh),choices=available.length?available:list.filter(x=>x!==last);return memory?.speechFrequency?weightedFreshPick(choices,memory.speechFrequency,random):pick(choices,random);}
  function entry(text,meta={kind:"ordinary"}){return {text,meta};}
- function chainEntries(c){return c.lines.slice(1).map(text=>entry(text,{kind:"chain"}));}
+ function chainEntries(c){return c.lines.slice(1).map((text,i)=>entry(text,wakaMeta(c,i+1)||{kind:"chain"}));}
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind,kigo:p.kigo,poemSeason:p.season},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
  function sequenceReply(context,gesture,region,burst){
   if(!context)return null;
@@ -14265,6 +14289,11 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   // pending recall, near-command hint, rapid/long gesture or resting response.
   if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emit(q.text,q.meta);}
   if(!fishRecall&&!teachingRecall){const seq=sequenceReply(context,gesture,region,false);if(seq)return emit(seq.text,seq.meta);}
+  // Extra daily facts are opt-in via the production daily provider, only in mixed
+  // moods and ordinary speech; special replies and pending literary chains win.
+  if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
+   const q=dailyTopic.extra?.({fresh});if(q)return emit(q.text,q.meta);
+  }
   // A region can be acknowledged without replacing an already pending literary reply.
   if(contactRun<2&&region&&!fishRecall&&!teachingRecall&&BODY_CONTACT_LINES[region]&&random()<(mood==="quiet"?.10:gesture==="long"?.24:.13)){
    const specific=BODY_CONTACT_LINES[region].filter(fresh);
@@ -14288,7 +14317,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    }
    if(r>=.91&&r<.97){
     const form=pick(["haiku","senryu","tanka","waka"],random);
-    if(form==="waka"){const choices=CHAINS.filter(c=>c.kind==="waka"&&c.lines[1]!=="今のは、私の自作。"&&c.lines.every(fresh));if(choices.length){const c=pick(choices,random);pending=chainEntries(c);return emit(c.lines[0],{kind:"waka_quote"});}}
+    if(form==="waka"){const choices=CHAINS.filter(c=>c.kind==="waka"&&c.lines[1]!=="今のは、私の自作。"&&c.lines.every(fresh));if(choices.length){const c=pick(choices,random);pending=chainEntries(c);return emit(c.lines[0],wakaMeta(c));}}
     else {const p=getPoem(form);if(fresh(p.next)&&p.follow.every(e=>fresh(e.text))){pending=p.follow;return emit(p.next,p.meta);}}
    }
   }
@@ -14322,7 +14351,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
     follow=[entry(l.language+"で「"+l.meaning+"」。",{kind:"lesson",word:l.word})];
    }
    else if(roll<.035){const c=pick(CHAINS.filter(c=>c.kind==="odd"),random);next=c.lines[0];follow=chainEntries(c);}
-   else if(roll<.17){const c=pick(CHAINS.filter(c=>c.kind!=="odd"),random);next=c.lines[0];follow=chainEntries(c);if(c.kind==="waka")meta=c.lines[1]==="今のは、私の自作。"?{kind:"poem_created",poemKind:"tanka"}:{kind:"waka_quote"};}
+   else if(roll<.17){const c=pick(CHAINS.filter(c=>c.kind!=="odd"),random);next=c.lines[0];follow=chainEntries(c);if(c.kind==="waka")meta=wakaMeta(c)||{kind:"poem_created",poemKind:"tanka"};}
    else if(roll<.20&&!fishRecall&&!teachingRecall){fish=pick(FISH,random);next=fish.name;meta={kind:"fish_shout"};}
    else if(roll<.35){next=pick(WORDS,random);meta={kind:"word"};}
    else if(roll<.47){const p=getPoem(pick(["haiku","senryu","tanka"],random));({next,meta,follow}=p);}
