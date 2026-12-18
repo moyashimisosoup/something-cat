@@ -1377,3 +1377,72 @@ test("M26a speaker preserves pending literary chain and never consumes greeting 
 });
 
 test("M26b added literary birthdays use Gregorian dates and source pages",()=>{for(const [id,y,m,d] of [["akutagawa",1892,3,1],["ichiyo",1872,5,2],["shiki",1867,10,14],["umeko",1864,12,31],["fukuzawa",1835,1,10]]){const q=DailyTopic.choose(new Date(2026,m-1,d,12));assert.equal(q.meta.dailyTopicId,id);assert.equal(q.meta.dailyForm,"birthday");assert.equal(q.meta.elapsedDays,(Date.UTC(2026,m-1,d)-Date.UTC(y,m-1,d))/86400000);assert.match(DailyTopic.lookup(q.meta).reference,/^https:\/\/www\.ndl\.go\.jp\//);}});
+
+
+// M27: more "today" topics without interrupting the cat's other speech.
+test("M27 bonus daily facts have a gap, daily cap and distinct topics across reload",()=>{
+ let now=new Date(2026,11,16,10).getTime();const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const make=()=>DailyTopic.create({storage,clock:()=>now,random:()=>0});
+ let p=make();assert.equal(p.extra(),null);const first=p.next();assert.equal(first.meta.dailyTopicId,"austen");
+ const ids=[first.meta.dailyTopicId];
+ for(let j=0;j<DailyTopic.EXTRA_LIMIT;j++){
+  for(let i=1;i<DailyTopic.EXTRA_GAP;i++)assert.equal(p.extra(),null);
+  const q=p.extra();assert.ok(q);assert.ok(!ids.includes(q.meta.dailyTopicId));ids.push(q.meta.dailyTopicId);
+  if(j===0){assert.equal(q.meta.dailyTopicId,"tea");p=make();assert.equal(p.next(),null);}
+  if(j===1){assert.equal(q.meta.dailyForm,"word");assert.match(q.text,/今日の言葉/);assert.match(decodeURIComponent(DailyTopic.lookup(q.meta).search),/ 意味$/);}
+ }
+ for(let i=0;i<20;i++)assert.equal(p.extra(),null);
+ p=make();assert.equal(p.next(),null);for(let i=0;i<20;i++)assert.equal(p.extra(),null);
+ now=new Date(2026,11,17,10).getTime();assert.equal(p.extra(),null);assert.equal(p.next().meta.dailyTopicId,"wright");
+ for(let i=1;i<DailyTopic.EXTRA_GAP;i++)assert.equal(p.extra(),null);assert.ok(p.extra());
+ now=new Date(2026,11,16,11).getTime();assert.equal(p.next(),null);assert.equal(p.extra(),null);
+});
+test("M27 bonus date lines are correct at leap day and year boundary; word is stable",()=>{
+ const leap=new Date(2024,1,29,12);
+ const b=DailyTopic.bonusCandidates(leap);
+ const by=id=>b.find(x=>x.meta.dailyTopicId===id);
+ assert.equal(by("calendar-date").text,"今日は2月29日、木曜日。");
+ assert.equal(by("calendar-year").text,"今日は今年の60日目。");
+ assert.equal(by("calendar-nextyear").text,"新しい年まで、今日からあと307日。");
+ assert.equal(DailyTopic.bonusCandidates(new Date(2024,11,31,12)).find(x=>x.meta.dailyTopicId==="calendar-nextyear").text,"明日は新しい年だね。");
+ assert.equal(DailyTopic.bonusCandidates(new Date(2024,1,29,23)).find(x=>x.meta.dailyTopicId==="daily-word").text,by("daily-word").text);
+ assert.deepEqual(DailyTopic.bonusCandidates(NaN),[]);
+ assert.equal(DailyTopic.lookup(by("calendar-year").meta),null);
+});
+test("M27 bonus respects chance and storage failure; rejected recent lines do not consume a slot",()=>{
+ let draw=1;const p=DailyTopic.create({clock:()=>new Date(2026,11,18,10),random:()=>draw,storage:{getItem(){throw Error("blocked");},setItem(){throw Error("blocked");}}});
+ assert.ok(p.next());for(let i=0;i<20;i++)assert.equal(p.extra(),null);
+ draw=0;assert.equal(p.extra({fresh:()=>false}),null);assert.ok(p.extra().text);
+});
+test("M27 extra provider cannot interrupt chains, strict moods, long/rapid or near commands",()=>{
+ let calls=0;const dailyTopic={next:()=>null,extra(){calls++;return null;}};
+ const s=createSpeaker(()=>.04,null,{dailyTopic});
+ s.next("long");assert.equal(calls,0);
+ for(const line of CHAINS[0].lines.slice(1))assert.equal(s.next(),line);
+ assert.equal(calls,0);s.next();assert.equal(calls,1);
+ for(const [mood,gesture,context] of [["quiet","tap",null],["fish","tap",null],["normal","rapid",null],["normal","long",null],["normal","tap",{near:"quiet_wait"}]]){
+  const m={mood:()=>mood,record(){},reflect:()=>null};createSpeaker(()=>.99,m,{dailyTopic}).next(gesture,null,context);
+ }
+ assert.equal(calls,1);
+});
+test("M27 all five catalogued waka retain safe lookup throughout the chain",()=>{
+ const poems=CHAINS.filter(x=>x.wakaNumber);
+ assert.deepEqual(poems.map(x=>x.wakaNumber),[9,10,33,57,5]);
+ for(let i=0;i<poems.length;i++){
+  const c=poems[i],q=moodUtterance("waka_quote",()=> (i+.5)/poems.length,null);
+  assert.equal(q.next,c.lines[0]);const sequence=[{text:q.next,meta:q.meta},...q.follow];
+  assert.equal(sequence.length,c.lines.length);
+  sequence.forEach((e,j)=>{
+   assert.equal(e.meta.wakaNumber,c.wakaNumber);assert.equal(e.meta.wakaPart,j);
+   const x=lookupForSpeech(e.text,e.meta);assert.ok(x);assert.match(x.label,new RegExp(c.wakaAuthor));assert.ok(x.note.includes(c.lines[0]));
+   assert.match(decodeURIComponent(x.search),new RegExp("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor));
+   assert.equal(new URL(x.reference).hostname,"ja.wikisource.org");
+   assert.equal(lookupForSpeech("private arbitrary text",e.meta),null);
+  });
+ }
+ assert.equal(lookupForSpeech(CHAINS.find(c=>c.kind==="waka"&&!c.wakaNumber).lines[0],{kind:"poem_created",poemKind:"tanka"}),null);
+ const events=[];const s=createSpeaker(()=>.04,null,{onEmit:(text,meta)=>events.push({text,meta})});
+ for(const text of CHAINS[0].lines)assert.equal(s.next(),text);
+ assert.ok(events.every(e=>lookupForSpeech(e.text,e.meta)?.label==="百人一首 9番・小野小町"));
+ assert.equal(events.filter(e=>e.meta.kind==="waka_quote").length,1);
+});
