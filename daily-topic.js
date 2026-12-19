@@ -11,7 +11,7 @@
  const FISH=["鯵","鰯","鰹","鮭","鯛","鯖","鰤","鱈","鮎","鰈","平目","秋刀魚","鱒","鰆","鱸","鱧"];
  const ANIMALS=["カピバラ","ラッコ","ペンギン","ハリネズミ","カワセミ","カモノハシ","ツバメ","フクロウ","ヤマネ","モモンガ","ハクセキレイ","カワウソ"];
  const CAT_LINES=["今日の予定は、まだ白紙。","今日のおすすめ。日なたでひと休み。","今日の研究課題は、箱の広さと居心地。","今日の目標は、よく眠ること。","今日の気になるもの。紙の端。","今日の献立は、想像の中では魚。","今日の議題は、枕の位置。","今日の発見。余白は落ち着く。","今日の楽しみは、昼寝の続き。","今日は、月のことでも考えよう。","今日の係は、窓辺の見張り。","今日のおすすめは、読書の途中で休むこと。","今日の仕事。……未定。","今日の計画は、計画を立てない。","今日は、丸いものを一つ褒めたい。","今日の希望は、大きな箱。"];
- const WAKA=[9,10,33,57,5];
+ const WAKA=Array.from({length:100},(_,i)=>i+1);
  const EXTRA_IDS=new Set(["calendar-date","calendar-year","calendar-nextyear","daily-word",...FISH.map((_,i)=>"fish-"+i),...ANIMALS.map((_,i)=>"animal-"+i),...CAT_LINES.map((_,i)=>"cat-"+i),...WAKA.map(n=>"waka-"+n)]);
  const entity=id=>({hubble_deploy:"hubble",voyager1:"voyager",voyager2:"voyager",apollo_soyuz:"apollo",blue_marble:"apollo"}[id]||id);
  const hash=n=>{n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0;};
@@ -159,6 +159,53 @@
   const t=meta?.kind==="daily_topic"?byId.get(meta.dailyTopicId):null;
   return t?{label:t.label,category:"今日の話",voice:"史実・日付の紹介",note:"資料に記された暦日を基準に、今日との日数・年数を計算しています。時差がある出来事もあります。",source:t.source,reference:t.url,search:"https://www.google.com/search?q="+encodeURIComponent(t.label)}:null;
  }
+ // M29/M30: short authored opinions, never claims about the user's world.
+ const WORD_REACTIONS=Object.freeze({
+  "余白":"ここ、たくさんあるね。","静寂":"ずっと続くといいね。","花鳥風月":"猫は入っていないのか。","木漏れ日":"その下で寝たい。","温故知新":"古い箱にも新しい使い方があるか。","知足":"おやつについては難しいな。","無常":"昼寝の時間も過ぎていく。","風雅":"しっぽにも風雅はあると思う。","徒然":"猫には得意な時間だ。","一期一会":"毎日会っても、毎回少し違うね。","月白":"窓辺で眺めていたい色だね。","微睡み":"今、ちょうどそれ。","余韻":"最後の一言がなくてもいい。","凪":"静かな水面は眺めるだけでいい。","朧":"はっきりしないものも好きだ。","風待ち":"待つことなら得意だ。","水鏡":"猫の顔が映っていたら面白いね。","灯火":"遠くの小さな明かりが好きだ。"
+ });
+ const EVENT_REACTIONS=Object.freeze({austen:"長い小説を読むなら、昼寝を挟んでいい？",soseki:"猫の話も読んでみたい。",kenji:"銀河の話を考えると、夜が長くなるね。",hubble:"遠くを見るのもいいけれど、窓も悪くない。",hubble_deploy:"遠い星にも、名前があるんだね。",apollo:"月は眺めるだけでいいかな。",wright:"空を飛べたら、窓の外も歩けるのかな。",webb:"遠くの光について考えると、眠くなる。",voyager1:"帰る場所のことを考えてしまう。",voyager2:"遠くまで行くより、ここで少し休みたい。"});
+ const CAT_REACTIONS=Object.freeze({0:"……以上です。",1:"日なたがあれば、だけど。",2:"小さめの箱から調べたい。",5:"想像だけではお腹がいっぱいにならない。",6:"柔らかければ、どこでもいいか。",9:"月は近くに置けないね。",12:"忙しくなる予定もない。",13:"計画はこれで完成。",15:"入り口が狭いと嬉しい。"});
+ function reactionData(meta){
+  if(!Number.isSafeInteger(meta?.day))return null;
+  const id=meta.dailyTopicId,form=meta.dailyForm;
+  if(id==="daily-word"&&form==="word"){
+   const word=wordFor(meta.day),line=WORD_REACTIONS[word];
+   return line?{original:"今日の言葉は「"+word+"」。",subject:"「"+word+"」",line}:null;
+  }
+  if(["fish","animal"].includes(form)){
+   const names=form==="fish"?FISH:ANIMALS;
+   const name=names.find((_,i)=>id===form+"-"+i);if(!name)return null;
+   const line=form==="fish"?"名前を聞くと、ついお腹のことを考える。":"どんなふうに眠るのか、気になるね。";
+   return {original:(form==="fish"?"今日の魚は、":"今日の生き物は、")+name+"。",subject:name,line};
+  }
+  if(form==="cat"){
+   const i=CAT_LINES.findIndex((_,j)=>id==="cat-"+j),line=CAT_REACTIONS[i];
+   return line?{original:CAT_LINES[i],subject:"今日の予定",line,immediateOnly:true}:null;
+  }
+  const topic=byId.get(id),line=EVENT_REACTIONS[id];
+  if(!topic||!line||!["elapsed","anniversary","birthday"].includes(form))return null;
+  const date=new Date(meta.day*DAY),c={day:meta.day,year:date.getUTCFullYear(),month:date.getUTCMonth()+1,date:date.getUTCDate()};
+  if(!Number.isFinite(date.getTime()))return null;
+  const q=describe(topic,c,form!=="elapsed");
+  if(q.meta.dailyForm!==form||(form!=="elapsed"&&(topic.month!==c.month||topic.date!==c.date)))return null;
+  return {original:q.text,subject:topic.label,line};
+ }
+ function reaction(text,meta,timing){
+  const d=reactionData(meta);if(!d||d.original!==text)return null;
+  if(timing==="immediate")return d.line;
+  if(d.immediateOnly)return null;
+  if(timing==="later")return "……さっきの"+d.subject+"の話。"+d.line;
+  if(timing==="yesterday")return "昨日、"+d.subject+"の話をしたね。"+d.line;
+  return null;
+ }
+ function dream(text,meta){
+  const d=reactionData(meta);return d&&meta.dailyForm==="fish"&&d.original===text?"……"+d.subject+"……。":null;
+ }
+ function echoLookup(text,meta){
+  const d=reactionData(meta);
+  if(!d||reaction(d.original,meta,meta.timing)!==text)return null;
+  const info=lookup({...meta,kind:"daily_topic"});return info?{...info,voice:"猫の感想",note:d.original+"\n\n"+info.note}:null;
+ }
  function create({storage=null,clock=Date.now,random=Math.random}={}){
   let seen=[],extras=[],gap=0,gapDay=null;
   const validExtraId=validId;
@@ -214,5 +261,5 @@
   }
   return {next,extra};
  }
- return Object.freeze({KEY,EXTRA_KEY,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,bonusCandidates,variedCandidates,create});
+ return Object.freeze({KEY,EXTRA_KEY,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
 });

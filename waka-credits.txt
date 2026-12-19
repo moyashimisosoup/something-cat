@@ -1,0 +1,14 @@
+小倉百人一首 原文・作者データ
+
+古典学習帳 © 2026 koten contributors / CC BY 4.0
+https://github.com/yama-books/koten
+https://creativecommons.org/licenses/by/4.0/
+
+取得元（固定版）：
+https://github.com/yama-books/koten/blob/4555c386a951051d9d6b60fea3a47b43a6284577/packages/hyakunin/src/data/generated/poems.json
+https://github.com/yama-books/koten/blob/4555c386a951051d9d6b60fea3a47b43a6284577/LICENSE-CONTENT.md
+
+変更：歌番号・作者・五句のみを抽出し、空白で区切って表示します。
+既存5首では何か言う猫の従来の異表記・歌意を維持しています。
+原典の本文自体はパブリックドメインです。画像・原資料PDF・読みデータ・問題データは移植していません。
+新しい短い歌意は本アプリの独自編集案で、典拠校閲は別途行います。
