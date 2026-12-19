@@ -509,6 +509,38 @@ function pick(list,rng){return list[Math.floor(rng()*list.length)];}
 function choosePhrase(previous,random=Math.random){const count=PHRASES.length;const index=previous>=0&&previous<count?(previous+1+Math.floor(random()*(count-1)))%count:Math.floor(random()*count);return {index,text:PHRASES[index]};}
 
 // Vocabulary independently assembled; seasonal classification reference: https://kigosai.sub.jp/001/27701-2 ; form: https://haiku.jp/tsukuru/2430/ and https://www.fukuoka-u.ac.jp/unv_gide/fkus/senryu2024/how.html
+// M31: the original five chains retain their established wording. Other
+// poems use the public-domain text curated by the user's classical app.
+const WAKA_SOURCE=typeof module!=="undefined"&&module.exports?require("./waka-catalog.js"):globalThis.CAT_WAKA||[];
+const WAKA_GLOSSES=Object.freeze({
+ 1:"秋の田の仮小屋は屋根の苫が粗いので、袖が露にぬれ続けている。",
+ 2:"春が過ぎて夏が来たらしい。天の香具山に白い衣を干すという。",
+ 3:"山鳥の長く垂れた尾のような長い夜を、私は一人で寝るのだろうか。",
+ 4:"田子の浦に出て眺めると、富士の高嶺には真っ白な雪が降り続いている。",
+ 6:"かささぎが渡したという橋の霜が白く見える。夜も更けたのだなあ。",
+ 7:"大空を見上げると、故郷の三笠山に出たあの月なのだなあ。",
+ 15:"あなたのために春の野で若菜を摘む。私の袖には雪が降り続いている。",
+ 16:"別れて因幡へ行っても、待っていると聞けばすぐに帰って来よう。",
+ 17:"神代にも聞いたことがない。竜田川が紅に水をしぼり染めにするとは。",
+ 21:"すぐ来ると言ったので待つうちに、九月の明け方の月が出てしまった。",
+ 22:"吹くとすぐ秋の草木がしおれるから、なるほど山の風を嵐というのだろう。",
+ 23:"月を見るとさまざまなことが悲しくなる。私一人の秋ではないのに。",
+ 28:"山里は冬に寂しさが増す。人の訪れも途絶え、草も枯れると思うと。",
+ 29:"初霜で見分けがつかなくなった白菊を、当てずっぽうに折ってみようか。",
+ 31:"明け方の月かと思うほど、吉野の里に白い雪が降り積もっている。",
+ 35:"人の心はどうか知らない。昔なじみの場所では花が昔と同じ香りを放つ。",
+ 36:"まだ宵だと思っているうちに明けてしまった。月は雲のどこに宿るのだろう。",
+ 46:"漕ぐための櫂を失って漂う舟のように、恋の行方もわからない。",
+ 55:"滝の音は絶えて久しいが、その名声は今も流れて世に聞こえている。",
+ 66:"山桜よ、私と一緒にしみじみと感じておくれ。花のほかに知る人もいない。",
+ 76:"大海原へ漕ぎ出して見ると、白い波が沖の白雲と見分けがつかない。",
+ 79:"秋風に吹かれ、雲の切れ間から漏れる月の光は澄んでいる。",
+ 93:"世の中が変わらずにあってほしい。渚に舟を引く漁師の綱の光景に心を動かされた。"
+});
+const WAKA_CHAINS=Object.freeze([...CHAINS.filter(c=>c.wakaNumber),...WAKA_SOURCE.filter(p=>!CHAINS.some(c=>c.wakaNumber===p.number)).map(p=>Object.freeze({
+ kind:"waka",wakaNumber:p.number,wakaAuthor:p.author,sourceCatalog:true,
+ lines:Object.freeze([p.ku.join(" "),"百人一首では、"+p.author+"の歌。",...(WAKA_GLOSSES[p.number]?[WAKA_GLOSSES[p.number]]:[])])
+}))]);
 const TERM_GROUPS = Object.freeze({
   "数学": "素数、双子素数、完全数、虚数、複素数、超越数、無理数、代数的整数、合同式、剰余類、漸化式、階乗、二項係数、フィボナッチ数列、黄金比、連分数、極限、微分、積分、偏微分、勾配、発散、回転、固有値、固有ベクトル、行列式、直交行列、単位行列、特異値分解、テンソル、外積、内積、零空間、位相空間、コンパクト性、連結性、可算無限、濃度、選択公理、対角線論法、群、環、体、イデアル、準同型、同型、圏、関手、自然変換、モノイド、ベクトル空間、測度、確率密度、期待値、分散、共分散、マルコフ連鎖、母関数、フーリエ変換、ラプラス変換、リーマン予想、ポアンカレ予想、ゲーデルの不完全性定理、モンテカルロ法、ベイズ推定",
   "物理・天文": "量子もつれ、波動関数、重ね合わせ、スピン、光子、電子、陽子、中性子、ニュートリノ、クォーク、グルーオン、ヒッグス粒子、ボース粒子、フェルミ粒子、超伝導、超流動、相転移、臨界点、ブラウン運動、エントロピー、熱力学、断熱過程、潜熱、黒体放射、光電効果、ドップラー効果、干渉縞、回折格子、全反射、偏光、屈折率、慣性系、時空、重力波、事象の地平面、シュヴァルツシルト半径、宇宙背景放射、暗黒物質、暗黒エネルギー、赤方偏移、白色矮星、赤色巨星、中性子星、パルサー、クエーサー、超新星、原始星、星間雲、散開星団、球状星団、銀河団、ラグランジュ点、ロッシュ限界、近日点、遠日点、黄道、天頂、歳差、恒星時、朔望月、アルベド、オールトの雲、カイパーベルト、潮汐力",
@@ -12322,7 +12354,7 @@ function moodUtterance(id,random,memory,selectFresh=null,at=Date.now()){
  if(id==="memory"){const old=memory?.reflect(random);return old?{next:old.text,meta:old.meta||{kind:"reflection",reflectionType:old.type},follow:old.follow}:simple("まだ思い出は少ないね。");}
  if(id==="buddhist"||id==="psychology"){const choices=[FACT_CHAINS[id==="buddhist"?1:0],...VERIFIED_KNOWLEDGE.filter(k=>k.mood===id).map(k=>k.lines)];return chain(choose(choices));}
  if(id==="proverb"&&random()<.65)return worldProverbUtterance(random);
- if(id==="proverb"||id==="waka_quote"){const c=choose(CHAINS.filter(c=>id==="proverb"?c.kind==="proverb":c.kind==="waka"&&c.lines[1]!=="今のは、私の自作。"));const result=chain(c.lines);if(id==="waka_quote"){result.meta=wakaMeta(c);result.follow=result.follow.map((e,i)=>({...e,meta:wakaMeta(c,i+1)}));}return result;}
+ if(id==="proverb"||id==="waka_quote"){const c=choose(id==="proverb"?CHAINS.filter(c=>c.kind==="proverb"):WAKA_CHAINS);const result=chain(c.lines);if(id==="waka_quote"){result.meta=wakaMeta(c);result.follow=result.follow.map((e,i)=>({...e,meta:wakaMeta(c,i+1)}));}return result;}
  if(id==="definition"){const l=choose(LESSONS);return {next:l.word,meta:{kind:"word"},follow:[entry(l.language+"で「"+l.meaning+"」。",{kind:"lesson",word:l.word})]};}
  if(id==="senryu"||id==="tanka"){const poem=makePoem(id,random);return simple(poem.text,{kind:"poem_created",poemKind:id});}
  if(id==="riddle")return chain(choose([["逆さにしても数字のままなのは？","8。"],["使うほど短くなるものは？","鉛筆。"],["開けると世界が広がるものは？","本。猫にとっては窓。"],...EXTRA_MOOD_CHAINS.riddle]));
@@ -12379,7 +12411,7 @@ function weightedFreshPick(values,count,random=Math.random){
 
 function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
  limit=Math.max(1,Math.min(MEMORY_LIMIT,limit));
- const fresh=()=>({version:1,events:[],firstAt:null,lastAt:null,totalTaps:0,totalSpoken:0,trimmed:false,moods:[],bag:[],bagVersion:MOOD_BAG_VERSION,lastReflectionAt:null,previousActiveAt:null,visitMentionDay:null,archive:[],frequency:[]});
+ const fresh=()=>({version:1,events:[],firstAt:null,lastAt:null,totalTaps:0,totalSpoken:0,trimmed:false,moods:[],bag:[],bagVersion:MOOD_BAG_VERSION,lastReflectionAt:null,previousActiveAt:null,visitMentionDay:null,archive:[],frequency:[],lastButterflyAt:null,butterflyMentionDay:null});
  let state=fresh(),persistent=!!storage;
  try{
   const raw=storage?.getItem(MEMORY_KEY);
@@ -12390,6 +12422,8 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
     state={...fresh(),...o,events:es.slice(-limit),trimmed:!!o.trimmed||es.length>limit};
     state.archive=Array.isArray(o.archive)?o.archive.filter(e=>e&&typeof e.text==="string"&&e.text.length<=1000&&Number.isFinite(e.at)&&e.meta&&["poem_created","poem_revised","lesson","fish_recall","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(e.meta.kind)).slice(-1500):es.filter(e=>["poem_created","poem_revised","lesson","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(e.meta.kind)||(e.meta.kind==="fish_recall"&&e.meta.comment==="食べたい。")).slice(-1500);
     if(!Number.isFinite(state.previousActiveAt))state.previousActiveAt=null;
+    if(!Number.isFinite(state.lastButterflyAt))state.lastButterflyAt=null;
+    if(!Number.isSafeInteger(state.butterflyMentionDay))state.butterflyMentionDay=null;
     state.moods=Array.isArray(o.moods)?o.moods.filter(m=>m&&Number.isInteger(m.day)&&MOOD_BAG.includes(m.mood)).slice(-3660):[];
     state.bag=o.bagVersion===MOOD_BAG_VERSION&&Array.isArray(o.bag)?[...new Set(o.bag.filter(m=>MOOD_MAP.has(m)))].slice(0,100):[];state.bagVersion=MOOD_BAG_VERSION;
     if(!Number.isFinite(state.firstAt))state.firstAt=es[0]?.at??null;
@@ -12405,7 +12439,8 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
  }else for(const e of state.events)if(e.text&&e.text.length<=300){const k=speechKey(e.text);const n=frequencies.get(k)||0;frequencies.delete(k);frequencies.set(k,n+1);}
  while(frequencies.size>FREQUENCY_LIMIT)frequencies.delete(frequencies.keys().next().value);
  function save(){state.frequency=[...frequencies];if(!storage)return;try{storage.setItem(MEMORY_KEY,JSON.stringify(state));persistent=true;}catch{persistent=false;}}
- let previousVisit=state.lastAt,sessionDay=null,visitMentioned=false,turns=0,lastReflectionTurn=-Infinity;
+ let previousVisit=state.lastAt,sessionDay=null,visitMentioned=false,turns=0,dayTurns=0,lastReflectionTurn=-Infinity;
+ const sessionStartSpoken=state.totalSpoken;
  function mood(random=Math.random){
   const day=localDay(clock()),known=state.moods.find(m=>m.day===day);
   if(known)return known.mood;
@@ -12421,9 +12456,9 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   const day=localDay(at);
   if(sessionDay!==day){
    if(state.lastAt!==null&&localDay(state.lastAt)<day){state.previousActiveAt=state.lastAt;}
-   previousVisit=state.previousActiveAt;sessionDay=day;visitMentioned=state.visitMentionDay===day;
+   previousVisit=state.previousActiveAt;sessionDay=day;dayTurns=0;visitMentioned=state.visitMentionDay===day;
   }
-  turns++;if(state.firstAt===null)state.firstAt=at;state.lastAt=at;state.totalTaps++;if(text)state.totalSpoken++;
+  turns++;dayTurns++;if(text&&meta.kind==="world_echo"&&meta.object==="butterfly"&&meta.day===day&&meta.environmentAt===state.lastButterflyAt)state.butterflyMentionDay=day;if(state.firstAt===null)state.firstAt=at;state.lastAt=at;state.totalTaps++;if(text)state.totalSpoken++;
   if(text&&text.length<=300){const k=speechKey(text),n=frequencies.get(k)||0;frequencies.delete(k);frequencies.set(k,Math.min(Number.MAX_SAFE_INTEGER,n+1));if(frequencies.size>FREQUENCY_LIMIT)frequencies.delete(frequencies.keys().next().value);}
   const event={text,at,meta:{...meta,spokenTurn:state.totalTaps,...(text?{speechOrdinal:state.totalSpoken}:{})}};state.events.push(event);
   if(["poem_created","poem_revised","lesson","advice","world_proverb_original","world_proverb_explained","anecdote","anecdote_followup"].includes(meta.kind)||(meta.kind==="fish_recall"&&meta.comment==="食べたい。")){
@@ -12431,6 +12466,49 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   }
   if(state.events.length>limit){state.events.splice(0,state.events.length-limit);state.trimmed=true;}
   save();return event;
+ }
+ function dailyEcho(random=Math.random,fresh=()=>true){
+  const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
+  const now=clock(),day=localDay(now);if(!daily||!Number.isFinite(now)||state.events.some(e=>e.at>now))return null;
+  const today=state.events.filter(e=>e.meta.kind==="daily_echo"&&localDay(e.at)===day);
+  if(today.length>=2)return null;
+  const done=new Set(state.events.filter(e=>["daily_echo","rest_dream"].includes(e.meta.kind)).map(e=>e.meta.originalTurn));
+  const choices=[];
+  for(const e of state.events.slice(-80).reverse()){
+   const m=e.meta;
+   if(!e.text||m.kind!=="daily_topic"||!Number.isSafeInteger(m.spokenTurn)||!Number.isSafeInteger(m.speechOrdinal)||done.has(m.spokenTurn)||e.at>now||m.day!==localDay(e.at))continue;
+   const age=day-m.day,delta=state.totalSpoken-m.speechOrdinal;
+   let timing=null;
+   if(age===0&&m.speechOrdinal>sessionStartSpoken&&now-e.at<=120000&&delta===0)timing="immediate";
+   else if(age===0&&m.speechOrdinal>sessionStartSpoken&&now-e.at<=900000&&delta>=2&&delta<=10)timing="later";
+   else if(age===1&&sessionDay===day&&dayTurns>=2&&dayTurns<=12&&!today.some(x=>x.meta.timing==="yesterday"))timing="yesterday";
+   if(!timing)continue;
+   const line=daily.reaction(e.text,m,timing);if(!line||!fresh(line))continue;
+   choices.push({text:line,meta:{kind:"daily_echo",dailyTopicId:m.dailyTopicId,dailyForm:m.dailyForm,day:m.day,originalTurn:m.spokenTurn,timing}});
+  }
+  // An optional echo never displaces the first daily greeting, extra slots or
+  // an existing required chain. Once emitted, the source is marked by its turn.
+  const q=choices.find(x=>x.meta.timing==="yesterday")||choices[0];
+  if(q&&random()<(q.meta.timing==="yesterday"?.18:.24))return q;
+  const butterfly=state.lastButterflyAt,line="今日来た蝶、どこで寝ているんだろう。";
+  if(Number.isFinite(butterfly)&&localDay(butterfly)===day&&now-butterfly>=30000&&new Date(now).getHours()>=18&&state.butterflyMentionDay!==day&&fresh(line)&&random()<.15)
+   return {text:line,meta:{kind:"world_echo",object:"butterfly",day,environmentAt:butterfly}};
+  return null;
+ }
+ function noteEnvironment(kind){
+  if(kind!=="butterfly")return;const at=clock();if(!Number.isFinite(at)||state.events.some(e=>e.at>at))return;
+  state.lastButterflyAt=at;save();
+ }
+ function dailyDream(random=Math.random,fresh=()=>true){
+  const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
+  const now=clock(),day=localDay(now);if(!daily||!Number.isFinite(now)||state.events.some(e=>e.at>now))return null;
+  const done=new Set(state.events.filter(e=>["daily_echo","rest_dream"].includes(e.meta.kind)).map(e=>e.meta.originalTurn));
+  for(const e of state.events.slice(-80).reverse()){
+   const m=e.meta;if(!e.text||m.kind!=="daily_topic"||m.dailyForm!=="fish"||m.day!==day||localDay(e.at)!==day||!Number.isSafeInteger(m.spokenTurn)||done.has(m.spokenTurn))continue;
+   const line=daily.dream(e.text,m);if(line&&fresh(line)&&random()<.30)return {text:line,meta:{kind:"rest_dream",originalTurn:m.spokenTurn,dailyTopicId:m.dailyTopicId}};
+   return null;
+  }
+  return null;
  }
  function reflect(random=Math.random,only=null){
   const now=clock(),day=localDay(now);
@@ -12504,7 +12582,7 @@ function createMemory({storage=null,clock=Date.now,limit=MEMORY_LIMIT}={}){
   if(out.type==="visit"){visitMentioned=true;state.visitMentionDay=day;}
   lastReflectionTurn=turns;state.lastReflectionAt=now;save();return out;
  }
- return {record,reflect,mood,calendar:random=>calendarUtterance(clock(),random),speechFrequency:text=>frequencies.get(speechKey(text))||0,recentTexts:(limit=40)=>state.events.filter(e=>e.text).slice(-limit).map(e=>e.text),recentContactRun:()=>{let n=0;for(let i=state.events.length-1;i>=0;i--){const e=state.events[i];if(!e.text)continue;if((e.meta.kind!=="contact_murmur"||e.meta.generic)&&e.meta.kind!=="gesture")break;n++;if(n>=3)break;}return n;},snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
+ return {record,reflect,dailyEcho,dailyDream,noteEnvironment,mood,calendar:random=>calendarUtterance(clock(),random),speechFrequency:text=>frequencies.get(speechKey(text))||0,recentTexts:(limit=40)=>state.events.filter(e=>e.text).slice(-limit).map(e=>e.text),recentContactRun:()=>{let n=0;for(let i=state.events.length-1;i>=0;i--){const e=state.events[i];if(!e.text)continue;if((e.meta.kind!=="contact_murmur"||e.meta.generic)&&e.meta.kind!=="gesture")break;n++;if(n>=3)break;}return n;},snapshot:()=>JSON.parse(JSON.stringify(state)),get persistent(){return persistent;}};
 }
 
 const SPEECH_RECENT_LIMIT=40;
@@ -14009,17 +14087,19 @@ function wakaMeta(c,part=0){
 }
 function lookupForSpeech(text,meta={}){
  if(!text)return null;
+ if(meta.kind==="daily_echo"){const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;return daily?.echoLookup(text,meta)||null;}
  if(meta.kind==="daily_topic"){const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;return daily?.lookup(meta)||null;}
  const a=ANECDOTE_MAP.get(meta.anecdoteId);
  const google=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
  if(["waka_quote","waka_detail","waka_comment"].includes(meta.kind)){
-  const c=CHAINS.find(x=>x.wakaNumber&&x.wakaNumber===meta.wakaNumber);
+  const c=WAKA_CHAINS.find(x=>x.wakaNumber===meta.wakaNumber);
   const part=meta.wakaPart;
   if(!c||!Number.isInteger(part)||c.lines[part]!==text||wakaMeta(c,part).kind!==meta.kind)return null;
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
   return {label,category:"和歌",voice:part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介",
-   note:c.lines[0]+"\n"+(part===3?"猫の感想は歌意とは別です。":"原歌・作者・歌意を調べられます。"),
-   source:"小倉百人一首（"+c.wakaAuthor+"）",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
+   note:c.lines[0]+"\n\n"+(c.lines[2]?(c.sourceCatalog?"歌意（編集案）：":"歌意：")+c.lines[2]:"原歌と作者を収録。歌意は検索先で確認できます。")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
+   source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":""),
+   credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
    search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")};
  }
  if(a&&["anecdote","anecdote_immediate","anecdote_followup","anecdote_detail"].includes(meta.kind)){
@@ -14039,25 +14119,35 @@ function lookupForSpeech(text,meta={}){
 function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{}}={}){
  if(!root)return {update(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
- function hide(restore=false){panel.hidden=true;toggle.setAttribute("aria-expanded","false");if(restore&&!root.hidden)toggle.focus();}
- let current=null;
- function update(data){
-  current=data;
-  const hadFocus=root.contains(root.ownerDocument.activeElement);
-  hide();root.hidden=!data;
+ const credit=root.querySelector("#lookup-credit");
+ let current=null,latest=null;
+ function render(data){
+  current=data;root.hidden=!data;
   reference.removeAttribute("href");search.removeAttribute("href");
-  if(!data){if(hadFocus)focusCat();return;}
+  if(credit){credit.hidden=true;credit.removeAttribute("href");}
+  if(!data)return;
   label.textContent=data.label;category.textContent=data.category;voice.textContent=data.voice;note.textContent=data.note;
   source.textContent=data.source||"";source.hidden=!data.source;
-  reference.hidden=!data.reference;if(data.reference)reference.href=data.reference;
+  reference.hidden=!data.reference;reference.textContent=data.referenceLabel||"参照候補を見る ↗";if(data.reference)reference.href=data.reference;
   search.href=data.search;
-  if(hadFocus)toggle.focus();
+  if(credit&&data.credit){credit.hidden=false;credit.href=data.credit;}
+  panel.scrollTop=0;
  }
- toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();if(current)onUse("lookup",current.label);});
+ function hide(restore=false){
+  panel.hidden=true;toggle.setAttribute("aria-expanded","false");
+  render(latest);if(restore){if(latest)toggle.focus();else focusCat();}
+ }
+ function update(data){
+  latest=data;
+  if(!panel.hidden)return; // panel content, links, focus and scroll stay pinned
+  const hadFocus=root.contains(root.ownerDocument.activeElement);
+  render(data);if(hadFocus){if(data)toggle.focus();else focusCat();}
+ }
+ toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label);});
  close.addEventListener("click",()=>hide(true));
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
- root.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();hide(true);}});
+ root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden){e.preventDefault();hide(true);}});
  return {update};
 }
 
@@ -14227,7 +14317,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  function chainEntries(c){return c.lines.slice(1).map((text,i)=>entry(text,wakaMeta(c,i+1)||{kind:"chain"}));}
  function emitDaily(q){
   if(q.meta.dailyForm==="waka"){
-   const c=CHAINS.find(x=>"waka-"+x.wakaNumber===q.meta.dailyTopicId);
+   const c=WAKA_CHAINS.find(x=>"waka-"+x.wakaNumber===q.meta.dailyTopicId);
    if(c){pending=chainEntries(c);return emit(c.lines[0],{...q.meta,...wakaMeta(c),dailyOrigin:true});}
   }
   return emit(q.text,q.meta);
@@ -14247,7 +14337,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   }
   return null;
  }
- return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();if(meta.kind==="rest_dream"&&!fresh(text)){const choices=REST_LINES.dream.filter(fresh);text=choices.length?freshPick(choices):"";}return emit(text,meta);},invite(id){const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id===id);return q?.prompt?emit(q.prompt,{kind:"touch_invitation",invitationId:id}):"";},command(id){
+ return {interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();if(meta.kind==="rest_dream"&&text&&dailyTopic&&memory?.dailyDream){const d=memory.dailyDream(random,fresh);if(d)return emit(d.text,d.meta);}if(meta.kind==="rest_dream"&&!fresh(text)){const choices=REST_LINES.dream.filter(fresh);text=choices.length?freshPick(choices):"";}return emit(text,meta);},invite(id){const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id===id);return q?.prompt?emit(q.prompt,{kind:"touch_invitation",invitationId:id}):"";},command(id){
   const q=ALL_TOUCH_COMMANDS.find(x=>x.id===id);if(!q)return "";
   const knowledge=commandKnowledge(id);
   if(id==="time_season"){
@@ -14299,7 +14389,10 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   // Extra daily facts are opt-in via the production daily provider, only in mixed
   // moods and ordinary speech; special replies and pending literary chains win.
   if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
-   const q=dailyTopic.extra?.({fresh:(text,meta)=>!lastWasDaily&&(meta?.dailyForm==="waka"?!!CHAINS.find(c=>"waka-"+c.wakaNumber===meta.dailyTopicId&&c.lines.every(fresh)):fresh(text))});if(q)return emitDaily(q);
+   const q=dailyTopic.extra?.({fresh:(text,meta)=>!lastWasDaily&&(meta?.dailyForm==="waka"?!!WAKA_CHAINS.find(c=>"waka-"+c.wakaNumber===meta.dailyTopicId&&c.lines.every(fresh)):fresh(text))});if(q)return emitDaily(q);
+  }
+  if(dailyTopic&&memory?.dailyEcho&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
+   const q=memory.dailyEcho(random,fresh);if(q)return emit(q.text,q.meta);
   }
   // A region can be acknowledged without replacing an already pending literary reply.
   if(contactRun<2&&region&&!fishRecall&&!teachingRecall&&BODY_CONTACT_LINES[region]&&random()<(mood==="quiet"?.10:gesture==="long"?.24:.13)){
@@ -14324,7 +14417,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    }
    if(r>=.91&&r<.97){
     const form=pick(["haiku","senryu","tanka","waka"],random);
-    if(form==="waka"){const choices=CHAINS.filter(c=>c.kind==="waka"&&c.lines[1]!=="今のは、私の自作。"&&c.lines.every(fresh));if(choices.length){const c=pick(choices,random);pending=chainEntries(c);return emit(c.lines[0],wakaMeta(c));}}
+    if(form==="waka"){const choices=WAKA_CHAINS.filter(c=>c.lines.every(fresh));if(choices.length){const c=pick(choices,random);pending=chainEntries(c);return emit(c.lines[0],wakaMeta(c));}}
     else {const p=getPoem(form);if(fresh(p.next)&&p.follow.every(e=>fresh(e.text))){pending=p.follow;return emit(p.next,p.meta);}}
    }
   }
@@ -14380,7 +14473,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   return emit(freshPick(WORDS),{kind:"word"});
  }};
 }
-if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS, createMemory, MEMORY_KEY, MOOD_BAG, FOREIGN_WORDS, OLD_WORDS, LESSONS, MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS, TEACHING_MOODS, FORGET_CHANCE, forgetTeaching, WORLD_PROVERBS, worldProverbUtterance, proverbRecallText, SPEECH_RECENT_LIMIT, speechKey, FREQUENCY_LIMIT, VARIETY_TEMPLATES, composeVariety, frequencyWeight, weightedFreshPick, calendarUtterance, VERIFIED_KNOWLEDGE, EXTRA_MOOD_CHAINS };
+if (typeof module !== "undefined") module.exports = { PHRASES, EXTRA, GROUPS, CHAINS, WAKA_CHAINS, compose, choosePhrase, createSpeaker, WORDS, KIGO, POEM_LINES, mora, makePoem, FISH, speechStyle, fishSize, fishRecallText, FISH_COMMENTS, createMemory, MEMORY_KEY, MOOD_BAG, FOREIGN_WORDS, OLD_WORDS, LESSONS, MOOD_PROFILES, MOOD_MAP, moodUtterance, ADVICE, FACT_CHAINS, TEACHING_MOODS, FORGET_CHANCE, forgetTeaching, WORLD_PROVERBS, worldProverbUtterance, proverbRecallText, SPEECH_RECENT_LIMIT, speechKey, FREQUENCY_LIMIT, VARIETY_TEMPLATES, composeVariety, frequencyWeight, weightedFreshPick, calendarUtterance, VERIFIED_KNOWLEDGE, EXTRA_MOOD_CHAINS };
 
 const REST_KEY="something-cat.rest.v1";
 const REST_LINES=Object.freeze({
@@ -14599,7 +14692,7 @@ if (typeof document !== "undefined") {
   const hadFocus=()=>document.activeElement===node;
   function remove(){const focus=hadFocus();clearEnvironment();if(focus)cat.focus({preventScroll:true});}
   node.addEventListener("click",e=>{e.stopPropagation();const result=environment.interact(v.id,{resting:rest.status().resting});if(!result){remove();return;}environmentSpeech(result);node.classList.add("departing");node.disabled=true;if(environmentTimer!==null)clearTimeout(environmentTimer);environmentTimer=setTimeout(remove,450);});
-  environmentNode=node;environmentLayer.appendChild(node);metaMemory.environment(v.kind);environmentSpeech(reaction);
+  environmentNode=node;environmentLayer.appendChild(node);memory.noteEnvironment(v.kind);metaMemory.environment(v.kind);environmentSpeech(reaction);
   environmentTimer=setTimeout(remove,Math.max(0,v.until-Date.now()));
  }
  function blankTap(){if(!environmentLayer)return;showEnvironment(environment.spawn({resting:rest.status().resting}));}

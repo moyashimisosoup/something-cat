@@ -235,6 +235,28 @@ try{
   assert.ok((await wakaPage.locator("#lookup-panel").boundingBox()).width<=320);
   await wakaPage.keyboard.press("Escape");
  }
+ // Pinned lookup: a later speech and even a cleared speech must not steal
+ // the panel, its original links or the close-button focus.
+ await wakaPage.evaluate(()=>{
+  const root=document.getElementById("lookup"),copy=root.cloneNode(true);root.replaceWith(copy);
+  window.pinnedLookup=createLookupPanel(copy,{focusCat:()=>document.getElementById("cat").focus()});
+  const c=WAKA_CHAINS.find(x=>x.wakaNumber===100);
+  window.pinnedLookup.update(lookupForSpeech(c.lines[0],wakaMeta(c)));
+ });
+ await wakaPage.locator("#lookup-toggle").click();
+ const pinnedLabel=await wakaPage.locator("#lookup-label").textContent(),pinnedHref=await wakaPage.locator("#lookup-search").getAttribute("href");
+ assert.match(pinnedLabel,/100番/);assert.equal(await wakaPage.locator("#lookup-credit").isVisible(),true);
+ await wakaPage.evaluate(()=>{const c=WAKA_CHAINS.find(x=>x.wakaNumber===9);window.pinnedLookup.update(lookupForSpeech(c.lines[0],wakaMeta(c)));});
+ assert.equal(await wakaPage.locator("#lookup-label").textContent(),pinnedLabel);
+ assert.equal(await wakaPage.locator("#lookup-search").getAttribute("href"),pinnedHref);
+ assert.equal(await wakaPage.locator("#lookup-close").evaluate(el=>document.activeElement===el),true);
+ await wakaPage.keyboard.press("Escape");
+ assert.match(await wakaPage.locator("#lookup-label").textContent(),/9番/);
+ await wakaPage.locator("#lookup-toggle").click();await wakaPage.evaluate(()=>window.pinnedLookup.update(null));
+ assert.equal(await wakaPage.locator("#lookup-panel").isVisible(),true);
+ await wakaPage.keyboard.press("Escape");assert.equal(await wakaPage.locator("#lookup").isVisible(),false);
+ assert.equal(await wakaPage.locator("#cat").evaluate(el=>document.activeElement===el),true);
+ checks.push("M31 pinned lookup preserves original topic, links and focus across update/clear");
  assert.deepEqual(wakaExternal,[]);
  await wakaPage.evaluate(()=>{
   const root=document.getElementById("lookup"),copy=root.cloneNode(true);root.replaceWith(copy);

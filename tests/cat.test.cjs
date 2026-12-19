@@ -1425,9 +1425,10 @@ test("M27 extra provider cannot interrupt chains, strict moods, long/rapid or ne
  }
  assert.equal(calls,1);
 });
-test("M27 all five catalogued waka retain safe lookup throughout the chain",()=>{
- const poems=CHAINS.filter(x=>x.wakaNumber);
- assert.deepEqual(poems.map(x=>x.wakaNumber),[9,10,33,57,5]);
+test("M31 all 100 catalogued waka retain safe lookup throughout the chain",()=>{
+ const poems=require("../cat.js").WAKA_CHAINS;
+ assert.deepEqual(poems.slice(0,5).map(x=>x.wakaNumber),[9,10,33,57,5]);
+ assert.deepEqual(poems.map(x=>x.wakaNumber).sort((a,b)=>a-b),Array.from({length:100},(_,i)=>i+1));
  for(let i=0;i<poems.length;i++){
   const c=poems[i],q=moodUtterance("waka_quote",()=> (i+.5)/poems.length,null);
   assert.equal(q.next,c.lines[0]);const sequence=[{text:q.next,meta:q.meta},...q.follow];
@@ -1486,4 +1487,65 @@ test("M28 short visit daily extra frequency under fixed seeds",()=>{
   if(memory.snapshot().events.filter(e=>e.meta.kind==="daily_topic"||e.meta.dailyOrigin).length>1)hits++;
  }
  console.log("M28 extra frequency",hits);assert.ok(hits>=250&&hits<=400,hits);
+});
+
+
+test("M29 authored daily reactions distinguish facts from cat opinions",()=>{
+ const date=new Date(2026,11,19,12),q=DailyTopic.select(date);assert.equal(q.meta.dailyForm,"word");
+ assert.match(q.text,/知足/);const line=DailyTopic.reaction(q.text,q.meta,"immediate");assert.equal(line,"おやつについては難しいな。");
+ assert.equal(DailyTopic.reaction("unrelated",q.meta,"immediate"),null);
+ const meta={...q.meta,kind:"daily_echo",timing:"immediate",originalTurn:1};
+ const detail=lookupForSpeech(line,meta);assert.equal(detail.voice,"猫の感想");assert.ok(detail.note.includes(q.text));assert.equal(lookupForSpeech("unrelated",meta),null);
+});
+test("M30 echoes only actual recorded sources, once per source and within timing bounds",()=>{
+ let now=new Date(2026,11,19,12).getTime();const q=DailyTopic.select(now),m=createMemory({clock:()=>now});
+ assert.equal(m.dailyEcho(()=>0),null);
+ const original=m.record(q.text,q.meta);
+ const immediate=m.dailyEcho(()=>0);assert.equal(immediate.meta.timing,"immediate");assert.equal(immediate.meta.originalTurn,original.meta.spokenTurn);
+ m.record(immediate.text,immediate.meta);m.record("別の話。");m.record("もうひとつ。");
+ assert.equal(m.dailyEcho(()=>0),null);
+ const n=createMemory({clock:()=>now});n.record(q.text,q.meta);n.record("普通の話。");n.record("また別の話。");
+ const later=n.dailyEcho(()=>0);assert.equal(later.meta.timing,"later");assert.match(later.text,/さっき/);
+ now+=16*60000;assert.equal(n.dailyEcho(()=>0),null);
+});
+test("M30 yesterday survives reload, skips absent and rolled-back dates, never claims unspoken topics",()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ let now=new Date(2026,11,19,12).getTime();const q=DailyTopic.select(now),old=createMemory({storage,clock:()=>now});
+ old.record(q.text,q.meta);
+ let same=createMemory({storage,clock:()=>now});assert.equal(same.dailyEcho(()=>0),null);
+ now=new Date(2026,11,20,12).getTime();const next=createMemory({storage,clock:()=>now});
+ next.record("今日の話。");next.record("別の話。");
+ const v=next.dailyEcho(()=>0);assert.equal(v.meta.timing,"yesterday");assert.match(v.text,/昨日、/);
+ next.record(v.text,v.meta);assert.equal(next.dailyEcho(()=>0),null);
+ const again=createMemory({storage,clock:()=>now});again.record("こんにちは");again.record("ふむ");assert.equal(again.dailyEcho(()=>0),null);
+ now=new Date(2026,11,19,11).getTime();assert.equal(again.dailyEcho(()=>0),null);
+ now=new Date(2026,11,22,12).getTime();const late=createMemory({storage,clock:()=>now});late.record("こんにちは");late.record("ふむ");assert.equal(late.dailyEcho(()=>0),null);
+});
+test("M30 speaker prioritizes the current-day greeting and required waka chain",()=>{
+ const at=new Date(2026,11,19,12).getTime(),q=DailyTopic.select(at),events=[];
+ const memory=createMemory({clock:()=>at});let first=true;
+ const s=createSpeaker(()=>0,memory,{clock:()=>at,dailyTopic:{next:()=>{if(!first)return null;first=false;return q;},extra:()=>null},onEmit:(text,meta)=>events.push({text,meta})});
+ assert.equal(s.next(),q.text);assert.notEqual(s.next("long"),DailyTopic.reaction(q.text,q.meta,"immediate"));assert.equal(events.filter(e=>e.meta.kind==="daily_echo").length,0);
+});
+test("M31 source catalog is complete and new poems are daily-eligible and searchable",()=>{
+ const rows=require("../waka-catalog.js"),poems=require("../cat.js").WAKA_CHAINS;
+ assert.equal(rows.length,100);assert.ok(rows.every((r,i)=>r.number===i+1&&r.author&&r.ku.length===5));
+ for(const r of rows){const c=poems.find(x=>x.wakaNumber===r.number);
+  if(c.sourceCatalog){assert.equal(c.lines[0],r.ku.join(" "));assert.equal(c.wakaAuthor,r.author);const x=lookupForSpeech(c.lines[0],{kind:"waka_quote",wakaNumber:r.number,wakaPart:0});assert.ok(x.credit);assert.match(x.source,/CC BY 4.0/);}
+ }
+ const q=DailyTopic.variedCandidates(new Date(2026,11,19,12)).find(x=>x.meta.dailyTopicId==="waka-100");
+ assert.ok(q);const s=createSpeaker(()=>.5,null,{dailyTopic:{next:()=>q}});assert.equal(s.next(),poems.find(x=>x.wakaNumber===100).lines[0]);
+});
+
+
+test("M30 rest dream and night butterfly echo require actual records, not selected candidates",()=>{
+ let now=new Date(2026,11,19,18).getTime();const m=createMemory({clock:()=>now});
+ const fish=DailyTopic.variedCandidates(now).find(q=>q.meta.dailyForm==="fish");
+ assert.equal(m.dailyDream(()=>0),null);assert.equal(m.dailyEcho(()=>0),null);
+ m.record(fish.text,fish.meta);const d=m.dailyDream(()=>0);assert.equal(d.meta.kind,"rest_dream");assert.match(d.text,/……鯵……。|…….+……。/);
+ m.record(d.text,d.meta);assert.equal(m.dailyDream(()=>0),null);assert.equal(m.dailyEcho(()=>0),null);
+ m.noteEnvironment("leaf");now+=60000;assert.equal(m.dailyEcho(()=>0),null);
+ m.noteEnvironment("butterfly");assert.equal(m.dailyEcho(()=>0),null);now+=60000;
+ const v=m.dailyEcho(()=>0);assert.equal(v.meta.kind,"world_echo");assert.match(v.text,/今日来た蝶/);
+ const before=m.snapshot().totalTaps;m.record(v.text,v.meta);assert.equal(m.snapshot().totalTaps,before+1);assert.equal(m.dailyEcho(()=>0),null);
 });
