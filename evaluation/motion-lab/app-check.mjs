@@ -10,7 +10,7 @@ async function regressionPage(options){const p=await browser.newPage(options);aw
 try{
  const dailyPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
  dailyPage.on("pageerror",e=>errors.push(e.message));
- await dailyPage.addInitScript(()=>{Math.random=()=>.1;});
+ await dailyPage.addInitScript(()=>{Math.random=()=>.1;const RealDate=Date;const fixed=new RealDate(2026,11,16,12).getTime();globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}static now(){return fixed;}};});
  await dailyPage.goto("http://127.0.0.1:8766/_site/");await dailyPage.locator("#cat-front").evaluate(i=>i.decode());
  await dailyPage.locator("#cat").tap();
  await dailyPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1"))?.events.some(e=>e.meta.kind==="daily_topic"));
@@ -238,8 +238,8 @@ try{
  assert.deepEqual(wakaExternal,[]);
  await wakaPage.evaluate(()=>{
   const root=document.getElementById("lookup"),copy=root.cloneNode(true);root.replaceWith(copy);
-  const panel=createLookupPanel(copy),daily=CAT_DAILY.create({clock:()=>new Date(2026,11,18,12),random:()=>0});
-  daily.next();let q;for(let i=0;i<CAT_DAILY.EXTRA_GAP;i++)q=daily.extra();
+  const panel=createLookupPanel(copy),daily=CAT_DAILY.create({clock:()=>new Date(2026,11,17,12),random:()=>0});
+  daily.next();let q;for(let i=0;i<CAT_DAILY.FIRST_EXTRA_GAP;i++)q=daily.extra();
   if(q?.meta.dailyForm!=="word")throw Error("expected daily word fixture");
   panel.update(lookupForSpeech(q.text,q.meta));
  });

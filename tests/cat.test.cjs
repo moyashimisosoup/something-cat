@@ -1386,7 +1386,7 @@ test("M27 bonus daily facts have a gap, daily cap and distinct topics across rel
  let p=make();assert.equal(p.extra(),null);const first=p.next();assert.equal(first.meta.dailyTopicId,"austen");
  const ids=[first.meta.dailyTopicId];
  for(let j=0;j<DailyTopic.EXTRA_LIMIT;j++){
-  for(let i=1;i<DailyTopic.EXTRA_GAP;i++)assert.equal(p.extra(),null);
+  for(let i=1;i<(j===0?DailyTopic.FIRST_EXTRA_GAP:DailyTopic.EXTRA_GAP);i++)assert.equal(p.extra(),null);
   const q=p.extra();assert.ok(q);assert.ok(!ids.includes(q.meta.dailyTopicId));ids.push(q.meta.dailyTopicId);
   if(j===0){assert.equal(q.meta.dailyTopicId,"tea");p=make();assert.equal(p.next(),null);}
   if(j===1){assert.equal(q.meta.dailyForm,"word");assert.match(q.text,/今日の言葉/);assert.match(decodeURIComponent(DailyTopic.lookup(q.meta).search),/ 意味$/);}
@@ -1394,7 +1394,7 @@ test("M27 bonus daily facts have a gap, daily cap and distinct topics across rel
  for(let i=0;i<20;i++)assert.equal(p.extra(),null);
  p=make();assert.equal(p.next(),null);for(let i=0;i<20;i++)assert.equal(p.extra(),null);
  now=new Date(2026,11,17,10).getTime();assert.equal(p.extra(),null);assert.equal(p.next().meta.dailyTopicId,"wright");
- for(let i=1;i<DailyTopic.EXTRA_GAP;i++)assert.equal(p.extra(),null);assert.ok(p.extra());
+ for(let i=1;i<DailyTopic.FIRST_EXTRA_GAP;i++)assert.equal(p.extra(),null);assert.ok(p.extra());
  now=new Date(2026,11,16,11).getTime();assert.equal(p.next(),null);assert.equal(p.extra(),null);
 });
 test("M27 bonus date lines are correct at leap day and year boundary; word is stable",()=>{
@@ -1412,7 +1412,7 @@ test("M27 bonus date lines are correct at leap day and year boundary; word is st
 test("M27 bonus respects chance and storage failure; rejected recent lines do not consume a slot",()=>{
  let draw=1;const p=DailyTopic.create({clock:()=>new Date(2026,11,18,10),random:()=>draw,storage:{getItem(){throw Error("blocked");},setItem(){throw Error("blocked");}}});
  assert.ok(p.next());for(let i=0;i<20;i++)assert.equal(p.extra(),null);
- draw=0;assert.equal(p.extra({fresh:()=>false}),null);assert.ok(p.extra().text);
+ draw=0;assert.equal(p.extra(),null);assert.equal(p.extra({fresh:()=>false}),null);assert.ok(p.extra().text);
 });
 test("M27 extra provider cannot interrupt chains, strict moods, long/rapid or near commands",()=>{
  let calls=0;const dailyTopic={next:()=>null,extra(){calls++;return null;}};
@@ -1445,4 +1445,45 @@ test("M27 all five catalogued waka retain safe lookup throughout the chain",()=>
  for(const text of CHAINS[0].lines)assert.equal(s.next(),text);
  assert.ok(events.every(e=>lookupForSpeech(e.text,e.meta)?.label==="百人一首 9番・小野小町"));
  assert.equal(events.filter(e=>e.meta.kind==="waka_quote").length,1);
+});
+
+
+test("M28 annual selection reduces elapsed bias, honors dates and rotates entities",()=>{
+ for(const year of [2026,2024]){
+  let at;const p=DailyTopic.create({clock:()=>at}),counts={},seen=[];
+  for(let i=0;i<(year===2024?366:365);i++){
+   at=new Date(year,0,i+1,12);const q=p.next(),m=q.meta;
+   counts[m.dailyForm]=(counts[m.dailyForm]||0)+1;
+   const exact=DailyTopic.TOPICS.some(t=>t.year<year&&t.month===at.getMonth()+1&&t.date===at.getDate());
+   if(exact)assert.ok(["birthday","anniversary"].includes(m.dailyForm));
+   if(["elapsed","fish","animal","cat","waka"].includes(m.dailyForm))assert.ok(!seen.slice(-10).includes(m.dailyEntity),m.dailyEntity);
+   seen.push(m.dailyEntity);
+  }
+  assert.ok(counts.elapsed<=90,JSON.stringify(counts));
+  for(const form of ["word","waka","fish","animal","cat","calendar"])assert.ok(counts[form]>0,form);
+  console.log("M28 annual",year,counts);
+ }
+});
+test("M28 first extra opportunity and daily waka quote use existing lookup",()=>{
+ const at=new Date(2026,11,16,12),p=DailyTopic.create({clock:()=>at,random:()=>0});
+ assert.ok(p.next());assert.equal(p.extra(),null);assert.equal(p.extra().meta.dailyTopicId,"tea");
+ const c=CHAINS.find(x=>x.wakaNumber===9),q={text:"今日の一首。",meta:{kind:"daily_topic",dailyForm:"waka",dailyTopicId:"waka-9"}};
+ const m=createMemory({clock:()=>at.getTime()});
+ const s=createSpeaker(()=>.5,m,{dailyTopic:{next:()=>q}});
+ assert.equal(s.next(),c.lines[0]);
+ const e=m.snapshot().events.at(-1);assert.equal(e.meta.kind,"waka_quote");assert.equal(e.meta.dailyOrigin,true);assert.equal(e.meta.dailyTopicId,"waka-9");
+ assert.match(require("../cat.js").lookupForSpeech(e.text,e.meta).label,/9番/);
+ for(const line of c.lines.slice(1))assert.equal(s.next(),line);
+});
+test("M28 short visit daily extra frequency under fixed seeds",()=>{
+ let hits=0;
+ const at=new Date(2026,11,19,12).getTime();
+ for(let i=0;i<1000;i++){
+  let seed=12222026+i;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  const memory=createMemory({clock:()=>at}),dailyTopic=DailyTopic.create({clock:()=>at,random});
+  const speaker=createSpeaker(random,memory,{clock:()=>at,dailyTopic});
+  for(let j=0;j<5;j++)speaker.next();
+  if(memory.snapshot().events.filter(e=>e.meta.kind==="daily_topic"||e.meta.dailyOrigin).length>1)hits++;
+ }
+ console.log("M28 extra frequency",hits);assert.ok(hits>=250&&hits<=400,hits);
 });

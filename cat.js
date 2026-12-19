@@ -12302,7 +12302,7 @@ const FACT_CHAINS=Object.freeze([
 ]);
 const VERIFIED_KNOWLEDGE=Object.freeze([{"id":"anchoring","mood":"psychology","lines":["アンカリング。","最初に見た数字が、そのあとの判断に影響することがある。","最初の値段って、妙に残るね。"],"source":"https://dictionary.apa.org/anchoring-bias"},{"id":"availability","mood":"psychology","lines":["利用可能性ヒューリスティック。","思い出しやすい出来事ほど、よく起きると思ってしまうことがある。","思い出せることと、よく起きることは別だ。"],"source":"https://dictionary.apa.org/availability-heuristic"},{"id":"spacing","mood":"psychology","lines":["分散学習。","間をあけて繰り返すほうが、まとめて覚えるより記憶に残りやすいことがある。","また今度、同じ言葉を言おう。"],"source":"https://dictionary.apa.org/lag-effect"},{"id":"primacy","mood":"psychology","lines":["初頭効果。","並んだ情報のうち、最初のほうが記憶に残りやすいことがある。","最初に何を言ったっけ。"],"source":"https://dictionary.apa.org/primacy-effect"},{"id":"heuristic","mood":"psychology","lines":["ヒューリスティック。","経験を頼りに、手早く答えを探す方法のこと。","早く答えが出ても、正しいとは限らない。"],"source":"https://dictionary.apa.org/heuristic/"},{"id":"dependent","mood":"buddhist","lines":["縁起。","ものごとは、さまざまな原因と条件に支えられて生じる、という考え方。","猫も一匹だけで成り立っているわけじゃない。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq000001arph.html"},{"id":"impermanence","mood":"buddhist","lines":["諸行無常。","条件によって生じたものは、変わり続ける。","昨日の猫と今日の猫。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000s0x.html"},{"id":"nonself","mood":"buddhist","lines":["諸法無我。","変わらない実体を持つものはない、という仏教の考え方。","猫という名前は変わらないけどね。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000qon.html"},{"id":"bodhi","mood":"buddhist","lines":["菩提。","仏教のさとりを表す言葉。","まだ猫は考えている。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000qon.html"},{"id":"truths","mood":"buddhist","lines":["四諦。","苦、集、滅、道。","苦しみとその原因、苦しみの消滅、そこへ至る道。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq0000000qkz.html"},{"id":"effort","mood":"buddhist","lines":["精進。","仏教では、修行に励むことを指す言葉でもある。","昼寝の精進なら得意。"],"source":"https://www.otani.ac.jp/yomu_page/b_yougo/nab3mq000000y2bd.html"}]);
 const EXTRA_MOOD_CHAINS=Object.freeze({"riddle":[["雨の日に開いて、晴れたら閉じるものは？","傘。"],["使う前に割るものは？","卵。"],["口があるのに話さないものは？","瓶。"],["顔があるのに目がないものは？","時計。"],["書くほど短くなるものは？","鉛筆。"],["水を飲まないのに水を入れるものは？","花瓶。"],["針が三本あって縫えないものは？","時計。"],["明るいところについてくるものは？","影。"]],"contradict":[["全部わかった。","一つもわかってない。"],["今日は歩く。","やっぱり座る。"],["もう魚の話はしない。","魚っていいね。"],["忘れてない。","何を？"],["静かにする。","……と言ってしまった。"],["箱はいらない。","いや、箱はいる。"],["次は長い話。","おしまい。"],["考えは決まった。","考え直す。"]]});
-function moodUtterance(id,random,memory,selectFresh=null){
+function moodUtterance(id,random,memory,selectFresh=null,at=Date.now()){
  const p=MOOD_MAP.get(id),entry=(text,meta={kind:"mood_line",mood:id})=>({text,meta});
  const chain=(lines)=>({next:lines[0],meta:{kind:"mood_line",mood:id},follow:lines.slice(1).map(s=>entry(s))});
  const simple=(text,meta={kind:"mood_line",mood:id})=>({next:text,meta,follow:[]});
@@ -12311,11 +12311,11 @@ function moodUtterance(id,random,memory,selectFresh=null){
   math:()=>TERM_GROUPS["数学"].split("、"),physics:()=>TERM_GROUPS["物理・天文"].split("、"),chemistry:()=>TERM_GROUPS["化学・生物"].split("、"),earth:()=>TERM_GROUPS["地学・地理"].split("、"),linguistics:()=>TERM_GROUPS["言語・文学"].split("、"),music:()=>TERM_GROUPS["音楽・美術"].split("、"),tech:()=>TERM_GROUPS["情報・技術"].split("、"),elements:()=>EXTRA_VOCABULARY["元素"],history:()=>VOCABULARY_ROUND3["歴史上の人物"],literary:()=>VOCABULARY_ROUND3["文学作品名"],birds:()=>EXTRA_VOCABULARY["鳥"],plants:()=>VOCABULARY_ROUND3["植物・樹木"],insects:()=>VOCABULARY_ROUND3["昆虫・節足動物"],animals:()=>VOCABULARY_ROUND3["動物"],stars:()=>EXTRA_VOCABULARY["星座"],weather:()=>VOCABULARY_ROUND3["気象・雲"],minerals:()=>EXTRA_VOCABULARY["鉱物・宝石"],colors:()=>EXTRA_VOCABULARY["色"],scents:()=>VOCABULARY_ROUND3["香料・香辛料"],symbols:()=>VOCABULARY_ROUND3["数学記号"],onomatopoeia:()=>EXTRA_VOCABULARY["擬音擬態"],food:()=>EXTRA_VOCABULARY["料理"],places:()=>EXTRA_VOCABULARY["都道府県"],objects:()=>TERM_GROUPS["日常・珍しい物"].split("、"),season:()=>KIGO.map(k=>k.text)
  };
  if(vocab[id])return simple(choose(vocab[id]().filter(w=>!FISH_NAMES.has(w))),{kind:"word",mood:id});
- if(id==="fortune"){const result=moodUtterance(choose(["lucky_color","lucky_item","lucky_place","lucky_word","prophecy"]),random,memory);return random()<.25?chain(["占いをします。",result.next]):result;}
+ if(id==="fortune"){const result=moodUtterance(choose(["lucky_color","lucky_item","lucky_place","lucky_word","prophecy"]),random,memory,selectFresh,at);return random()<.25?chain(["占いをします。",result.next]):result;}
  if(id==="lucky_color")return simple("今日は"+choose(FORTUNE_COLORS)+"のものを身に着けるといいよ。");
  if(id==="lucky_item")return simple("今日は"+choose(FORTUNE_ITEMS)+"を持っているといいよ。");
  if(id==="lucky_place")return simple(""+choose(FORTUNE_PLACES)+"に行っておいで。");
- if(id==="lucky_word")return simple("今日の言葉は「"+choose(["余白","静寂","花鳥風月","ひと休み","明日","風"])+"」。");
+ if(id==="lucky_word"){const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;const c=daily?.civil(at);return simple("占いの言葉は「"+(c?daily.wordFor(c.day):"余白")+"」。");}
  if(id==="personality")return chain(["きみ、"+choose(CAT_TRAITS)+"ところがあるでしょ。","……猫の勝手な想像だけどね。"]);
  if(id==="advice"){const a=choose(ADVICE);return simple(a.text,{kind:"advice",adviceId:a.id});}
  if(id==="followup"){const old=memory?.reflect(random,"advice");return old?{next:old.text,meta:{kind:"reflection",reflectionType:"advice"},follow:old.follow}:moodUtterance("advice",random,memory);}
@@ -12355,7 +12355,7 @@ function monthLabel(ms,now){const d=new Date(ms),n=new Date(now);return (d.getFu
 function elapsedLabel(days){return days===1?"1日ぶり":days%7===0?(days/7)+"週間ぶり":days+"日ぶり";}
 
 const FREQUENCY_LIMIT=6000;
-const VARIETY_TEMPLATES=Object.freeze({"lucky_color":[["今日は","明日は","次に出かけるときは"],["浅葱色","青","白","若草色","銀色","藤色","山吹色","灰色","桜色","紺色","藍色","琥珀色","茜色","薄紫","象牙色","墨色","空色","翡翠色"],["のものを身に着けるといいよ。","のものを一つ持っておくといいよ。","のものを探してみなさい。"]],"lucky_item":[["今日は","明日は","出かけるときは"],["小さなノート","白いハンカチ","古い栞","青いペン","丸い石","小さな鏡","折りたたみ傘","薄い本","紙袋","銀色の小物","いつもの帽子","布の袋","鉛筆","手帳","お気に入りの靴下"],["を持っているといいよ。","を一つ探してみなさい。","を忘れないように。"]],"lucky_place":[["今日は","明日は","今度は","気が向いたら、"],["図書館","本屋","公園","花屋","喫茶店","近所の川沿い","古い商店街","庭","窓辺","静かな場所","木陰","美術館","博物館","本棚の前","広い空が見える場所"],["に行っておいで。","に少し寄ってみなさい。"]],"lucky_word":[["今日の言葉は","明日の言葉は","今週の言葉は"],["余白","静寂","花鳥風月","ひと休み","明日","風","知足","忠恕","一日一善","慎独","無常","深呼吸","水滴","木漏れ日","散歩","温故知新","初心","誠実"],["。"]],"sleepy":[["さっきから","今日は","なんとなく","今は"],["布団","毛布","枕","日なた","昼寝","夢の続き","柔らかい椅子","静かな部屋"],["のことを考えている。","が気になる。","を思い出した。"]],"hungry":[["今日は","今は","なんだか","ふと"],["鰆","鯵","鰤","鮭","鰹","煮干し","おやつ","温かいごはん","お茶漬け","焼き魚","小魚","鯛"],["が食べたくなった。","のことを考えている。","を思い出した。"]],"poetic":[["窓の外で","夢の中で","遠いところで","静かな夜に","誰もいない部屋で"],["光","影","言葉","時間","雲","風","記憶","音","月","静けさ","夢","雨"],["がほどけていく。","が眠っている。","が形を変える。","がゆっくり通り過ぎる。"]],"tiny":[["ふと、","さっき、","今日は","今は"],["紙の端","小さな影","机の角","糸くず","砂粒","水滴","窓の隅","葉の裏","消しゴムのかけら","鉛筆の先"],["が気になった。","を見ていた。","のことを考えている。"]],"ordinary":[["なんとなく","今日は","今は","さっきから","ふと、"],["窓","時計","紙","椅子","本棚","天井","月","壁","箱","風","影","床","机","道","水","灯り"],["のことを考えている。","を思い出した。","が気になる。","を眺めていたい。"]]});
+const VARIETY_TEMPLATES=Object.freeze({"lucky_color":[["今日は","明日は","次に出かけるときは"],["浅葱色","青","白","若草色","銀色","藤色","山吹色","灰色","桜色","紺色","藍色","琥珀色","茜色","薄紫","象牙色","墨色","空色","翡翠色"],["のものを身に着けるといいよ。","のものを一つ持っておくといいよ。","のものを探してみなさい。"]],"lucky_item":[["今日は","明日は","出かけるときは"],["小さなノート","白いハンカチ","古い栞","青いペン","丸い石","小さな鏡","折りたたみ傘","薄い本","紙袋","銀色の小物","いつもの帽子","布の袋","鉛筆","手帳","お気に入りの靴下"],["を持っているといいよ。","を一つ探してみなさい。","を忘れないように。"]],"lucky_place":[["今日は","明日は","今度は","気が向いたら、"],["図書館","本屋","公園","花屋","喫茶店","近所の川沿い","古い商店街","庭","窓辺","静かな場所","木陰","美術館","博物館","本棚の前","広い空が見える場所"],["に行っておいで。","に少し寄ってみなさい。"]],"lucky_word":[["占いの言葉は","明日の言葉は","今週の言葉は"],["余白","静寂","花鳥風月","ひと休み","明日","風","知足","忠恕","一日一善","慎独","無常","深呼吸","水滴","木漏れ日","散歩","温故知新","初心","誠実"],["。"]],"sleepy":[["さっきから","今日は","なんとなく","今は"],["布団","毛布","枕","日なた","昼寝","夢の続き","柔らかい椅子","静かな部屋"],["のことを考えている。","が気になる。","を思い出した。"]],"hungry":[["今日は","今は","なんだか","ふと"],["鰆","鯵","鰤","鮭","鰹","煮干し","おやつ","温かいごはん","お茶漬け","焼き魚","小魚","鯛"],["が食べたくなった。","のことを考えている。","を思い出した。"]],"poetic":[["窓の外で","夢の中で","遠いところで","静かな夜に","誰もいない部屋で"],["光","影","言葉","時間","雲","風","記憶","音","月","静けさ","夢","雨"],["がほどけていく。","が眠っている。","が形を変える。","がゆっくり通り過ぎる。"]],"tiny":[["ふと、","さっき、","今日は","今は"],["紙の端","小さな影","机の角","糸くず","砂粒","水滴","窓の隅","葉の裏","消しゴムのかけら","鉛筆の先"],["が気になった。","を見ていた。","のことを考えている。"]],"ordinary":[["なんとなく","今日は","今は","さっきから","ふと、"],["窓","時計","紙","椅子","本棚","天井","月","壁","箱","風","影","床","机","道","水","灯り"],["のことを考えている。","を思い出した。","が気になる。","を眺めていたい。"]]});
 function composeVariety(id,random=Math.random){
  const slots=VARIETY_TEMPLATES[id];if(!slots)return null;
  const [a,b,c]=slots.map(s=>pick(s,random));
@@ -14017,7 +14017,7 @@ function lookupForSpeech(text,meta={}){
   const part=meta.wakaPart;
   if(!c||!Number.isInteger(part)||c.lines[part]!==text||wakaMeta(c,part).kind!==meta.kind)return null;
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
-  return {label,category:"和歌",voice:part===0?"引用":part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介",
+  return {label,category:"和歌",voice:part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介",
    note:c.lines[0]+"\n"+(part===3?"猫の感想は歌意とは別です。":"原歌・作者・歌意を調べられます。"),
    source:"小倉百人一首（"+c.wakaAuthor+"）",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
    search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")};
@@ -14210,12 +14210,12 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
 }
 
 function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null}={}){
- let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null;
+ let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null,lastWasDaily=false;
  let contactRun=memory?.recentContactRun?.()||0;
  const pool=PHRASES.concat(EXTRA);
  const recent=(memory?.recentTexts?.(SPEECH_RECENT_LIMIT)||[]).map(speechKey).filter(Boolean).slice(-SPEECH_RECENT_LIMIT);
  function fresh(text){if(!text)return false;const key=speechKey(text);return !recent.includes(key)&&(!/色即是空|空即是色/.test(key)||!recent.some(t=>/色即是空|空即是色/.test(t)));}
- function emit(text,meta={kind:"ordinary"}){last=text;if(text){contactRun=(meta.kind==="contact_murmur"&&!meta.generic)||meta.kind==="gesture"?contactRun+1:0;recent.push(speechKey(text));if(recent.length>SPEECH_RECENT_LIMIT)recent.shift();}const event=memory?.record(text,meta);onEmit(text,meta);
+ function emit(text,meta={kind:"ordinary"}){last=text;if(text){lastWasDaily=meta.kind==="daily_topic"||meta.dailyOrigin===true;contactRun=(meta.kind==="contact_murmur"&&!meta.generic)||meta.kind==="gesture"?contactRun+1:0;recent.push(speechKey(text));if(recent.length>SPEECH_RECENT_LIMIT)recent.shift();}const event=memory?.record(text,meta);onEmit(text,meta);
   if(meta.kind==="anecdote"&&random()<.72){
    const reaction=anecdoteReaction(meta.anecdoteId,"immediate",random,{recent,frequency:t=>memory?.speechFrequency?.(t)||0});
    if(reaction)immediate={text:reaction,id:meta.anecdoteId,originalTurn:event?.meta?.spokenTurn,at:clock()};
@@ -14225,6 +14225,13 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  function freshPick(list){const available=list.filter(fresh),choices=available.length?available:list.filter(x=>x!==last);return memory?.speechFrequency?weightedFreshPick(choices,memory.speechFrequency,random):pick(choices,random);}
  function entry(text,meta={kind:"ordinary"}){return {text,meta};}
  function chainEntries(c){return c.lines.slice(1).map((text,i)=>entry(text,wakaMeta(c,i+1)||{kind:"chain"}));}
+ function emitDaily(q){
+  if(q.meta.dailyForm==="waka"){
+   const c=CHAINS.find(x=>"waka-"+x.wakaNumber===q.meta.dailyTopicId);
+   if(c){pending=chainEntries(c);return emit(c.lines[0],{...q.meta,...wakaMeta(c),dailyOrigin:true});}
+  }
+  return emit(q.text,q.meta);
+ }
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind,kigo:p.kigo,poemSeason:p.season},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
  function sequenceReply(context,gesture,region,burst){
   if(!context)return null;
@@ -14287,12 +14294,12 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   if(pending.length){const e=pending.shift();return emit(e.text,e.meta);}
   // One calendar greeting on an eligible ordinary touch. Never interrupt a chain,
   // pending recall, near-command hint, rapid/long gesture or resting response.
-  if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emit(q.text,q.meta);}
+  if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emitDaily(q);}
   if(!fishRecall&&!teachingRecall){const seq=sequenceReply(context,gesture,region,false);if(seq)return emit(seq.text,seq.meta);}
   // Extra daily facts are opt-in via the production daily provider, only in mixed
   // moods and ordinary speech; special replies and pending literary chains win.
   if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
-   const q=dailyTopic.extra?.({fresh});if(q)return emit(q.text,q.meta);
+   const q=dailyTopic.extra?.({fresh:(text,meta)=>!lastWasDaily&&(meta?.dailyForm==="waka"?!!CHAINS.find(c=>"waka-"+c.wakaNumber===meta.dailyTopicId&&c.lines.every(fresh)):fresh(text))});if(q)return emitDaily(q);
   }
   // A region can be acknowledged without replacing an already pending literary reply.
   if(contactRun<2&&region&&!fishRecall&&!teachingRecall&&BODY_CONTACT_LINES[region]&&random()<(mood==="quiet"?.10:gesture==="long"?.24:.13)){
@@ -14338,9 +14345,9 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
     else next=freshPick(pool);
    }
    else if(memory?.calendar&&!fishRecall&&!teachingRecall&&mood==="normal"&&roll>=.88&&roll<.91){next=memory.calendar(random);meta={kind:"calendar"};}
-   else if(memory?.speechFrequency&&!fishRecall&&VARIETY_TEMPLATES[mood]&&roll<.45){next=composeVariety(mood,random);meta={kind:"generated",mood};}
+   else if(memory?.speechFrequency&&!fishRecall&&mood!=="lucky_word"&&VARIETY_TEMPLATES[mood]&&roll<.45){next=composeVariety(mood,random);meta={kind:"generated",mood};}
    else if(memory&&!fishRecall&&mood!=="normal"&&roll<(MOOD_MAP.get(mood)?.lines.length>0&&MOOD_MAP.get(mood).lines.length<=4?.45:.80)&&MOOD_MAP.has(mood)&&!["quiet","haiku","fish"].includes(mood)){
-    const p=moodUtterance(mood,random,memory,memory?.speechFrequency?freshPick:null);if(!p)continue;({next,meta,follow}=p);
+    const p=moodUtterance(mood,random,memory,memory?.speechFrequency?freshPick:null,clock());if(!p)continue;({next,meta,follow}=p);
    }
    else if(memory&&!fishRecall&&((mood==="normal"&&roll>=.75&&roll<.85)||(!["normal","quiet","fish","haiku","senryu","tanka","foreign","old"].includes(mood)&&roll>=.80&&roll<.90))){
     const p=moodUtterance(pick(["advice","moral","lecture","maxim","proverb","psychology","buddhist","gratitude","kindness","encourage","rest"],random),random,memory);({next,meta,follow}=p);
