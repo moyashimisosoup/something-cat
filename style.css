@@ -139,7 +139,10 @@ body { margin: 0; }
 .environment-object {position:absolute;bottom:clamp(22px,12svh,100px);width:clamp(38px,8vw,70px);height:auto;padding:5px;margin:0;background:none;border:0;cursor:pointer;pointer-events:auto;touch-action:manipulation;opacity:0;animation:world-arrive .5s ease-out forwards,world-float 2.8s ease-in-out .5s infinite;transform-origin:50% 75%;}
 .environment-object[data-side="left"]{left:clamp(8px,5vw,64px);}
 .environment-object[data-side="right"]{right:clamp(8px,5vw,64px);}
-.environment-object svg{display:block;width:100%;height:auto;overflow:visible;}
+.environment-object svg{display:block;width:100%;height:auto;overflow:visible;animation:world-drift var(--world-life,8s) linear both;}
+.environment-object[data-side="left"]{--world-drift:7px;}
+.environment-object[data-side="right"]{--world-drift:-7px;}
+@keyframes world-drift{from{translate:0 0;}to{translate:var(--world-drift,0px) 0;}}
 .environment-object[data-side="right"] svg{transform:scaleX(-1);}
 .environment-object[data-kind="butterfly"],.environment-object[data-kind="moth"],.environment-object[data-kind="feather"]{bottom:auto;top:clamp(70px,20svh,180px);}
 .environment-object[data-kind="mouse"]{animation:world-arrive .5s ease-out forwards,world-scurry 1.2s ease-in-out .5s infinite;}
@@ -152,7 +155,7 @@ body { margin: 0; }
 @keyframes world-glimmer{0%,100%{transform:scale(.8);opacity:.55;}50%{transform:scale(1.12);opacity:1;}}
 @keyframes world-depart{to{opacity:0;transform:translateY(10px) scale(.65);}}
 @media (max-height:480px){.environment-object{bottom:8px;}.environment-object[data-kind="butterfly"],.environment-object[data-kind="moth"],.environment-object[data-kind="feather"]{top:18px;}}
-@media (prefers-reduced-motion:reduce){.environment-object{animation:none!important;opacity:1;}.environment-object.departing{opacity:0;}}
+@media (prefers-reduced-motion:reduce){.environment-object,.environment-object svg{animation:none!important;opacity:1;}.environment-object.departing{opacity:0;}}
 
 /* Letter-by-letter speech: preserve final width/line breaks; no cursor or sound. */
 .speech-unrevealed { opacity:0; }

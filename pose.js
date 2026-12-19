@@ -76,7 +76,12 @@ const CAT_POSE=(()=>{
    const name=body?.choosePart({...input,resting},random)||chooseMotion({...input,resting},random);
    return name?playClip(name):null;
   }
-  function playClip(name,{continuation=false,onFinish=null}={}){
+  function triggerSpeech(input={}){
+  if(!canPlay())return null;
+  const name=body?.chooseSpeechCue({...input,resting},random);
+  return name?playClip(name):null;
+ }
+ function playClip(name,{continuation=false,onFinish=null}={}){
    if(!canPlay(continuation))return null;
    const part=body?.PARTS[name]?name:null;
    if(!part&&!MOTIONS[name])return null;
@@ -98,7 +103,7 @@ const CAT_POSE=(()=>{
    }
    raf=window.requestAnimationFrame(frame);return name;
   }
-  refresh();return {setResting,trigger,playClip,cancel,get rear(){return rear;}};
+  refresh();return {setResting,trigger,triggerSpeech,playClip,cancel,get rear(){return rear;}};
  }
  return {MOTIONS,chooseMotion,motionAt,tailBand,touchX,drawFrame,createPoseController};
 })();

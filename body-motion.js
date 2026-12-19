@@ -12,8 +12,29 @@ const CAT_BODY=(()=>{
    return side==="right"?"ear-right":"ear-left";
   }
   if(!resting&&gesture==="head"&&random()<.42)return random()<.5?"ear-left":"ear-right";
-  if(trigger==="idle"&&!resting){const roll=random();if(roll<.045)return random()<.5?"ear-left":"ear-right";if(roll<.075)return "stretch";}
+  if(trigger==="idle"&&!resting){const roll=random();if(roll<.045)return random()<.5?"ear-left":"ear-right";if(roll<.075)return "stretch";if(roll<.15)return "breath";}
   return null;
+ }
+ // M32: speech cues are optional, small and based on the actual utterance.
+ // Anatomical touches, special gestures, commands and literary chains retain
+ // their own response paths. Reuse existing bounded raster clips only.
+ function chooseSpeechCue({text="",meta={},gesture="tap",resting=false,near=false,mood="normal"}={},random=Math.random){
+  if(resting||near||gesture!=="tap"||typeof text!=="string"||!text)return null;
+  const kind=meta.kind;
+  if(!["ordinary","mood_line","daily_topic","daily_echo","world_echo","world_afterthought","generated"].includes(kind))return null;
+  if(text.length>85)return null;
+  const quiet=["sleepy","lazy","quiet","grumpy"].includes(mood);
+  let clip=null,chance=0;
+  if(/(?:眠くない|寝てない|起きてる)/.test(text)){clip="breath";chance=.36;}
+  else if(/(?:眠い|昼寝|ひと休み|微睡み|まどろみ|寝たい|休憩|あくび)/.test(text)){clip="breath";chance=.28;}
+  else if(/[？?]$|(?:かな|だろう|かしら)。?$/.test(text)){clip="lean";chance=.27;}
+  else if(kind==="world_echo"||kind==="world_afterthought"){clip="ear";chance=.28;}
+  else if(kind==="daily_echo"){clip="tail";chance=.22;}
+  else if(kind==="daily_topic"&&["word","fish","animal","cat"].includes(meta.dailyForm)){clip="ear";chance=.15;}
+  else if(/^(?:ふふ|いいね|面白い|楽しみ)/.test(text)){clip="tail";chance=.15;}
+  if(!clip||random()>=chance*(quiet?.6:1))return null;
+  if(clip==="ear"||clip==="lean")return clip+(random()<.5?"-left":"-right");
+  return clip==="tail"?"twitch":clip;
  }
  function partAt(name,p){
   if(!PARTS[name]||!Number.isFinite(p)||p<=0||p>=1)return 0;
@@ -134,6 +155,6 @@ const CAT_BODY=(()=>{
   }
   return {prepare,draw,hide,readyFor:(img,rear)=>ready&&!broken&&activeImage===img&&activeRear===rear};
  }
- return {PARTS,choosePart,partAt,bands,drawPart,leanOffset,coordinatedParts,stretchBands,createRenderer};
+ return {PARTS,choosePart,chooseSpeechCue,partAt,bands,drawPart,leanOffset,coordinatedParts,stretchBands,createRenderer};
 })();
 if(typeof module!=="undefined")module.exports=CAT_BODY;
