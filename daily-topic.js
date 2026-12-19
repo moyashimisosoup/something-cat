@@ -6,9 +6,18 @@
  else root.CAT_DAILY=api;
 })(typeof globalThis!=="undefined"?globalThis:this,()=>{
  const KEY="something-cat.daily-topic.v1",EXTRA_KEY="something-cat.daily-extra.v1",DAY=86400000;
- const EXTRA_LIMIT=4,EXTRA_GAP=4,EXTRA_CHANCE=.20;
+ const EXTRA_LIMIT=4,EXTRA_GAP=4,EXTRA_CHANCE=.20,FIRST_EXTRA_GAP=2,FIRST_EXTRA_CHANCE=.25;
  const DAILY_WORDS=Object.freeze(["余白","静寂","花鳥風月","木漏れ日","温故知新","知足","無常","小春日和","風雅","徒然","一期一会","月白","山紫水明","薄明","微睡み","逍遥","日和","余韻","閑寂","凪","朧","清風","風待ち","遠景","心地","水鏡","暁","風音","小夜","空蝉","灯火"]);
- const EXTRA_IDS=new Set(["calendar-date","calendar-year","calendar-nextyear","daily-word"]);
+ const FISH=["鯵","鰯","鰹","鮭","鯛","鯖","鰤","鱈","鮎","鰈","平目","秋刀魚","鱒","鰆","鱸","鱧"];
+ const ANIMALS=["カピバラ","ラッコ","ペンギン","ハリネズミ","カワセミ","カモノハシ","ツバメ","フクロウ","ヤマネ","モモンガ","ハクセキレイ","カワウソ"];
+ const CAT_LINES=["今日の予定は、まだ白紙。","今日のおすすめ。日なたでひと休み。","今日の研究課題は、箱の広さと居心地。","今日の目標は、よく眠ること。","今日の気になるもの。紙の端。","今日の献立は、想像の中では魚。","今日の議題は、枕の位置。","今日の発見。余白は落ち着く。","今日の楽しみは、昼寝の続き。","今日は、月のことでも考えよう。","今日の係は、窓辺の見張り。","今日のおすすめは、読書の途中で休むこと。","今日の仕事。……未定。","今日の計画は、計画を立てない。","今日は、丸いものを一つ褒めたい。","今日の希望は、大きな箱。"];
+ const WAKA=[9,10,33,57,5];
+ const EXTRA_IDS=new Set(["calendar-date","calendar-year","calendar-nextyear","daily-word",...FISH.map((_,i)=>"fish-"+i),...ANIMALS.map((_,i)=>"animal-"+i),...CAT_LINES.map((_,i)=>"cat-"+i),...WAKA.map(n=>"waka-"+n)]);
+ const entity=id=>({hubble_deploy:"hubble",voyager1:"voyager",voyager2:"voyager",apollo_soyuz:"apollo",blue_marble:"apollo"}[id]||id);
+ const hash=n=>{n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0;};
+ const atIndex=(a,n)=>a.length?a[hash(n)%a.length]:null;
+ const item=(id,text,form,c,target=id)=>({text,meta:{kind:"daily_topic",dailyTopicId:id,dailyForm:form,day:c.day,dailyEntity:target}});
+ const validId=id=>typeof id==="string"&&(EXTRA_IDS.has(id)||byId.has(id));
  const wordFor=day=>DAILY_WORDS[((day%DAILY_WORDS.length)+DAILY_WORDS.length)%DAILY_WORDS.length];
  // Dates use the calendar date recorded by the source, not an inferred UTC timestamp.
  const rows=[
@@ -80,7 +89,7 @@
   }else{
    text=t.verb+"日から、今日で"+elapsed.toLocaleString("ja-JP")+"日。";
   }
-  return {text,meta:{kind:"daily_topic",dailyTopicId:t.id,dailyForm:anniversary?(t.kind==="birth"?"birthday":"anniversary"):"elapsed",day:c.day,elapsedDays:elapsed}};
+  return {text,meta:{kind:"daily_topic",dailyTopicId:t.id,dailyEntity:entity(t.id),dailyForm:anniversary?(t.kind==="birth"?"birthday":"anniversary"):"elapsed",day:c.day,elapsedDays:elapsed}};
  }
  // The bonus pool is computed from the local civil date, never from network
  // data. Extra anniversaries are preferred; then categories rotate with date.
@@ -103,17 +112,56 @@
   const word=bank.shift(),offset=((c.day%bank.length)+bank.length)%bank.length;
   return [...exact,word,...bank.slice(offset),...bank.slice(0,offset)].filter(x=>!used.includes(x.meta.dailyTopicId));
  }
+ // M28: daily category selection is deterministic per local day. History only
+ // changes the choice within a category; exact anniversaries are exempt.
+ function variedCandidates(at,used=[],recent=[]){
+  const c=civil(at);if(!c)return [];
+  const excluded=new Set(recent.map(entity)),taken=new Set(used.map(entity));
+  const available=q=>!taken.has(q.meta.dailyEntity)&&!excluded.has(q.meta.dailyEntity);
+  const base=bonusCandidates(at,used,recent);
+  const exact=base.filter(q=>["birthday","anniversary"].includes(q.meta.dailyForm));
+  const word=item("daily-word","今日の言葉は「"+wordFor(c.day)+"」。","word",c,"word:"+wordFor(c.day));
+  const fish=FISH.map((name,i)=>item("fish-"+i,"今日の魚は、"+name+"。","fish",c));
+  const animals=ANIMALS.map((name,i)=>item("animal-"+i,"今日の生き物は、"+name+"。","animal",c));
+  const cat=CAT_LINES.map((line,i)=>item("cat-"+i,line,"cat",c));
+  const waka=WAKA.map(n=>item("waka-"+n,"今日の一首。","waka",c));
+  const elapsed=TOPICS.filter(t=>t.kind==="event"&&serial(t.year,t.month,t.date)<c.day&&(t.month!==c.month||t.date!==c.date)).map(t=>describe(t,c,false)).filter(available);
+  const milestones=elapsed.filter(q=>q.meta.elapsedDays%100===0);
+  const calendars=base.filter(q=>q.meta.dailyForm==="calendar").filter(q=>!used.includes(q.meta.dailyTopicId));
+  const words=[...(!used.includes("daily-word")?[word]:[]),...waka.filter(available)];
+  const living=[...fish,...animals].filter(available);
+  const cats=cat.filter(available);
+  const bands=[[30,words],[15,living],[20,calendars],[15,milestones.length?milestones:elapsed],[20,cats]].filter(([,a])=>a.length);
+  let draw=hash(c.day+7919)%bands.reduce((n,[w])=>n+w,0);
+  let primary=null;
+  for(const [w,a] of bands){if(draw<w){primary=a===words&&words.includes(word)&&hash(c.day+29)%3!==0?word:atIndex(a,c.day+171);break;}draw-=w;}
+  // Additional slots prioritize an unused exact date, then today's stable word
+  // before other categories. Rejected candidates never consume a slot.
+  const rest=[...words,...living,...calendars,...elapsed,...cats].filter(q=>q.meta.dailyTopicId!==primary?.meta.dailyTopicId);
+  return [...exact,...(primary?[primary]:[]),...rest].filter((q,i,a)=>a.findIndex(x=>x.meta.dailyTopicId===q.meta.dailyTopicId)===i);
+ }
+ function select(at,recent=[]){
+  const c=civil(at);if(!c)return null;
+  const exact=choose(at,recent);
+  if(exact&&["birthday","anniversary"].includes(exact.meta.dailyForm))return exact;
+  return variedCandidates(at,[],recent)[0]||null;
+ }
  function lookup(meta){
   if(meta?.kind==="daily_topic"&&meta.dailyTopicId==="daily-word"&&meta.dailyForm==="word"&&Number.isSafeInteger(meta.day)){
    const word=wordFor(meta.day);
    return {label:"今日の言葉："+word,category:"今日の話",voice:"猫が選んだ言葉",note:"今日の暦日から選んだ言葉です。意味や用例を調べられます。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(word+" 意味")};
+  }
+  if(meta?.kind==="daily_topic"&&["fish","animal"].includes(meta.dailyForm)){
+   const names=meta.dailyForm==="fish"?FISH:ANIMALS;
+   const idx=names.findIndex((_,i)=>meta.dailyTopicId===meta.dailyForm+"-"+i),name=names[idx];
+   if(name)return {label:name,category:"今日の話",voice:"猫が選んだ生き物",note:"名前や特徴を調べられます。旬や実際の観察を示すものではありません。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(name+(meta.dailyForm==="fish"?" 魚":" 動物"))};
   }
   const t=meta?.kind==="daily_topic"?byId.get(meta.dailyTopicId):null;
   return t?{label:t.label,category:"今日の話",voice:"史実・日付の紹介",note:"資料に記された暦日を基準に、今日との日数・年数を計算しています。時差がある出来事もあります。",source:t.source,reference:t.url,search:"https://www.google.com/search?q="+encodeURIComponent(t.label)}:null;
  }
  function create({storage=null,clock=Date.now,random=Math.random}={}){
   let seen=[],extras=[],gap=0,gapDay=null;
-  const validExtraId=id=>typeof id==="string"&&(EXTRA_IDS.has(id)||byId.has(id));
+  const validExtraId=validId;
   function mergeExtras(rows){
    const days=new Map();
    for(const row of rows){if(!row||!Number.isSafeInteger(row.day)||!Array.isArray(row.ids))continue;
@@ -125,15 +173,20 @@
   function refreshExtras(){
    try{const v=JSON.parse(storage?.getItem(EXTRA_KEY)||"null");if(v?.version===1&&Array.isArray(v.history))extras=mergeExtras([...extras,...v.history.slice(-62)]);}catch{}
   }
-  const clean=value=>Array.isArray(value)?value.filter(x=>x&&Number.isSafeInteger(x.day)&&typeof x.id==="string"&&(byId.has(x.id)||x.id==="skipped")).slice(-62):[];
+  const clean=value=>Array.isArray(value)?value.filter(x=>x&&Number.isSafeInteger(x.day)&&typeof x.id==="string"&&(validId(x.id)||x.id==="skipped")).slice(-62):[];
   function refresh(){
    try{const v=JSON.parse(storage?.getItem(KEY)||"null");if(v?.version===1){
     const days=new Map([...seen,...clean(v.history)].map(x=>[x.day,x]));seen=[...days.values()].sort((a,b)=>a.day-b.day).slice(-62);
    }}catch{}
   }
-  function next(){
+  function recentIds(day){
+   const days=[...new Set([...seen.map(x=>x.day),...extras.map(x=>x.day)].filter(d=>d<day))].sort((a,b)=>a-b).slice(-10);
+   return [...seen.filter(x=>days.includes(x.day)).map(x=>x.id),...extras.filter(x=>days.includes(x.day)).flatMap(x=>x.ids)];
+  }
+ function next(){
    refresh();const at=clock(),c=civil(at);if(!c||seen.some(x=>x.day===c.day))return null;
-   const topic=choose(at,seen.filter(x=>x.day<c.day).slice(-10).map(x=>x.id));
+   refreshExtras();
+   const topic=select(at,recentIds(c.day));
    if(!topic)return null;
    seen=[...seen,{day:c.day,id:topic.meta.dailyTopicId}].sort((a,b)=>a.day-b.day).slice(-62);
    try{storage?.setItem(KEY,JSON.stringify({version:1,history:seen}));}catch{}
@@ -142,16 +195,18 @@
   function extra({fresh=()=>true}={}){
    refresh();refreshExtras();
    const at=clock(),c=civil(at);
-   if(!c||!seen.some(x=>x.day===c.day&&byId.has(x.id)))return null;
+   if(!c||!seen.some(x=>x.day===c.day&&validId(x.id)))return null;
    if(gapDay!==c.day){gapDay=c.day;gap=0;}
    const today=extras.find(x=>x.day===c.day)?.ids||[];
    if(today.length>=EXTRA_LIMIT)return null;
-   gap=Math.min(EXTRA_GAP,gap+1);
-   if(gap<EXTRA_GAP)return null;
-   const draw=random();if(!Number.isFinite(draw)||draw<0||draw>=EXTRA_CHANCE)return null;
+   const minGap=today.length?EXTRA_GAP:FIRST_EXTRA_GAP;
+   gap=Math.min(minGap,gap+1);
+   if(gap<minGap)return null;
+   const draw=random();if(!Number.isFinite(draw)||draw<0||draw>=(today.length?EXTRA_CHANCE:FIRST_EXTRA_CHANCE)){if(!today.length)gap=0;return null;}
    const primary=seen.find(x=>x.day===c.day).id;
-   const recent=[...seen.filter(x=>x.day<c.day).slice(-10).map(x=>x.id),...extras.filter(x=>x.day<c.day).slice(-10).flatMap(x=>x.ids)];
-   const q=bonusCandidates(at,[primary,...today],recent).find(x=>fresh(x.text));
+   const recent=recentIds(c.day);
+   const all=variedCandidates(at,[primary,...today],recent);
+   const q=(all.find(x=>["birthday","anniversary"].includes(x.meta.dailyForm)&&fresh(x.text,x.meta))||all.find(x=>x.meta.dailyForm==="word"&&fresh(x.text,x.meta))||all.find(x=>fresh(x.text,x.meta)));
    if(!q)return null;
    extras=mergeExtras([...extras,{day:c.day,ids:[...today,q.meta.dailyTopicId]}]);gap=0;
    try{storage?.setItem(EXTRA_KEY,JSON.stringify({version:1,history:extras}));}catch{}
@@ -159,5 +214,5 @@
   }
   return {next,extra};
  }
- return Object.freeze({KEY,EXTRA_KEY,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,TOPICS,civil,choose,lookup,bonusCandidates,create});
+ return Object.freeze({KEY,EXTRA_KEY,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,bonusCandidates,variedCandidates,create});
 });
