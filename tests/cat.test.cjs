@@ -1549,3 +1549,45 @@ test("M30 rest dream and night butterfly echo require actual records, not select
  const v=m.dailyEcho(()=>0);assert.equal(v.meta.kind,"world_echo");assert.match(v.text,/今日来た蝶/);
  const before=m.snapshot().totalTaps;m.record(v.text,v.meta);assert.equal(m.snapshot().totalTaps,before+1);assert.equal(m.dailyEcho(()=>0),null);
 });
+
+test("M32 speech cues are bounded, selective and leave literary chains and gestures alone",()=>{
+ const cue=BODY_M6.chooseSpeechCue;
+ const q={text:"今日はどうしようかな。",meta:{kind:"ordinary"}};
+ assert.equal(cue(q,()=>0),"lean-left");
+ assert.equal(cue(q,()=>.99),null);
+ assert.equal(cue({...q,resting:true},()=>0),null);
+ assert.equal(cue({...q,near:true},()=>0),null);
+ assert.equal(cue({...q,gesture:"head"},()=>0),null);
+ assert.equal(cue({...q,meta:{kind:"waka"}},()=>0),null);
+ assert.equal(cue({text:"眠いね。",meta:{kind:"ordinary"}},()=>0),"breath");
+ assert.equal(cue({text:"今日の言葉。",meta:{kind:"daily_topic",dailyForm:"word"}},()=>0),"ear-left");
+ assert.equal(cue({text:"今日の言葉。",meta:{kind:"daily_echo"}},()=>0),"twitch");
+ assert.equal(cue({text:"いいね。",meta:{kind:"ordinary"},mood:"quiet"},()=>.1),null);
+ assert.equal(BODY_M6.choosePart({trigger:"idle"},()=>.12),"breath");
+});
+test("M33 seasonal weights are normalized and favor seasonal objects without excluding any",()=>{
+ const {SEASON_WEIGHTS,seasonAt}=require("../environment.js");
+ for(const weights of Object.values(SEASON_WEIGHTS)){assert.equal(weights.length,8);assert.equal(weights.reduce((a,b)=>a+b,0),100);assert.ok(weights.every(n=>n>0));}
+ for(const [month,season] of [[0,"winter"],[3,"spring"],[6,"summer"],[9,"autumn"]])assert.equal(seasonAt(new Date(2026,month,15)),season);
+ assert.ok(SEASON_WEIGHTS.spring[1]>SEASON_WEIGHTS.winter[1]);
+ assert.ok(SEASON_WEIGHTS.autumn[2]>SEASON_WEIGHTS.spring[2]);
+ assert.ok(SEASON_WEIGHTS.winter[4]>SEASON_WEIGHTS.summer[4]);
+});
+test("M33 early idle boost is limited to first awake, unseen appearance",()=>{
+ const {idleChance}=require("../environment.js");
+ const base={earlyIdle:true,elapsed:45000};
+ assert.equal(idleChance(base),.14);
+ for(const extra of [{elapsed:19999},{elapsed:180001},{resting:true},{seen:true},{earlyIdle:false}])assert.equal(idleChance({...base,...extra}),.045);
+ let now=new Date(2026,11,19).getTime(),roll=.1;
+ const e=createEnvironment({clock:()=>now,random:()=>roll,earlyIdle:true,seasonal:true});
+ now+=45000;const a=e.spawn({idle:true});assert.ok(a);assert.equal(e.presented(a.event.id),true);
+ now=a.event.until+50000;assert.equal(e.spawn({idle:true}),null);
+});
+test("M33 afterthought requires actual presentation, departure and a bounded fresh window",()=>{
+ let now=1000;const e=createEnvironment({clock:()=>now,random:()=>0,earlyIdle:true});
+ const a=e.spawn();assert.equal(e.discard(a.event.id),true);now=a.event.until+15000;assert.equal(e.afterthought(),null);
+ now+=50000;const b=e.spawn();assert.ok(b);assert.equal(e.presented(b.event.id+1),false);assert.equal(e.presented(b.event.id),true);assert.equal(e.presented(b.event.id),false);
+ assert.equal(e.afterthought(),null);now+=1000;assert.ok(e.interact(b.event.id));now+=7999;assert.equal(e.afterthought(),null);now++;
+ assert.equal(e.afterthought({fresh:()=>false}),null);const q=e.afterthought();assert.equal(q.meta.kind,"world_afterthought");assert.equal(q.meta.object,b.event.kind);assert.equal(e.afterthought(),null);
+ now+=150000;const c=e.spawn();assert.ok(e.presented(c.event.id));now=c.event.until+120001;assert.equal(e.afterthought(),null);
+});
