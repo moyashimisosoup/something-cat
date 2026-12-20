@@ -177,6 +177,25 @@
     "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110045",
     "checked_on": "2026-12-21"
    }
+  },
+  {
+   "cardNo": 87,
+   "poemId": "p087",
+   "author": "寂蓮法師",
+   "anthology": "新古今和歌集",
+   "anthology_no": 491,
+   "supplement": "詞書は五十首歌を奉った折の歌。建仁元年に後鳥羽院が主催した老若五十首歌合の一首で、にわか雨のあと槙の葉の露も乾かぬうちに夕霧が立ちのぼる秋の夕暮れを詠む。",
+   "related": [
+    "後鳥羽院",
+    "老若五十首歌合",
+    "建仁元年",
+    "秋の夕霧"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』43『新古今和歌集』151ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00430151",
+    "checked_on": "2026-12-21"
+   }
   }
  ]
 }
