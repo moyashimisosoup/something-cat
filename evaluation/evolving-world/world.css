@@ -1,0 +1,59 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; background: #f7f3ec; color: #514d45;
+  font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; }
+body { margin: 0; padding: 16px; }
+header, .controls, .state-demo { max-width: 1100px; margin: 0 auto 14px; }
+h1 { font-size: 19px; margin: 0 0 6px; }
+h2 { font-size: 16px; }
+p { line-height: 1.6; font-size: 14px; }
+.controls { background: #fffefa; border: 1px solid #e1d9cd; border-radius: 14px; padding: 12px 14px; }
+.group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; font-size: 14px; }
+button, select, input { font: inherit; font-size: 14px; min-height: 40px; }
+button { color: #655c50; border: 1px solid #d8d0c3; border-radius: 20px;
+  background: #fffdf8; cursor: pointer; padding: 6px 14px; touch-action: manipulation; }
+button[aria-pressed="true"] { background: #e9e0cf; border-color: #b7a888; }
+button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid #8e8172; outline-offset: 2px; }
+#scene-summary { margin: 8px 0 0; }
+#panels { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.panel { margin: 0; }
+.panel figcaption { font-size: 14px; margin: 0 0 6px; }
+.panel figcaption small { color: #72685c; display: block; line-height: 1.5; }
+
+/* One scene: same cat, same width in every variant. Decorations live in
+   the lower-left corner, never cover the cat, bubble or lookup button,
+   and shrink (or drop detail) instead of shrinking the cat. */
+.scene { position: relative; width: var(--scene-w, 390px); max-width: 94vw;
+  aspect-ratio: 390 / 560; background: #f7f3ec; border: 1px solid #e6e0d6;
+  border-radius: 16px; overflow: hidden; }
+.scene .bubble { position: absolute; top: 4%; left: 50%; transform: translateX(-50%);
+  max-width: 82%; margin: 0; padding: 10px 18px; text-align: center; z-index: 3;
+  background: #fffefa; border: 1px solid #e6e0d6; border-radius: 24px;
+  font-size: 16px; line-height: 1.55; pointer-events: none; }
+.scene .cat { position: absolute; left: 50%; bottom: 9%; transform: translateX(-50%);
+  width: min(72%, 300px); z-index: 2; pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+              linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect; }
+.scene .lookup-mock { position: absolute; right: 12px; bottom: 12px; z-index: 4;
+  min-height: 40px; font-size: 13px; }
+.scene .deco { position: absolute; left: 1%; bottom: 2.5%; z-index: 1;
+  width: 43%; max-width: 176px; pointer-events: none; }
+.scene[data-narrow="true"] .deco { width: 32%; }
+.scene[data-narrow="true"] .deco .detail { display: none; } /* drop detail first */
+.scene .mouse-btn { position: absolute; left: 19%; bottom: 4.5%; z-index: 3;
+  width: 20%; max-width: 80px; padding: 2px; border: 0; background: none;
+  min-height: 0; cursor: pointer; }
+.scene .mouse-btn svg, .scene .deco svg { display: block; width: 100%; height: auto; }
+.scene .mouse-speech { position: absolute; left: 24%; bottom: 15%; z-index: 4;
+  margin: 0; padding: 5px 11px; background: #fffefa; border: 1px solid #e6e0d6;
+  border-radius: 16px; font-size: 13px; pointer-events: none; }
+.scene .other-cat { position: absolute; right: 6%; top: 16%; width: 13%;
+  opacity: .45; z-index: 1; pointer-events: none; }
+.scene .leaf-move { transition: transform 600ms ease; }
+.scene .leaf-move.moved { transform: translateX(6px) rotate(8deg); }
+@media (prefers-reduced-motion: reduce) {
+  .scene .leaf-move { transition: none; }
+}
+.state-demo pre { background: #fffefa; border: 1px solid #e1d9cd; border-radius: 12px;
+  padding: 10px 12px; font-size: 12.5px; overflow: auto; }
