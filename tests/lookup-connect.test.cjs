@@ -37,9 +37,10 @@ test("all 100 waka show a gloss in the panel; splits get a cat-voice note", () =
   assert.match(x.voice, /猫の注記/);
 });
 
-test("candidate pool (117) joins from 2026-12-21; past dates unchanged", () => {
+test("candidate pool (123) joins from 2026-12-21; past dates unchanged", () => {
+  // 117 + 6 holds resolved 2026-12-21 (see docs/KN_HOLDS_ANECDOTES.md)
   const total = data.candidates.words.length + data.candidates.organisms.length + data.candidates.calendar.length;
-  assert.equal(total, 117);
+  assert.equal(total, 123);
   const past = Daily.variedCandidates(new Date(2026, 11, 20, 12));
   assert.equal(past.filter((q) => String(q.meta.dailyTopicId).startsWith("cand-")).length, 0);
   const future = Daily.variedCandidates(new Date(2026, 11, 25, 12));
@@ -50,7 +51,7 @@ test("candidate pool (117) joins from 2026-12-21; past dates unchanged", () => {
       if (String(q.meta.dailyTopicId).startsWith("cand-")) seen.add(q.meta.dailyTopicId);
     }
   }
-  assert.equal(seen.size, 117);
+  assert.equal(seen.size, 123);
   const cand = future.find((q) => q.meta.dailyForm === "word_candidate");
   const x = Daily.lookup(cand.meta);
   assert.ok(x && x.source && x.reference && /読み：/.test(x.note));
