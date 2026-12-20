@@ -66,7 +66,7 @@ const candCal = read("data/candidates/calendar.json").items.filter((i) => i.stat
 const candidates = {
   words: candWords.map((i) => ({ id: i.id, term: i.term, reading: i.reading, summary: i.summary, example: i.example, source: i.source_name, reference: i.source_url })),
   organisms: candOrgs.map((i) => ({ id: i.id, name: i.name, reading: i.reading, summary: i.summary, example: i.observation, source: i.source_name, reference: i.source_url })),
-  calendar: candCal.map((i) => ({ id: i.id, label: i.label, year: i.year, month: i.month, day: i.day, summary: i.summary, source: i.source_name, reference: i.source_url })),
+  calendar: candCal.map((i) => ({ id: i.id, label: i.label, year: i.year, month: i.month, day: i.day, kind: i.date_kind, summary: i.summary, source: i.source_name, reference: i.source_url })),
 };
 
 const data = { version: 1, adoptedOn: "2026-12-20", notes, waka, candidates };

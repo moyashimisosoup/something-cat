@@ -131,14 +131,15 @@
   const cat=CAT_LINES.map((line,i)=>item("cat-"+i,line,"cat",c));
   const waka=WAKA.map(n=>item("waka-"+n,"今日の一首。","waka",c));
   const candOn=c.day>=CANDIDATE_FROM;
-  const rotate=(a,n)=>{if(!a.length)return a;const o=hash(c.day+4243)%a.length;return [...a.slice(o),...a.slice(0,o)].slice(0,n);};
-  const candWords=candOn?rotate(CAND.words,8).map(x=>item(x.id,"今日の言葉は「"+x.term+"」。","word_candidate",c,"word:"+x.term)).filter(available):[];
-  const candOrgs=candOn?rotate(CAND.organisms,6).map(x=>item(x.id,"今日の生き物は、"+x.name+"。","organism_candidate",c)).filter(available):[];
+  const rotate=(a,n,salt)=>{if(!a.length)return a;const o=hash(c.day+salt)%a.length;return [...a.slice(o),...a.slice(0,o)].slice(0,n);};
+  const candWords=candOn?rotate(CAND.words,8,4243).map(x=>item(x.id,"今日の言葉は「"+x.term+"」。","word_candidate",c,"word:"+x.term)).filter(available):[];
+  const candOrgs=candOn?rotate(CAND.organisms,6,8191).map(x=>item(x.id,"今日の生き物は、"+x.name+"。","organism_candidate",c)).filter(available):[];
   const candCalAll=candOn?CAND.calendar.filter(x=>serial(x.year,x.month,x.day)<c.day):[];
-  const candCal=candOn?[...candCalAll.filter(x=>x.month===c.month&&x.day===c.date),...rotate(candCalAll.filter(x=>!(x.month===c.month&&x.day===c.date)),8)].map(x=>{
+  const candCal=candOn?[...candCalAll.filter(x=>x.month===c.month&&x.day===c.date),...rotate(candCalAll.filter(x=>x.kind!=="birth"&&!(x.month===c.month&&x.day===c.date)),8,16381)].map(x=>{
    const ann=x.month===c.month&&x.day===c.date,elapsed=c.day-serial(x.year,x.month,x.day);
-   return {text:ann?(c.year-x.year)+"年前の今日、"+x.label+"。":x.label+"から、今日で"+elapsed.toLocaleString("ja-JP")+"日。",
-    meta:{kind:"daily_topic",dailyTopicId:x.id,dailyForm:ann?"anniversary":"elapsed",day:c.day,elapsedDays:elapsed,dailyEntity:x.id}};
+   const birth=x.kind==="birth";
+   return {text:ann?(birth?"今日は、"+x.label+"が生まれた日。"+(c.year-x.year)+"年前だね。":(c.year-x.year)+"年前の今日、"+x.label+"。"):x.label+"から、今日で"+elapsed.toLocaleString("ja-JP")+"日。",
+    meta:{kind:"daily_topic",dailyTopicId:x.id,dailyForm:ann?(birth?"birthday":"anniversary"):"elapsed",day:c.day,elapsedDays:elapsed,dailyEntity:x.id}};
   }).filter(available):[];
   const elapsed=[...TOPICS.filter(t=>t.kind==="event"&&serial(t.year,t.month,t.date)<c.day&&(t.month!==c.month||t.date!==c.date)).map(t=>describe(t,c,false)).filter(available),...candCal.filter(q=>q.meta.dailyForm==="elapsed")];
   const milestones=elapsed.filter(q=>q.meta.elapsedDays%100===0);
@@ -153,7 +154,7 @@
   // Additional slots prioritize an unused exact date, then today's stable word
   // before other categories. Rejected candidates never consume a slot.
   const rest=[...words,...living,...calendars,...elapsed,...cats].filter(q=>q.meta.dailyTopicId!==primary?.meta.dailyTopicId);
-  return [...candCal.filter(q=>q.meta.dailyForm==="anniversary"),...exact,...(primary?[primary]:[]),...rest].filter((q,i,a)=>a.findIndex(x=>x.meta.dailyTopicId===q.meta.dailyTopicId)===i);
+  return [...candCal.filter(q=>["anniversary","birthday"].includes(q.meta.dailyForm)),...exact,...(primary?[primary]:[]),...rest].filter((q,i,a)=>a.findIndex(x=>x.meta.dailyTopicId===q.meta.dailyTopicId)===i);
  }
  function select(at,recent=[]){
   const c=civil(at);if(!c)return null;
@@ -187,7 +188,7 @@
    const pool=meta.dailyForm==="word_candidate"?CAND.words:CAND.organisms;
    const x=pool.find(y=>y.id===meta.dailyTopicId);
    if(x){const label=x.term||x.name;
-    return noteLookup(x,meta.dailyForm==="word_candidate"?"今日の言葉："+label:label,"今日の話","猫が選んだ言葉","https://www.google.com/search?q="+encodeURIComponent(label+" 意味"));}
+    return noteLookup(x,meta.dailyForm==="word_candidate"?"今日の言葉："+label:label,"今日の話",meta.dailyForm==="word_candidate"?"猫が選んだ言葉":"猫が選んだ生き物","https://www.google.com/search?q="+encodeURIComponent(label+" 意味"));}
   }
   const candTopic=meta?.kind==="daily_topic"?CAND.calendar.find(x=>x.id===meta.dailyTopicId):null;
   if(candTopic)return {label:candTopic.label,category:"今日の話",voice:"史実・日付の紹介",
