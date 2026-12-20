@@ -295,7 +295,7 @@ try{
   panel.update(lookupForSpeech(q.text,q.meta));
  });
  await wakaPage.locator("#lookup-toggle").click();assert.match(await wakaPage.locator("#lookup-label").textContent(),/^今日の言葉：/);
- assert.equal(await wakaPage.locator("#lookup-reference").isVisible(),false);
+ assert.equal(await wakaPage.locator("#lookup-reference").isVisible(),true); // M39: lookup notes now carry a cited reference link
  assert.match(decodeURIComponent(await wakaPage.locator("#lookup-search").getAttribute("href")),/意味$/);
  assert.deepEqual(wakaExternal,[]);
  await wakaPage.screenshot({path:new URL("app-daily-word-lookup.png",dir).pathname});
