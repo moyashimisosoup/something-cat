@@ -724,10 +724,8 @@
    "cat_line": "大丈夫って、自分で言うとすごい人みたいだね。",
    "category": "仏教由来の日常語",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "大丈夫は立派な人を指す丈夫に大が付き、仏や菩薩の呼び名にもなって、やがて安全・確実なさまを表すようになったともいわれてるんだ。",
-   "hold_reason": "開いた2ページで「菩薩の呼び方」と「仏の別名」で説明が食い違い、転義の典拠を辞典等で再確認したいため。",
    "id": "trivia-daijoubu",
    "reading": "だいじょうぶ",
    "related": [
@@ -735,12 +733,17 @@
     "玄関"
    ],
    "source": {
-    "encyclopedia": null,
+    "encyclopedia": {
+     "name": "デジタル大辞泉「だいじょうぶ【大丈夫】」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001011185800",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "大丈夫の項",
     "name": "ウォーカープラス「実は仏教由来の言葉30選」",
     "url": "https://www.walkerplus.com/trend/matome/article/1121514/amp/"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "大丈夫"
   },
   {
@@ -1168,10 +1171,8 @@
    "cat_line": "お坊さんと一緒に、海を渡ってきたんだ。",
    "category": "僧と仏具",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "位牌は仏教伝来時にはなく鎌倉時代に禅宗と共に伝わったとされ、儒教の位版など複数の思想が結びついて生まれたともいわれてるんだ。",
-   "hold_reason": "起源が儒教・神道・仏教の複合とされ、単一の仏教由来として断定しにくいため。",
    "id": "trivia-ihai",
    "reading": "いはい",
    "related": [
@@ -1179,34 +1180,42 @@
     "坊主"
    ],
    "source": {
-    "encyclopedia": null,
+    "encyclopedia": {
+     "name": "日本大百科全書「位牌」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000022270",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "⑭位牌（いはい）",
     "name": "勝光寺「よくわかる仏事」",
     "url": "https://www.shoukouji.org/butuji.html"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "位牌"
   },
   {
    "cat_line": "何もないって、いいことなんだね。",
    "category": "仏教由来の日常語",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "無事は仏教で平穏で障害のないさまや、こだわりなく心が凪いだ状態を指し、事故や病気のない現在の意味と重なる。",
-   "hold_reason": "確認できたのが一般向けコラム1件のみで、辞典・宗派公式等での裏付けが弱いため。",
    "id": "trivia-buji",
    "reading": "ぶじ",
    "related": [
     "大丈夫"
    ],
    "source": {
-    "encyclopedia": null,
+    "encyclopedia": {
+     "name": "デジタル大辞泉「ぶじ【無事】」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001016057200",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "無事見出し",
     "name": "納骨堂辞典「仏教が由来の日常の言葉」",
     "url": "https://xn--i6q32n248aispxtm.com/column/1179"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "無事"
   },
   {

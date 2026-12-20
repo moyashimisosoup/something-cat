@@ -131,10 +131,8 @@
    "cat_line": "半端な数字には、王女さまの話がついてるね。",
    "category": "スポーツ・遊び",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「マラソン」項目で確認すべき（未直接確認）",
+   "confidence": "high",
    "fact": "マラソンの42.195kmは1924年のパリ大会から正式な距離とされ、1908年のロンドン大会で王女の希望によりスタート地点が移って延びた距離にならったといわれている。",
-   "hold_reason": "王女の希望で延びたという逸話は児童書経由の紹介であり、一次資料での裏付け確認が済むまで保留する。",
    "id": "trivia-broad-marathon",
    "reading": "まらそん",
    "related": [
@@ -143,12 +141,17 @@
    ],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "日本大百科全書「マラソン」",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「マラソン」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102007261300",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "回答③児童書の「マラソンの由来と距離のなぞ」紹介箇所",
     "name": "レファレンス協同データベース（国立国会図書館）",
     "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000276595&page=ref_view"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "マラソンの42.195km"
   },
   {
@@ -177,168 +180,192 @@
    "cat_line": "1秒を、原子の振動で数えるんだね。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "1秒は1967年から天文ではなく原子で定義され、セシウム133原子の遷移に対応する放射の周期の91億9263万1770倍の継続時間とされる。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。",
    "id": "trivia-broad-byou-teigi",
    "reading": "いちびょうのていぎ",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "日本大百科全書「秒」",
+    "encyclopedia": {
+     "name": "日本大百科全書「秒」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000194083",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "「国際単位系SIにおける秒の定義」節",
     "name": "情報通信研究機構「日本標準時」",
     "url": "https://www.nict.go.jp/sts/jst.html"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "1秒の定義"
   },
   {
    "cat_line": "12は、分けやすい数なんだね。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "1ダースは12個、12ダースは1グロスで144個。12でまとめる考えは、1年が月の周期のほぼ12倍であることに由来するともいわれてるんだ。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。",
    "id": "trivia-broad-dozen-juuni",
    "reading": "だーすとじゅうに",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "世界大百科事典「十二進法」",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「ダース」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102004535000",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "世界大百科事典「十二進法」冒頭（ダース・グロス）",
     "name": "コトバンク「十二進法」（世界大百科事典収録）",
     "url": "https://kotobank.jp/word/%E5%8D%81%E4%BA%8C%E9%80%B2%E6%B3%95-527430"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "ダースと12"
   },
   {
    "cat_line": "丸の大きさが変わっても、比は同じなんだ。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "円周率は円周の直径に対する比で、どの円でも一定の約3.14159。アルキメデスは正96角形を用いてその範囲を理論的に示した。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。",
    "id": "trivia-broad-enshuritsu",
    "reading": "えんしゅうりつ",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "世界大百科事典「円周率」",
+    "encyclopedia": {
+     "name": "日本大百科全書「円周率」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000033626",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "世界大百科事典「円周率」冒頭とアルキメデスの段落",
     "name": "コトバンク「円周率」（世界大百科事典収録）",
     "url": "https://kotobank.jp/word/%E5%86%86%E5%91%A8%E7%8E%87-38162"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "円周率"
   },
   {
    "cat_line": "4桁ずつ、名前が変わるんだ。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "日本語の大きな数は4桁ごとに区切り、万は10の4乗、億は10の8乗、兆は10の12乗、京は10の16乗と、1万倍ごとに新しい名が付く。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。",
    "id": "trivia-broad-kanji-ookina-kazu",
    "reading": "まんおくちょうけい",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "日本大百科全書「命数法」",
+    "encyclopedia": {
+     "name": "日本大百科全書「命数法」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000224172",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "ブリタニカ「命数法」（万・億・兆・京の値）",
     "name": "コトバンク「命数法」（ブリタニカ国際大百科事典収録）",
     "url": "https://kotobank.jp/word/%E5%91%BD%E6%95%B0%E6%B3%95-141112"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "万・億・兆・京"
   },
   {
    "cat_line": "分銅じゃなく、自然の決まりが基準なんだ。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
-   "fact": "キログラムは2019年5月20日から、国際キログラム原器という分銅ではなく、普遍的な物理定数であるプランク定数に基づいて定義されるようになった。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。",
+   "confidence": "high",
+   "fact": "キログラムは2019年5月20日から、国際キログラム原器という分銅ではなく、普遍的な物理定数であるプランク定数に基づいて定義されるようになった。なお百科事典項目は国際キログラム原器基準の旧説明のため、2019年のプランク定数基準への変更は別資料で裏付ける。",
    "id": "trivia-broad-kilogram-teigi",
    "reading": "きろぐらむのていぎへんこう",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "日本大百科全書「キログラム」",
+    "encyclopedia": {
+     "name": "日本大百科全書「キログラム」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000070566",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "冒頭要旨（2019年5月20日、原器からプランク定数へ）",
     "name": "産業技術総合研究所「キログラムの新しい定義」",
     "url": "https://staff.aist.go.jp/n.kuramoto/1221-1227_電通会誌12月_05.pdf"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "キログラムの定義変更"
   },
   {
    "cat_line": "地球を測って、ものさしを作ったんだ。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "メートルは当初、地球の子午線の赤道から北極までの長さの1000万分の1と定められ、測量に基づいてメートル原器が作られた。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。",
    "id": "trivia-broad-meter-yurai",
    "reading": "めーとるのゆらい",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "日本大百科全書「メートル」",
+    "encyclopedia": {
+     "name": "日本大百科全書「メートル」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000224513",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "「メートルの定義の変遷」節",
     "name": "産業技術総合研究所 計量標準総合センター「長さ：メートル」",
     "url": "https://unit.aist.go.jp/nmij/library/mise_en_pratique/length/"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "メートルの由来"
   },
   {
    "cat_line": "尺も升も、昔のものさしなんだ。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "尺貫法は長さの尺、容積の升、質量の貫を基本とする日本の伝統的な単位系で、1959年に原則廃止され、1966年以後はメートル法に統一された。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。",
    "id": "trivia-broad-shakkanho",
    "reading": "しゃっかんほう",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "世界大百科事典「尺貫法」",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「尺貫法」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102003420900",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "世界大百科事典「尺貫法」冒頭（廃止と統一の年）",
     "name": "コトバンク「尺貫法」（世界大百科事典収録）",
     "url": "https://kotobank.jp/word/%E5%B0%BA%E8%B2%AB%E6%B3%95-76054"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "尺貫法"
   },
   {
    "cat_line": "何もない、を数にするってすごいね。",
    "category": "単位・数",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "0を空位の記号としてだけでなく数として扱い計算法を確立したのはインドとされ、7世紀のブラフマグプタが0の計算を扱ったともいわれてるんだ。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。諸説の範囲も本文で再確認する。",
    "id": "trivia-broad-zero-hakken",
    "reading": "ぜろのはっけん",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "世界大百科事典「ゼロ」",
+    "encyclopedia": {
+     "name": "日本大百科全書「ゼロ」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000133250",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "世界大百科事典「ゼロ」インドとブラフマグプタの段落",
     "name": "コトバンク「ゼロ」（世界大百科事典・日本大百科全書収録）",
     "url": "https://kotobank.jp/word/%E3%81%9C%E3%82%8D-3157501"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "0の発見"
   },
   {
@@ -465,21 +492,24 @@
    "cat_line": "山の名前が、県の名前になったんだね。",
    "category": "地理・地名の由来",
    "checked_on": "2026-12-21",
-   "confidence": "medium",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "confidence": "high",
    "fact": "静岡県名の由来には諸説あり、1869年に府中藩の改称で「静岡」が採用され、「シズ」は賤機山に由来するともいわれてるんだ。",
-   "hold_reason": "出典ページ本文を直接閲覧できず検索結果の確認にとどまるため、本文再確認後にcandidate化する（閲覧時の429による）。諸説の扱いも本文で再確認する。",
    "id": "trivia-broad-shizuoka-namae",
    "reading": "しずおかのなのゆらい",
    "related": [],
    "source": {
     "checked_on": "2026-12-21",
-    "encyclopedia": "日本大百科全書「静岡」",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「静岡［市］」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102003252800",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "locator": "静岡県の変遷・県名由来の注記",
     "name": "静岡県統計「県・市町村の変遷」",
     "url": "http://toukei.pref.shizuoka.jp/toukeikikakuhan/page/nenkan/documents/01_1.pdf"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "静岡の名の由来"
   },
   {
