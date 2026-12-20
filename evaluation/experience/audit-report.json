@@ -1,0 +1,429 @@
+{
+  "annual": [
+    {
+      "year": 2026,
+      "days": 365,
+      "forms": {
+        "elapsed": 53,
+        "calendar": 70,
+        "cat": 62,
+        "animal": 20,
+        "anniversary": 20,
+        "birthday": 14,
+        "word": 69,
+        "fish": 25,
+        "waka": 32
+      },
+      "missed": 0,
+      "repeat": 0,
+      "longest": 4,
+      "topEntities": [
+        [
+          "calendar-year",
+          25
+        ],
+        [
+          "calendar-nextyear",
+          23
+        ],
+        [
+          "calendar-date",
+          22
+        ],
+        [
+          "hubble",
+          8
+        ],
+        [
+          "apollo",
+          8
+        ],
+        [
+          "cat-5",
+          7
+        ],
+        [
+          "bennu",
+          6
+        ],
+        [
+          "cat-0",
+          6
+        ]
+      ]
+    },
+    {
+      "year": 2028,
+      "days": 366,
+      "forms": {
+        "elapsed": 58,
+        "cat": 68,
+        "waka": 33,
+        "word": 70,
+        "calendar": 52,
+        "anniversary": 20,
+        "birthday": 14,
+        "fish": 34,
+        "animal": 17
+      },
+      "missed": 0,
+      "repeat": 0,
+      "longest": 4,
+      "topEntities": [
+        [
+          "calendar-year",
+          19
+        ],
+        [
+          "calendar-nextyear",
+          18
+        ],
+        [
+          "calendar-date",
+          15
+        ],
+        [
+          "apollo",
+          9
+        ],
+        [
+          "voyager",
+          8
+        ],
+        [
+          "cat-3",
+          7
+        ],
+        [
+          "hubble",
+          7
+        ],
+        [
+          "landsat1",
+          6
+        ]
+      ]
+    }
+  ],
+  "short": {
+    "trials": 1000,
+    "first": 1000,
+    "hits": 399,
+    "relationship": 645,
+    "sample": [
+      [
+        "今日の言葉は「知足」。",
+        "……どちらさま。",
+        "つれづれ。",
+        "することがなく、手持ちぶさたなこと。",
+        "私の得意分野だ。"
+      ],
+      [
+        "今日の言葉は「知足」。",
+        "歩く速度で考える。",
+        "靴を履くところから。",
+        "……どちらさま。",
+        "道の先には何があるかな。"
+      ],
+      [
+        "今日の言葉は「知足」。",
+        "それだけ。",
+        "Domani.",
+        "ごはんの気配。",
+        "しー。"
+      ]
+    ]
+  },
+  "mixed": [
+    {
+      "year": 2026,
+      "visits": 60,
+      "taps": 990,
+      "spoken": 302,
+      "silent": 688,
+      "restStarts": 15,
+      "dayOrigins": 67,
+      "overCap": 0,
+      "duplicateDaily": 0,
+      "relationship": 13,
+      "duplicateRelationship": 0,
+      "worldShown": 6,
+      "worldAfterthought": 0,
+      "missingWorld": 0,
+      "forms": {
+        "cat": 8,
+        "calendar": 14,
+        "word": 23,
+        "waka": 9,
+        "birthday": 1,
+        "elapsed": 4,
+        "fish": 3,
+        "animal": 4,
+        "anniversary": 1
+      },
+      "kinds": {
+        "daily_topic": 58,
+        "mood_line": 57,
+        "relationship": 13,
+        "calendar": 2,
+        "daily_echo": 10,
+        "word": 4,
+        "ordinary": 51,
+        "world_proverb_explained": 2,
+        "poem_created": 14,
+        "rest_murmur": 9,
+        "rest_wake": 14,
+        "waka_quote": 12,
+        "waka_detail": 10,
+        "meta": 3,
+        "contact_murmur": 10,
+        "fish_shout": 3,
+        "fish_recall": 2,
+        "rest_annoyed": 5,
+        "world_proverb_original": 1,
+        "waka_comment": 1,
+        "generated": 3,
+        "rest_dream": 2,
+        "anecdote": 4,
+        "reflection": 7,
+        "anecdote_immediate": 2,
+        "anecdote_followup": 1,
+        "poem_replayed": 1,
+        "poem_revised": 1
+      },
+      "samples": [
+        {
+          "day": 1,
+          "text": "今日は1月7日、水曜日。",
+          "kind": "daily_topic"
+        },
+        {
+          "day": 1,
+          "text": "嘘つきは泥棒の始まり。",
+          "kind": "mood_line"
+        },
+        {
+          "day": 1,
+          "text": "また来たね。",
+          "kind": "relationship"
+        },
+        {
+          "day": 2,
+          "text": "新しい年まで、今日からあと353日。",
+          "kind": "daily_topic"
+        },
+        {
+          "day": 2,
+          "text": "火曜日の猫。",
+          "kind": "calendar"
+        },
+        {
+          "day": 2,
+          "text": "今日の言葉は「無常」。",
+          "kind": "daily_topic"
+        },
+        {
+          "day": 2,
+          "text": "昼寝の時間も過ぎていく。",
+          "kind": "daily_echo"
+        },
+        {
+          "day": 2,
+          "text": "ヒューリスティック。",
+          "kind": "mood_line"
+        },
+        {
+          "day": 2,
+          "text": "経験を頼りに、手早く答えを探す方法のこと。",
+          "kind": "mood_line"
+        },
+        {
+          "day": 2,
+          "text": "早く答えが出ても、正しいとは限らない。",
+          "kind": "mood_line"
+        },
+        {
+          "day": 2,
+          "text": "何度も触るなあ。",
+          "kind": "mood_line"
+        },
+        {
+          "day": 2,
+          "text": "雲海",
+          "kind": "word"
+        },
+        {
+          "day": 2,
+          "text": "前足。",
+          "kind": "ordinary"
+        },
+        {
+          "day": 2,
+          "text": "毛布が足りない。",
+          "kind": "mood_line"
+        },
+        {
+          "day": 2,
+          "text": "今日は今年の13日目。",
+          "kind": "daily_topic"
+        },
+        {
+          "day": 2,
+          "text": "中国語圏ではね、「遅いことを恐れるな。止まることを恐れよ」っていうらしいよ。",
+          "kind": "world_proverb_explained"
+        },
+        {
+          "day": 2,
+          "text": "狭いところがいい。",
+          "kind": "ordinary"
+        },
+        {
+          "day": 2,
+          "text": "会議中　そんなつもりは　何もない",
+          "kind": "poem_created"
+        }
+      ]
+    },
+    {
+      "year": 2028,
+      "visits": 60,
+      "taps": 990,
+      "spoken": 298,
+      "silent": 692,
+      "restStarts": 15,
+      "dayOrigins": 56,
+      "overCap": 0,
+      "duplicateDaily": 0,
+      "relationship": 15,
+      "duplicateRelationship": 0,
+      "worldShown": 3,
+      "worldAfterthought": 1,
+      "missingWorld": 0,
+      "forms": {
+        "waka": 6,
+        "elapsed": 8,
+        "word": 16,
+        "cat": 9,
+        "birthday": 2,
+        "animal": 5,
+        "calendar": 3,
+        "anniversary": 4,
+        "fish": 3
+      },
+      "kinds": {
+        "waka_quote": 7,
+        "waka_detail": 8,
+        "daily_topic": 50,
+        "relationship": 15,
+        "mood_line": 33,
+        "ordinary": 43,
+        "reflection": 8,
+        "anecdote": 8,
+        "anecdote_immediate": 7,
+        "generated": 4,
+        "poem_created": 10,
+        "contact_murmur": 17,
+        "rest_wake": 14,
+        "daily_echo": 9,
+        "word": 29,
+        "lesson": 5,
+        "meta": 2,
+        "rest_murmur": 5,
+        "lesson_review": 1,
+        "rest_annoyed": 3,
+        "poem_replayed": 2,
+        "poem_revised": 1,
+        "rest_dream": 4,
+        "world_proverb_original": 2,
+        "anecdote_followup": 1,
+        "world_proverb_explained": 2,
+        "rest_start": 2,
+        "calendar": 1,
+        "chain": 4,
+        "world_afterthought": 1
+      },
+      "samples": [
+        {
+          "day": 1,
+          "text": "百人一首では、待賢門院堀河の歌。",
+          "kind": "waka_detail"
+        },
+        {
+          "day": 1,
+          "text": "アポロとソユーズの宇宙船がドッキングした日から、今日で19,167日。",
+          "kind": "daily_topic"
+        },
+        {
+          "day": 2,
+          "text": "今日の言葉は「遠景」。",
+          "kind": "daily_topic"
+        },
+        {
+          "day": 2,
+          "text": "また来たね。",
+          "kind": "relationship"
+        },
+        {
+          "day": 2,
+          "text": "公園に行っておいで。",
+          "kind": "mood_line"
+        },
+        {
+          "day": 2,
+          "text": "ちょっと待て。",
+          "kind": "ordinary"
+        },
+        {
+          "day": 2,
+          "text": "1月7日は壮大なことを考える気分だったな。",
+          "kind": "reflection"
+        },
+        {
+          "day": 2,
+          "text": "土の壺と金属の壺が川を流れ、土の壺がぶつからないよう離れたという寓話。",
+          "kind": "anecdote"
+        },
+        {
+          "day": 2,
+          "text": "割れ物はそっと運びたい。",
+          "kind": "anecdote_immediate"
+        },
+        {
+          "day": 2,
+          "text": "足がしびれた。",
+          "kind": "ordinary"
+        },
+        {
+          "day": 2,
+          "text": "今日は本棚の前に行っておいで。",
+          "kind": "generated"
+        },
+        {
+          "day": 2,
+          "text": "明日は庭に行っておいで。",
+          "kind": "generated"
+        },
+        {
+          "day": 2,
+          "text": "そこはだめ。",
+          "kind": "ordinary"
+        },
+        {
+          "day": 2,
+          "text": "影ひとつ　窓辺に座る　白い壁　忘れていたよ　誰も知らない",
+          "kind": "poem_created"
+        },
+        {
+          "day": 2,
+          "text": "のんびりしてる。",
+          "kind": "contact_murmur"
+        },
+        {
+          "day": 2,
+          "text": "落ち葉にも約束は誰にもわからない。",
+          "kind": "ordinary"
+        }
+      ]
+    }
+  ]
+}
