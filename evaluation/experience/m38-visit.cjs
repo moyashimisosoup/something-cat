@@ -19,7 +19,7 @@ function voiceOf(text, meta) {
 
 // One returning visitor: storage persists across visits, gate/rest are
 // per-visit (page load), speaker/memory are rebuilt per visit like a reload.
-function createVisitor({ seed = 1, extraPolicy = "current" } = {}) {
+function createVisitor({ seed = 1, extraPolicy = "production" } = {}) {
   const map = new Map();
   const storage = { getItem: k => map.get(k) || null, setItem: (k, v) => map.set(k, v) };
   const random = rng(seed);
@@ -29,7 +29,7 @@ function createVisitor({ seed = 1, extraPolicy = "current" } = {}) {
   const extraHistory = []; // {day, form, id} for the dispersed policy
   let dispersedState = null;
 
-  function dispersedDaily() {
+  function wrappedDaily(policy) {
     const real = D.create({ clock, random, storage });
     let primary = null, gap = 0, gapDay = null;
     const todayIds = () => extraHistory.filter(x => x.day === civilDay(now)).map(x => x.id);
@@ -54,6 +54,11 @@ function createVisitor({ seed = 1, extraPolicy = "current" } = {}) {
         const all = D.variedCandidates(now, [primary.meta.dailyTopicId, ...today], recent);
         const exact = all.find(x => ["birthday", "anniversary"].includes(x.meta.dailyForm) && fresh(x.text, x.meta));
         let q = exact || null;
+        if (!q && policy === "legacy") {
+          // Pre-adoption production choice: word first, then candidate order.
+          q = all.find(x => x.meta.dailyForm === "word" && fresh(x.text, x.meta))
+            || all.find(x => fresh(x.text, x.meta)) || null;
+        }
         if (!q) {
           // Disperse across word / living / cat / waka by longest-unused
           // category in extra history; word gets no priority here.
@@ -107,9 +112,9 @@ function createVisitor({ seed = 1, extraPolicy = "current" } = {}) {
     for (const visit of visits) {
       now = visit.at;
       const r = setup(clock, random, storage);
-      if (extraPolicy === "dispersed") {
+      if (extraPolicy === "legacy" || extraPolicy === "dispersed") {
         // Rebuild speaker with the dispersed daily provider, same memory.
-        const daily = dispersedDaily();
+        const daily = wrappedDaily(extraPolicy);
         r.speaker = C.createSpeaker(random, r.memory, {
           clock, dailyTopic: daily,
           metaSpeaker: C.createMetaSpeaker(r.meta, { clock, random }),
@@ -159,7 +164,7 @@ function createVisitor({ seed = 1, extraPolicy = "current" } = {}) {
         if (isDaily(meta)) {
           entry.dailyTopicId = meta.dailyTopicId; entry.dailyForm = meta.dailyForm; entry.dailyEntity = meta.dailyEntity || meta.dailyTopicId;
           dailyIds.push(meta.dailyTopicId);
-          if (extraPolicy === "current" && dailyIds.length > 1)
+          if (extraPolicy === "production" && dailyIds.length > 1)
             extraHistory.push({ day: entry.day, form: meta.dailyForm, id: meta.dailyTopicId });
         }
         gate.display(text, voice); spoken++;
@@ -271,11 +276,12 @@ function scenarios() {
 }
 
 // Extra-slot policy comparison: same dates, same seed, persistent visitor.
-// Only the extra() candidate choice differs; gap/chance/limit/anniversary
-// priority are held identical. Production code is not changed.
+// "legacy" reproduces the pre-adoption word-first choice; "production" is
+// the adopted M38 dispersion in daily-topic.js. Gap/chance/limit and
+// anniversary priority are identical in both.
 function compareExtraPolicies({ year = 2026, interval = 5500, seed = 20261220, limitDays = Infinity } = {}) {
   const results = {};
-  for (const policy of ["current", "dispersed"]) {
+  for (const policy of ["legacy", "production"]) {
     const v = createVisitor({ seed, extraPolicy: policy });
     const summaries = v.run(datesInYear(year).slice(0, limitDays).map(at => ({ at, taps: 5, interval })));
     const s = summarize(v.log, summaries);

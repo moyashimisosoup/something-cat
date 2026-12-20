@@ -1476,6 +1476,29 @@ test("M28 first extra opportunity and daily waka quote use existing lookup",()=>
  assert.match(require("../cat.js").lookupForSpeech(e.text,e.meta).label,/9番/);
  for(const line of c.lines.slice(1))assert.equal(s.next(),line);
 });
+test("M38 extra slots disperse across categories and rotate within them",()=>{
+ // Seed stored extra history: word used most recently, then living, cat,
+ // waka oldest. The next extra must be waka, not the word (old policy).
+ let now=new Date(2026,11,19,12).getTime();
+ const day=DailyTopic.civil(now).day;
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const p=DailyTopic.create({storage,clock:()=>now,random:()=>0});
+ const primary=p.next();assert.ok(primary);
+ map.set(DailyTopic.EXTRA_KEY,JSON.stringify({version:1,history:[
+  {day:day-4,ids:["waka-1"]},{day:day-3,ids:["cat-0"]},
+  {day:day-2,ids:["fish-0"]},{day:day-1,ids:["daily-word"]}]}));
+ assert.equal(p.extra(),null);
+ const q=p.extra();assert.equal(q.meta.dailyForm,"waka");assert.notEqual(q.meta.dailyTopicId,"waka-1");
+ // Within-category rotation: after waka-1..3 the next waka differs from all.
+ const forms=[];
+ for(let d=1;d<=8;d++){
+  now=new Date(2026,11,19+d,12).getTime();
+  const r=DailyTopic.create({storage,clock:()=>now,random:()=>0});
+  if(!r.next())continue;
+  r.extra();const e=r.extra();if(e)forms.push(e.meta.dailyForm);
+ }
+ assert.ok(new Set(forms).size>=3,forms.join(","));
+});
 test("M28 short visit daily extra frequency under fixed seeds",()=>{
  let hits=0;
  const at=new Date(2026,11,19,12).getTime();

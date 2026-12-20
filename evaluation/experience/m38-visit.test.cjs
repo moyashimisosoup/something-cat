@@ -13,7 +13,9 @@ test("M38 presenter types, then holds, then clears at typing+hold",()=>{
 test("M38 legacy mixed reproduces M37 baseline; corrected timing differs",()=>{
  const legacy=mixed(2026,{legacy:true}),corrected=mixed(2026);
  assert.equal(legacy.spoken,302);assert.equal(legacy.silent,688);
- assert.equal(corrected.spoken,431);assert.equal(corrected.silent,559);
+ // 431/559 before dispersion adoption; the adopted extra choice changes
+ // the sequence (more varied daily topics), giving 448/542.
+ assert.equal(corrected.spoken,448);assert.equal(corrected.silent,542);
  assert.equal(corrected.spoken+corrected.silent,corrected.taps);
  assert.equal(corrected.overCap,0);assert.equal(corrected.duplicateDaily,0);
  assert.equal(corrected.missingWorld,0);
@@ -32,9 +34,9 @@ test("M38 visit scenarios keep daily ids unique and capped",()=>{
   for(const x of r.log)assert.ok(x.spoken?x.text&&x.displayEndsAt:x.silentReason);
  }
 });
-test("M38 dispersed extra policy reduces word share without breaking caps",()=>{
+test("M38 adopted dispersion in production reduces word share without breaking caps",()=>{
  const c=compareExtraPolicies({interval:10000,limitDays:120});
- const cur=c.results.current,dis=c.results.dispersed;
+ const cur=c.results.legacy,dis=c.results.production;
  assert.ok(cur.extraTotal>0&&dis.extraTotal>0);
  assert.ok(dis.wordShareOfExtras<cur.wordShareOfExtras);
  assert.equal(dis.visitsWithDuplicateDailyId,0);
