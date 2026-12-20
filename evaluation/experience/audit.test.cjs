@@ -5,7 +5,7 @@ test("M37 annual daily-topic balance across a common and leap year",()=>{
  for(const [year,days] of [[2026,365],[2028,366]]){
   const r=annual(year);assert.equal(r.days,days);assert.equal(r.missed,0);assert.equal(r.repeat,0);
   assert.ok(r.longest<=5);assert.ok(r.forms.elapsed<=days*.25);
-  assert.equal(Object.keys(r.forms).length,9);
+  assert.ok(Object.keys(r.forms).length>=9);assert.ok(r.forms.waka>0); // candidate pool joins 2026-12-21
  }
 });
 test("M37 short visits retain a guaranteed first topic and bounded extra topics",()=>{
