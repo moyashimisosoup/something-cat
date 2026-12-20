@@ -1,0 +1,1697 @@
+{
+ "version": 1,
+ "production_connected": false,
+ "note": "西洋哲学・哲学者の言葉の増補データ。通常版表示未接続。出典は百科事典項目（Stanford Encyclopedia of Philosophy等）を想定した形式で引用し、紹介・説明・逸話は独自の言い換え。引用文は基本的に言い換え、定訳に近い短句は原語を併記。直接確認できない逸話・諸説の強いものは status=hold として保留。",
+ "existing_anecdote_overlap": "既存逸話121件中の哲学者関連は diogenes-sun（ディオゲネスの日なた）のみで、本データのディオゲネス逸話は鶏の定義の話として重複を避けた。他に archimedes・solon-croesus・alexander-knot は哲学者本人ではないため対象外。",
+ "items": [
+  {
+   "id": "thales",
+   "name": "タレス",
+   "reading": "たれす",
+   "era": "古代ギリシア",
+   "intro": "神話ではなく自然そのもので世界の成り立ちを説明しようとした初期の哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "万物の根源は水だと考えた、と伝えられる。",
+     "original_term": "archē（根源）",
+     "note": "本人の著作は残らず、後世の証言による。"
+    }
+   ],
+   "anecdote": {
+    "summary": "星を見上げて歩き、井戸に落ちて召使いに笑われたという話がプラトンに残る。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "空ばかり見てると、足もとの水たまりで転ぶね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/thales/",
+    "locator": "Thales項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "heraclitus",
+    "pythagoras"
+   ]
+  },
+  {
+   "id": "heraclitus",
+   "name": "ヘラクレイトス",
+   "reading": "へらくれいとす",
+   "era": "古代ギリシア",
+   "intro": "世界は絶えず流れ、対立するもの同士で成り立つと考えた。",
+   "quotes": [
+    {
+     "paraphrase": "同じ川に二度入ることはできない、という趣旨の断片が伝わる。",
+     "original_term": "panta rhei（万物流転）",
+     "note": "定訳ではなく断片の趣旨を言い換えた。"
+    }
+   ],
+   "anecdote": {
+    "summary": "エフェソスの人々に法律を作るよう頼まれ、子どもと遊ぶ方がましだと断ったと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "川の水も、昨日の私も、もう同じじゃないんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/heraclitus/",
+    "locator": "Heraclitus項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "thales",
+    "parmenides"
+   ]
+  },
+  {
+   "id": "parmenides",
+   "name": "パルメニデス",
+   "reading": "ぱるめにです",
+   "era": "古代ギリシア",
+   "intro": "変化や生成は感覚の錯覚で、あるものは一つで不変だと論じた。",
+   "quotes": [
+    {
+     "paraphrase": "あるものはあり、ないものはない、という出発点で考える。",
+     "original_term": "to eon（あるもの）",
+     "note": "詩の断片による。"
+    }
+   ],
+   "anecdote": {
+    "summary": "弟子ゼノンが、動く矢は止まっているという逆説で師の説を守ったと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "矢が止まって見える日は、昼寝のしすぎかもしれない。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/parmenides/",
+    "locator": "Parmenides項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "heraclitus",
+    "democritus"
+   ]
+  },
+  {
+   "id": "pythagoras",
+   "name": "ピタゴラス",
+   "reading": "ぴたごらす",
+   "era": "古代ギリシア",
+   "intro": "数と調和を世界の秩序の鍵と考え、宗教的な共同体も作った。",
+   "quotes": [
+    {
+     "paraphrase": "万物は数である、という趣旨が後世に帰せられる。",
+     "original_term": "harmonia（調和）",
+     "note": "本人の言葉かは不明。"
+    }
+   ],
+   "anecdote": {
+    "summary": "豆を食べることを禁じ、豆畑を避けて逃げ遅れたという死の伝説がある。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "豆を避けて生きるのは、猫には少し窮屈だね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/pythagoras/",
+    "locator": "Pythagoras項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "low",
+   "status": "hold",
+   "related": [
+    "thales",
+    "plato"
+   ]
+  },
+  {
+   "id": "democritus",
+   "name": "デモクリトス",
+   "reading": "でもくりとす",
+   "era": "古代ギリシア",
+   "intro": "世界は原子と空虚からできていると考えた原子論者。",
+   "quotes": [
+    {
+     "paraphrase": "甘さや色は約束ごとにすぎず、実在は原子と空虚だ、という趣旨。",
+     "original_term": "atomos（原子）",
+     "note": "断片と証言による。"
+    }
+   ],
+   "anecdote": {
+    "summary": "人間の愚かさを笑い続けた「笑う哲学者」と呼ばれたと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "笑いながら考えるのも、悪くないね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/democritus/",
+    "locator": "Democritus項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "epicurus",
+    "parmenides"
+   ]
+  },
+  {
+   "id": "socrates",
+   "name": "ソクラテス",
+   "reading": "そくらてす",
+   "era": "古代ギリシア",
+   "intro": "街頭で問いを重ね、知らないことを知る姿勢を示した。",
+   "quotes": [
+    {
+     "paraphrase": "吟味されない人生は生きるに値しない、という趣旨が『弁明』に残る。",
+     "original_term": "elenchos（問答による吟味）",
+     "note": "プラトンの著作を通じた伝承。翻訳は言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "裸足で歩き、戦場でも寒さに耐え、一昼夜立って考え続けたとアルキビアデスが語る。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "問い続ける人は、足の裏も強くなるのかな。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/socrates/",
+    "locator": "Socrates項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "plato",
+    "diogenes"
+   ]
+  },
+  {
+   "id": "plato",
+   "name": "プラトン",
+   "reading": "ぷらとん",
+   "era": "古代ギリシア",
+   "intro": "ソクラテスの弟子で、イデアと洞窟の比喩で知られる。",
+   "quotes": [
+    {
+     "paraphrase": "洞窟の影だけ見てきた人は、本当の光に目を慣らす必要がある。",
+     "original_term": "idea（イデア）",
+     "note": "『国家』の比喩の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "シラクサの僭主に怒りを買い、奴隷として売られたという伝承がある。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "影と本物、猫は匂いで見分けるよ。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/plato/",
+    "locator": "Plato項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "socrates",
+    "aristotle"
+   ]
+  },
+  {
+   "id": "aristotle",
+   "name": "アリストテレス",
+   "reading": "ありすとてれす",
+   "era": "古代ギリシア",
+   "intro": "論理学から生物学まで幅広く体系化した哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "人間はポリス的な動物だ、という趣旨で共同体の中の人間を考えた。",
+     "original_term": "telos（目的）",
+     "note": "『政治学』の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "アレクサンドロスの家庭教師を務め、各地の生き物の標本を集めさせたと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "魚の標本が集まる家なら、少し住んでみたい。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/aristotle/",
+    "locator": "Aristotle項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "plato",
+    "aquinas"
+   ]
+  },
+  {
+   "id": "diogenes",
+   "name": "ディオゲネス",
+   "reading": "でぃおげねす",
+   "era": "古代ギリシア",
+   "intro": "犬儒派の代表で、慣習を笑い、自足した生き方を体で示した。",
+   "quotes": [
+    {
+     "paraphrase": "昼間に灯りを持って、正直な人間を探していると言ったと伝わる。",
+     "original_term": "kynikos（犬儒派）",
+     "note": "既存逸話 diogenes-sun（日なた）とは別の話。"
+    }
+   ],
+   "anecdote": {
+    "summary": "プラトンの「羽毛のない二足動物」という定義に対し、羽毛をむしった鶏を持ってきたと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "定義に鶏を持ってくるのは、なかなか強いね。",
+   "source": {
+    "name": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/biography/Diogenes-Greek-philosopher",
+    "locator": "Diogenes項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "socrates",
+    "epictetus",
+    "anecdote:diogenes-sun"
+   ]
+  },
+  {
+   "id": "epicurus",
+   "name": "エピクロス",
+   "reading": "えぴくろす",
+   "era": "古代ギリシア",
+   "intro": "庭園で友人と暮らし、死への恐れを取り除く哲学を説いた。",
+   "quotes": [
+    {
+     "paraphrase": "死は私たちにとって何ものでもない、という趣旨で死の恐れを解いた。",
+     "original_term": "ataraxia（心の平静）",
+     "note": "手紙の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "質素な食事を好み、チーズの壺があればごちそうだと言ったと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "庭と友だちとチーズ。悪くない暮らしだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/epicurus/",
+    "locator": "Epicurus項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "democritus",
+    "lucretius"
+   ]
+  },
+  {
+   "id": "zeno-citium",
+   "name": "ゼノン（キティオンの）",
+   "reading": "ぜのん",
+   "era": "古代ギリシア",
+   "intro": "ストア派の創始者で、柱廊で教えたことからその名がついた。",
+   "quotes": [
+    {
+     "paraphrase": "自然に従って生きることが幸福への道だ、という趣旨。",
+     "original_term": "stoa（柱廊）",
+     "note": "著作は断片のみ。"
+    }
+   ],
+   "anecdote": {
+    "summary": "船が難破して財産を失ったことが、哲学へ向かう転機になったと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "船が沈んでも、考えは浮かぶことがあるんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/stoicism/",
+    "locator": "Stoicism項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "epictetus",
+    "marcus-aurelius"
+   ]
+  },
+  {
+   "id": "epictetus",
+   "name": "エピクテトス",
+   "reading": "えぴくてとす",
+   "era": "古代ローマ",
+   "intro": "奴隷出身のストア派で、自分の力の及ぶ範囲を見分けることを説いた。",
+   "quotes": [
+    {
+     "paraphrase": "出来事そのものより、出来事への判断が人を乱す、という趣旨。",
+     "original_term": "prohairesis（選択の意志）",
+     "note": "弟子の記録『語録』による言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "主人が脚をねじっても平然としていたという伝承がある。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "変えられないことは、静かに置いておくんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/epictetus/",
+    "locator": "Epictetus項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "zeno-citium",
+    "marcus-aurelius"
+   ]
+  },
+  {
+   "id": "marcus-aurelius",
+   "name": "マルクス・アウレリウス",
+   "reading": "まるくす・あうれりうす",
+   "era": "古代ローマ",
+   "intro": "皇帝でありながら、自分への戒めを書き残したストア派。",
+   "quotes": [
+    {
+     "paraphrase": "朝起きたら、今日出会う人々のことを思い浮かべよ、という趣旨の自省。",
+     "original_term": "Meditations（自省録）",
+     "note": "原題は『自分自身へ』。言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "戦場の天幕の中で、皇帝が自分宛てのノートを書き続けた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "皇帝も寝る前に反省するんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/marcus-aurelius/",
+    "locator": "Marcus Aurelius項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "epictetus",
+    "zeno-citium"
+   ]
+  },
+  {
+   "id": "pyrrho",
+   "name": "ピュロン",
+   "reading": "ぴゅろん",
+   "era": "古代ギリシア",
+   "intro": "懐疑派の祖とされ、判断を差し控えることで心の平静を目指した。",
+   "quotes": [
+    {
+     "paraphrase": "どちらとも決めつけず、判断を保留する。",
+     "original_term": "epochē（判断保留）",
+     "note": "本人の著作なし。"
+    }
+   ],
+   "anecdote": {
+    "summary": "嵐の船で皆が慌てる中、平然と餌を食べる豚を指して見習えと言ったと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "豚の落ち着き、見習いたい日もあるね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/skepticism-ancient/",
+    "locator": "Ancient Skepticism項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "sextus-empiricus",
+    "epicurus"
+   ]
+  },
+  {
+   "id": "sextus-empiricus",
+   "name": "セクストス・エンペイリコス",
+   "reading": "せくすとす・えんぺいりこす",
+   "era": "古代ローマ",
+   "intro": "懐疑派の議論を体系的に書き残した医師・哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "対立する議論が拮抗するとき、判断を止めることで平静が訪れる。",
+     "original_term": "epochē（判断保留）",
+     "note": "著作の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "彼の生涯についてはほとんど知られておらず、著作だけが残る。",
+    "fact_class": "事実"
+   },
+   "cat_line": "名前だけ残る人も、静かでいいね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/sextus-empiricus/",
+    "locator": "Sextus Empiricus項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "pyrrho",
+    "hume"
+   ]
+  },
+  {
+   "id": "lucretius",
+   "name": "ルクレティウス",
+   "reading": "るくれてぃうす",
+   "era": "古代ローマ",
+   "intro": "エピクロスの原子論を長編詩『事物の本性について』に詠んだ。",
+   "quotes": [
+    {
+     "paraphrase": "何も無からは生まれない、という原則から世界を説明した。",
+     "original_term": "rerum natura（事物の本性）",
+     "note": "詩の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "媚薬で狂って自殺したという後世の伝記的伝承は信憑性が疑われる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "噂の方が詩より長生きすることもあるね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/lucretius/",
+    "locator": "Lucretius項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "low",
+   "status": "hold",
+   "related": [
+    "epicurus",
+    "democritus"
+   ]
+  },
+  {
+   "id": "plotinus",
+   "name": "プロティノス",
+   "reading": "ぷろてぃのす",
+   "era": "古代ローマ",
+   "intro": "新プラトン主義の祖で、一者への帰還を説いた。",
+   "quotes": [
+    {
+     "paraphrase": "魂は肉体の中にいることを恥じているようだった、と弟子が伝える。",
+     "original_term": "hen（一者）",
+     "note": "ポルピュリオスの伝記による。"
+    }
+   ],
+   "anecdote": {
+    "summary": "肖像を描かれることを拒み、自分の影を残す必要はないと言ったと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "写真が嫌いな猫もいるからね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/plotinus/",
+    "locator": "Plotinus項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "plato",
+    "augustine"
+   ]
+  },
+  {
+   "id": "hypatia",
+   "name": "ヒュパティア",
+   "reading": "ひゅぱてぃあ",
+   "era": "古代ローマ",
+   "intro": "アレクサンドリアで数学と哲学を教えた女性哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "著作は残らず、弟子の手紙などからその学識が知られる。",
+     "original_term": "—",
+     "note": "言葉の引用は確認できないため紹介のみ。"
+    }
+   ],
+   "anecdote": {
+    "summary": "415年に暴徒に襲われて殺されたと史料が伝える。",
+    "fact_class": "事実"
+   },
+   "cat_line": "教える人が襲われるのは、悲しい話だね。",
+   "source": {
+    "name": "Internet Encyclopedia of Philosophy",
+    "url": "https://iep.utm.edu/hypatia/",
+    "locator": "Hypatia項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "hold",
+   "related": [
+    "plotinus",
+    "aristotle"
+   ]
+  },
+  {
+   "id": "augustine",
+   "name": "アウグスティヌス",
+   "reading": "あうぐすてぃぬす",
+   "era": "中世",
+   "intro": "『告白』で自分の内面を掘り下げたキリスト教思想家。",
+   "quotes": [
+    {
+     "paraphrase": "清らかにしてください、でも今すぐではなく、と若い頃に祈ったと告白する。",
+     "original_term": "Confessiones（告白）",
+     "note": "自伝の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "少年時代に梨を盗んだことを、欲しくもないのに盗む快楽として長く分析した。",
+    "fact_class": "事実"
+   },
+   "cat_line": "梨ひとつで何ページも反省できるんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/augustine/",
+    "locator": "Augustine項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "plotinus",
+    "anselm"
+   ]
+  },
+  {
+   "id": "boethius",
+   "name": "ボエティウス",
+   "reading": "ぼえてぃうす",
+   "era": "中世",
+   "intro": "投獄中に『哲学の慰め』を書いたローマの哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "運命の車輪は回り続けるものだと、哲学の女神に教えられる。",
+     "original_term": "rota Fortunae（運命の車輪）",
+     "note": "対話形式の著作の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "反逆の嫌疑で獄死し、その直前に名著を書き上げた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "牢屋で書いた本が千年読まれるなんてね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/boethius/",
+    "locator": "Boethius項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "augustine",
+    "aquinas"
+   ]
+  },
+  {
+   "id": "anselm",
+   "name": "アンセルムス",
+   "reading": "あんせるむす",
+   "era": "中世",
+   "intro": "神の存在論的証明で知られるカンタベリー大司教。",
+   "quotes": [
+    {
+     "paraphrase": "それより大きなものが考えられないもの、という定義から神を論じた。",
+     "original_term": "ontological argument（存在論的証明）",
+     "note": "『プロスロギオン』の趣旨。"
+    }
+   ],
+   "anecdote": {
+    "summary": "国王と対立して何度も亡命しながら著作を続けた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "定義から神様を呼ぶのは、大胆だね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/anselm/",
+    "locator": "Anselm項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "augustine",
+    "aquinas",
+    "descartes"
+   ]
+  },
+  {
+   "id": "aquinas",
+   "name": "トマス・アクィナス",
+   "reading": "とます・あくぃなす",
+   "era": "中世",
+   "intro": "アリストテレスとキリスト教を統合した『神学大全』の著者。",
+   "quotes": [
+    {
+     "paraphrase": "神の存在を五つの道で論じる、という構成で知られる。",
+     "original_term": "quinque viae（五つの道）",
+     "note": "著作の構成の説明。"
+    }
+   ],
+   "anecdote": {
+    "summary": "学生時代、無口で大柄なため「物言わぬ牛」と呼ばれたと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "静かな牛が、いちばん大きな本を書いたんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/aquinas/",
+    "locator": "Aquinas項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "aristotle",
+    "anselm",
+    "ockham"
+   ]
+  },
+  {
+   "id": "ockham",
+   "name": "オッカムのウィリアム",
+   "reading": "おっかむ",
+   "era": "中世",
+   "intro": "必要以上に存在を増やすな、という思考の節約で知られる。",
+   "quotes": [
+    {
+     "paraphrase": "説明に不要なものは切り落とすべきだ、という趣旨が「オッカムの剃刀」と呼ばれる。",
+     "original_term": "Occam's razor（オッカムの剃刀）",
+     "note": "本人の文そのままではない後世の呼称。"
+    }
+   ],
+   "anecdote": {
+    "summary": "教皇と対立してアヴィニョンから逃亡し、皇帝のもとに身を寄せた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "剃刀で余分を剃ると、考えが軽くなるね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/ockham/",
+    "locator": "William of Ockham項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "aquinas",
+    "hume"
+   ]
+  },
+  {
+   "id": "descartes",
+   "name": "デカルト",
+   "reading": "でかると",
+   "era": "近世",
+   "intro": "近代哲学の出発点。すべてを疑う方法的懐疑から、疑う私の存在を確かな土台にした。",
+   "quotes": [
+    {
+     "paraphrase": "我思う、ゆえに我あり、という趣旨で知られる。",
+     "original_term": "cogito ergo sum",
+     "note": "定訳に近い短句のため原語を併記し、説明は言い換え。"
+    },
+    {
+     "paraphrase": "感覚も夢も疑えるが、疑っている私がいることは疑えない、という道筋。",
+     "original_term": "methodical doubt（方法的懐疑）",
+     "note": "『省察』の議論の言い換え。"
+    },
+    {
+     "paraphrase": "心は考えるもの、身体は広がりを持つものとして、二つを分けて考えた。",
+     "original_term": "dualism（心身二元論）",
+     "note": "心と身体の関係をどう説明するかは後の課題になった。"
+    },
+    {
+     "paraphrase": "困難は小さく分けて、一つずつ解く、という方法の規則。",
+     "original_term": "Discours de la méthode（方法序説）",
+     "note": "著作の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "暖炉のある部屋にこもって思索し、スウェーデン女王の早朝講義がたたって亡くなったと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "朝寝坊の哲学者には、冬の早起きはつらいね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/descartes/",
+    "locator": "Descartes項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "spinoza",
+    "leibniz",
+    "kant",
+    "saussure"
+   ]
+  },
+  {
+   "id": "spinoza",
+   "name": "スピノザ",
+   "reading": "すぴのざ",
+   "era": "近世",
+   "intro": "神と自然を同一視し、レンズ磨きで生計を立てた哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "神すなわち自然、という趣旨で世界を一つの実体として考えた。",
+     "original_term": "Deus sive Natura",
+     "note": "『エチカ』の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ユダヤ教共同体から破門され、大学の教授職の誘いも断ってレンズを磨き続けた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "レンズを磨きながら宇宙を見るんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/spinoza/",
+    "locator": "Spinoza項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "descartes",
+    "leibniz"
+   ]
+  },
+  {
+   "id": "leibniz",
+   "name": "ライプニッツ",
+   "reading": "らいぷにっつ",
+   "era": "近世",
+   "intro": "モナド論と微積分で知られる万能の学者。",
+   "quotes": [
+    {
+     "paraphrase": "この世界は可能な世界の中で最善だ、という趣旨で知られる。",
+     "original_term": "monad（モナド）",
+     "note": "『弁神論』の趣旨。ヴォルテールに戯画化された。"
+    }
+   ],
+   "anecdote": {
+    "summary": "膨大な手紙を書き続け、ニュートンと微積分の先取権を争った。",
+    "fact_class": "事実"
+   },
+   "cat_line": "手紙の山の中で眠る猫もいるかもしれない。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/leibniz/",
+    "locator": "Leibniz項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "descartes",
+    "spinoza",
+    "kant"
+   ]
+  },
+  {
+   "id": "locke",
+   "name": "ロック",
+   "reading": "ろっく",
+   "era": "近世",
+   "intro": "経験論と社会契約論で近代の政治思想に影響を与えた。",
+   "quotes": [
+    {
+     "paraphrase": "心は最初、白紙のようなものだ、という趣旨で生得観念を否定した。",
+     "original_term": "tabula rasa（白紙）",
+     "note": "『人間知性論』の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "反逆の嫌疑をかけられ、オランダへ亡命して著作を完成させた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "白紙なら、肉球の跡から始められるね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/locke/",
+    "locator": "Locke項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "hume",
+    "rousseau"
+   ]
+  },
+  {
+   "id": "hume",
+   "name": "ヒューム",
+   "reading": "ひゅーむ",
+   "era": "近世",
+   "intro": "因果関係への懐疑でカントを独断のまどろみから覚ました。",
+   "quotes": [
+    {
+     "paraphrase": "太陽が明日も昇ることは、論理だけでは証明できない、という趣旨。",
+     "original_term": "problem of induction（帰納の問題）",
+     "note": "『人間本性論』の趣旨。"
+    }
+   ],
+   "anecdote": {
+    "summary": "処女作が印刷機から死んで生まれたと自嘲し、晩年は穏やかに死を受け入れたと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "明日も日なたがあるとは限らないけど、きっとあるよ。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/hume/",
+    "locator": "Hume項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "locke",
+    "kant",
+    "sextus-empiricus"
+   ]
+  },
+  {
+   "id": "rousseau",
+   "name": "ルソー",
+   "reading": "るそー",
+   "era": "近世",
+   "intro": "社会契約と自然への回帰を説き、フランス革命に影響した。",
+   "quotes": [
+    {
+     "paraphrase": "人間は自由なものとして生まれたが、至るところで鎖につながれている、という趣旨。",
+     "original_term": "contrat social（社会契約）",
+     "note": "『社会契約論』冒頭の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "自分の子どもたちを孤児院に預けたことを『告白』で明かし、批判を浴びた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "自由を説く人の私生活は、なかなか複雑だね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/rousseau/",
+    "locator": "Rousseau項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "locke",
+    "kant"
+   ]
+  },
+  {
+   "id": "wollstonecraft",
+   "name": "ウルストンクラフト",
+   "reading": "うるすとんくらふと",
+   "era": "近世",
+   "intro": "女性の権利を主張した初期フェミニズムの思想家。",
+   "quotes": [
+    {
+     "paraphrase": "女性にも理性と教育の機会を、という趣旨で権利を擁護した。",
+     "original_term": "Vindication of the Rights of Woman",
+     "note": "著作の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "革命期のパリに渡り、娘メアリー（後のシェリー）の出産後に亡くなった。",
+    "fact_class": "事実"
+   },
+   "cat_line": "娘が怪物のお話を書くとは、思わなかっただろうね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/wollstonecraft/",
+    "locator": "Mary Wollstonecraft項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "mill",
+    "beauvoir"
+   ]
+  },
+  {
+   "id": "kant",
+   "name": "カント",
+   "reading": "かんと",
+   "era": "近世",
+   "intro": "認識の限界と道徳の自律を論じた批判哲学の創始者。",
+   "quotes": [
+    {
+     "paraphrase": "頭上の星空と内なる道徳法則への畏敬、という趣旨で知られる。",
+     "original_term": "kategorischer Imperativ（定言命法）",
+     "note": "『実践理性批判』結論の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "毎日決まった時刻に散歩し、町の人が時計を合わせたという逸話が伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "散歩の時刻が正確な人は、猫にも分かりやすいね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/kant/",
+    "locator": "Kant項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "hume",
+    "hegel"
+   ]
+  },
+  {
+   "id": "hegel",
+   "name": "ヘーゲル",
+   "reading": "へーげる",
+   "era": "19世紀",
+   "intro": "弁証法と歴史の理性を論じたドイツ観念論の巨人。",
+   "quotes": [
+    {
+     "paraphrase": "現実的なものは理性的であり、理性的なものは現実的である、という趣旨。",
+     "original_term": "Dialektik（弁証法）",
+     "note": "『法の哲学』序文の趣旨。解釈は分かれる。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ナポレオンを「馬上の世界精神」と評したと手紙に残る。",
+    "fact_class": "事実"
+   },
+   "cat_line": "馬の上の歴史を、窓から見るんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/hegel/",
+    "locator": "Hegel項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "kant",
+    "marx",
+    "kierkegaard"
+   ]
+  },
+  {
+   "id": "schopenhauer",
+   "name": "ショーペンハウアー",
+   "reading": "しょーぺんはうあー",
+   "era": "19世紀",
+   "intro": "意志と表象の世界を説いた厭世の哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "人生は欲望と退屈の間を揺れる、という趣旨で知られる。",
+     "original_term": "Wille（意志）",
+     "note": "主著の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "プードルを溺愛し、犬を「アートマン」と呼んだと伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "犬に魂の名をつけるなんて、案外やさしいね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/schopenhauer/",
+    "locator": "Schopenhauer項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "kant",
+    "nietzsche"
+   ]
+  },
+  {
+   "id": "kierkegaard",
+   "name": "キルケゴール",
+   "reading": "きるけごーる",
+   "era": "19世紀",
+   "intro": "実存主義の先駆け。大衆に埋もれない「単独者」として、自己の選択と信仰を掘り下げた。",
+   "quotes": [
+    {
+     "paraphrase": "人生は後ろ向きにしか理解できないが、前向きに生きねばならない、という趣旨の日記。",
+     "original_term": "existence（実存）",
+     "note": "日記の趣旨の言い換え。"
+    },
+    {
+     "paraphrase": "不安は、自由が自分の可能性をのぞき込むときのめまいのようなものだ、という趣旨。",
+     "original_term": "Angst（不安）",
+     "note": "『不安の概念』の趣旨の言い換え。"
+    },
+    {
+     "paraphrase": "絶望とは、自己であろうとしない、あるいは自己であろうとして苦しむ病だ、という趣旨。",
+     "original_term": "despair（絶望）",
+     "note": "『死に至る病』の趣旨。"
+    }
+   ],
+   "anecdote": {
+    "summary": "婚約者レギーネとの婚約を自ら破棄し、その理由を生涯書き続けた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "別れの理由を本何冊も書くのは、重いね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/kierkegaard/",
+    "locator": "Kierkegaard項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "hegel",
+    "nietzsche",
+    "sartre"
+   ]
+  },
+  {
+   "id": "mill",
+   "name": "ミル",
+   "reading": "みる",
+   "era": "19世紀",
+   "intro": "自由論と功利主義で知られるイギリスの哲学者・議員。",
+   "quotes": [
+    {
+     "paraphrase": "他者への危害を防ぐ場合にだけ、自由は制限されてよい、という趣旨。",
+     "original_term": "harm principle（危害原理）",
+     "note": "『自由論』の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "若くして精神的危機に陥り、詩を読むことで回復したと自伝に書く。",
+    "fact_class": "事実"
+   },
+   "cat_line": "詩で元気になる日も、あるんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/mill/",
+    "locator": "John Stuart Mill項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "wollstonecraft",
+    "locke"
+   ]
+  },
+  {
+   "id": "nietzsche",
+   "name": "ニーチェ",
+   "reading": "にーちぇ",
+   "era": "19世紀",
+   "intro": "実存と価値の転換を迫った哲学者。神の死の後にどう生きるかを問い続けた。",
+   "quotes": [
+    {
+     "paraphrase": "神は死んだ、という言葉で近代の価値の崩壊を告げた。",
+     "original_term": "Gott ist tot",
+     "note": "『悦ばしき知識』の短句。説明は言い換え。"
+    },
+    {
+     "paraphrase": "既存の価値を超えて、自らの価値を創造する人間像として「超人」を語った。",
+     "original_term": "Übermensch（超人）",
+     "note": "『ツァラトゥストラ』の趣旨。優生学的な意味ではない。"
+    },
+    {
+     "paraphrase": "同じ人生が永遠に繰り返されても肯定できるか、という思考実験。",
+     "original_term": "ewige Wiederkunft（永劫回帰）",
+     "note": "宇宙論としてより生き方の試金石として読まれる。"
+    }
+   ],
+   "anecdote": {
+    "summary": "トリノで馬に抱きついて泣いたという崩壊の逸話は、確証が弱いとされる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "馬の話は、伝承としてそっと置いておこう。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/nietzsche/",
+    "locator": "Nietzsche項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "low",
+   "status": "hold",
+   "related": [
+    "schopenhauer",
+    "kierkegaard",
+    "sartre",
+    "derrida"
+   ]
+  },
+  {
+   "id": "marx",
+   "name": "マルクス",
+   "reading": "まるくす",
+   "era": "19世紀",
+   "intro": "資本主義の分析と唯物史観で知られる思想家。",
+   "quotes": [
+    {
+     "paraphrase": "哲学者たちは世界を解釈してきたが、大切なのは変えることだ、という趣旨。",
+     "original_term": "Thesen über Feuerbach",
+     "note": "テーゼの趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ロンドンの大英博物館で何年も資料を読み続け、貧困の中で執筆した。",
+    "fact_class": "事実"
+   },
+   "cat_line": "図書館に住むみたいに読むんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/marx/",
+    "locator": "Karl Marx項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "hegel",
+    "arendt"
+   ]
+  },
+  {
+   "id": "russell",
+   "name": "ラッセル",
+   "reading": "らっせる",
+   "era": "20世紀",
+   "intro": "論理学と平和運動で知られ、ノーベル文学賞も受けた。",
+   "quotes": [
+    {
+     "paraphrase": "宇宙を漂うティーポットの比喩で、証明責任の所在を示した。",
+     "original_term": "Russell's teapot",
+     "note": "比喩の説明であり引用ではない。"
+    }
+   ],
+   "anecdote": {
+    "summary": "第一次世界大戦への反対で投獄され、獄中で本を書いた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "牢屋でも原稿は進むんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/russell/",
+    "locator": "Bertrand Russell項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "wittgenstein",
+    "popper"
+   ]
+  },
+  {
+   "id": "wittgenstein",
+   "name": "ウィトゲンシュタイン",
+   "reading": "うぃとげんしゅたいん",
+   "era": "20世紀",
+   "intro": "言語の限界を論じ、後期には言語ゲームを説いた。",
+   "quotes": [
+    {
+     "paraphrase": "語りえないことについては、沈黙しなければならない、という趣旨で知られる。",
+     "original_term": "Sprachspiel（言語ゲーム）",
+     "note": "『論考』末尾の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "莫大な遺産を相続しながら、ほとんどを手放して質素に暮らした。",
+    "fact_class": "事実"
+   },
+   "cat_line": "お金を手放す勇気は、猫には真似できないね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/wittgenstein/",
+    "locator": "Wittgenstein項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "russell",
+    "popper"
+   ]
+  },
+  {
+   "id": "popper",
+   "name": "ポパー",
+   "reading": "ぽぱー",
+   "era": "20世紀",
+   "intro": "反証可能性を科学の基準とした哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "科学的な主張は、間違いだと示される可能性を開いていなければならない。",
+     "original_term": "falsifiability（反証可能性）",
+     "note": "著作の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ウィトゲンシュタインとの討論で火かき棒が振り回されたという「ポーカー事件」が伝わる。",
+    "fact_class": "伝承"
+   },
+   "cat_line": "討論が熱くなると、道具が危ないね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/popper/",
+    "locator": "Karl Popper項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "wittgenstein",
+    "russell"
+   ]
+  },
+  {
+   "id": "sartre",
+   "name": "サルトル",
+   "reading": "さるとる",
+   "era": "20世紀",
+   "intro": "実存主義の代表。人間は自由であり、その自由から逃げられないと説いた。",
+   "quotes": [
+    {
+     "paraphrase": "実存は本質に先立つ、という趣旨で知られる。",
+     "original_term": "existence précède l'essence",
+     "note": "講演の趣旨の言い換え。"
+    },
+    {
+     "paraphrase": "自由である以上、社会や時代への関わり（アンガージュマン）からも逃げられない、という趣旨。",
+     "original_term": "engagement（アンガージュマン）",
+     "note": "参加・関与と訳される多義的な語。"
+    },
+    {
+     "paraphrase": "他人に見つめられることで、自分が物として固定される不安を分析した。",
+     "original_term": "le regard（まなざし）",
+     "note": "『存在と無』の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ノーベル文学賞を辞退し、カフェで執筆する生活を続けた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "賞を断るのも、カフェの席も、自由だね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/sartre/",
+    "locator": "Jean-Paul Sartre項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "kierkegaard",
+    "nietzsche",
+    "beauvoir",
+    "derrida"
+   ]
+  },
+  {
+   "id": "beauvoir",
+   "name": "ボーヴォワール",
+   "reading": "ぼーゔぉわーる",
+   "era": "20世紀",
+   "intro": "『第二の性』で女性の置かれた状況を分析した哲学者・作家。",
+   "quotes": [
+    {
+     "paraphrase": "人は女に生まれるのではなく、女になるのだ、という趣旨で知られる。",
+     "original_term": "Le Deuxième Sexe",
+     "note": "著作の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "サルトルと生涯の伴侶契約を結び、互いの恋愛も認め合ったとされる。",
+    "fact_class": "事実"
+   },
+   "cat_line": "約束の形は、人それぞれだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/beauvoir/",
+    "locator": "Simone de Beauvoir項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "sartre",
+    "wollstonecraft"
+   ]
+  },
+  {
+   "id": "arendt",
+   "name": "アーレント",
+   "reading": "あーれんと",
+   "era": "20世紀",
+   "intro": "全体主義と「悪の凡庸さ」を論じた政治思想家。",
+   "quotes": [
+    {
+     "paraphrase": "思考を止めることが、大きな悪への加担につながる、という問題提起。",
+     "original_term": "banality of evil（悪の凡庸さ）",
+     "note": "アイヒマン裁判報告の趣旨。解釈論争あり。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ナチス政権下で逮捕され、亡命して無国籍のまま長く暮らした。",
+    "fact_class": "事実"
+   },
+   "cat_line": "考えることをやめないのは、大事だね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/arendt/",
+    "locator": "Hannah Arendt項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "marx",
+    "weil"
+   ]
+  },
+  {
+   "id": "weil",
+   "name": "シモーヌ・ヴェイユ",
+   "reading": "しもーぬ・ゔぇいゆ",
+   "era": "20世紀",
+   "intro": "注意と不幸へのまなざしを説いたフランスの思想家。",
+   "quotes": [
+    {
+     "paraphrase": "注意とは、対象に心を開いて待つことだ、という趣旨で知られる。",
+     "original_term": "attention（注意）",
+     "note": "著作の趣旨の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "工場労働を自ら体験し、戦時中は食事を極端に制限して衰弱死した。",
+    "fact_class": "事実"
+   },
+   "cat_line": "見つめることにも、体力はいるんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/simone-weil/",
+    "locator": "Simone Weil項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "arendt",
+    "plato"
+   ]
+  },
+  {
+   "id": "saussure",
+   "name": "ソシュール",
+   "reading": "そしゅーる",
+   "era": "19世紀",
+   "intro": "近代言語学の創始者。言葉と意味の結びつきは必然ではないと示した。",
+   "quotes": [
+    {
+     "paraphrase": "音と意味の結びつきは恣意的で、約束事として成り立つ、という趣旨。",
+     "original_term": "arbitrariness（記号の恣意性）",
+     "note": "講義録『一般言語学講義』の趣旨。死後、学生のノートから編まれた。"
+    },
+    {
+     "paraphrase": "言語の体系（ラング）と、個人の発話（パロール）を分けて考えた。",
+     "original_term": "langue / parole（ラング／パロール）",
+     "note": "構造主義への大きな影響の源。"
+    },
+    {
+     "paraphrase": "ある時点の体系を見る共時的研究と、歴史的変化を見る通時的研究を区別した。",
+     "original_term": "synchronic / diachronic（共時／通時）",
+     "note": "用語は後世の言語学でも使われる。"
+    }
+   ],
+   "anecdote": {
+    "summary": "講義は生前書物にならず、死後に学生たちのノートから再構成された。",
+    "fact_class": "事実"
+   },
+   "cat_line": "言葉と物の結びつきが約束事なら、猫の名前も約束だね。",
+   "source": {
+    "name": "Internet Encyclopedia of Philosophy",
+    "url": "https://iep.utm.edu/saussure/",
+    "locator": "Ferdinand de Saussure項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "descartes",
+    "levi-strauss",
+    "derrida",
+    "wittgenstein"
+   ]
+  },
+  {
+   "id": "levi-strauss",
+   "name": "レヴィ＝ストロース",
+   "reading": "れゔぃ＝すとろーす",
+   "era": "20世紀",
+   "intro": "構造主義の人類学者。神話や親族の背後にある構造を探った。",
+   "quotes": [
+    {
+     "paraphrase": "未開と文明を分けるのではなく、異なる思考の様式として捉えた、という趣旨。",
+     "original_term": "structuralism（構造主義）",
+     "note": "『野生の思考』の趣旨の言い換え。"
+    },
+    {
+     "paraphrase": "神話は、対立する要素の組み合わせとして読める、という分析。",
+     "original_term": "myth（神話の構造分析）",
+     "note": "解釈には批判もある。"
+    }
+   ],
+   "anecdote": {
+    "summary": "アマゾンの調査から『悲しき熱帯』を書いたが、本人は旅行記嫌いを公言して始めた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "お話の骨組みを見るのは、魚の骨を見るのに似てるね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/levi-strauss/",
+    "locator": "Claude Lévi-Strauss項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "saussure",
+    "derrida",
+    "foucault"
+   ]
+  },
+  {
+   "id": "derrida",
+   "name": "デリダ",
+   "reading": "でりだ",
+   "era": "20世紀",
+   "intro": "脱構築で知られる哲学者。テキストの二項対立を読みほどいた。",
+   "quotes": [
+    {
+     "paraphrase": "意味は差異と先送りの中で生まれる、という趣旨を「差延」という造語で示した。",
+     "original_term": "différance（差延）",
+     "note": "differenceとdeferralを重ねた造語。翻訳は定訳なし。"
+    },
+    {
+     "paraphrase": "中心と周縁、話し言葉と書き言葉などの対立は、片方を優位に置く前提を含む、という読み。",
+     "original_term": "deconstruction（脱構築）",
+     "note": "破壊ではなく読みの方法。誤解されやすい語。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ケンブリッジ大学の名誉博士号授与をめぐり、賛否の大論争が起きた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "対立の裏側をのぞくのは、猫の得意技だよ。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/derrida/",
+    "locator": "Jacques Derrida項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "saussure",
+    "levi-strauss",
+    "foucault",
+    "lyotard",
+    "nietzsche"
+   ]
+  },
+  {
+   "id": "foucault",
+   "name": "フーコー",
+   "reading": "ふーこー",
+   "era": "20世紀",
+   "intro": "権力と知の結びつき、規律訓練の社会を分析した哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "権力は抑圧するだけでなく、知や主体そのものを生み出す、という趣旨。",
+     "original_term": "pouvoir / savoir（権力／知）",
+     "note": "著作全体の趣旨の言い換え。"
+    },
+    {
+     "paraphrase": "監視の仕組みが、見られていない時も自己を律させる、という分析。",
+     "original_term": "panopticon（パノプティコン）",
+     "note": "ベンサムの監獄構想を社会の比喩として用いた。"
+    }
+   ],
+   "anecdote": {
+    "summary": "チュニジアやポーランドなど各地で教え、活動にも関わり続けた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "見られてると思うと、背筋が伸びるね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/foucault/",
+    "locator": "Michel Foucault項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "derrida",
+    "deleuze",
+    "arendt"
+   ]
+  },
+  {
+   "id": "deleuze",
+   "name": "ドゥルーズ",
+   "reading": "どぅるーず",
+   "era": "20世紀",
+   "intro": "差異と生成を論じ、ガタリとの共著でも知られる哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "物事は固定した本質ではなく、生成の過程として捉えるべきだ、という趣旨。",
+     "original_term": "devenir（生成）",
+     "note": "用語の多義性に注意。"
+    },
+    {
+     "paraphrase": "中心のない網の目のようなつながりを「リゾーム」と呼んだ。",
+     "original_term": "rhizome（リゾーム）",
+     "note": "ガタリとの共著の概念。植物の地下茎の比喩。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ガタリとの共著『アンチ・オイディプス』は当時の精神分析界に衝撃を与えた。",
+    "fact_class": "事実"
+   },
+   "cat_line": "地下茎みたいに、考えは横へ伸びるんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/deleuze/",
+    "locator": "Gilles Deleuze項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "foucault",
+    "derrida",
+    "nietzsche"
+   ]
+  },
+  {
+   "id": "lyotard",
+   "name": "リオタール",
+   "reading": "りおたーる",
+   "era": "20世紀",
+   "intro": "ポストモダンを「大きな物語への不信」と定義した哲学者。",
+   "quotes": [
+    {
+     "paraphrase": "進歩や解放といった大きな物語が信じられなくなった状態を、ポストモダンと呼んだ。",
+     "original_term": "grand récit（大きな物語）",
+     "note": "『ポストモダンの条件』の趣旨。語の用法は分野で異なる。"
+    },
+    {
+     "paraphrase": "知識の正当化の仕方そのものが変わった、という問題提起。",
+     "original_term": "condition postmoderne",
+     "note": "報告書として書かれた著作。"
+    }
+   ],
+   "anecdote": {
+    "summary": "ケベック州政府の依頼で知識の現状報告書を書き、それが代表作になった。",
+    "fact_class": "事実"
+   },
+   "cat_line": "大きなお話が終わっても、小さなお話は続くね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/lyotard/",
+    "locator": "Jean-François Lyotard項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "derrida",
+    "baudrillard",
+    "kant"
+   ]
+  },
+  {
+   "id": "baudrillard",
+   "name": "ボードリヤール",
+   "reading": "ぼーどりやーる",
+   "era": "20世紀",
+   "intro": "シミュラークルとハイパーリアルでメディア社会を論じた思想家。",
+   "quotes": [
+    {
+     "paraphrase": "コピーがオリジナルより現実らしく振る舞う状態をシミュラークルと呼んだ。",
+     "original_term": "simulacre（シミュラークル）",
+     "note": "プラトン以来の語を独自に転用。多義性に注意。"
+    },
+    {
+     "paraphrase": "地図が領土に先行する、という比喩で記号の優位を示した。",
+     "original_term": "hyperréel（ハイパーリアル）",
+     "note": "ボルヘスの短編を引く議論の言い換え。"
+    }
+   ],
+   "anecdote": {
+    "summary": "湾岸戦争をめぐる挑発的な論考で大きな論争を呼んだ。",
+    "fact_class": "事実"
+   },
+   "cat_line": "地図の方が本物らしくなる日もあるんだね。",
+   "source": {
+    "name": "Stanford Encyclopedia of Philosophy",
+    "url": "https://plato.stanford.edu/entries/baudrillard/",
+    "locator": "Jean Baudrillard項目"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "lyotard",
+    "derrida",
+    "plato"
+   ]
+  }
+ ]
+}
