@@ -15,6 +15,8 @@ on:
       - 'tests/fish-stories.test.cjs'
       - 'scripts/check-holds-anecdotes.cjs'
       - 'tests/holds-anecdotes.test.cjs'
+      - 'scripts/check-trivia.cjs'
+      - 'tests/trivia.test.cjs'
       - 'scripts/validate-lookup-data.cjs'
       - 'tests/candidates.test.cjs'
       - 'tests/lookup-connect.test.cjs'

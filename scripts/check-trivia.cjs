@@ -2,12 +2,17 @@
 const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
-const file = path.join(root, "data/trivia/trivia.json");
-const data = JSON.parse(fs.readFileSync(file, "utf8"));
 const errors = [];
+const files = ["data/trivia/trivia.json", "data/trivia/trivia-broad.json"];
+const data = { production_connected: false, items: [] };
+for (const f of files) {
+  const d = JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
+  if (d.production_connected !== false) errors.push(`${f}: production_connected must be false`);
+  data.items.push(...(d.items || []));
+}
 const ids = new Set();
 const titles = new Set();
-if (data.production_connected !== false) errors.push("production_connected must be false (not yet connected)");
+
 for (const it of data.items || []) {
   const at = it.id || "(no id)";
   if (!/^trivia-[a-z0-9-]+$/.test(it.id || "")) errors.push(`${at}: id format`);

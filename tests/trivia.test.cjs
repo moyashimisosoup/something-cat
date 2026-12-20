@@ -25,3 +25,13 @@ test("checker passes", () => {
   const out = execFileSync("node", [path.join(root, "scripts/check-trivia.cjs")], { encoding: "utf8" });
   assert.match(out, /OK: no validation errors/);
 });
+
+test("broad trivia has 80+ items across fields, not production-connected", () => {
+  const broad = JSON.parse(fs.readFileSync(path.join(root, "data/trivia/trivia-broad.json"), "utf8"));
+  assert.ok(broad.items.length >= 80, `items=${broad.items.length}`);
+  assert.strictEqual(broad.production_connected, false);
+  const cats = new Set(broad.items.map((i) => i.category));
+  assert.ok(cats.size >= 10, `categories=${cats.size}`);
+  const titles = new Set(data.items.map((i) => i.title));
+  for (const it of broad.items) assert.ok(!titles.has(it.title), `duplicate with buddhist trivia: ${it.title}`);
+});
