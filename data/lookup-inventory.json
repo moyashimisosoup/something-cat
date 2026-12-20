@@ -1,0 +1,2132 @@
+{
+ "version": 1,
+ "generated_from": [
+  "daily-topic.js",
+  "cat.js (WAKA_GLOSSES / CHAINS)",
+  "waka-catalog.js",
+  "waka-credits.txt"
+ ],
+ "note": "不足表。既存IDは配列位置由来で固定し、並べ替えない。wordForは語数で剰余を取るため、語の直接追記は旧日の表示を変える。新語は比較版から試す。",
+ "counts": {
+  "words": 31,
+  "fish": 16,
+  "animals": 12,
+  "total59": 59,
+  "waka_total": 100,
+  "waka_existing_chain": 5,
+  "waka_existing_gloss": 23,
+  "waka_missing_gloss": 72
+ },
+ "items": [
+  {
+   "id": "word-0",
+   "category": "今日の言葉",
+   "label": "余白",
+   "index": 0,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-1",
+   "category": "今日の言葉",
+   "label": "静寂",
+   "index": 1,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-2",
+   "category": "今日の言葉",
+   "label": "花鳥風月",
+   "index": 2,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-3",
+   "category": "今日の言葉",
+   "label": "木漏れ日",
+   "index": 3,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-4",
+   "category": "今日の言葉",
+   "label": "温故知新",
+   "index": 4,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-5",
+   "category": "今日の言葉",
+   "label": "知足",
+   "index": 5,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-6",
+   "category": "今日の言葉",
+   "label": "無常",
+   "index": 6,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-7",
+   "category": "今日の言葉",
+   "label": "小春日和",
+   "index": 7,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-8",
+   "category": "今日の言葉",
+   "label": "風雅",
+   "index": 8,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-9",
+   "category": "今日の言葉",
+   "label": "徒然",
+   "index": 9,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-10",
+   "category": "今日の言葉",
+   "label": "一期一会",
+   "index": 10,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-11",
+   "category": "今日の言葉",
+   "label": "月白",
+   "index": 11,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-12",
+   "category": "今日の言葉",
+   "label": "山紫水明",
+   "index": 12,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-13",
+   "category": "今日の言葉",
+   "label": "薄明",
+   "index": 13,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-14",
+   "category": "今日の言葉",
+   "label": "微睡み",
+   "index": 14,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-15",
+   "category": "今日の言葉",
+   "label": "逍遥",
+   "index": 15,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-16",
+   "category": "今日の言葉",
+   "label": "日和",
+   "index": 16,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-17",
+   "category": "今日の言葉",
+   "label": "余韻",
+   "index": 17,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-18",
+   "category": "今日の言葉",
+   "label": "閑寂",
+   "index": 18,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-19",
+   "category": "今日の言葉",
+   "label": "凪",
+   "index": 19,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-20",
+   "category": "今日の言葉",
+   "label": "朧",
+   "index": 20,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-21",
+   "category": "今日の言葉",
+   "label": "清風",
+   "index": 21,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-22",
+   "category": "今日の言葉",
+   "label": "風待ち",
+   "index": 22,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-23",
+   "category": "今日の言葉",
+   "label": "遠景",
+   "index": 23,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-24",
+   "category": "今日の言葉",
+   "label": "心地",
+   "index": 24,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-25",
+   "category": "今日の言葉",
+   "label": "水鏡",
+   "index": 25,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-26",
+   "category": "今日の言葉",
+   "label": "暁",
+   "index": 26,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-27",
+   "category": "今日の言葉",
+   "label": "風音",
+   "index": 27,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-28",
+   "category": "今日の言葉",
+   "label": "小夜",
+   "index": 28,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-29",
+   "category": "今日の言葉",
+   "label": "空蝉",
+   "index": 29,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "word-30",
+   "category": "今日の言葉",
+   "label": "灯火",
+   "index": 30,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-0",
+   "category": "魚",
+   "label": "鯵",
+   "index": 0,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-1",
+   "category": "魚",
+   "label": "鰯",
+   "index": 1,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-2",
+   "category": "魚",
+   "label": "鰹",
+   "index": 2,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-3",
+   "category": "魚",
+   "label": "鮭",
+   "index": 3,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-4",
+   "category": "魚",
+   "label": "鯛",
+   "index": 4,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-5",
+   "category": "魚",
+   "label": "鯖",
+   "index": 5,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-6",
+   "category": "魚",
+   "label": "鰤",
+   "index": 6,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-7",
+   "category": "魚",
+   "label": "鱈",
+   "index": 7,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-8",
+   "category": "魚",
+   "label": "鮎",
+   "index": 8,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-9",
+   "category": "魚",
+   "label": "鰈",
+   "index": 9,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-10",
+   "category": "魚",
+   "label": "平目",
+   "index": 10,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-11",
+   "category": "魚",
+   "label": "秋刀魚",
+   "index": 11,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-12",
+   "category": "魚",
+   "label": "鱒",
+   "index": 12,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-13",
+   "category": "魚",
+   "label": "鰆",
+   "index": 13,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-14",
+   "category": "魚",
+   "label": "鱸",
+   "index": 14,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "fish-15",
+   "category": "魚",
+   "label": "鱧",
+   "index": 15,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-0",
+   "category": "生き物",
+   "label": "カピバラ",
+   "index": 0,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-1",
+   "category": "生き物",
+   "label": "ラッコ",
+   "index": 1,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-2",
+   "category": "生き物",
+   "label": "ペンギン",
+   "index": 2,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-3",
+   "category": "生き物",
+   "label": "ハリネズミ",
+   "index": 3,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-4",
+   "category": "生き物",
+   "label": "カワセミ",
+   "index": 4,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-5",
+   "category": "生き物",
+   "label": "カモノハシ",
+   "index": 5,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-6",
+   "category": "生き物",
+   "label": "ツバメ",
+   "index": 6,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-7",
+   "category": "生き物",
+   "label": "フクロウ",
+   "index": 7,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-8",
+   "category": "生き物",
+   "label": "ヤマネ",
+   "index": 8,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-9",
+   "category": "生き物",
+   "label": "モモンガ",
+   "index": 9,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-10",
+   "category": "生き物",
+   "label": "ハクセキレイ",
+   "index": 10,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  },
+  {
+   "id": "animal-11",
+   "category": "生き物",
+   "label": "カワウソ",
+   "index": 11,
+   "missing": [
+    "reading",
+    "summary",
+    "example",
+    "source"
+   ]
+  }
+ ],
+ "waka": [
+  {
+   "number": 1,
+   "author": "天智天皇",
+   "ku": [
+    "秋の田の",
+    "かりほの庵の",
+    "苫をあらみ",
+    "わが衣手は",
+    "露にぬれつつ"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 1番 天智天皇 秋の田の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 2,
+   "author": "持統天皇",
+   "ku": [
+    "春すぎて",
+    "夏来にけらし",
+    "白妙の",
+    "衣ほすてふ",
+    "天の香具山"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 2番 持統天皇 春すぎて 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 3,
+   "author": "柿本人麻呂",
+   "ku": [
+    "あしびきの",
+    "山鳥の尾の",
+    "しだり尾の",
+    "ながながし夜を",
+    "ひとりかも寝む"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 3番 柿本人麻呂 あしびきの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 4,
+   "author": "山部赤人",
+   "ku": [
+    "田子の浦に",
+    "うちいでて見れば",
+    "白妙の",
+    "富士の高嶺に",
+    "雪はふりつつ"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 4番 山部赤人 田子の浦に 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 5,
+   "author": "猿丸大夫",
+   "ku": [
+    "奥山に",
+    "もみぢふみわけ",
+    "なく鹿の",
+    "声聞くときぞ",
+    "秋はかなしき"
+   ],
+   "gloss_status": "existing-chain",
+   "search": "百人一首 5番 猿丸大夫 奥山に 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 6,
+   "author": "中納言家持",
+   "ku": [
+    "かさゝぎの",
+    "渡せる橋に",
+    "おく霜の",
+    "白きを見れば",
+    "夜ぞふけにける"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 6番 中納言家持 かさゝぎの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 7,
+   "author": "安倍仲麿",
+   "ku": [
+    "天の原",
+    "ふりさけ見れば",
+    "春日なる",
+    "三笠の山に",
+    "いでし月かも"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 7番 安倍仲麿 天の原 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 8,
+   "author": "喜撰法師",
+   "ku": [
+    "わが庵は",
+    "都のたつみ",
+    "しかぞすむ",
+    "世をうぢ山と",
+    "人はいふなり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 8番 喜撰法師 わが庵は 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 9,
+   "author": "小野小町",
+   "ku": [
+    "花の色は",
+    "うつりにけりな",
+    "いたづらに",
+    "わが身世にふる",
+    "ながめせしまに"
+   ],
+   "gloss_status": "existing-chain",
+   "search": "百人一首 9番 小野小町 花の色は 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 10,
+   "author": "蝉丸",
+   "ku": [
+    "これやこの",
+    "行くも帰るも",
+    "わかれては",
+    "知るも知らぬも",
+    "あふ坂の関"
+   ],
+   "gloss_status": "existing-chain",
+   "search": "百人一首 10番 蝉丸 これやこの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 11,
+   "author": "参議篁",
+   "ku": [
+    "わたの原",
+    "八十島かけて",
+    "こぎいでぬと",
+    "人には告げよ",
+    "あまのつり舟"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 11番 参議篁 わたの原 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 12,
+   "author": "僧正遍昭",
+   "ku": [
+    "天つ風",
+    "雲のかよひ路",
+    "吹きとぢよ",
+    "をとめの姿",
+    "しばしとどめむ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 12番 僧正遍昭 天つ風 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 13,
+   "author": "陽成院",
+   "ku": [
+    "つくばねの",
+    "峰よりおつる",
+    "みなの川",
+    "こひぞつもりて",
+    "淵となりぬる"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 13番 陽成院 つくばねの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 14,
+   "author": "河原左大臣",
+   "ku": [
+    "みちのくの",
+    "しのぶもぢずり",
+    "誰ゆゑに",
+    "乱れそめにし",
+    "われならなくに"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 14番 河原左大臣 みちのくの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 15,
+   "author": "光孝天皇",
+   "ku": [
+    "君がため",
+    "春の野にいでて",
+    "若菜つむ",
+    "わが衣手に",
+    "雪はふりつつ"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 15番 光孝天皇 君がため 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 16,
+   "author": "中納言行平",
+   "ku": [
+    "立ちわかれ",
+    "いなばの山の",
+    "峯に生ふる",
+    "まつとし聞かば",
+    "いま帰り来む"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 16番 中納言行平 立ちわかれ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 17,
+   "author": "在原業平朝臣",
+   "ku": [
+    "ちはやぶる",
+    "神代もきかず",
+    "竜田川",
+    "からくれなゐに",
+    "水くくるとは"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 17番 在原業平朝臣 ちはやぶる 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 18,
+   "author": "藤原敏行朝臣",
+   "ku": [
+    "すみの江の",
+    "岸による波",
+    "よるさへや",
+    "夢のかよひ路",
+    "人めよくらむ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 18番 藤原敏行朝臣 すみの江の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 19,
+   "author": "伊勢",
+   "ku": [
+    "難波潟",
+    "みじかき芦の",
+    "ふしのまも",
+    "あはでこの世を",
+    "すぐしてよとや"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 19番 伊勢 難波潟 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 20,
+   "author": "元良親王",
+   "ku": [
+    "わびぬれば",
+    "いまはたおなじ",
+    "難波なる",
+    "みをつくしても",
+    "あはむとぞ思ふ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 20番 元良親王 わびぬれば 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 21,
+   "author": "素性法師",
+   "ku": [
+    "いまこむと",
+    "いひしばかりに",
+    "長月の",
+    "ありあけの月を",
+    "待ちいでつるかな"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 21番 素性法師 いまこむと 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 22,
+   "author": "文屋康秀",
+   "ku": [
+    "吹くからに",
+    "秋の草木の",
+    "しをるれば",
+    "むべ山風を",
+    "嵐といふらむ"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 22番 文屋康秀 吹くからに 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 23,
+   "author": "大江千里",
+   "ku": [
+    "月みれば",
+    "ちぢに物こそ",
+    "かなしけれ",
+    "わが身ひとつの",
+    "秋にはあらねど"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 23番 大江千里 月みれば 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 24,
+   "author": "菅家",
+   "ku": [
+    "このたびは",
+    "ぬさもとりあへず",
+    "手向山",
+    "もみぢのにしき",
+    "神のまにまに"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 24番 菅家 このたびは 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 25,
+   "author": "三条右大臣",
+   "ku": [
+    "名にしおはば",
+    "逢坂山の",
+    "さねかづら",
+    "人にしられで",
+    "来るよしもがな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 25番 三条右大臣 名にしおはば 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 26,
+   "author": "貞信公",
+   "ku": [
+    "小倉山",
+    "峰のもみぢ葉",
+    "心あらば",
+    "いまひとたびの",
+    "みゆき待たなむ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 26番 貞信公 小倉山 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 27,
+   "author": "中納言兼輔",
+   "ku": [
+    "みかの原",
+    "わきて流るる",
+    "いづみ川",
+    "いつ見きとてか",
+    "恋しかるらむ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 27番 中納言兼輔 みかの原 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 28,
+   "author": "源宗于朝臣",
+   "ku": [
+    "山里は",
+    "冬ぞ寂しさ",
+    "まさりける",
+    "人めも草も",
+    "かれぬと思へば"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 28番 源宗于朝臣 山里は 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 29,
+   "author": "凡河内躬恒",
+   "ku": [
+    "心あてに",
+    "折らばや折らむ",
+    "初霜の",
+    "おきまどはせる",
+    "白菊の花"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 29番 凡河内躬恒 心あてに 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 30,
+   "author": "壬生忠岑",
+   "ku": [
+    "ありあけの",
+    "つれなく見えし",
+    "別れより",
+    "あかつきばかり",
+    "うきものはなし"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 30番 壬生忠岑 ありあけの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 31,
+   "author": "坂上是則",
+   "ku": [
+    "朝ぼらけ",
+    "ありあけの月と",
+    "見るまでに",
+    "吉野の里に",
+    "ふれる白雪"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 31番 坂上是則 朝ぼらけ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 32,
+   "author": "春道列樹",
+   "ku": [
+    "山川に",
+    "風のかけたる",
+    "しがらみは",
+    "ながれもあへぬ",
+    "もみぢなりけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 32番 春道列樹 山川に 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 33,
+   "author": "紀友則",
+   "ku": [
+    "ひさかたの",
+    "光のどけき",
+    "春の日に",
+    "しづ心なく",
+    "花のちるらむ"
+   ],
+   "gloss_status": "existing-chain",
+   "search": "百人一首 33番 紀友則 ひさかたの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 34,
+   "author": "藤原興風",
+   "ku": [
+    "誰をかも",
+    "しる人にせむ",
+    "高砂の",
+    "松も昔の",
+    "友ならなくに"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 34番 藤原興風 誰をかも 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 35,
+   "author": "紀貫之",
+   "ku": [
+    "人はいさ",
+    "心もしらず",
+    "ふるさとは",
+    "花ぞ昔の",
+    "香ににほひける"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 35番 紀貫之 人はいさ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 36,
+   "author": "清原深養父",
+   "ku": [
+    "夏の夜は",
+    "まだ宵ながら",
+    "あけぬるを",
+    "雲のいづこに",
+    "月やどるらむ"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 36番 清原深養父 夏の夜は 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 37,
+   "author": "文屋朝康",
+   "ku": [
+    "白露に",
+    "風の吹きしく",
+    "秋の野は",
+    "つらぬきとめぬ",
+    "玉ぞ散りける"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 37番 文屋朝康 白露に 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 38,
+   "author": "右近",
+   "ku": [
+    "忘らるる",
+    "身をば思はず",
+    "ちかひてし",
+    "人のいのちの",
+    "惜しくもあるかな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 38番 右近 忘らるる 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 39,
+   "author": "参議等",
+   "ku": [
+    "浅茅生の",
+    "小野の篠原",
+    "しのぶれど",
+    "あまりてなどか",
+    "人の恋しき"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 39番 参議等 浅茅生の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 40,
+   "author": "平兼盛",
+   "ku": [
+    "しのぶれど",
+    "色にいでにけり",
+    "わが恋は",
+    "物や思ふと",
+    "人のとふまで"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 40番 平兼盛 しのぶれど 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 41,
+   "author": "壬生忠見",
+   "ku": [
+    "恋すてふ",
+    "わが名はまだき",
+    "立ちにけり",
+    "人しれずこそ",
+    "思ひそめしか"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 41番 壬生忠見 恋すてふ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 42,
+   "author": "清原元輔",
+   "ku": [
+    "ちぎりきな",
+    "かたみに袖を",
+    "しぼりつつ",
+    "末の松山",
+    "波こさじとは"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 42番 清原元輔 ちぎりきな 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 43,
+   "author": "権中納言敦忠",
+   "ku": [
+    "あひみての",
+    "のちの心に",
+    "くらぶれば",
+    "昔は物を",
+    "思はざりけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 43番 権中納言敦忠 あひみての 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 44,
+   "author": "中納言朝忠",
+   "ku": [
+    "あふことの",
+    "たえてしなくは",
+    "なかなかに",
+    "人をも身をも",
+    "恨みざらまし"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 44番 中納言朝忠 あふことの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 45,
+   "author": "謙徳公",
+   "ku": [
+    "あはれとも",
+    "いふべき人は",
+    "思ほえで",
+    "身のいたづらに",
+    "なりぬべきかな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 45番 謙徳公 あはれとも 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 46,
+   "author": "曾禰好忠",
+   "ku": [
+    "由良のとを",
+    "わたる舟人",
+    "かぢをたえ",
+    "ゆくへも知らぬ",
+    "恋の道かな"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 46番 曾禰好忠 由良のとを 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 47,
+   "author": "恵慶法師",
+   "ku": [
+    "八重むぐら",
+    "しげれる宿の",
+    "さびしきに",
+    "人こそ見えね",
+    "秋は来にけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 47番 恵慶法師 八重むぐら 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 48,
+   "author": "源重之",
+   "ku": [
+    "風をいたみ",
+    "岩うつ波の",
+    "おのれのみ",
+    "くだけて物を",
+    "思ふころかな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 48番 源重之 風をいたみ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 49,
+   "author": "大中臣能宣",
+   "ku": [
+    "みかきもり",
+    "衛士のたく火の",
+    "夜はもえ",
+    "昼は消えつつ",
+    "物をこそ思へ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 49番 大中臣能宣 みかきもり 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 50,
+   "author": "藤原義孝",
+   "ku": [
+    "君がため",
+    "惜しからざりし",
+    "いのちさへ",
+    "長くもがなと",
+    "思ひけるかな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 50番 藤原義孝 君がため 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 51,
+   "author": "藤原実方朝臣",
+   "ku": [
+    "かくとだに",
+    "えやはいぶきの",
+    "さしも草",
+    "さしも知らじな",
+    "もゆる思ひを"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 51番 藤原実方朝臣 かくとだに 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 52,
+   "author": "藤原道信朝臣",
+   "ku": [
+    "あけぬれば",
+    "暮るるものとは",
+    "しりながら",
+    "なほうらめしき",
+    "朝ぼらけかな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 52番 藤原道信朝臣 あけぬれば 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 53,
+   "author": "右大将道綱母",
+   "ku": [
+    "なげきつつ",
+    "ひとりぬる夜の",
+    "あくるまは",
+    "いかに久しき",
+    "ものとかはしる"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 53番 右大将道綱母 なげきつつ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 54,
+   "author": "儀同三司母",
+   "ku": [
+    "忘れじの",
+    "ゆくすゑまでは",
+    "かたければ",
+    "今日をかぎりの",
+    "いのちともがな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 54番 儀同三司母 忘れじの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 55,
+   "author": "大納言公任",
+   "ku": [
+    "滝の音は",
+    "たえて久しく",
+    "なりぬれど",
+    "名こそ流れて",
+    "なほ聞こえけれ"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 55番 大納言公任 滝の音は 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 56,
+   "author": "和泉式部",
+   "ku": [
+    "あらざらむ",
+    "この世のほかの",
+    "思ひ出に",
+    "いまひとたびの",
+    "あふこともがな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 56番 和泉式部 あらざらむ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 57,
+   "author": "紫式部",
+   "ku": [
+    "めぐりあひて",
+    "見しやそれとも",
+    "わかぬまに",
+    "雲がくれにし",
+    "夜半の月かな"
+   ],
+   "gloss_status": "existing-chain",
+   "search": "百人一首 57番 紫式部 めぐりあひて 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 58,
+   "author": "大弐三位",
+   "ku": [
+    "ありま山",
+    "ゐなの笹原",
+    "風吹けば",
+    "いでそよ人を",
+    "忘れやはする"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 58番 大弐三位 ありま山 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 59,
+   "author": "赤染衛門",
+   "ku": [
+    "やすらはで",
+    "寝なましものを",
+    "さ夜ふけて",
+    "かたぶくまでの",
+    "月をみしかな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 59番 赤染衛門 やすらはで 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 60,
+   "author": "小式部内侍",
+   "ku": [
+    "大江山",
+    "いく野の道の",
+    "遠ければ",
+    "まだふみも見ず",
+    "天の橋立"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 60番 小式部内侍 大江山 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 61,
+   "author": "伊勢大輔",
+   "ku": [
+    "いにしへの",
+    "奈良の都の",
+    "八重桜",
+    "けふ九重に",
+    "にほひぬるかな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 61番 伊勢大輔 いにしへの 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 62,
+   "author": "清少納言",
+   "ku": [
+    "夜をこめて",
+    "鳥のそらねは",
+    "はかるとも",
+    "よに逢坂の",
+    "関はゆるさじ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 62番 清少納言 夜をこめて 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 63,
+   "author": "左京大夫道雅",
+   "ku": [
+    "いまはただ",
+    "思ひ絶えなむ",
+    "とばかりを",
+    "人づてならで",
+    "言ふよしもがな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 63番 左京大夫道雅 いまはただ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 64,
+   "author": "権中納言定頼",
+   "ku": [
+    "朝ぼらけ",
+    "宇治の川霧",
+    "たえだえに",
+    "あらはれわたる",
+    "瀬々の網代木"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 64番 権中納言定頼 朝ぼらけ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 65,
+   "author": "相模",
+   "ku": [
+    "うらみわび",
+    "ほさぬ袖だに",
+    "あるものを",
+    "恋にくちなむ",
+    "名こそをしけれ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 65番 相模 うらみわび 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 66,
+   "author": "前大僧正行尊",
+   "ku": [
+    "もろともに",
+    "あはれと思へ",
+    "山桜",
+    "花よりほかに",
+    "しる人もなし"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 66番 前大僧正行尊 もろともに 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 67,
+   "author": "周防内侍",
+   "ku": [
+    "春の夜の",
+    "ゆめばかりなる",
+    "手枕に",
+    "かひなくたたむ",
+    "名こそ惜しけれ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 67番 周防内侍 春の夜の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 68,
+   "author": "三条院",
+   "ku": [
+    "心にも",
+    "あらでうき世に",
+    "ながらへば",
+    "恋しかるべき",
+    "夜半の月かな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 68番 三条院 心にも 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 69,
+   "author": "能因法師",
+   "ku": [
+    "あらしふく",
+    "み室の山の",
+    "もみぢ葉は",
+    "竜田の川の",
+    "錦なりけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 69番 能因法師 あらしふく 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 70,
+   "author": "良暹法師",
+   "ku": [
+    "さびしさに",
+    "宿をたちいでて",
+    "ながむれば",
+    "いづこもおなじ",
+    "秋の夕ぐれ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 70番 良暹法師 さびしさに 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 71,
+   "author": "大納言経信",
+   "ku": [
+    "夕されば",
+    "門田の稲葉",
+    "おとづれて",
+    "芦のまろやに",
+    "秋風ぞ吹く"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 71番 大納言経信 夕されば 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 72,
+   "author": "祐子内親王家紀伊",
+   "ku": [
+    "音にきく",
+    "たかしの浜の",
+    "あだ波は",
+    "かけじや袖の",
+    "ぬれもこそすれ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 72番 祐子内親王家紀伊 音にきく 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 73,
+   "author": "前中納言匡房",
+   "ku": [
+    "高砂の",
+    "をのへの桜",
+    "咲きにけり",
+    "外山のかすみ",
+    "たたずもあらなむ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 73番 前中納言匡房 高砂の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 74,
+   "author": "源俊頼朝臣",
+   "ku": [
+    "憂かりける",
+    "人を初瀬の",
+    "山おろしよ",
+    "はげしかれとは",
+    "祈らぬものを"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 74番 源俊頼朝臣 憂かりける 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 75,
+   "author": "藤原基俊",
+   "ku": [
+    "ちぎりおきし",
+    "させもが露を",
+    "いのちにて",
+    "あはれ今年の",
+    "秋もいぬめり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 75番 藤原基俊 ちぎりおきし 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 76,
+   "author": "法性寺入道前関白太政大臣",
+   "ku": [
+    "わたの原",
+    "こぎいでてみれば",
+    "久方の",
+    "雲ゐにまがふ",
+    "沖つ白波"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 76番 法性寺入道前関白太政大臣 わたの原 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 77,
+   "author": "崇徳院",
+   "ku": [
+    "瀬をはやみ",
+    "岩にせかるる",
+    "滝川の",
+    "われても末に",
+    "あはむとぞ思ふ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 77番 崇徳院 瀬をはやみ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 78,
+   "author": "源兼昌",
+   "ku": [
+    "淡路島",
+    "かよふ千鳥の",
+    "なく声に",
+    "幾夜ねざめぬ",
+    "須磨の関守"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 78番 源兼昌 淡路島 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 79,
+   "author": "左京大夫顕輔",
+   "ku": [
+    "秋風に",
+    "たなびく雲の",
+    "たえ間より",
+    "もれいづる月の",
+    "かげのさやけさ"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 79番 左京大夫顕輔 秋風に 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 80,
+   "author": "待賢門院堀河",
+   "ku": [
+    "長からむ",
+    "心もしらず",
+    "黒髪の",
+    "みだれてけさは",
+    "物をこそ思へ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 80番 待賢門院堀河 長からむ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 81,
+   "author": "後徳大寺左大臣",
+   "ku": [
+    "ほととぎす",
+    "鳴きつる方を",
+    "ながむれば",
+    "ただありあけの",
+    "月ぞ残れる"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 81番 後徳大寺左大臣 ほととぎす 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 82,
+   "author": "道因法師",
+   "ku": [
+    "思ひわび",
+    "さてもいのちは",
+    "あるものを",
+    "憂きにたへぬは",
+    "涙なりけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 82番 道因法師 思ひわび 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 83,
+   "author": "皇太后宮大夫俊成",
+   "ku": [
+    "世の中よ",
+    "道こそなけれ",
+    "思ひ入る",
+    "山の奥にも",
+    "鹿ぞ鳴くなる"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 83番 皇太后宮大夫俊成 世の中よ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 84,
+   "author": "藤原清輔朝臣",
+   "ku": [
+    "ながらへば",
+    "またこのごろや",
+    "しのばれむ",
+    "憂しと見し世ぞ",
+    "今は恋しき"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 84番 藤原清輔朝臣 ながらへば 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 85,
+   "author": "俊恵法師",
+   "ku": [
+    "夜もすがら",
+    "物思ふころは",
+    "明けやらで",
+    "閨のひまさへ",
+    "つれなかりけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 85番 俊恵法師 夜もすがら 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 86,
+   "author": "西行法師",
+   "ku": [
+    "なげけとて",
+    "月やは物を",
+    "思はする",
+    "かこち顔なる",
+    "わが涙かな"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 86番 西行法師 なげけとて 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 87,
+   "author": "寂蓮法師",
+   "ku": [
+    "村雨の",
+    "露もまだひぬ",
+    "まきの葉に",
+    "霧たちのぼる",
+    "秋の夕ぐれ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 87番 寂蓮法師 村雨の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 88,
+   "author": "皇嘉門院別当",
+   "ku": [
+    "難波江の",
+    "芦のかりねの",
+    "ひとよゆゑ",
+    "みをつくしてや",
+    "恋ひわたるべき"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 88番 皇嘉門院別当 難波江の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 89,
+   "author": "式子内親王",
+   "ku": [
+    "玉のをよ",
+    "たえなばたえね",
+    "ながらへば",
+    "忍ぶることの",
+    "弱りもぞする"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 89番 式子内親王 玉のをよ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 90,
+   "author": "殷富門院大輔",
+   "ku": [
+    "見せばやな",
+    "雄島のあまの",
+    "袖だにも",
+    "ぬれにぞぬれし",
+    "色はかはらず"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 90番 殷富門院大輔 見せばやな 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 91,
+   "author": "後京極摂政前太政大臣",
+   "ku": [
+    "きりぎりす",
+    "鳴くや霜夜の",
+    "さむしろに",
+    "衣かたしき",
+    "ひとりかも寝む"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 91番 後京極摂政前太政大臣 きりぎりす 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 92,
+   "author": "二条院讃岐",
+   "ku": [
+    "わが袖は",
+    "潮干にみえぬ",
+    "沖の石の",
+    "人こそしらね",
+    "かわくまもなし"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 92番 二条院讃岐 わが袖は 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 93,
+   "author": "鎌倉右大臣",
+   "ku": [
+    "世の中は",
+    "つねにもがもな",
+    "なぎさこぐ",
+    "あまの小舟の",
+    "つなでかなしも"
+   ],
+   "gloss_status": "existing-gloss",
+   "search": "百人一首 93番 鎌倉右大臣 世の中は 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 94,
+   "author": "参議雅経",
+   "ku": [
+    "み吉野の",
+    "山の秋風",
+    "さ夜ふけて",
+    "ふるさと寒く",
+    "衣うつなり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 94番 参議雅経 み吉野の 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 95,
+   "author": "前大僧正慈円",
+   "ku": [
+    "おほけなく",
+    "うき世の民に",
+    "おほふかな",
+    "わが立つ杣に",
+    "墨染の袖"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 95番 前大僧正慈円 おほけなく 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 96,
+   "author": "入道前太政大臣",
+   "ku": [
+    "花さそふ",
+    "嵐の庭の",
+    "雪ならで",
+    "ふりゆくものは",
+    "わが身なりけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 96番 入道前太政大臣 花さそふ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 97,
+   "author": "権中納言定家",
+   "ku": [
+    "こぬ人を",
+    "まつほの浦の",
+    "夕なぎに",
+    "焼くやもしほの",
+    "身もこがれつつ"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 97番 権中納言定家 こぬ人を 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 98,
+   "author": "従二位家隆",
+   "ku": [
+    "風そよぐ",
+    "ならの小川の",
+    "夕ぐれは",
+    "みそぎぞ夏の",
+    "しるしなりける"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 98番 従二位家隆 風そよぐ 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 99,
+   "author": "後鳥羽院",
+   "ku": [
+    "人もをし",
+    "人もうらめし",
+    "あぢきなく",
+    "世を思ふゆゑに",
+    "物思ふ身は"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 99番 後鳥羽院 人もをし 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  },
+  {
+   "number": 100,
+   "author": "順徳院",
+   "ku": [
+    "ももしきや",
+    "ふるき軒ばの",
+    "しのぶにも",
+    "なほあまりある",
+    "昔なりけり"
+   ],
+   "gloss_status": "missing",
+   "search": "百人一首 100番 順徳院 ももしきや 意味",
+   "source": "waka-credits.txt (koten fixed revision 4555c386, CC BY 4.0; text public domain)"
+  }
+ ]
+}
