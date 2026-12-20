@@ -14727,11 +14727,13 @@ if (typeof document !== "undefined") {
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
+ window.CAT_WORLD_CONTEXT=()=>({panelOpen:document.getElementById("lookup-panel")?.hidden===false,catSpeaking:!!speech.textContent,commandPending:!!commandPending,chainPending:dialogue.phase==="wait",resting:rest.status().resting,environmentActive:!!environment.current(),environmentMouseActive:environment.current()?.kind==="mouse",msSinceInteraction:performance.now()-lastActivityAt});
  function cancelPendingEnvironment(){if(!environmentPending)return;const p=environmentPending;environmentPending=null;clearTimeout(p.timer);environment.discard(p.id);pose.cancel();}
  function worldActivity(){lastActivityAt=performance.now();cancelPendingEnvironment();}
  function idleAttempt(){
   if(!worldIsQuiet()||performance.now()-lastActivityAt<15000)return;
   const resting=rest.status().resting,reaction=environment.spawn({resting,idle:true});if(!reaction)return;
+  if(window.CAT_EVOLVING_WORLD_PROD?.shouldSuppressEnvironmentMouse(reaction.event.kind)){environment.discard(reaction.event.id);return;}
   const clip=!resting&&!director.active?pose.playClip(reaction.event.side==="right"?"ear-right":"ear-left"):null;
   if(!clip){showEnvironment(reaction);return;}
   const p={id:reaction.event.id,timer:null};environmentPending=p;
@@ -14759,7 +14761,7 @@ if (typeof document !== "undefined") {
   environmentNode=node;environmentLayer.appendChild(node);if(!environment.presented(v.id)){remove();return;}memory.noteEnvironment(v.kind);metaMemory.environment(v.kind);environmentSpeech(reaction);
   environmentTimer=setTimeout(remove,Math.max(0,v.until-Date.now()));
  }
- function blankTap(){if(!environmentLayer||!worldIsQuiet())return;showEnvironment(environment.spawn({resting:rest.status().resting}));}
+ function blankTap(){if(!environmentLayer||!worldIsQuiet())return;const reaction=environment.spawn({resting:rest.status().resting});if(reaction&&window.CAT_EVOLVING_WORLD_PROD?.shouldSuppressEnvironmentMouse(reaction.event.kind)){environment.discard(reaction.event.id);return;}showEnvironment(reaction);}
  if(world&&environmentLayer){world.addEventListener("click",e=>{if(e.target===world||e.target===environmentLayer||e.target.classList?.contains("cat-place"))blankTap();});setTimeout(idleAttempt,20000);setInterval(idleAttempt,45000);document.addEventListener("pointerdown",worldActivity,{capture:true});document.addEventListener("keydown",worldActivity,{capture:true});}
 
  const liveSpeech=document.getElementById("speech-live"),speechGate=createSpeechGate({clock:()=>performance.now()});
