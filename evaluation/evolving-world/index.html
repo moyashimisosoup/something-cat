@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APP-041 M40–M42 育つ風景 比較評価（隔離版）</title>
+<link rel="stylesheet" href="world.css">
+<script src="../../daily-topic.js" defer></script>
+<script src="../../environment.js" defer></script>
+<script src="world-state.js" defer></script>
+<script src="compare.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>育つ風景 比較評価（M40–M42・隔離版）</h1>
+  <p>通常版には入っていません。原画はそのまま、木・影・ねずみ痕跡は装飾SVGです。
+     評価用キー <code>something-cat.evolving-world.eval.v1</code> のみ使用し、本番の履歴には触れません。</p>
+</header>
+
+<section class="controls" aria-label="再現操作">
+  <div class="group"><span>訪問日数</span>
+    <div id="days"></div>
+  </div>
+  <div class="group"><label>季節
+    <select id="season">
+      <option value="spring">春</option><option value="summer">夏</option>
+      <option value="autumn">秋</option><option value="winter" selected>冬</option>
+    </select></label>
+    <label>日付 <input type="date" id="date" value="2026-12-20"></label>
+    <label>幅
+      <select id="width">
+        <option value="320">320px</option><option value="390" selected>390px</option>
+        <option value="720">PC相当 720px</option>
+      </select></label>
+  </div>
+  <div class="group">
+    <button type="button" id="same-day">同日再訪（再抽選なし確認）</button>
+    <button type="button" id="long-absence">60日不在のあと再訪</button>
+    <label><input type="checkbox" id="no-storage"> 保存不可を再現</label>
+    <label>強制イベント
+      <select id="force">
+        <option value="">なし（日付どおり）</option>
+        <option value="quiet">静かな日</option>
+        <option value="detail">季節の細部</option>
+        <option value="mouse">ねずみ出現</option>
+        <option value="traces">痕跡のみ</option>
+      </select></label>
+  </div>
+  <div class="group">
+    <button type="button" id="env-mouse">既存environmentのねずみ出現を試す（二重防止確認）</button>
+    <span id="env-result" role="status"></span>
+  </div>
+  <p id="scene-summary" role="status"></p>
+</section>
+
+<main id="panels" aria-label="AからEの比較"></main>
+
+<section class="state-demo" aria-label="状態計算の実演">
+  <h2>状態計算の実演（評価用キー）</h2>
+  <p>訪問を数える条件は「前景で意図的な操作、または前景で連続5秒閲覧」の仮定です。
+     1日最大1回、同日再抽選なし、時計逆行では稼げません。</p>
+  <div class="group">
+    <button type="button" id="demo-visit">今日の訪問を記録</button>
+    <button type="button" id="demo-next">翌日に進めて訪問</button>
+    <button type="button" id="demo-reset">評価用キーを消す</button>
+  </div>
+  <pre id="demo-out" aria-live="polite"></pre>
+</section>
+</body>
+</html>

@@ -1,0 +1,60 @@
+name: M38-M43 evaluation checks
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'evaluation/experience/**'
+      - 'evaluation/lookup/**'
+      - 'evaluation/evolving-world/**'
+      - 'scripts/check-candidates.cjs'
+      - 'scripts/validate-lookup-data.cjs'
+      - 'tests/candidates.test.cjs'
+      - 'tests/lookup-connect.test.cjs'
+      - 'lookup-data.js'
+      - 'daily-topic.js'
+      - 'cat.js'
+      - 'index.html'
+      - 'scripts/stage-site.sh'
+      - 'scripts/build-lookup-data.cjs'
+      - '.github/workflows/m38-m43-evaluation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing regression tests
+        run: node --test tests/cat.test.cjs
+      - name: M38 measurement tests
+        run: node --test evaluation/experience/audit.test.cjs evaluation/experience/m38-visit.test.cjs
+      - name: M39 lookup data validation
+        run: |
+          node scripts/build-lookup-data.cjs
+          git diff --exit-code lookup-data.js
+          node scripts/validate-lookup-data.cjs
+          node --test evaluation/lookup/lookup-data.test.cjs tests/lookup-connect.test.cjs
+      - name: M39 candidate and anecdote validation
+        run: |
+          node scripts/check-candidates.cjs
+          node --test tests/candidates.test.cjs
+      - name: M40-M42 evolving-world tests
+        run: node --test evaluation/evolving-world/world-state.test.cjs
+      - name: Upload comparison artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: m38-m43-comparison
+          path: |
+            evaluation/evolving-world/screenshots/
+            evaluation/evolving-world/simulation-report.md
+            evaluation/experience/M38_REPORT.md
+            docs/M39_LOOKUP_PROGRESS.md
+            docs/M39_CANDIDATES_ANECDOTES.md
+            docs/M39_KOTEN_LINKAGE.md
+          if-no-files-found: error

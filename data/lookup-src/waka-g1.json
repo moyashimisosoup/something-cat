@@ -1,0 +1,532 @@
+{
+  "items": [
+    {
+      "number": 8,
+      "author": "喜撰法師",
+      "ku": [
+        "わが庵は",
+        "都のたつみ",
+        "しかぞすむ",
+        "世をうぢ山と",
+        "人はいふなり"
+      ],
+      "gloss": "都の東南の庵で静かに暮らしているのに、人は世を嫌って宇治山にこもったと言うそうだ。",
+      "key_phrase": "世をうぢ山",
+      "notes": "「うぢ」に宇治と憂し（世をつらく思う）を重ねる掛詞。「しか」に鹿を響かせる読みもあるが、基本は「このように」。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=8",
+        "locator": "第8番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 11,
+      "author": "参議篁",
+      "ku": [
+        "わたの原",
+        "八十島かけて",
+        "こぎいでぬと",
+        "人には告げよ",
+        "あまのつり舟"
+      ],
+      "gloss": "多くの島々を目指して船は漕ぎ出したと、都の人に伝えておくれ、漁師の釣り船よ。",
+      "key_phrase": "人には告げよ",
+      "notes": "",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=11",
+        "locator": "第11番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 12,
+      "author": "僧正遍昭",
+      "ku": [
+        "天つ風",
+        "雲のかよひ路",
+        "吹きとぢよ",
+        "をとめの姿",
+        "しばしとどめむ"
+      ],
+      "gloss": "空の風よ、雲の通い道を閉じておくれ。天女のような舞姫の姿を、もう少しとどめておきたい。",
+      "key_phrase": "雲のかよひ路",
+      "notes": "",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=12",
+        "locator": "第12番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 13,
+      "author": "陽成院",
+      "ku": [
+        "つくばねの",
+        "峰よりおつる",
+        "みなの川",
+        "こひぞつもりて",
+        "淵となりぬる"
+      ],
+      "gloss": "筑波の峰から落ちる男女川が深い淵になるように、恋の思いも積もって深くなった。",
+      "key_phrase": "こひぞつもりて",
+      "notes": "上の句は「つもりて淵となる」への序詞的な比喩。「みなの川」は男女川。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=13",
+        "locator": "第13番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 14,
+      "author": "河原左大臣",
+      "ku": [
+        "みちのくの",
+        "しのぶもぢずり",
+        "誰ゆゑに",
+        "乱れそめにし",
+        "われならなくに"
+      ],
+      "gloss": "しのぶもぢずりの乱れ模様のように心が乱れ始めたのは、誰のせいか。私のせいではないのに。",
+      "key_phrase": "しのぶもぢずり",
+      "notes": "上二句は序詞。「しのぶ」に信夫と忍ぶ恋、「そめ」に初めと染めを重ねる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=14",
+        "locator": "第14番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 18,
+      "author": "藤原敏行朝臣",
+      "ku": [
+        "すみの江の",
+        "岸による波",
+        "よるさへや",
+        "夢のかよひ路",
+        "人めよくらむ"
+      ],
+      "gloss": "岸に寄る波ではないが、夜でさえ夢の通い路では、あなたは人目を避けるのだろうか。",
+      "key_phrase": "夢のかよひ路",
+      "notes": "「よる」は寄ると夜の掛詞で上二句は序詞。「人めよくらむ」の主語は相手とする読みが一般的だが、詠み手自身とする説明もある。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=18",
+        "locator": "第18番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 19,
+      "author": "伊勢",
+      "ku": [
+        "難波潟",
+        "みじかき芦の",
+        "ふしのまも",
+        "あはでこの世を",
+        "すぐしてよとや"
+      ],
+      "gloss": "葦の節と節の短い間ほども逢えないまま、この世を過ごせと言うのですか。",
+      "key_phrase": "ふしのまも",
+      "notes": "上二句は「ふしの間（短い間）」を導く序詞。「ふし」に節と臥し（共寝）を響かせる読みもある。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=19",
+        "locator": "第19番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 20,
+      "author": "元良親王",
+      "ku": [
+        "わびぬれば",
+        "いまはたおなじ",
+        "難波なる",
+        "みをつくしても",
+        "あはむとぞ思ふ"
+      ],
+      "gloss": "思い悩み果てた今は、どうなっても同じだ。難波の澪標のように、この身を尽くしても逢おうと思う。",
+      "key_phrase": "みをつくしても",
+      "notes": "「みをつくし」は澪標と身を尽くしの掛詞。「今はた同じ」は何と何が同じか明示されず、恋の露見後という詞書が背景。",
+      "source": {
+        "name": "古典ライブラリー「百人一首 原文・現代語訳」",
+        "url": "https://kotenlibrary.jp/hyakunin/020/",
+        "locator": "第20首"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 24,
+      "author": "菅家",
+      "ku": [
+        "このたびは",
+        "ぬさもとりあへず",
+        "手向山",
+        "もみぢのにしき",
+        "神のまにまに"
+      ],
+      "gloss": "今回の旅は幣も用意できなかった。手向山の紅葉の錦を、神の心のままに受け取ってほしい。",
+      "key_phrase": "もみぢのにしき",
+      "notes": "「このたび」は度と旅の掛詞。紅葉を幣に見立てる。手向山は特定の地名か峠一般か説が分かれる。",
+      "source": {
+        "name": "古典ライブラリー「百人一首 原文・現代語訳」",
+        "url": "https://kotenlibrary.jp/hyakunin/024/",
+        "locator": "第24首"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 25,
+      "author": "三条右大臣",
+      "ku": [
+        "名にしおはば",
+        "逢坂山の",
+        "さねかづら",
+        "人にしられで",
+        "来るよしもがな"
+      ],
+      "gloss": "逢う・共寝の名を持つ逢坂山のさねかづらよ。蔓を繰るように、人に知られず通う方法がほしい。",
+      "key_phrase": "さねかづら",
+      "notes": "「逢坂」に逢ふ、「さね」に共寝、「くる」に来ると繰るを重ねる掛詞。「くる」は相手のもとへ行く意にも読む。",
+      "source": {
+        "name": "ベネッセ教育情報サイト「百人一首」",
+        "url": "https://benesse.jp/kyouiku/hyakuninisshu/025.html",
+        "locator": "025 三条右大臣"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 26,
+      "author": "貞信公",
+      "ku": [
+        "小倉山",
+        "峰のもみぢ葉",
+        "心あらば",
+        "いまひとたびの",
+        "みゆき待たなむ"
+      ],
+      "gloss": "小倉山の峰の紅葉よ、心があるなら散らずに待っていておくれ。もう一度の行幸まで。",
+      "key_phrase": "みゆき待たなむ",
+      "notes": "「みゆき」は行幸（天皇のお出まし）。深雪を響かせる読みもあるが、行幸が主。",
+      "source": {
+        "name": "Studia「百人一首 全100首一覧」",
+        "url": "https://studia-app.net/hyakunin-isshu",
+        "locator": "26 貞信公"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 27,
+      "author": "中納言兼輔",
+      "ku": [
+        "みかの原",
+        "わきて流るる",
+        "いづみ川",
+        "いつ見きとてか",
+        "恋しかるらむ"
+      ],
+      "gloss": "泉川の名ではないが、いつ逢ったというので、こんなに恋しいのだろうか。",
+      "key_phrase": "いつ見きとてか",
+      "notes": "上の句は「いづみ」から「いつ見」を導く序詞。「わきて」は湧きてと分きての掛詞。逢った覚えがないのに恋しい、と読むのが一般的。",
+      "source": {
+        "name": "うごく百人一首図鑑",
+        "url": "https://wich.co.jp/hyakunin/uta/027/",
+        "locator": "27番 中納言兼輔"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 30,
+      "author": "壬生忠岑",
+      "ku": [
+        "ありあけの",
+        "つれなく見えし",
+        "別れより",
+        "あかつきばかり",
+        "うきものはなし"
+      ],
+      "gloss": "有明の月がそっけなく見えた別れの朝から、夜明けほどつらいものはない。",
+      "key_phrase": "つれなく見えし",
+      "notes": "「つれなく見えし」は月が冷たく見えたとも、相手が冷たかったとも読める。後朝の別れか、逢えずに帰った朝かも説が分かれる。",
+      "source": {
+        "name": "古典ライブラリー「百人一首 原文・現代語訳」",
+        "url": "https://kotenlibrary.jp/hyakunin/030/",
+        "locator": "第30首"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 32,
+      "author": "春道列樹",
+      "ku": [
+        "山川に",
+        "風のかけたる",
+        "しがらみは",
+        "ながれもあへぬ",
+        "もみぢなりけり"
+      ],
+      "gloss": "山の川に風が掛けた柵は、流れきれずにたまった紅葉だったのだなあ。",
+      "key_phrase": "風のかけたるしがらみ",
+      "notes": "「しがらみ」は流れをせき止める柵。たまった紅葉への見立てで、最後に正体を明かす。",
+      "source": {
+        "name": "サライ.jp「百人一首入門」（小学館）",
+        "url": "https://serai.jp/hobby/1250469",
+        "locator": "春道列樹「山川に～」"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 34,
+      "author": "藤原興風",
+      "ku": [
+        "誰をかも",
+        "しる人にせむ",
+        "高砂の",
+        "松も昔の",
+        "友ならなくに"
+      ],
+      "gloss": "誰を親しい友とすればよいのか。長生きの高砂の松も、昔からの友ではないのに。",
+      "key_phrase": "高砂の松",
+      "notes": "",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=34",
+        "locator": "第34番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 37,
+      "author": "文屋朝康",
+      "ku": [
+        "白露に",
+        "風の吹きしく",
+        "秋の野は",
+        "つらぬきとめぬ",
+        "玉ぞ散りける"
+      ],
+      "gloss": "風がしきりに吹く秋の野では、白露が糸でつないでいない玉のように散っている。",
+      "key_phrase": "つらぬきとめぬ玉",
+      "notes": "「つらぬきとめぬ」の「ぬ」は打消の「ず」の連体形で、糸が切れたのではない。露を玉に見立てる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=37",
+        "locator": "第37番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 38,
+      "author": "右近",
+      "ku": [
+        "忘らるる",
+        "身をば思はず",
+        "ちかひてし",
+        "人のいのちの",
+        "惜しくもあるかな"
+      ],
+      "gloss": "忘れられる私のことは構わない。誓いを破ったあなたの命が、罰で失われるのが惜しい。",
+      "key_phrase": "ちかひてし人のいのち",
+      "notes": "神仏への誓いを破ると罰を受けるという前提で読む。案じる言葉は愛情とも、相手を責める皮肉とも取れる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=38",
+        "locator": "第38番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 39,
+      "author": "参議等",
+      "ku": [
+        "浅茅生の",
+        "小野の篠原",
+        "しのぶれど",
+        "あまりてなどか",
+        "人の恋しき"
+      ],
+      "gloss": "篠原の「しの」ではないが、恋心を忍んでも忍びきれず、どうしてこんなに恋しいのだろう。",
+      "key_phrase": "しのぶれど",
+      "notes": "上二句は「篠（しの）」の音で「しのぶ」を導く序詞。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=39",
+        "locator": "第39番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 40,
+      "author": "平兼盛",
+      "ku": [
+        "しのぶれど",
+        "色にいでにけり",
+        "わが恋は",
+        "物や思ふと",
+        "人のとふまで"
+      ],
+      "gloss": "隠してきた恋心が顔色に出てしまった。「何か思い悩んでいるのか」と人に聞かれるほどに。",
+      "key_phrase": "色にいでにけり",
+      "notes": "「色」は顔色・表情。「ものや思ふ」は人の問いかけを取り込んだもの。倒置。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=40",
+        "locator": "第40番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 41,
+      "author": "壬生忠見",
+      "ku": [
+        "恋すてふ",
+        "わが名はまだき",
+        "立ちにけり",
+        "人しれずこそ",
+        "思ひそめしか"
+      ],
+      "gloss": "恋をしているという噂が早くも立ってしまった。誰にも知られず思い始めたばかりなのに。",
+      "key_phrase": "わが名はまだき",
+      "notes": "「わが名」は自分についての噂。「こそ〜しか」の係り結びに逆接の余意。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=41",
+        "locator": "第41番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 42,
+      "author": "清原元輔",
+      "ku": [
+        "ちぎりきな",
+        "かたみに袖を",
+        "しぼりつつ",
+        "末の松山",
+        "波こさじとは"
+      ],
+      "gloss": "涙の袖を絞りながら誓い合ったのに。末の松山を波が越えないように、心は変わらないと。",
+      "key_phrase": "末の松山",
+      "notes": "「波こさじとは」で言いさし、心変わりした相手への恨みは言外。詞書では人に代わって詠んだ歌。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=42",
+        "locator": "第42番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 43,
+      "author": "権中納言敦忠",
+      "ku": [
+        "あひみての",
+        "のちの心に",
+        "くらぶれば",
+        "昔は物を",
+        "思はざりけり"
+      ],
+      "gloss": "逢った後の今の心と比べれば、逢う前の悩みなど物思いではなかったのだなあ。",
+      "key_phrase": "あひみてののちの心",
+      "notes": "「あひ見る」は恋人として結ばれること。「昔」は逢う前のこと。詞書は本により異なる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=43",
+        "locator": "第43番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 44,
+      "author": "中納言朝忠",
+      "ku": [
+        "あふことの",
+        "たえてしなくは",
+        "なかなかに",
+        "人をも身をも",
+        "恨みざらまし"
+      ],
+      "gloss": "逢うことがまったくなかったなら、かえって相手も自分も恨まずに済んだだろうに。",
+      "key_phrase": "なかなかに",
+      "notes": "「なかなかに」は「かえって」。「まし」は反実仮想。実際に逢った相手か、まだ逢えていない相手か説が分かれる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=44",
+        "locator": "第44番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 45,
+      "author": "謙徳公",
+      "ku": [
+        "あはれとも",
+        "いふべき人は",
+        "思ほえで",
+        "身のいたづらに",
+        "なりぬべきかな"
+      ],
+      "gloss": "かわいそうだと言ってくれる人も思い浮かばず、この身はむなしく死んでしまうのだろう。",
+      "key_phrase": "身のいたづらに",
+      "notes": "「身のいたづらになる」はむなしく死ぬこと。「あはれともいふべき人」は恋しい相手を指すとも読む。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=45",
+        "locator": "第45番・歌意"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    }
+  ]
+}

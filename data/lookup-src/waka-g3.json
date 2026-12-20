@@ -1,0 +1,532 @@
+{
+  "items": [
+    {
+      "number": 74,
+      "author": "源俊頼朝臣",
+      "ku": [
+        "憂かりける",
+        "人を初瀬の",
+        "山おろしよ",
+        "はげしかれとは",
+        "祈らぬものを"
+      ],
+      "gloss": "つれないあの人が、初瀬の山おろしのように激しくなれとは祈らなかったのに。",
+      "key_phrase": "はげしかれとは祈らぬものを",
+      "notes": "祈りの内容（相手がなびくこと）は初瀬の観音信仰と題から補う読みが一般的で、歌本文には明示されない。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(74) 源俊頼朝臣"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 75,
+      "author": "藤原基俊",
+      "ku": [
+        "ちぎりおきし",
+        "させもが露を",
+        "いのちにて",
+        "あはれ今年の",
+        "秋もいぬめり"
+      ],
+      "gloss": "息子への約束を命のように頼りにしたのに、今年の秋も過ぎていくようだ。",
+      "key_phrase": "させもが露をいのちにて",
+      "notes": "詞書の事情（息子光覚の登用をめぐる約束）を知らないと「させもが露」の指すものが定まらない。古歌のさせも草を踏まえた約束の言葉と読む。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(75) 藤原基俊"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 77,
+      "author": "崇徳院",
+      "ku": [
+        "瀬をはやみ",
+        "岩にせかるる",
+        "滝川の",
+        "われても末に",
+        "あはむとぞ思ふ"
+      ],
+      "gloss": "急流が岩に分かれても一つになるように、私たちもいつか会おうと思う。",
+      "key_phrase": "われても末にあはむとぞ思ふ",
+      "notes": "分かれた流れが再び合う姿に、離れた二人が再会する願いを重ねる。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(77) 崇徳院"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 78,
+      "author": "源兼昌",
+      "ku": [
+        "淡路島",
+        "かよふ千鳥の",
+        "なく声に",
+        "幾夜ねざめぬ",
+        "須磨の関守"
+      ],
+      "gloss": "淡路島から来る千鳥の声に、須磨の関守は幾夜も目を覚ましただろう。",
+      "key_phrase": "幾夜ねざめぬ須磨の関守",
+      "notes": "千鳥の声に目覚めるのは関守。須磨の関の夜の寂しさが背景にある。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(78) 源兼昌"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 80,
+      "author": "待賢門院堀河",
+      "ku": [
+        "長からむ",
+        "心もしらず",
+        "黒髪の",
+        "みだれてけさは",
+        "物をこそ思へ"
+      ],
+      "gloss": "相手の心が長く続くか分からず、乱れた黒髪のように今朝は思い悩む。",
+      "key_phrase": "黒髪のみだれてけさは",
+      "notes": "一夜を共にした翌朝（後朝）と読むのが一般的だが、歌本文に相手との経緯は明示されない。「長からむ」は心の持続と長い黒髪の縁語。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(80) 待賢門院堀河"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 81,
+      "author": "後徳大寺左大臣",
+      "ku": [
+        "ほととぎす",
+        "鳴きつる方を",
+        "ながむれば",
+        "ただありあけの",
+        "月ぞ残れる"
+      ],
+      "gloss": "ホトトギスの鳴いた方を見ると、明け方の月だけが空に残っていた。",
+      "key_phrase": "ただありあけの月ぞ残れる",
+      "notes": "鳥の姿は見えず、声のあとに有明の月だけが残る静けさ。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(81) 後徳大寺左大臣"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 82,
+      "author": "道因法師",
+      "ku": [
+        "思ひわび",
+        "さてもいのちは",
+        "あるものを",
+        "憂きにたへぬは",
+        "涙なりけり"
+      ],
+      "gloss": "こんなに悩んでも命は続くのに、つらさに耐えきれず流れるのは涙だった。",
+      "key_phrase": "憂きにたへぬは涙なりけり",
+      "notes": "命は耐えて続き、耐えきれないのは涙だという対比が中心。恋の悩みと読むのは出典の恋の部による。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(82) 道因法師"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 83,
+      "author": "皇太后宮大夫俊成",
+      "ku": [
+        "世の中よ",
+        "道こそなけれ",
+        "思ひ入る",
+        "山の奥にも",
+        "鹿ぞ鳴くなる"
+      ],
+      "gloss": "世のつらさから逃れる道はなく、山奥でも鹿の悲しい声が聞こえる。",
+      "key_phrase": "道こそなけれ",
+      "notes": "「思ひ入る」は思いつめることと山へ入ることを重ねる。鹿の声は悲しみの象徴として読む。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(83) 皇太后宮大夫俊成"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 84,
+      "author": "藤原清輔朝臣",
+      "ku": [
+        "ながらへば",
+        "またこのごろや",
+        "しのばれむ",
+        "憂しと見し世ぞ",
+        "今は恋しき"
+      ],
+      "gloss": "生き長らえれば今も懐かしくなるだろう。つらい世も今は恋しいのだから。",
+      "key_phrase": "憂しと見し世ぞ今は恋しき",
+      "notes": "過去のつらい世が今は恋しいことから、現在のつらさも将来懐かしくなると推し量る。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(84) 藤原清輔朝臣"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 85,
+      "author": "俊恵法師",
+      "ku": [
+        "夜もすがら",
+        "物思ふころは",
+        "明けやらで",
+        "閨のひまさへ",
+        "つれなかりけり"
+      ],
+      "gloss": "一晩中思い悩むころは夜が明けきらず、戸の隙間までつれなく思える。",
+      "key_phrase": "閨のひまさへつれなかりけり",
+      "notes": "「閨のひま」は寝室の戸の隙間で、夜明けの光が差すはずの場所。つれない相手の存在は恋の歌という文脈から補う。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(85) 俊恵法師"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 86,
+      "author": "西行法師",
+      "ku": [
+        "なげけとて",
+        "月やは物を",
+        "思はする",
+        "かこち顔なる",
+        "わが涙かな"
+      ],
+      "gloss": "月が嘆けと言うのではないのに、涙は月を恨むような顔で流れる。",
+      "key_phrase": "かこち顔なるわが涙かな",
+      "notes": "物思いの原因は月ではないと分かりつつ、涙が月を責めるように見えるという自覚。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(86) 西行法師"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 87,
+      "author": "寂蓮法師",
+      "ku": [
+        "村雨の",
+        "露もまだひぬ",
+        "まきの葉に",
+        "霧たちのぼる",
+        "秋の夕ぐれ"
+      ],
+      "gloss": "にわか雨の露が残る真木の葉に、霧が立ちのぼる秋の夕暮れだ。",
+      "key_phrase": "霧たちのぼる秋の夕ぐれ",
+      "notes": "「まき」は真木（常緑樹）。雨上がりの露と霧の重なりが夕暮れの湿り気を描く。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(87) 寂蓮法師"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 88,
+      "author": "皇嘉門院別当",
+      "ku": [
+        "難波江の",
+        "芦のかりねの",
+        "ひとよゆゑ",
+        "みをつくしてや",
+        "恋ひわたるべき"
+      ],
+      "gloss": "短い一夜を共にしたばかりに、身を尽くして恋し続けることになるのだろうか。",
+      "key_phrase": "みをつくしてや恋ひわたるべき",
+      "notes": "掛詞が三つ重なる。「かりね」は刈り根と仮寝、「ひとよ」は芦の一節と一夜、「みをつくし」は澪標と身を尽くすこと。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(88) 皇嘉門院別当"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 89,
+      "author": "式子内親王",
+      "ku": [
+        "玉のをよ",
+        "たえなばたえね",
+        "ながらへば",
+        "忍ぶることの",
+        "弱りもぞする"
+      ],
+      "gloss": "命よ、絶えるなら絶えてしまえ。生きれば秘めた恋を隠しきれなくなる。",
+      "key_phrase": "忍ぶることの弱りもぞする",
+      "notes": "「玉のを」は命の緒。長生きすれば恋を秘める力が弱るという恐れが、命への呼びかけの理由。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(89) 式子内親王"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 90,
+      "author": "殷富門院大輔",
+      "ku": [
+        "見せばやな",
+        "雄島のあまの",
+        "袖だにも",
+        "ぬれにぞぬれし",
+        "色はかはらず"
+      ],
+      "gloss": "見せたい。漁師の袖は濡れても色が変わらないのに、私の袖は涙で変わった。",
+      "key_phrase": "色はかはらず",
+      "notes": "自分の袖のことは言外に置かれる。色が変わる理由を血の涙と読む説が一般的だが、本文に涙も血も明示されない。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(90) 殷富門院大輔"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 91,
+      "author": "後京極摂政前太政大臣",
+      "ku": [
+        "きりぎりす",
+        "鳴くや霜夜の",
+        "さむしろに",
+        "衣かたしき",
+        "ひとりかも寝む"
+      ],
+      "gloss": "コオロギの鳴く霜夜、狭い筵に衣を片方だけ敷いて一人で寝るのだろうか。",
+      "key_phrase": "衣かたしきひとりかも寝む",
+      "notes": "古語の「きりぎりす」は今のコオロギ。「さむしろ」は狭い筵に寒さの意も重ねるとされる。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(91) 後京極摂政前太政大臣"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 92,
+      "author": "二条院讃岐",
+      "ku": [
+        "わが袖は",
+        "潮干にみえぬ",
+        "沖の石の",
+        "人こそしらね",
+        "かわくまもなし"
+      ],
+      "gloss": "私の袖は沖の石のように、人は知らなくても涙で乾く間もない。",
+      "key_phrase": "かわくまもなし",
+      "notes": "潮が引いても見えない沖の石のように、人知れず袖が涙で濡れ続ける。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(92) 二条院讃岐"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 94,
+      "author": "参議雅経",
+      "ku": [
+        "み吉野の",
+        "山の秋風",
+        "さ夜ふけて",
+        "ふるさと寒く",
+        "衣うつなり"
+      ],
+      "gloss": "吉野の山に秋風が吹き夜が更け、古い里では衣を打つ音が聞こえる。",
+      "key_phrase": "ふるさと寒く衣うつなり",
+      "notes": "「ふるさと」は生まれ故郷ではなく、かつて都や離宮のあった古い里。「衣うつ」は砧で布を打つ音。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(94) 参議雅経"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 95,
+      "author": "前大僧正慈円",
+      "ku": [
+        "おほけなく",
+        "うき世の民に",
+        "おほふかな",
+        "わが立つ杣に",
+        "墨染の袖"
+      ],
+      "gloss": "身のほど知らずでも、比叡山の僧衣の袖でつらい世の人々を守りたい。",
+      "key_phrase": "墨染の袖",
+      "notes": "「杣」は比叡山を指すと読むのが一般的。墨染の袖で人々を覆うのは、仏法で守る志の比喩。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(95) 前大僧正慈円"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 96,
+      "author": "入道前太政大臣",
+      "ku": [
+        "花さそふ",
+        "嵐の庭の",
+        "雪ならで",
+        "ふりゆくものは",
+        "わが身なりけり"
+      ],
+      "gloss": "花びらの雪ではなく、老いてゆくのは私自身の身だったのだ。",
+      "key_phrase": "ふりゆくものはわが身なりけり",
+      "notes": "「ふりゆく」に花が降ることと年を取る（古りゆく）ことを重ねる。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(96) 入道前太政大臣"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 97,
+      "author": "権中納言定家",
+      "ku": [
+        "こぬ人を",
+        "まつほの浦の",
+        "夕なぎに",
+        "焼くやもしほの",
+        "身もこがれつつ"
+      ],
+      "gloss": "来ない人を待つ夕凪の浦で、藻塩を焼くように身も恋に焦がれている。",
+      "key_phrase": "身もこがれつつ",
+      "notes": "「まつ」に待つと松帆の浦、「こがれ」に藻塩を焼く火と恋に焦がれることを重ねる。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(97) 権中納言定家"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 98,
+      "author": "従二位家隆",
+      "ku": [
+        "風そよぐ",
+        "ならの小川の",
+        "夕ぐれは",
+        "みそぎぞ夏の",
+        "しるしなりける"
+      ],
+      "gloss": "ならの小川の夕暮れは涼しく、禊だけがまだ夏であることを示している。",
+      "key_phrase": "みそぎぞ夏のしるしなりける",
+      "notes": "「なら」は楢の木と、ならの小川（上賀茂神社）の掛詞。秋のように涼しいことは「夏のしるし」から読み取る補い。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(98) 従二位家隆"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 99,
+      "author": "後鳥羽院",
+      "ku": [
+        "人もをし",
+        "人もうらめし",
+        "あぢきなく",
+        "世を思ふゆゑに",
+        "物思ふ身は"
+      ],
+      "gloss": "人はいとおしくも恨めしくもあり、ままならない世を思って悩む私だ。",
+      "key_phrase": "あぢきなく世を思ふゆゑに",
+      "notes": "結びが「物思ふ身は」で途切れ、述語は前に置かれる倒置。「をし」は大切でいとおしい意で、恨めしさと並ぶ。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(99) 後鳥羽院"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 100,
+      "author": "順徳院",
+      "ku": [
+        "ももしきや",
+        "ふるき軒ばの",
+        "しのぶにも",
+        "なほあまりある",
+        "昔なりけり"
+      ],
+      "gloss": "宮中の古い軒の忍ぶ草を見ても、昔への思いはなお尽きない。",
+      "key_phrase": "なほあまりある昔なりけり",
+      "notes": "「しのぶ」は忍ぶ草と偲ぶことの掛詞。「昔」が具体的に何を指すかは歌本文では定まらない。",
+      "source": {
+        "name": "百人一首で始める古文書講座「百人一首の現代語訳一覧」",
+        "url": "https://honda-n2.com/ogurahyakuninisshu-gendaigoyakuichiran",
+        "locator": "(100) 順徳院"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    }
+  ]
+}

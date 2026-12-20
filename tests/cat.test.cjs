@@ -1476,6 +1476,76 @@ test("M28 first extra opportunity and daily waka quote use existing lookup",()=>
  assert.match(require("../cat.js").lookupForSpeech(e.text,e.meta).label,/9番/);
  for(const line of c.lines.slice(1))assert.equal(s.next(),line);
 });
+test("M39 anecdote supplements applied except two holds; collection links labelled",()=>{
+ const supplement=require("../data/anecdotes/supplement.json");
+ const byId=new Map(ANECDOTES.map(a=>[a.id,a]));
+ let applied=0;
+ for(const item of supplement){
+  const a=byId.get(item.id);assert.ok(a,item.id);
+  if(item.status==="verified"){
+   applied++;assert.equal(a.source,item.proposed_source);assert.equal(a.url,item.proposed_url);
+   assert.equal(a.review,"source-linked");
+   assert.equal(a.urlScope==="collection",item.url_scope==="collection",item.id);
+  }else{
+   assert.equal(a.url,"",item.id);assert.equal(a.review,"bibliographic-review-pending",item.id);
+  }
+ }
+ assert.equal(applied,37);
+ assert.deepEqual(ANECDOTES.filter(a=>a.review!=="source-linked").map(a=>a.id),["hanshan","tsuru"]);
+ // Pre-existing whole-collection links are labelled too, matching the
+ // inventory scope for every anecdote.
+ const inventory=require("../data/anecdotes/inventory.json");
+ for(const item of inventory){
+  const a=byId.get(item.id),supItem=supplement.find(x=>x.id===item.id);
+  const scope=supItem?.status==="verified"?supItem.url_scope:item.url_scope;
+  assert.equal(a.urlScope==="collection",scope==="collection"||scope==="catalogue",item.id);
+ }
+ const collection=ANECDOTES.find(a=>a.urlScope==="collection");
+ const info=lookupForSpeech(collection.text,{kind:"anecdote",anecdoteId:collection.id});
+ assert.match(info.referenceLabel,/収録全体/);assert.match(info.note,/収録全体/);
+});
+test("M38 extra slots disperse across categories and rotate within them",()=>{
+ // Seed stored extra history: word used most recently, then living, cat,
+ // waka oldest. The next extra must be waka, not the word (old policy).
+ let now=new Date(2026,11,19,12).getTime();
+ const day=DailyTopic.civil(now).day;
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const p=DailyTopic.create({storage,clock:()=>now,random:()=>0});
+ const primary=p.next();assert.ok(primary);
+ map.set(DailyTopic.EXTRA_KEY,JSON.stringify({version:1,history:[
+  {day:day-4,ids:["waka-1"]},{day:day-3,ids:["cat-0"]},
+  {day:day-2,ids:["fish-0"]},{day:day-1,ids:["daily-word"]}]}));
+ assert.equal(p.extra(),null);
+ const q=p.extra();assert.equal(q.meta.dailyForm,"waka");assert.notEqual(q.meta.dailyTopicId,"waka-1");
+ // Within-category rotation: after waka-1..3 the next waka differs from all.
+ const forms=[];
+ for(let d=1;d<=8;d++){
+  now=new Date(2026,11,19+d,12).getTime();
+  const r=DailyTopic.create({storage,clock:()=>now,random:()=>0});
+  if(!r.next())continue;
+  r.extra();const e=r.extra();if(e)forms.push(e.meta.dailyForm);
+ }
+ assert.ok(new Set(forms).size>=3,forms.join(","));
+});
+test("M38 dispersion rotates within a day and ignores future history",()=>{
+ const now=new Date(2026,11,19,12).getTime(),day=DailyTopic.civil(now).day;
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const p=DailyTopic.create({storage,clock:()=>now,random:()=>0});
+ assert.ok(p.next());
+ // A future-dated extra row (clock rollback) must not steer selection.
+ map.set(DailyTopic.EXTRA_KEY,JSON.stringify({version:1,history:[{day:day+30,ids:["waka-1","cat-0","fish-0"]}]}));
+ const groups=[];
+ for(let j=0;j<DailyTopic.EXTRA_LIMIT;j++){
+  for(let i=1;i<(j===0?DailyTopic.FIRST_EXTRA_GAP:DailyTopic.EXTRA_GAP);i++)assert.equal(p.extra(),null);
+  const q=p.extra();assert.ok(q);
+  groups.push(["fish","animal"].includes(q.meta.dailyForm)?"living":q.meta.dailyForm);
+ }
+ // Primary was the word, so word is unavailable as an extra; the first
+ // three extras cover living/cat/waka and the fourth returns to the
+ // longest-unused of those.
+ assert.equal(new Set(groups.slice(0,3)).size,3,groups.join(","));
+ assert.equal(groups[3],groups[0],groups.join(","));
+});
 test("M28 short visit daily extra frequency under fixed seeds",()=>{
  let hits=0;
  const at=new Date(2026,11,19,12).getTime();
