@@ -14100,9 +14100,11 @@ function lookupForSpeech(text,meta={}){
   const part=meta.wakaPart;
   if(!c||!Number.isInteger(part)||c.lines[part]!==text||wakaMeta(c,part).kind!==meta.kind)return null;
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
-  return {label,wakaNumber:c.wakaNumber,category:"和歌",voice:part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介",
-   note:c.lines[0]+"\n\n"+(c.lines[2]?(c.sourceCatalog?"歌意（編集案）：":"歌意：")+c.lines[2]:"原歌と作者を収録。歌意は検索先で確認できます。")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
-   source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":""),
+  const glossData=(typeof module!=="undefined"&&module.exports?require("./lookup-data.js"):globalThis.CAT_LOOKUP_DATA)?.waka?.[c.wakaNumber];
+  const meaning=c.lines[2]||glossData?.meaning;
+  return {label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介")+(glossData?.catNote?"・猫の注記":""),
+   note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n猫："+glossData.catNote:"")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
+   source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":"")+(glossData?.source?"／"+glossData.source:""),
    credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
    search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")};
  }

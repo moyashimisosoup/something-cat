@@ -10,6 +10,13 @@ on:
       - 'scripts/check-candidates.cjs'
       - 'scripts/validate-lookup-data.cjs'
       - 'tests/candidates.test.cjs'
+      - 'tests/lookup-connect.test.cjs'
+      - 'lookup-data.js'
+      - 'daily-topic.js'
+      - 'cat.js'
+      - 'index.html'
+      - 'scripts/stage-site.sh'
+      - 'scripts/build-lookup-data.cjs'
       - '.github/workflows/m38-m43-evaluation.yml'
   workflow_dispatch:
 permissions:
@@ -30,7 +37,7 @@ jobs:
       - name: M39 lookup data validation
         run: |
           node scripts/validate-lookup-data.cjs
-          node --test evaluation/lookup/lookup-data.test.cjs
+          node --test evaluation/lookup/lookup-data.test.cjs tests/lookup-connect.test.cjs
       - name: M39 candidate and anecdote validation
         run: |
           node scripts/check-candidates.cjs
