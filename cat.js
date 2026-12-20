@@ -14085,6 +14085,15 @@ function anecdoteUtterance(random=Math.random,select=null){const a=select?select
 function wakaMeta(c,part=0){
  return c.wakaNumber?{kind:part===0?"waka_quote":part===3?"waka_comment":"waka_detail",wakaNumber:c.wakaNumber,wakaPart:part}:null;
 }
+function knowledgeRelated(nodeId){
+ const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
+ return daily?.relatedLine?daily.relatedLine(nodeId):null;
+}
+function withKnowledgeRelated(info,nodeId){
+ const r=knowledgeRelated(nodeId);if(!r)return info;
+ return {...info,note:info.note+"\n\n"+r.line,
+  source:[info.source,r.evidence?"関連の根拠："+r.evidence:null].filter(Boolean).join("／")||null};
+}
 function lookupForSpeech(text,meta={}){
  if(!text)return null;
  if(meta.kind==="relationship"&&meta.type==="waka"){
@@ -14102,11 +14111,11 @@ function lookupForSpeech(text,meta={}){
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
   const glossData=(typeof module!=="undefined"&&module.exports?require("./lookup-data.js"):globalThis.CAT_LOOKUP_DATA)?.waka?.[c.wakaNumber];
   const meaning=c.lines[2]||glossData?.meaning;
-  return {label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介")+(glossData?.catNote?"・猫の注記":""),
+  return withKnowledgeRelated({label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介")+(glossData?.catNote?"・猫の注記":""),
    note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n猫："+glossData.catNote:"")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
    source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":"")+(glossData?.source?"／"+glossData.source:""),
    credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
-   search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")};
+   search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")},"waka:p"+String(c.wakaNumber).padStart(3,"0"));
  }
  if(a&&["anecdote","anecdote_immediate","anecdote_followup","anecdote_detail"].includes(meta.kind)){
   const label=ANECDOTE_REACTIONS[a.id]?.label||a.source;
@@ -14116,7 +14125,7 @@ function lookupForSpeech(text,meta={}){
   const note=(notes[a.kind]||"伝承・物語としての紹介です。")+(collection?"参照先は収録全体のページで、該当箇所はその中から探してください。":"");
   let reference=null;
   try{const u=new URL(a.url);if(u.protocol==="https:"&&!u.username&&!u.password)reference=u.href;}catch{}
-  return {label,category:a.kind,voice:opinion?"猫の感想":meta.kind==="anecdote_detail"?"補足の言葉":"逸話の紹介",note,source:a.source,reference,referenceLabel:collection?"参照候補を見る（収録全体） ↗":undefined,search:google(label+" "+a.source)};
+  return withKnowledgeRelated({label,category:a.kind,voice:opinion?"猫の感想":meta.kind==="anecdote_detail"?"補足の言葉":"逸話の紹介",note,source:a.source,reference,referenceLabel:collection?"参照候補を見る（収録全体） ↗":undefined,search:google(label+" "+a.source)},"anecdote:"+a.id);
  }
  if(meta.kind==="word"&&text.length<=80&&(WORDS.includes(text)||FOREIGN_WORDS.includes(text)||OLD_WORDS.includes(text)||LESSONS.some(x=>x.word===text)))return {label:text,category:"言葉",voice:"語彙",note:"意味や用例を検索できます。",source:null,reference:null,search:google(text+" 意味")};
  const fish=meta.kind==="fish_shout"?FISH.find(x=>x.name===text):meta.kind==="fish_recall"?FISH.find(x=>x.name===meta.fishName):null;

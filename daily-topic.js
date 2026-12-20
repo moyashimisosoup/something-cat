@@ -7,6 +7,13 @@
 })(typeof globalThis!=="undefined"?globalThis:this,()=>{
  const KEY="something-cat.daily-topic.v1",EXTRA_KEY="something-cat.daily-extra.v1",DAY=86400000;
  const LOOKUP_DATA=(typeof module!=="undefined"&&module.exports)?require("./lookup-data.js"):(typeof globalThis!=="undefined"?globalThis.CAT_LOOKUP_DATA:null);
+ // Knowledge-network trial (docs/KNOWLEDGE_DISPLAY.md): candidate trivia /
+ // fish stories / philosophers join the extra slots as a fifth, deliberately
+ // rare category. Absent data means an empty pool (rollback by removing the
+ // script tag), and hold items are excluded at build time.
+ const KNOWLEDGE=(typeof module!=="undefined"&&module.exports)?(()=>{try{return require("./knowledge-data.js");}catch{return null;}})():(typeof globalThis!=="undefined"?globalThis.CAT_KNOWLEDGE_DATA:null);
+ const KNOWLEDGE_ITEMS=KNOWLEDGE?.items||[];
+ const KNOWLEDGE_RELATED=KNOWLEDGE?.related||{};
  // Candidate pool adopted 2026-12-20; only dates from 2026-12-21 use it so
  // past dates keep their established selection.
  const CANDIDATE_FROM=Date.UTC(2026,11,21)/DAY;
@@ -17,7 +24,7 @@
  const ANIMALS=["カピバラ","ラッコ","ペンギン","ハリネズミ","カワセミ","カモノハシ","ツバメ","フクロウ","ヤマネ","モモンガ","ハクセキレイ","カワウソ"];
  const CAT_LINES=["今日の予定は、まだ白紙。","今日のおすすめ。日なたでひと休み。","今日の研究課題は、箱の広さと居心地。","今日の目標は、よく眠ること。","今日の気になるもの。紙の端。","今日の献立は、想像の中では魚。","今日の議題は、枕の位置。","今日の発見。余白は落ち着く。","今日の楽しみは、昼寝の続き。","今日は、月のことでも考えよう。","今日の係は、窓辺の見張り。","今日のおすすめは、読書の途中で休むこと。","今日の仕事。……未定。","今日の計画は、計画を立てない。","今日は、丸いものを一つ褒めたい。","今日の希望は、大きな箱。"];
  const WAKA=Array.from({length:100},(_,i)=>i+1);
- const EXTRA_IDS=new Set(["calendar-date","calendar-year","calendar-nextyear","daily-word",...FISH.map((_,i)=>"fish-"+i),...ANIMALS.map((_,i)=>"animal-"+i),...CAT_LINES.map((_,i)=>"cat-"+i),...WAKA.map(n=>"waka-"+n),...CAND.words.map(x=>x.id),...CAND.organisms.map(x=>x.id),...CAND.calendar.map(x=>x.id)]);
+ const EXTRA_IDS=new Set(["calendar-date","calendar-year","calendar-nextyear","daily-word",...FISH.map((_,i)=>"fish-"+i),...ANIMALS.map((_,i)=>"animal-"+i),...CAT_LINES.map((_,i)=>"cat-"+i),...WAKA.map(n=>"waka-"+n),...CAND.words.map(x=>x.id),...CAND.organisms.map(x=>x.id),...CAND.calendar.map(x=>x.id),...KNOWLEDGE_ITEMS.map(x=>x.id)]);
  const entity=id=>({hubble_deploy:"hubble",voyager1:"voyager",voyager2:"voyager",apollo_soyuz:"apollo",blue_marble:"apollo"}[id]||id);
  const hash=n=>{n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return (n^(n>>>16))>>>0;};
  const atIndex=(a,n)=>a.length?a[hash(n)%a.length]:null;
@@ -147,6 +154,10 @@
   const words=[...(!used.includes("daily-word")?[word]:[]),...candWords,...waka.filter(available)];
   const living=[...fish,...animals,...candOrgs].filter(available);
   const cats=cat.filter(available);
+  const knowledge=c.day<serial(2026,12,21)?[]:[...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="trivia"),4,31337),
+   ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="fish"),2,27183),
+   ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="philosophy"),2,16180)]
+   .map(x=>item(x.id,x.title+"の話。"+x.catLine,"knowledge",c)).filter(available);
   const bands=[[30,words],[15,living],[20,calendars],[15,milestones.length?milestones:elapsed],[20,cats]].filter(([,a])=>a.length);
   let draw=hash(c.day+7919)%bands.reduce((n,[w])=>n+w,0);
   let primary=null;
@@ -154,7 +165,7 @@
   // Additional slots prioritize an unused exact date; the remaining choice
   // disperses across categories in create().extra (M38). Rejected candidates
   // never consume a slot.
-  const rest=[...words,...living,...calendars,...elapsed,...cats].filter(q=>q.meta.dailyTopicId!==primary?.meta.dailyTopicId);
+  const rest=[...words,...living,...calendars,...elapsed,...cats,...knowledge].filter(q=>q.meta.dailyTopicId!==primary?.meta.dailyTopicId);
   return [...candCal.filter(q=>["anniversary","birthday"].includes(q.meta.dailyForm)),...exact,...(primary?[primary]:[]),...rest].filter((q,i,a)=>a.findIndex(x=>x.meta.dailyTopicId===q.meta.dailyTopicId)===i);
  }
  function select(at,recent=[]){
@@ -172,17 +183,36 @@
   return {label,category,voice:entry.catNote?voice+"・猫の注記":voice,note:lines.join("\n\n"),
    source:entry.source||null,reference:entry.reference||null,search};
  }
+ function relatedLine(nodeId){
+  const r=KNOWLEDGE_RELATED[nodeId];if(!r)return null;
+  const line=r.confidence==="medium"||r.type==="related"
+   ?"猫：「"+r.other+"」ともつながってるんだって。"
+   :"猫：「"+r.other+"」ともつながってるんだ。";
+  return {line,evidence:r.evidence};
+ }
+ function withRelated(info,nodeId){
+  const r=relatedLine(nodeId);if(!r)return info;
+  return {...info,note:info.note+"\n\n"+r.line,
+   source:[info.source,r.evidence?"関連の根拠："+r.evidence:null].filter(Boolean).join("／")||null};
+ }
  function lookup(meta){
+  if(meta?.kind==="daily_topic"&&meta.dailyForm==="knowledge"){
+   const x=KNOWLEDGE_ITEMS.find(y=>y.id===meta.dailyTopicId);
+   if(x)return withRelated({label:x.title,category:x.category,voice:"猫の豆知識",
+    note:(x.reading?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,
+    source:x.source,reference:x.reference,
+    search:"https://www.google.com/search?q="+encodeURIComponent(x.title)},x.id);
+  }
   if(meta?.kind==="daily_topic"&&meta.dailyTopicId==="daily-word"&&meta.dailyForm==="word"&&Number.isSafeInteger(meta.day)){
    const word=wordFor(meta.day),entry=LOOKUP_DATA?.notes?.[word];
-   if(entry)return noteLookup(entry,"今日の言葉："+word,"今日の話","猫が選んだ言葉","https://www.google.com/search?q="+encodeURIComponent(word+" 意味"));
+   if(entry)return withRelated(noteLookup(entry,"今日の言葉："+word,"今日の話","猫が選んだ言葉","https://www.google.com/search?q="+encodeURIComponent(word+" 意味")),"lookup:"+entry.id);
    return {label:"今日の言葉："+word,category:"今日の話",voice:"猫が選んだ言葉",note:"今日の暦日から選んだ言葉です。意味や用例を調べられます。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(word+" 意味")};
   }
   if(meta?.kind==="daily_topic"&&["fish","animal"].includes(meta.dailyForm)){
    const names=meta.dailyForm==="fish"?FISH:ANIMALS;
    const idx=names.findIndex((_,i)=>meta.dailyTopicId===meta.dailyForm+"-"+i),name=names[idx];
    const entry=name?LOOKUP_DATA?.notes?.[name]:null;
-   if(entry)return noteLookup(entry,name,"今日の話","猫が選んだ生き物","https://www.google.com/search?q="+encodeURIComponent(name+(meta.dailyForm==="fish"?" 魚":" 動物")));
+   if(entry)return withRelated(noteLookup(entry,name,"今日の話","猫が選んだ生き物","https://www.google.com/search?q="+encodeURIComponent(name+(meta.dailyForm==="fish"?" 魚":" 動物"))),"lookup:"+entry.id);
    if(name)return {label:name,category:"今日の話",voice:"猫が選んだ生き物",note:"名前や特徴を調べられます。旬や実際の観察を示すものではありません。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(name+(meta.dailyForm==="fish"?" 魚":" 動物"))};
   }
   if(meta?.kind==="daily_topic"&&["word_candidate","organism_candidate"].includes(meta.dailyForm)){
@@ -284,7 +314,7 @@
   //   before, because the primary bands already cover them.
   // - fresh() is evaluated once per candidate so a stateful freshness check
   //   cannot change its answer mid-selection.
-  const extraForm=id=>id==="daily-word"?"word":id.startsWith("fish-")?"fish":id.startsWith("animal-")?"animal":id.startsWith("cat-")?"cat":id.startsWith("waka-")?"waka":id.startsWith("calendar-")?"calendar":"elapsed";
+  const extraForm=id=>id.startsWith("knowledge:")?"knowledge":id==="daily-word"?"word":id.startsWith("fish-")?"fish":id.startsWith("animal-")?"animal":id.startsWith("cat-")?"cat":id.startsWith("waka-")?"waka":id.startsWith("calendar-")?"calendar":"elapsed";
   const extraGroup=form=>form==="word"?"word":["fish","animal"].includes(form)?"living":form;
   function pickDispersed(all,fresh,primaryId,day){
    const eligible=all.filter(x=>fresh(x.text,x.meta));
@@ -294,11 +324,17 @@
    if(primaryId)history.push(primaryId);
    const lastAt=pred=>{for(let i=history.length-1;i>=0;i--)if(pred(history[i]))return i;return -1;};
    const leastRecent=cands=>cands.map((x,i)=>[lastAt(id=>id===x.meta.dailyTopicId),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0]?.[2]||null;
-   const groups=["word","living","cat","waka"]
-    .filter(g=>eligible.some(x=>extraGroup(x.meta.dailyForm)===g))
+   // Knowledge slots are deliberately rare: never the day's first extra,
+   // at most one per day, and none within 7 days of the previous one.
+   const todayIds=extras.find(x=>x.day===day)?.ids||[];
+   const knowledgeAllowed=todayIds.length>=1&&!todayIds.some(id=>id.startsWith("knowledge:"))
+    &&!extras.some(x=>x.day<day&&x.day>=day-7&&x.ids.some(id=>id.startsWith("knowledge:")));
+   const pool=knowledgeAllowed?eligible:eligible.filter(x=>x.meta.dailyForm!=="knowledge");
+   const groups=["word","living","cat","waka","knowledge"]
+    .filter(g=>pool.some(x=>extraGroup(x.meta.dailyForm)===g))
     .sort((a,b)=>lastAt(id=>extraGroup(extraForm(id))===a)-lastAt(id=>extraGroup(extraForm(id))===b));
    for(const g of groups){
-    let inGroup=eligible.filter(x=>extraGroup(x.meta.dailyForm)===g);
+    let inGroup=pool.filter(x=>extraGroup(x.meta.dailyForm)===g);
     if(g==="living"){
      const forms=[...new Set(inGroup.map(x=>x.meta.dailyForm))]
       .sort((a,b)=>lastAt(id=>extraForm(id)===a)-lastAt(id=>extraForm(id)===b));
@@ -306,7 +342,7 @@
     }
     const q=leastRecent(inGroup);if(q)return q;
    }
-   return eligible[0]||null;
+   return pool[0]||null;
   }
  function next(){
    refresh();const at=clock(),c=civil(at);if(!c||seen.some(x=>x.day===c.day))return null;
@@ -339,5 +375,5 @@
   }
   return {next,extra};
  }
- return Object.freeze({KEY,EXTRA_KEY,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
+ return Object.freeze({KEY,EXTRA_KEY,KNOWLEDGE_ITEMS,relatedLine,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
 });
