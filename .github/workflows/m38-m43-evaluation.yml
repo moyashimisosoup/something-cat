@@ -36,6 +36,8 @@ jobs:
         run: node --test evaluation/experience/audit.test.cjs evaluation/experience/m38-visit.test.cjs
       - name: M39 lookup data validation
         run: |
+          node scripts/build-lookup-data.cjs
+          git diff --exit-code lookup-data.js
           node scripts/validate-lookup-data.cjs
           node --test evaluation/lookup/lookup-data.test.cjs tests/lookup-connect.test.cjs
       - name: M39 candidate and anecdote validation

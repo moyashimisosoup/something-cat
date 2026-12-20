@@ -57,3 +57,20 @@ test("candidate pool (117) joins from 2026-12-21; past dates unchanged", () => {
   const cal = future.find((q) => String(q.meta.dailyTopicId).startsWith("cand-cal-"));
   assert.ok(Daily.lookup(cal.meta).reference);
 });
+
+test("calendar candidates speak births as births, never as elapsed events", () => {
+  const q = Daily.variedCandidates(new Date(2027, 0, 23, 12))
+    .find((x) => x.meta.dailyTopicId === "cand-cal-hideki-yukawa-birth");
+  assert.equal(q.meta.dailyForm, "birthday");
+  assert.match(q.text, /湯川秀樹が生まれた日/);
+  for (let d = 0; d < 365; d++) {
+    for (const x of Daily.variedCandidates(new Date(2027, 0, 1 + d, 12))) {
+      if (x.meta.dailyForm === "elapsed") assert.ok(!/-birth$/.test(x.meta.dailyTopicId), x.text);
+    }
+  }
+});
+
+test("panel notes stay short enough for the 290px lookup panel", () => {
+  for (const v of Object.values(data.notes)) assert.ok((v.summary + v.example).length <= 110, v.label);
+  for (const v of Object.values(data.waka)) assert.ok((v.meaning || "").length <= 60);
+});
