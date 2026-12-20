@@ -14087,6 +14087,10 @@ function wakaMeta(c,part=0){
 }
 function lookupForSpeech(text,meta={}){
  if(!text)return null;
+ if(meta.kind==="relationship"&&meta.type==="waka"){
+  const c=WAKA_CHAINS.find(x=>x.wakaNumber===meta.wakaNumber);
+  if(c&&text==="前に、"+c.wakaAuthor+"の歌を調べたね。")return lookupForSpeech(c.lines[0],wakaMeta(c,0));
+ }
  if(meta.kind==="daily_echo"){const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;return daily?.echoLookup(text,meta)||null;}
  if(meta.kind==="daily_topic"){const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;return daily?.lookup(meta)||null;}
  const a=ANECDOTE_MAP.get(meta.anecdoteId);
@@ -14096,7 +14100,7 @@ function lookupForSpeech(text,meta={}){
   const part=meta.wakaPart;
   if(!c||!Number.isInteger(part)||c.lines[part]!==text||wakaMeta(c,part).kind!==meta.kind)return null;
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
-  return {label,category:"和歌",voice:part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介",
+  return {label,wakaNumber:c.wakaNumber,category:"和歌",voice:part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介",
    note:c.lines[0]+"\n\n"+(c.lines[2]?(c.sourceCatalog?"歌意（編集案）：":"歌意：")+c.lines[2]:"原歌と作者を収録。歌意は検索先で確認できます。")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
    source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":""),
    credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
@@ -14143,7 +14147,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{}}={}){
   const hadFocus=root.contains(root.ownerDocument.activeElement);
   render(data);if(hadFocus){if(data)toggle.focus();else focusCat();}
  }
- toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label);});
+ toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
  close.addEventListener("click",()=>hide(true));
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
@@ -14163,14 +14167,15 @@ function metaTouchRegion(x,y){if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||
 const META_OBJECT_LABELS={mouse:"ねずみ",butterfly:"蝶",leaf:"葉っぱ",light:"小さな光",yarn:"毛糸玉",fish:"魚",moth:"蛾",feather:"羽"};
 function createMetaMemory({storage=null,clock=Date.now}={}){
  const blank=()=>Object.fromEntries(META_COUNTS.map(k=>[k,0]));
- const fresh=()=>({version:1,day:null,total:blank(),today:blank(),objects:{},regions:{},kigo:[],poemDays:{},poemGaps:{},words:[],topics:[],last:null,days:[],prediction:null,commands:{}});
+ const fresh=()=>({version:1,day:null,total:blank(),today:blank(),objects:{},regions:{},kigo:[],poemDays:{},poemGaps:{},words:[],topics:[],last:null,days:[],prediction:null,commands:{},relationshipDay:null,wakaLookups:{}});
  const safe=n=>Number.isSafeInteger(n)&&n>=0?n:0;
  const inc=n=>Math.min(Number.MAX_SAFE_INTEGER,safe(n)+1);
  const validText=t=>typeof t==="string"&&t.length>0&&t.length<=300;
  let state=fresh(),storageFailed=false;
  function cleanPairs(list){return Array.isArray(list)?list.filter(p=>Array.isArray(p)&&validText(p[0])&&safe(p[1])>0).slice(0,1024):[];}
  function dayCounts(raw){return Object.fromEntries(META_DAILY_COUNTS.map(k=>[k,safe(raw?.[k])]));}
- function cleanDays(list){const out=new Map();if(Array.isArray(list))for(const row of list){if(!row||!Number.isInteger(row.day)||!row.counts)continue;const counts=dayCounts(row.counts);if(Object.values(counts).some(n=>n>0))out.set(row.day,{day:row.day,counts,prediction:row.prediction==="haiku"?"haiku":null,reviewed:row.reviewed===true});}return [...out.values()].sort((a,b)=>a.day-b.day).slice(-META_DAILY_LIMIT); }
+ function cleanRegions(raw){return Object.fromEntries(META_REGIONS.map(k=>[k,safe(raw?.[k])]));}
+ function cleanDays(list){const out=new Map();if(Array.isArray(list))for(const row of list){if(!row||!Number.isInteger(row.day)||!row.counts)continue;const counts=dayCounts(row.counts);if(Object.values(counts).some(n=>n>0))out.set(row.day,{day:row.day,counts,prediction:row.prediction==="haiku"?"haiku":null,reviewed:row.reviewed===true,regions:cleanRegions(row.regions)});}return [...out.values()].sort((a,b)=>a.day-b.day).slice(-META_DAILY_LIMIT); }
  function load(){
   if(!storage||storageFailed)return;
   try{const raw=JSON.parse(storage.getItem(META_MEMORY_KEY));if(!raw||raw.version!==1)return;
@@ -14181,7 +14186,9 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
    s.kigo=cleanPairs(raw.kigo).filter(p=>KIGO.some(k=>k.text===p[0]));
    for(const k of ["haiku","senryu","tanka","waka"]){if(Number.isInteger(raw.poemDays?.[k]))s.poemDays[k]=raw.poemDays[k];if(Number.isInteger(raw.poemGaps?.[k]?.day)&&safe(raw.poemGaps[k].days)>0)s.poemGaps[k]={day:raw.poemGaps[k].day,days:raw.poemGaps[k].days};}
    s.words=cleanPairs(raw.words);s.topics=cleanPairs(raw.topics);
-   s.days=cleanDays(raw.days);s.prediction=raw.prediction==="haiku"?"haiku":null;
+   s.days=cleanDays(raw.days);s.relationshipDay=Number.isSafeInteger(raw.relationshipDay)?raw.relationshipDay:null;
+   for(const [n,row] of Object.entries(raw.wakaLookups||{})){if(/^(?:[1-9]|[1-9][0-9]|100)$/.test(n)&&Number.isSafeInteger(row?.day)&&safe(row.count)>0)s.wakaLookups[n]={day:row.day,count:safe(row.count)};}
+   s.prediction=raw.prediction==="haiku"?"haiku":null;
    for(const q of ALL_TOUCH_COMMANDS){const row=raw.commands?.[q.id];if(row)s.commands[q.id]={taught:safe(row.taught),used:safe(row.used),usedAfterHint:safe(row.usedAfterHint)};}
    if(raw.last&&validText(raw.last.text)&&safe(raw.last.count)>0)s.last={text:raw.last.text,count:raw.last.count};
    state=s;
@@ -14192,10 +14199,10 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
   load();const day=localDay(clock());if(!Number.isInteger(day))return;
   if(state.day!==day){
    if(Number.isInteger(state.day)&&day>state.day&&Object.values(state.today).some(n=>n>0)){
-    state.days=cleanDays([...state.days,{day:state.day,counts:state.today,prediction:state.prediction,reviewed:false}]);
+    state.days=cleanDays([...state.days,{day:state.day,counts:state.today,regions:state.regions,prediction:state.prediction,reviewed:false}]);
    }else if(Number.isInteger(state.day)&&day<state.day){
     // Clock/zone rollback: preserve cumulative counts, discard ambiguous calendar history.
-    state.days=[];
+    state.days=[];state.wakaLookups={};state.relationshipDay=null;
    }
    state.day=day;state.today=blank();state.objects={};state.regions={};state.prediction=null;
   }
@@ -14209,7 +14216,7 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
  function rest(){refresh();count("rest");save();}
  function environment(kind){if(!META_OBJECTS.includes(kind))return;refresh();count("environment");state.objects[kind]=inc(state.objects[kind]);save();}
  function speech(text,meta={}){
-  if(!text)return;refresh();count("speech");if(meta.kind==="poem_revised")count("revision");
+  if(!text)return;refresh();count("speech");if(meta.kind==="relationship"&&meta.day===state.day)state.relationshipDay=state.day;if(meta.kind==="poem_revised")count("revision");
   for(const q of ALL_TOUCH_COMMANDS){if(meta.sequenceHint!==q.id&&meta.commandId!==q.id)continue;const row=state.commands[q.id]||{taught:0,used:0,usedAfterHint:0};if(meta.sequenceHint===q.id&&text.includes(q.hint))row.taught=inc(row.taught);if(meta.commandId===q.id){row.used=inc(row.used);if(row.taught>0)row.usedAfterHint=inc(row.usedAfterHint);}state.commands[q.id]=row;}
   if(meta.kind==="meta"&&meta.metric==="prediction_haiku"&&meta.day===state.day)state.prediction="haiku";
   if(meta.kind==="meta"&&meta.metric==="prediction_review"&&Number.isInteger(meta.day)){const day=state.days.find(x=>x.day===meta.day&&x.prediction==="haiku");if(day)day.reviewed=true;}
@@ -14220,9 +14227,49 @@ function createMetaMemory({storage=null,clock=Date.now}={}){
   if(meta.kind!=="meta"&&meta.kind!=="meta_detail"){const n=add(state.words,text);state.last=n===null?null:{text,count:n};}
   save();
  }
- function lookup(action,topic){if(!["lookup","search","reference"].includes(action)||!validText(topic))return;refresh();count(action);if(action==="lookup")add(state.topics,topic);save();}
+ function lookup(action,topic,wakaNumber){if(!["lookup","search","reference"].includes(action)||!validText(topic))return;refresh();count(action);if(action==="lookup"){
+  add(state.topics,topic);
+  const c=WAKA_CHAINS.find(x=>x.wakaNumber===wakaNumber);
+  if(c&&topic==="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor){const prev=state.wakaLookups[wakaNumber];state.wakaLookups[wakaNumber]={day:state.day,count:inc(prev?.count)};}
+ }save();}
  function snapshot(){refresh();return JSON.parse(JSON.stringify(state));}
  return {touch,silent,rest,environment,speech,lookup,snapshot};
+}
+// M34: only actual earlier touch days and opened Waka details are evidence.
+function createRelationshipSpeaker(memory,{random=Math.random}={}){
+ function next({fresh=()=>true}={}){
+  const s=memory.snapshot(),day=s.day;
+  if(!Number.isSafeInteger(day)||s.relationshipDay===day||!s.today.touch||s.today.touch>10)return null;
+  const past=s.days.filter(d=>d.day<day&&d.counts.touch>0);
+  const count=past.length,previous=past.at(-1),gap=previous?day-previous.day:0;
+  const choices=[];
+  const add=(type,text,extra={})=>{if(fresh(text))choices.push({text,meta:{kind:"relationship",type,day,...extra}});};
+  if(!count){
+   if(s.total.touch===s.today.touch&&s.today.touch>=2&&s.today.touch<=4)add("first","……どちらさま。");
+   if(!choices.length||random()>=.5)return null;
+  }else{
+   if(s.today.touch<=6){
+    if(gap>=7){add("return","……おかえり。",{previousDay:previous.day});add("return","久しぶりだね。",{previousDay:previous.day});}
+    else if(count>=4){add("return","いつものところにいるよ。",{previousDay:previous.day});add("return","また会えたね。",{previousDay:previous.day});}
+    else add("return","また来たね。",{previousDay:previous.day});
+   }
+   if(count>=3){
+    const history=past.filter(d=>day-d.day<=30),totals=META_REGIONS.map(k=>({k,n:history.reduce((n,d)=>n+(d.regions?.[k]||0),0),days:history.filter(d=>(d.regions?.[k]||0)>0).length})).sort((a,b)=>b.n-a.n);
+    const r=totals[0];
+    if(r.n>=8&&r.days>=3&&r.n>totals[1].n&&r.n>=totals.reduce((n,x)=>n+x.n,0)*.45)add("region",META_REGION_LABELS[r.k]+"、よく触るね。",{region:r.k});
+    for(const [n,v] of Object.entries(s.wakaLookups||{})){
+     if(!(v.day<day&&day-v.day<=30))continue;
+     const c=WAKA_CHAINS.find(x=>x.wakaNumber===Number(n));
+     if(c)add("waka","前に、"+c.wakaAuthor+"の歌を調べたね。",{wakaNumber:c.wakaNumber,originalDay:v.day});
+    }
+    const poems=past.filter(d=>day-d.day<=30&&d.counts.haiku+d.counts.senryu+d.counts.tanka>0);
+    if(poems.length)add("poem","前にここで歌や句を作ったね。",{originalDay:poems.at(-1).day});
+   }
+   if(!choices.length||random()>=(s.today.touch<=6?.65:.25))return null;
+  }
+  return pick(choices,random);
+ }
+ return {next};
 }
 function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025}={}){
  let pending=null,lastAt=-Infinity;
@@ -14299,7 +14346,7 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
  return {next,cancel};
 }
 
-function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null}={}){
+function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null}={}){
  let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null,lastWasDaily=false;
  let contactRun=memory?.recentContactRun?.()||0;
  const pool=PHRASES.concat(EXTRA);
@@ -14393,6 +14440,9 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   }
   if(dailyTopic&&memory?.dailyEcho&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
    const q=memory.dailyEcho(random,fresh);if(q)return emit(q.text,q.meta);
+  }
+  if(relationship&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture==="tap"){
+   const q=relationship.next({fresh});if(q)return emit(q.text,q.meta);
   }
   if(environmentThought&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture==="tap"){
    const q=environmentThought(fresh);if(q)return emit(q.text,q.meta);
@@ -14668,12 +14718,12 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},speechHold(speech.textContent,shownKind));
  }};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,createRelationshipSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  let lastSpeechKind="other",lastSpeechEvent=null;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),speaker=createSpeaker(Math.random,memory,{metaSpeaker,dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),speaker=createSpeaker(Math.random,memory,{metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}

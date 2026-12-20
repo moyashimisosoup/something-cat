@@ -1591,3 +1591,34 @@ test("M33 afterthought requires actual presentation, departure and a bounded fre
  assert.equal(e.afterthought({fresh:()=>false}),null);const q=e.afterthought();assert.equal(q.meta.kind,"world_afterthought");assert.equal(q.meta.object,b.event.kind);assert.equal(e.afterthought(),null);
  now+=150000;const c=e.spawn();assert.ok(e.presented(c.event.id));now=c.event.until+120001;assert.equal(e.afterthought(),null);
 });
+
+const {createRelationshipSpeaker}=require("../cat.js");
+test("M34 first acquaintance and return are grounded and only marked by emitted speech",()=>{
+ let now=new Date(2026,11,1,12).getTime();const map=new Map(),storage={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)};
+ let m=createMetaMemory({storage,clock:()=>now}),r=()=>createRelationshipSpeaker(m,{random:()=>0});
+ assert.equal(r().next(),null);m.touch();assert.equal(r().next(),null);m.touch();
+ const first=r().next();assert.equal(first.text,"……どちらさま。");assert.equal(m.snapshot().relationshipDay,null);
+ m.speech(first.text,first.meta);m=createMetaMemory({storage,clock:()=>now});assert.equal(r().next(),null);
+ now+=86400000;m.touch();const again=r().next();assert.equal(again.text,"また来たね。");m.speech(again.text,again.meta);
+ now+=8*86400000;m.touch();assert.equal(r().next().text,"……おかえり。");
+});
+test("M34 past region, opened waka and poems require actual evidence, not a mere quote",()=>{
+ let now=new Date(2026,11,1,12).getTime();const m=createMetaMemory({clock:()=>now});
+ const r=()=>createRelationshipSpeaker(m,{random:()=>0});
+ for(let i=0;i<3;i++){for(let j=0;j<4;j++)m.touch({region:"head"});if(i===0){m.speech("句",{kind:"poem_created",poemKind:"haiku"});m.speech("引用",{kind:"waka_quote",wakaNumber:9});m.lookup("search","百人一首 9番・小野小町",9);}now+=86400000;}
+ m.touch();
+ assert.equal(r().next({fresh:t=>t.includes("よく触る")}).meta.region,"head");
+ assert.equal(r().next({fresh:t=>t.includes("歌や句")}).meta.type,"poem");
+ assert.equal(r().next({fresh:t=>t.includes("歌を調べた")}),null);
+ m.lookup("lookup","百人一首 9番・小野小町",9);now+=86400000;m.touch();
+ const q=r().next({fresh:t=>t.includes("歌を調べた")});assert.equal(q.meta.wakaNumber,9);
+ assert.match(require("../cat.js").lookupForSpeech(q.text,q.meta).label,/9番/);
+ now-=5*86400000;m.touch();assert.equal(r().next({fresh:t=>t.includes("歌を調べた")}),null);
+});
+test("M34 first daily topic wins, then a relationship line is eligible without interrupting a chain",()=>{
+ const events=[],q={text:"また来たね。",meta:{kind:"relationship",day:1,type:"return"}};
+ let first=true;const s=createSpeaker(()=>.99,{mood:()=>"normal",record:(text,meta)=>events.push({text,meta}),reflect:()=>null},{dailyTopic:{next:()=>first?(first=false,{text:"今日の言葉。",meta:{kind:"daily_topic",dailyForm:"word"}}):null},relationship:{next:()=>q}});
+ assert.equal(s.next(),"今日の言葉。");assert.equal(s.next(),q.text);
+});
+
+require("../evaluation/daily-feed/snapshot.test.cjs");
