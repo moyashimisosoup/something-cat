@@ -1,0 +1,2720 @@
+{
+ "version": 1,
+ "production_connected": false,
+ "checked_on": "2026-12-21",
+ "note": "出典歌集・部立・歌番号は公開資料で全100首確定。詞書要旨は独自の言い換えで、未確認分は unknown として保留。歌意本文は既存データを書き換えていない。",
+ "anthology_counts": {
+  "古今和歌集": 24,
+  "後撰和歌集": 7,
+  "拾遺和歌集": 11,
+  "後拾遺和歌集": 14,
+  "金葉和歌集": 5,
+  "詞花和歌集": 5,
+  "千載和歌集": 14,
+  "新古今和歌集": 14,
+  "新勅撰和歌集": 4,
+  "続後撰和歌集": 2
+ },
+ "items": [
+  {
+   "poemId": "p001",
+   "cardNo": 1,
+   "author": "天智天皇",
+   "anthology": "後撰和歌集",
+   "division": "秋中",
+   "anthology_poem_number": 302,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "作者本人作か改作か議論がある。万葉集の歌との関係が指摘される。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第1番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC105200",
+    "locator": "第1番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p002",
+   "cardNo": 2,
+   "author": "持統天皇",
+   "anthology": "新古今和歌集",
+   "division": "夏",
+   "anthology_poem_number": 175,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "夏の衣干しの伝聞を詠む御製とされる歌。万葉集の原歌とは表現が異なる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第2番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC105300",
+    "locator": "第2番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p003",
+   "cardNo": 3,
+   "author": "柿本人麻呂",
+   "anthology": "拾遺和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 778,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "万葉集の原歌との関係が指摘される。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第3番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC105400",
+    "locator": "第3番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p004",
+   "cardNo": 4,
+   "author": "山部赤人",
+   "anthology": "新古今和歌集",
+   "division": "冬",
+   "anthology_poem_number": 675,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "万葉集の原歌とは結句などの表現が異なる。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第4番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC105500",
+    "locator": "第4番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p005",
+   "cardNo": 5,
+   "author": "猿丸大夫",
+   "anthology": "古今和歌集",
+   "division": "秋上",
+   "anthology_poem_number": 215,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "「もみぢ」は紅葉か萩の黄葉か解釈が分かれる。作者は伝説的な歌人。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第5番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC105600",
+    "locator": "第5番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p006",
+   "cardNo": 6,
+   "author": "中納言家持",
+   "anthology": "新古今和歌集",
+   "division": "冬",
+   "anthology_poem_number": 620,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "「鵲の橋」は天の川の比喩説と宮中の階段・宿直説で解釈が分かれる。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第6番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC105700",
+    "locator": "第6番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p007",
+   "cardNo": 7,
+   "author": "安倍仲麿",
+   "anthology": "古今和歌集",
+   "division": "羇旅",
+   "anthology_poem_number": 406,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "唐に長く滞在した作者が、帰国を前に月を仰いで故郷を思った場面と伝わる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第7番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC105800",
+    "locator": "第7番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p008",
+   "cardNo": 8,
+   "author": "喜撰法師",
+   "anthology": "古今和歌集",
+   "division": "雑下",
+   "anthology_poem_number": 983,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第8番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106000",
+    "locator": "第8番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p009",
+   "cardNo": 9,
+   "author": "小野小町",
+   "anthology": "古今和歌集",
+   "division": "春下",
+   "anthology_poem_number": 113,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "桜の散る頃に、自分の容色の衰えを重ねて詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第9番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106100",
+    "locator": "第9番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p010",
+   "cardNo": 10,
+   "author": "蝉丸",
+   "anthology": "後撰和歌集",
+   "division": "雑一",
+   "anthology_poem_number": 1089,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第10番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106200",
+    "locator": "第10番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p011",
+   "cardNo": 11,
+   "author": "参議篁",
+   "anthology": "古今和歌集",
+   "division": "羇旅",
+   "anthology_poem_number": 407,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "隠岐へ流される際に、船出を都の人へ伝えてほしいと詠んだ歌とされる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第11番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106300",
+    "locator": "第11番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p012",
+   "cardNo": 12,
+   "author": "僧正遍昭",
+   "anthology": "古今和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 872,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "五節の舞姫の姿を、雲の通い路を閉ざして留めたいと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第12番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106400",
+    "locator": "第12番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p013",
+   "cardNo": 13,
+   "author": "陽成院",
+   "anthology": "後撰和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 776,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第13番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106500",
+    "locator": "第13番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p014",
+   "cardNo": 14,
+   "author": "河原左大臣",
+   "anthology": "古今和歌集",
+   "division": "恋四",
+   "anthology_poem_number": 724,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第14番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106600",
+    "locator": "第14番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p015",
+   "cardNo": 15,
+   "author": "光孝天皇",
+   "anthology": "古今和歌集",
+   "division": "春上",
+   "anthology_poem_number": 21,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "春の野で若菜を摘む贈答の場面を詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第15番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106700",
+    "locator": "第15番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p016",
+   "cardNo": 16,
+   "author": "中納言行平",
+   "anthology": "古今和歌集",
+   "division": "離別",
+   "anthology_poem_number": 365,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "因幡へ赴くにあたり、待つと聞けば戻ると詠んだ離別の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第16番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106800",
+    "locator": "第16番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p017",
+   "cardNo": 17,
+   "author": "在原業平朝臣",
+   "anthology": "古今和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 294,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "竜田川の紅葉を、神代にも聞かぬ鮮やかさと詠んだ歌。屏風歌との関連が指摘される。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第17番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106900",
+    "locator": "第17番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p018",
+   "cardNo": 18,
+   "author": "藤原敏行朝臣",
+   "anthology": "古今和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 559,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第18番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107100",
+    "locator": "第18番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p019",
+   "cardNo": 19,
+   "author": "伊勢",
+   "anthology": "新古今和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 1049,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第19番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107200",
+    "locator": "第19番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p020",
+   "cardNo": 20,
+   "author": "元良親王",
+   "anthology": "後撰和歌集",
+   "division": "恋五",
+   "anthology_poem_number": 961,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第20番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107300",
+    "locator": "第20番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p021",
+   "cardNo": 21,
+   "author": "素性法師",
+   "anthology": "古今和歌集",
+   "division": "恋四",
+   "anthology_poem_number": 691,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "来ると言った人を待ち、有り明けの月まで待った女性の立場の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第21番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107400",
+    "locator": "第21番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p022",
+   "cardNo": 22,
+   "author": "文屋康秀",
+   "anthology": "古今和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 249,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第22番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107500",
+    "locator": "第22番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p023",
+   "cardNo": 23,
+   "author": "大江千里",
+   "anthology": "古今和歌集",
+   "division": "秋上",
+   "anthology_poem_number": 193,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第23番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107600",
+    "locator": "第23番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p024",
+   "cardNo": 24,
+   "author": "菅家",
+   "anthology": "古今和歌集",
+   "division": "羇旅",
+   "anthology_poem_number": 420,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "手向山で、幣の代わりに紅葉を神へ供える旅の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第24番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107700",
+    "locator": "第24番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p025",
+   "cardNo": 25,
+   "author": "三条右大臣",
+   "anthology": "後撰和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 701,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第25番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC107800",
+    "locator": "第25番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p026",
+   "cardNo": 26,
+   "author": "貞信公",
+   "anthology": "拾遺和歌集",
+   "division": "雑秋",
+   "anthology_poem_number": 1128,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "小倉山の紅葉に、次の行幸まで散らずに待ってほしいと呼びかけた歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第26番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108000",
+    "locator": "第26番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p027",
+   "cardNo": 27,
+   "author": "中納言兼輔",
+   "anthology": "新古今和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 996,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第27番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108100",
+    "locator": "第27番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p028",
+   "cardNo": 28,
+   "author": "源宗于朝臣",
+   "anthology": "古今和歌集",
+   "division": "冬",
+   "anthology_poem_number": 315,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第28番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108200",
+    "locator": "第28番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p029",
+   "cardNo": 29,
+   "author": "凡河内躬恒",
+   "anthology": "古今和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 277,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第29番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108300",
+    "locator": "第29番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p030",
+   "cardNo": 30,
+   "author": "壬生忠岑",
+   "anthology": "古今和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 625,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第30番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108400",
+    "locator": "第30番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p031",
+   "cardNo": 31,
+   "author": "坂上是則",
+   "anthology": "古今和歌集",
+   "division": "冬",
+   "anthology_poem_number": 332,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "吉野の白雪を有り明けの月と見まがう冬の叙景歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第31番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108500",
+    "locator": "第31番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p032",
+   "cardNo": 32,
+   "author": "春道列樹",
+   "anthology": "古今和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 303,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第32番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108600",
+    "locator": "第32番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p033",
+   "cardNo": 33,
+   "author": "紀友則",
+   "anthology": "古今和歌集",
+   "division": "春下",
+   "anthology_poem_number": 84,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "春の日差しの中で散る桜への問いかけを詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第33番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108700",
+    "locator": "第33番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p034",
+   "cardNo": 34,
+   "author": "藤原興風",
+   "anthology": "古今和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 909,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第34番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108800",
+    "locator": "第34番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p035",
+   "cardNo": 35,
+   "author": "紀貫之",
+   "anthology": "古今和歌集",
+   "division": "春上",
+   "anthology_poem_number": 42,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "馴染みの宿の梅の香りが昔と変わらないことを詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第35番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC108900",
+    "locator": "第35番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p036",
+   "cardNo": 36,
+   "author": "清原深養父",
+   "anthology": "古今和歌集",
+   "division": "夏",
+   "anthology_poem_number": 166,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第36番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109000",
+    "locator": "第36番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p037",
+   "cardNo": 37,
+   "author": "文屋朝康",
+   "anthology": "後撰和歌集",
+   "division": "秋中",
+   "anthology_poem_number": 308,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第37番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109100",
+    "locator": "第37番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p038",
+   "cardNo": 38,
+   "author": "右近",
+   "anthology": "拾遺和歌集",
+   "division": "恋四",
+   "anthology_poem_number": 870,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "誓いを破った相手の命を案じる形で恨みを詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第38番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109200",
+    "locator": "第38番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p039",
+   "cardNo": 39,
+   "author": "参議等",
+   "anthology": "後撰和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 578,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第39番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109300",
+    "locator": "第39番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p040",
+   "cardNo": 40,
+   "author": "平兼盛",
+   "anthology": "拾遺和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 622,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "天徳内裏歌合で詠まれた恋歌として知られる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第40番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109400",
+    "locator": "第40番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p041",
+   "cardNo": 41,
+   "author": "壬生忠見",
+   "anthology": "拾遺和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 621,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "天徳内裏歌合で平兼盛と競った恋歌として知られる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第41番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109500",
+    "locator": "第41番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p042",
+   "cardNo": 42,
+   "author": "清原元輔",
+   "anthology": "後拾遺和歌集",
+   "division": "恋四",
+   "anthology_poem_number": 770,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "末の松山を波が越えないように心変わりしないと誓ったことを詠む歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第42番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109700",
+    "locator": "第42番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p043",
+   "cardNo": 43,
+   "author": "権中納言敦忠",
+   "anthology": "拾遺和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 710,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "逢った後の心と逢う前の心を比べる後朝の歌。出典歌集との本文異同が注記される。"
+   },
+   "variant_note": "出典歌集との本文異同が注記される。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第43番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109800",
+    "locator": "第43番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p044",
+   "cardNo": 44,
+   "author": "中納言朝忠",
+   "anthology": "拾遺和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 678,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第44番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC109900",
+    "locator": "第44番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p045",
+   "cardNo": 45,
+   "author": "謙徳公",
+   "anthology": "拾遺和歌集",
+   "division": "恋五",
+   "anthology_poem_number": 950,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第45番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110000",
+    "locator": "第45番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p046",
+   "cardNo": 46,
+   "author": "曾禰好忠",
+   "anthology": "新古今和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 1071,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "由良の海峡で櫂を失った舟人に、恋の行方の分からなさを重ねた歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第46番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110100",
+    "locator": "第46番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p047",
+   "cardNo": 47,
+   "author": "恵慶法師",
+   "anthology": "拾遺和歌集",
+   "division": "秋",
+   "anthology_poem_number": 140,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "荒れた宿に秋だけが訪れた寂しさを詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第47番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110200",
+    "locator": "第47番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p048",
+   "cardNo": 48,
+   "author": "源重之",
+   "anthology": "詞花和歌集",
+   "division": "恋上",
+   "anthology_poem_number": 210,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第48番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110300",
+    "locator": "第48番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p049",
+   "cardNo": 49,
+   "author": "大中臣能宣",
+   "anthology": "詞花和歌集",
+   "division": "恋上",
+   "anthology_poem_number": 224,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第49番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110400",
+    "locator": "第49番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p050",
+   "cardNo": 50,
+   "author": "藤原義孝",
+   "anthology": "後拾遺和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 669,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第50番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110500",
+    "locator": "第50番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p051",
+   "cardNo": 51,
+   "author": "藤原実方朝臣",
+   "anthology": "後拾遺和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 612,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "伊吹山のさしも草に、言葉にできない燃える思いを重ねた歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第51番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110600",
+    "locator": "第51番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p052",
+   "cardNo": 52,
+   "author": "藤原道信朝臣",
+   "anthology": "後拾遺和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 672,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "別れの朝の恨めしさを詠む後朝の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第52番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110700",
+    "locator": "第52番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p053",
+   "cardNo": 53,
+   "author": "右大将道綱母",
+   "anthology": "拾遺和歌集",
+   "division": "恋四",
+   "anthology_poem_number": 912,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "独り寝の夜の長さを相手は知らないだろうと詠んだ歌。『蜻蛉日記』の世界とつながる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第53番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC110800",
+    "locator": "第53番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p054",
+   "cardNo": 54,
+   "author": "儀同三司母",
+   "anthology": "新古今和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 1149,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第54番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111000",
+    "locator": "第54番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p055",
+   "cardNo": 55,
+   "author": "大納言公任",
+   "anthology": "拾遺和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 449,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "大覚寺を訪れた人々と古い滝を見て詠んだ歌。"
+   },
+   "variant_note": "『拾遺集』449番（初句「滝の糸は」の本文あり）と『千載集』1035番に重出。出典表記は資料により分かれる。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第55番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111100",
+    "locator": "第55番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p056",
+   "cardNo": 56,
+   "author": "和泉式部",
+   "anthology": "後拾遺和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 763,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "病中に、この世の思い出にもう一度逢いたいと詠んだ歌とされる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第56番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111200",
+    "locator": "第56番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p057",
+   "cardNo": 57,
+   "author": "紫式部",
+   "anthology": "新古今和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 1497,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "久しぶりに再会した幼なじみが、月が雲に隠れるように去った場面の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第57番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111300",
+    "locator": "第57番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p058",
+   "cardNo": 58,
+   "author": "大弐三位",
+   "anthology": "後拾遺和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 709,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "有馬山の笹原を風がそよがせるように、相手が忘れるはずがないと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第58番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111400",
+    "locator": "第58番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p059",
+   "cardNo": 59,
+   "author": "赤染衛門",
+   "anthology": "後拾遺和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 680,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "来ない人を待ち、月が傾くまで見ていた後悔を詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第59番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111500",
+    "locator": "第59番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p060",
+   "cardNo": 60,
+   "author": "小式部内侍",
+   "anthology": "金葉和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 586,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "母の代作かと問われ、即興で返した歌として知られる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第60番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111600",
+    "locator": "第60番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p061",
+   "cardNo": 61,
+   "author": "伊勢大輔",
+   "anthology": "詞花和歌集",
+   "division": "春",
+   "anthology_poem_number": 27,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "奈良の八重桜が宮中で咲く様子を詠み、献上された歌と伝わる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第61番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111800",
+    "locator": "第61番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p062",
+   "cardNo": 62,
+   "author": "清少納言",
+   "anthology": "後拾遺和歌集",
+   "division": "雑二",
+   "anthology_poem_number": 940,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "鶏の鳴き真似でだまそうとしても逢坂の関は開かないと返した歌。孟嘗君の故事を踏まえる。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第62番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC111900",
+    "locator": "第62番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p063",
+   "cardNo": 63,
+   "author": "左京大夫道雅",
+   "anthology": "後拾遺和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 750,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "思いを断つ一言を人づてでなく直接言いたいと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第63番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112000",
+    "locator": "第63番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p064",
+   "cardNo": 64,
+   "author": "権中納言定頼",
+   "anthology": "千載和歌集",
+   "division": "冬",
+   "anthology_poem_number": 419,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "宇治川の霧の切れ間から網代木が見えてくる早朝の叙景歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第64番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112100",
+    "locator": "第64番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p065",
+   "cardNo": 65,
+   "author": "相模",
+   "anthology": "後拾遺和歌集",
+   "division": "恋四",
+   "anthology_poem_number": 815,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第65番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112200",
+    "locator": "第65番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p066",
+   "cardNo": 66,
+   "author": "前大僧正行尊",
+   "anthology": "金葉和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 556,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "山桜に、一緒にしみじみ感じてほしいと呼びかけた歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第66番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112300",
+    "locator": "第66番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p067",
+   "cardNo": 67,
+   "author": "周防内侍",
+   "anthology": "千載和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 961,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "春の夜の夢のような短い手枕で噂が立つのを惜しむ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第67番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112400",
+    "locator": "第67番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p068",
+   "cardNo": 68,
+   "author": "三条院",
+   "anthology": "後拾遺和歌集",
+   "division": "雑一",
+   "anthology_poem_number": 861,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "不本意ながら生き続ける世で、夜半の月が恋しくなるだろうと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第68番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112500",
+    "locator": "第68番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p069",
+   "cardNo": 69,
+   "author": "能因法師",
+   "anthology": "後拾遺和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 366,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "三室山の紅葉が竜田川を錦のように染める叙景歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第69番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112600",
+    "locator": "第69番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p070",
+   "cardNo": 70,
+   "author": "良暹法師",
+   "anthology": "後拾遺和歌集",
+   "division": "秋上",
+   "anthology_poem_number": 333,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "寂しさに宿を出て眺めても、どこも同じ秋の夕暮れだったと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第70番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112700",
+    "locator": "第70番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p071",
+   "cardNo": 71,
+   "author": "大納言経信",
+   "anthology": "金葉和歌集",
+   "division": "秋",
+   "anthology_poem_number": 183,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "門田の稲葉に秋風が訪れる夕方の叙景歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第71番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC112800",
+    "locator": "第71番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p072",
+   "cardNo": 72,
+   "author": "祐子内親王家紀伊",
+   "anthology": "金葉和歌集",
+   "division": "恋下",
+   "anthology_poem_number": 501,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第72番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113000",
+    "locator": "第72番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p073",
+   "cardNo": 73,
+   "author": "前中納言匡房",
+   "anthology": "後拾遺和歌集",
+   "division": "春上",
+   "anthology_poem_number": 120,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "高砂の桜が咲いたので、手前の山の霞に立たないでほしいと詠んだ歌。"
+   },
+   "variant_note": "作者表記は権中納言匡房／前中納言匡房の両形がある。",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第73番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113100",
+    "locator": "第73番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p074",
+   "cardNo": 74,
+   "author": "源俊頼朝臣",
+   "anthology": "千載和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 707,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "初瀬の山おろしのように激しくなれとは祈らなかったと、つれない相手へ詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第74番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113200",
+    "locator": "第74番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p075",
+   "cardNo": 75,
+   "author": "藤原基俊",
+   "anthology": "千載和歌集",
+   "division": "雑上",
+   "anthology_poem_number": 1023,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "約束の言葉を頼みにしてきたが、今年の秋もむなしく過ぎると詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第75番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113300",
+    "locator": "第75番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p076",
+   "cardNo": 76,
+   "author": "法性寺入道前関白太政大臣",
+   "anthology": "詞花和歌集",
+   "division": "雑下",
+   "anthology_poem_number": 380,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "大海へ漕ぎ出して、沖の白波と雲が見分けつかない眺めを詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第76番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113400",
+    "locator": "第76番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p077",
+   "cardNo": 77,
+   "author": "崇徳院",
+   "anthology": "詞花和歌集",
+   "division": "恋上",
+   "anthology_poem_number": 228,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "岩にせき止められて分かれる川の流れに、離れても末には逢いたい思いを重ねた歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第77番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113500",
+    "locator": "第77番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p078",
+   "cardNo": 78,
+   "author": "源兼昌",
+   "anthology": "金葉和歌集",
+   "division": "冬",
+   "anthology_poem_number": 288,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "淡路島から通う千鳥の声に、須磨の関守が目覚める夜を詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第78番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113600",
+    "locator": "第78番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p079",
+   "cardNo": 79,
+   "author": "左京大夫顕輔",
+   "anthology": "新古今和歌集",
+   "division": "秋上",
+   "anthology_poem_number": 413,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "雲の切れ間から漏れる月光の清らかさを詠んだ叙景歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第79番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113700",
+    "locator": "第79番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p080",
+   "cardNo": 80,
+   "author": "待賢門院堀河",
+   "anthology": "千載和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 801,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第80番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113800",
+    "locator": "第80番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p081",
+   "cardNo": 81,
+   "author": "後徳大寺左大臣",
+   "anthology": "千載和歌集",
+   "division": "夏",
+   "anthology_poem_number": 161,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "ほととぎすの鳴いた方を眺めると有り明けの月だけが残る場面の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第81番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC113900",
+    "locator": "第81番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p082",
+   "cardNo": 82,
+   "author": "道因法師",
+   "anthology": "千載和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 817,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第82番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114000",
+    "locator": "第82番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p083",
+   "cardNo": 83,
+   "author": "皇太后宮大夫俊成",
+   "anthology": "千載和歌集",
+   "division": "雑中",
+   "anthology_poem_number": 1148,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "山奥に入っても鹿の声が聞こえ、憂いから逃れる道はないと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第83番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114100",
+    "locator": "第83番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p084",
+   "cardNo": 84,
+   "author": "藤原清輔朝臣",
+   "anthology": "新古今和歌集",
+   "division": "雑下",
+   "anthology_poem_number": 1843,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "長生きすれば今のつらい世も懐かしくなるだろうと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第84番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114200",
+    "locator": "第84番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p085",
+   "cardNo": 85,
+   "author": "俊恵法師",
+   "anthology": "千載和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 765,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第85番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114300",
+    "locator": "第85番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p086",
+   "cardNo": 86,
+   "author": "西行法師",
+   "anthology": "千載和歌集",
+   "division": "恋五",
+   "anthology_poem_number": 926,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "月が嘆けと言ったわけでもないのに涙が流れる自省の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第86番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114400",
+    "locator": "第86番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p087",
+   "cardNo": 87,
+   "author": "寂蓮法師",
+   "anthology": "新古今和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 491,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "にわか雨の露が残る杉の葉に霧が立ちのぼる秋の夕暮れの叙景歌。三夕の歌の一つ。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第87番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114500",
+    "locator": "第87番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p088",
+   "cardNo": 88,
+   "author": "皇嘉門院別当",
+   "anthology": "千載和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 806,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第88番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114700",
+    "locator": "第88番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p089",
+   "cardNo": 89,
+   "author": "式子内親王",
+   "anthology": "新古今和歌集",
+   "division": "恋一",
+   "anthology_poem_number": 1034,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "秘めた恋を抑える力が弱る前に命が絶えてほしいと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第89番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114800",
+    "locator": "第89番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p090",
+   "cardNo": 90,
+   "author": "殷富門院大輔",
+   "anthology": "千載和歌集",
+   "division": "恋四",
+   "anthology_poem_number": 884,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "雄島の海人の袖と、血の涙で色の変わった自分の袖を比べる歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第90番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC114900",
+    "locator": "第90番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p091",
+   "cardNo": 91,
+   "author": "後京極摂政前太政大臣",
+   "anthology": "新古今和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 518,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "霜の夜にこおろぎが鳴く狭い筵で独り寝る場面の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第91番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115000",
+    "locator": "第91番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p092",
+   "cardNo": 92,
+   "author": "二条院讃岐",
+   "anthology": "千載和歌集",
+   "division": "恋二",
+   "anthology_poem_number": 759,
+   "kotobagaki": {
+    "status": "unknown",
+    "summary": null
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第92番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115100",
+    "locator": "第92番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "medium",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p093",
+   "cardNo": 93,
+   "author": "鎌倉右大臣",
+   "anthology": "新勅撰和歌集",
+   "division": "羇旅",
+   "anthology_poem_number": 525,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "世の中が変わらなければよいと、渚で小舟を引く綱手の光景に感じ入る歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第93番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115200",
+    "locator": "第93番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p094",
+   "cardNo": 94,
+   "author": "参議雅経",
+   "anthology": "新古今和歌集",
+   "division": "秋下",
+   "anthology_poem_number": 483,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "吉野の山の秋風と、古都で衣を打つ音を詠んだ聴覚の叙景歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第94番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115300",
+    "locator": "第94番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p095",
+   "cardNo": 95,
+   "author": "前大僧正慈円",
+   "anthology": "千載和歌集",
+   "division": "雑中",
+   "anthology_poem_number": 1134,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "墨染の袖で苦しむ民を覆って守りたいと詠んだ慈悲の歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第95番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115400",
+    "locator": "第95番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p096",
+   "cardNo": 96,
+   "author": "入道前太政大臣",
+   "anthology": "新勅撰和歌集",
+   "division": "雑一",
+   "anthology_poem_number": 1052,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "花を誘う嵐の庭の雪ではなく、老いてゆくのは我が身だと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第96番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115500",
+    "locator": "第96番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p097",
+   "cardNo": 97,
+   "author": "権中納言定家",
+   "anthology": "新勅撰和歌集",
+   "division": "恋三",
+   "anthology_poem_number": 849,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "来ない人を待つ松帆の浦の夕凪に、藻塩を焼く火へ身の焦がれを重ねた歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第97番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115600",
+    "locator": "第97番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p098",
+   "cardNo": 98,
+   "author": "従二位家隆",
+   "anthology": "新勅撰和歌集",
+   "division": "夏",
+   "anthology_poem_number": 192,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "楢の小川の夕暮れは涼しく、禊だけが夏のしるしだと詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第98番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115800",
+    "locator": "第98番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p099",
+   "cardNo": 99,
+   "author": "後鳥羽院",
+   "anthology": "続後撰和歌集",
+   "division": "雑中",
+   "anthology_poem_number": 1199,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "人を愛しくも恨めしくも思う矛盾を詠んだ歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第99番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC115900",
+    "locator": "第99番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  },
+  {
+   "poemId": "p100",
+   "cardNo": 100,
+   "author": "順徳院",
+   "anthology": "続後撰和歌集",
+   "division": "雑下",
+   "anthology_poem_number": 1202,
+   "kotobagaki": {
+    "status": "summary",
+    "summary": "荒れた宮中の忍ぶ草に、栄えた昔への慕わしさを託した歌。"
+   },
+   "variant_note": "",
+   "source": {
+    "name": "Wikisource「小倉百人一首」出典欄",
+    "url": "https://ja.wikisource.org/wiki/%E5%B0%8F%E5%80%89%E7%99%BE%E4%BA%BA%E4%B8%80%E9%A6%96",
+    "locator": "第100番",
+    "checked_on": "2026-12-21"
+   },
+   "also_verified_by": {
+    "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC116000",
+    "locator": "第100番",
+    "checked_on": "2026-12-20"
+   },
+   "confidence": "high",
+   "reviewStatus": "unreviewed"
+  }
+ ]
+}
