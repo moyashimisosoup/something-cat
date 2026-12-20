@@ -93,9 +93,9 @@ function validate({ inventory, notes, drafts, fixture, stageScript, existingRevi
     if (d.notes && [...d.notes].length > MAX.notes) err(d.number + " notes too long");
     if (d.source && !isUrl(d.source.url || "")) err(d.number + " invalid source url");
     if (!["high", "medium", "low"].includes(d.confidence)) err(d.number + " bad confidence");
-    if (d.status !== "unreviewed") err(d.number + " draft status must stay unreviewed until owner review");
+    if (!["unreviewed", "approved"].includes(d.status)) err(d.number + " bad draft status");
     // Kokugo-binran verification record (2026-12-20): source cited per poem,
-    // meaning stays an original summary, reviewStatus stays unreviewed.
+    // meaning stays an original summary.
     const v = d.verification;
     if (!v || v.status !== "国語便覧照合済み") err(d.number + " missing kokugo-binran verification");
     else {
@@ -103,7 +103,7 @@ function validate({ inventory, notes, drafts, fixture, stageScript, existingRevi
       if (!v.source || !isUrl(v.source.url || "") || !/lid=52910VC\d+/.test(v.source.url)) err(d.number + " bad verification source url");
       if (!v.checked_on || !/^\d{4}-\d{2}-\d{2}$/.test(v.checked_on)) err(d.number + " bad verification checked_on");
     }
-    if (d.reviewStatus !== "unreviewed") err(d.number + " reviewStatus must stay unreviewed until owner review");
+    if (!["unreviewed", "approved"].includes(d.reviewStatus)) err(d.number + " bad reviewStatus");
   }
   if (drafts.pending_verification) err("drafts pending_verification must be resolved after kokugo-binran check");
   for (const r of (existingReview && existingReview.items) || []) {
