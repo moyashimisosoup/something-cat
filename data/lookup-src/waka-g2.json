@@ -1,0 +1,532 @@
+{
+  "items": [
+    {
+      "number": 47,
+      "author": "恵慶法師",
+      "ku": [
+        "八重むぐら",
+        "しげれる宿の",
+        "さびしきに",
+        "人こそ見えね",
+        "秋は来にけり"
+      ],
+      "gloss": "つる草の茂る寂しい家に、訪れる人はいないが秋は来てしまった。",
+      "key_phrase": "人こそ見えね",
+      "notes": "「人こそ見えね」は逆接で、人の不在と秋の到来を対比する。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=47",
+        "locator": "47番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 48,
+      "author": "源重之",
+      "ku": [
+        "風をいたみ",
+        "岩うつ波の",
+        "おのれのみ",
+        "くだけて物を",
+        "思ふころかな"
+      ],
+      "gloss": "風に岩へ打ちつけられ砕ける波のように、私だけ思い悩んでいる。",
+      "key_phrase": "おのれのみ",
+      "notes": "分かれ目:「おのれのみ」が波と詠み手の双方に響く。相手の冷淡さは本文に明示されず、補うかどうかで読みが変わる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=48",
+        "locator": "48番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 49,
+      "author": "大中臣能宣",
+      "ku": [
+        "みかきもり",
+        "衛士のたく火の",
+        "夜はもえ",
+        "昼は消えつつ",
+        "物をこそ思へ"
+      ],
+      "gloss": "衛士のかがり火のように、夜は燃え昼は消えそうな思いで恋い悩む。",
+      "key_phrase": "夜はもえ",
+      "notes": "「みかきもり」は宮中の門を守る衛士。火の明滅を恋心に重ねる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=49",
+        "locator": "49番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 50,
+      "author": "藤原義孝",
+      "ku": [
+        "君がため",
+        "惜しからざりし",
+        "いのちさへ",
+        "長くもがなと",
+        "思ひけるかな"
+      ],
+      "gloss": "あなたのために惜しくなかった命まで、長くあってほしいと思う。",
+      "key_phrase": "長くもがなと",
+      "notes": "分かれ目:逢えた後の心境と補う読みが通例だが、本文だけでは逢う前とも読めるため、歌意では時点を特定しない。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=50",
+        "locator": "50番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 51,
+      "author": "藤原実方朝臣",
+      "ku": [
+        "かくとだに",
+        "えやはいぶきの",
+        "さしも草",
+        "さしも知らじな",
+        "もゆる思ひを"
+      ],
+      "gloss": "伊吹のさしも草のように燃える思いを言えず、あなたも知らないだろう。",
+      "key_phrase": "さしも草",
+      "notes": "「さしも草」と「さしも知らじ」の音の重なりが、燃える思いへつながる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=51",
+        "locator": "51番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 52,
+      "author": "藤原道信朝臣",
+      "ku": [
+        "あけぬれば",
+        "暮るるものとは",
+        "しりながら",
+        "なほうらめしき",
+        "朝ぼらけかな"
+      ],
+      "gloss": "夜が明ければまた暮れると知っていても、別れの朝はやはり恨めしい。",
+      "key_phrase": "なほうらめしき",
+      "notes": "分かれ目:暮れれば再び逢えると補う読みが通例。本文は再会を明示しないため、歌意では補わない。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=52",
+        "locator": "52番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 53,
+      "author": "右大将道綱母",
+      "ku": [
+        "なげきつつ",
+        "ひとりぬる夜の",
+        "あくるまは",
+        "いかに久しき",
+        "ものとかはしる"
+      ],
+      "gloss": "嘆きながら一人寝る夜の、明けるまでの長さをあなたは知らないだろう。",
+      "key_phrase": "ひとりぬる夜の",
+      "notes": "「ものとかは知る」は反語で、知らないだろうという訴えになる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=53",
+        "locator": "53番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 54,
+      "author": "儀同三司母",
+      "ku": [
+        "忘れじの",
+        "ゆくすゑまでは",
+        "かたければ",
+        "今日をかぎりの",
+        "いのちともがな"
+      ],
+      "gloss": "忘れないという言葉が先まで続くとは思えず、今日限りの命でありたい。",
+      "key_phrase": "今日をかぎりの",
+      "notes": "分かれ目:「忘れじ」を相手の約束の言葉と読むのが通例。誰の言葉かは本文に明示されない。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=54",
+        "locator": "54番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 56,
+      "author": "和泉式部",
+      "ku": [
+        "あらざらむ",
+        "この世のほかの",
+        "思ひ出に",
+        "いまひとたびの",
+        "あふこともがな"
+      ],
+      "gloss": "私の命が尽きる前に、あの世への思い出としてもう一度逢いたい。",
+      "key_phrase": "いまひとたびの",
+      "notes": "「あらざらむ」は、もうこの世にいないだろうという見通しを表す。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=56",
+        "locator": "56番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "high",
+      "status": "unreviewed"
+    },
+    {
+      "number": 58,
+      "author": "大弐三位",
+      "ku": [
+        "ありま山",
+        "ゐなの笹原",
+        "風吹けば",
+        "いでそよ人を",
+        "忘れやはする"
+      ],
+      "gloss": "猪名の笹原が風にそよぐように、そうですよ、あなたを忘れるはずがない。",
+      "key_phrase": "いでそよ人を",
+      "notes": "分かれ目:「そよ」は笹の音と「そうですよ」の掛詞。忘れるのは相手の方だと補う読みもあるが、本文にはない。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=58",
+        "locator": "58番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 59,
+      "author": "赤染衛門",
+      "ku": [
+        "やすらはで",
+        "寝なましものを",
+        "さ夜ふけて",
+        "かたぶくまでの",
+        "月をみしかな"
+      ],
+      "gloss": "ためらわず寝ればよかった。待つうちに夜が更け、傾く月まで見てしまった。",
+      "key_phrase": "かたぶくまでの",
+      "notes": "分かれ目:来なかった相手を待っていたと補う読みが通例。本文は待つ相手を明示しない。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=59",
+        "locator": "59番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 60,
+      "author": "小式部内侍",
+      "ku": [
+        "大江山",
+        "いく野の道の",
+        "遠ければ",
+        "まだふみも見ず",
+        "天の橋立"
+      ],
+      "gloss": "大江山を越える道は遠く、天の橋立も母の手紙もまだ見ていない。",
+      "key_phrase": "まだふみも見ず",
+      "notes": "「ふみ」に踏むと文（手紙）、「いく野」に行くと生野を重ねる。母の代作を疑われた返しと伝わる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_detail.php?id=60",
+        "locator": "60番詳細・歌意欄"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 61,
+      "author": "伊勢大輔",
+      "ku": [
+        "いにしへの",
+        "奈良の都の",
+        "八重桜",
+        "けふ九重に",
+        "にほひぬるかな"
+      ],
+      "gloss": "昔の奈良の都の八重桜が、今日は宮中で美しく咲き匂っている。",
+      "key_phrase": "八重桜",
+      "notes": "「九重」は宮中。「にほひ」は香りだけでなく、色が美しく映えることも含む。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の61番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 62,
+      "author": "清少納言",
+      "ku": [
+        "夜をこめて",
+        "鳥のそらねは",
+        "はかるとも",
+        "よに逢坂の",
+        "関はゆるさじ"
+      ],
+      "gloss": "鶏の鳴きまねで夜明けとだまそうとしても、逢坂の関は決して開けない。",
+      "key_phrase": "鳥のそらねは",
+      "notes": "「逢坂」に逢うを重ね、関を開けないことが逢わない意思の比喩になる。孟嘗君の故事を踏まえた返しと伝わる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の62番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 63,
+      "author": "左京大夫道雅",
+      "ku": [
+        "いまはただ",
+        "思ひ絶えなむ",
+        "とばかりを",
+        "人づてならで",
+        "言ふよしもがな"
+      ],
+      "gloss": "もう思いを断とう、その一言だけでも、人づてでなく直接言いたい。",
+      "key_phrase": "人づてならで",
+      "notes": "「とばかりを」は、思いを断つというその言葉だけを、の意。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の63番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 64,
+      "author": "権中納言定頼",
+      "ku": [
+        "朝ぼらけ",
+        "宇治の川霧",
+        "たえだえに",
+        "あらはれわたる",
+        "瀬々の網代木"
+      ],
+      "gloss": "夜明け、宇治川の霧が途切れ途切れに晴れ、瀬の網代木が見えてくる。",
+      "key_phrase": "瀬々の網代木",
+      "notes": "網代木は、川で魚を捕る仕掛けに使う杭。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の64番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 65,
+      "author": "相模",
+      "ku": [
+        "うらみわび",
+        "ほさぬ袖だに",
+        "あるものを",
+        "恋にくちなむ",
+        "名こそをしけれ"
+      ],
+      "gloss": "泣いて袖も乾かないのに、恋の噂で名が傷つくのが惜しい。",
+      "key_phrase": "名こそをしけれ",
+      "notes": "乾かない袖は涙の比喩。「くちなむ」は名が損なわれること。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の65番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 67,
+      "author": "周防内侍",
+      "ku": [
+        "春の夜の",
+        "ゆめばかりなる",
+        "手枕に",
+        "かひなくたたむ",
+        "名こそ惜しけれ"
+      ],
+      "gloss": "春の夜の夢ほど短い手枕で、むなしく噂が立つのが惜しい。",
+      "key_phrase": "手枕に",
+      "notes": "分かれ目:手枕が実際にあった出来事か、仮定の話かは、詞書の逸話の読みに依る。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の67番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 68,
+      "author": "三条院",
+      "ku": [
+        "心にも",
+        "あらでうき世に",
+        "ながらへば",
+        "恋しかるべき",
+        "夜半の月かな"
+      ],
+      "gloss": "本意でなくつらい世に生き長らえれば、今夜の月も恋しくなるだろう。",
+      "key_phrase": "夜半の月かな",
+      "notes": "分かれ目:月が恋しくなる時点や、退位・出家の背景をどこまで補うかで読みが変わる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の68番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 69,
+      "author": "能因法師",
+      "ku": [
+        "あらしふく",
+        "み室の山の",
+        "もみぢ葉は",
+        "竜田の川の",
+        "錦なりけり"
+      ],
+      "gloss": "嵐に吹かれる三室山の紅葉は、竜田川に流れて錦のようだ。",
+      "key_phrase": "竜田の川の",
+      "notes": "三室山と竜田川は、ともに紅葉の名所として知られる。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の69番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 70,
+      "author": "良暹法師",
+      "ku": [
+        "さびしさに",
+        "宿をたちいでて",
+        "ながむれば",
+        "いづこもおなじ",
+        "秋の夕ぐれ"
+      ],
+      "gloss": "寂しくて家を出て眺めると、どこも同じ秋の夕暮れだった。",
+      "key_phrase": "秋の夕ぐれ",
+      "notes": "「いづこもおなじ」は、寂しさが場所を変えても変わらないことを示す。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の70番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 71,
+      "author": "大納言経信",
+      "ku": [
+        "夕されば",
+        "門田の稲葉",
+        "おとづれて",
+        "芦のまろやに",
+        "秋風ぞ吹く"
+      ],
+      "gloss": "夕暮れ、門田の稲葉を鳴らして、芦の小屋に秋風が吹いてくる。",
+      "key_phrase": "秋風ぞ吹く",
+      "notes": "「おとづれて」は秋風が稲葉に音を立てて訪れる様子。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の71番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 72,
+      "author": "祐子内親王家紀伊",
+      "ku": [
+        "音にきく",
+        "たかしの浜の",
+        "あだ波は",
+        "かけじや袖の",
+        "ぬれもこそすれ"
+      ],
+      "gloss": "浮気と噂の高師の浜の波のようなあなたには、心をかけまい。泣くことになるから。",
+      "key_phrase": "あだ波は",
+      "notes": "「あだ波」は移り気な相手の比喩。「かけじ」と袖が濡れることに、波と涙の二重の意味がある。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の72番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    },
+    {
+      "number": 73,
+      "author": "前中納言匡房",
+      "ku": [
+        "高砂の",
+        "をのへの桜",
+        "咲きにけり",
+        "外山のかすみ",
+        "たたずもあらなむ"
+      ],
+      "gloss": "高砂の尾根の桜が咲いた。麓の山の霞よ、立たずにいておくれ。",
+      "key_phrase": "をのへの桜",
+      "notes": "「をのへ」は尾根の上、「外山」は人里に近い山。霞が桜を隠さないよう呼びかけている。",
+      "source": {
+        "name": "嵯峨嵐山文華館「小倉百人一首の全首を見る」",
+        "url": "https://www.samac.jp/search/poems_list.php",
+        "locator": "一覧の73番"
+      },
+      "checked_on": "2026-12-20",
+      "confidence": "medium",
+      "status": "unreviewed"
+    }
+  ]
+}
