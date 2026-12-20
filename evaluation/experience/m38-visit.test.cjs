@@ -14,8 +14,8 @@ test("M38 legacy mixed reproduces M37 baseline; corrected timing differs",()=>{
  const legacy=mixed(2026,{legacy:true}),corrected=mixed(2026);
  assert.equal(legacy.spoken,302);assert.equal(legacy.silent,688);
  // 431/559 before dispersion adoption; the adopted extra choice changes
- // the sequence (more varied daily topics), giving 448/542.
- assert.equal(corrected.spoken,448);assert.equal(corrected.silent,542);
+ // the sequence (more varied daily topics), giving 438/552.
+ assert.equal(corrected.spoken,438);assert.equal(corrected.silent,552);
  assert.equal(corrected.spoken+corrected.silent,corrected.taps);
  assert.equal(corrected.overCap,0);assert.equal(corrected.duplicateDaily,0);
  assert.equal(corrected.missingWorld,0);

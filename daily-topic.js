@@ -270,23 +270,35 @@
    return [...seen.filter(x=>days.includes(x.day)).map(x=>x.id),...extras.filter(x=>days.includes(x.day)).flatMap(x=>x.ids)];
   }
   // M38 dispersion (adopted): extra slots rotate across word / living / cat /
-  // waka by longest-unused category in the stored extra history, instead of
-  // always preferring the word. Exact anniversaries still come first, and
-  // gap/chance/limit are unchanged. Within a category the least recently
-  // used candidate wins, so faces rotate instead of following list order.
+  // waka by longest-unused category, instead of always preferring the word.
+  // Design notes, checked against the surrounding selection logic:
+  // - Exact anniversaries still come first; gap, chance and the daily cap in
+  //   extra() are unchanged, and rejected candidates never consume a slot.
+  // - History is the stored extra rows up to today (future rows from a clock
+  //   rollback are ignored, matching recentIds), with today's primary topic
+  //   appended as the most recent use so an extra does not repeat the
+  //   category already shown today when another category is staler.
+  // - Within a category the least recently used candidate wins, so faces
+  //   rotate instead of following list order; living alternates fish/animal
+  //   the same way. Calendar/elapsed extras remain a fallback only, as
+  //   before, because the primary bands already cover them.
+  // - fresh() is evaluated once per candidate so a stateful freshness check
+  //   cannot change its answer mid-selection.
   const extraForm=id=>id==="daily-word"?"word":id.startsWith("fish-")?"fish":id.startsWith("animal-")?"animal":id.startsWith("cat-")?"cat":id.startsWith("waka-")?"waka":id.startsWith("calendar-")?"calendar":"elapsed";
   const extraGroup=form=>form==="word"?"word":["fish","animal"].includes(form)?"living":form;
-  function pickDispersed(all,fresh){
-   const exact=all.find(x=>["birthday","anniversary"].includes(x.meta.dailyForm)&&fresh(x.text,x.meta));
+  function pickDispersed(all,fresh,primaryId,day){
+   const eligible=all.filter(x=>fresh(x.text,x.meta));
+   const exact=eligible.find(x=>["birthday","anniversary"].includes(x.meta.dailyForm));
    if(exact)return exact;
-   const history=[...extras].sort((a,b)=>a.day-b.day).flatMap(x=>x.ids);
+   const history=[...extras].filter(x=>x.day<=day).sort((a,b)=>a.day-b.day).flatMap(x=>x.ids);
+   if(primaryId)history.push(primaryId);
    const lastAt=pred=>{for(let i=history.length-1;i>=0;i--)if(pred(history[i]))return i;return -1;};
    const leastRecent=cands=>cands.map((x,i)=>[lastAt(id=>id===x.meta.dailyTopicId),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0]?.[2]||null;
    const groups=["word","living","cat","waka"]
-    .filter(g=>all.some(x=>extraGroup(x.meta.dailyForm)===g&&fresh(x.text,x.meta)))
+    .filter(g=>eligible.some(x=>extraGroup(x.meta.dailyForm)===g))
     .sort((a,b)=>lastAt(id=>extraGroup(extraForm(id))===a)-lastAt(id=>extraGroup(extraForm(id))===b));
    for(const g of groups){
-    let inGroup=all.filter(x=>extraGroup(x.meta.dailyForm)===g&&fresh(x.text,x.meta));
+    let inGroup=eligible.filter(x=>extraGroup(x.meta.dailyForm)===g);
     if(g==="living"){
      const forms=[...new Set(inGroup.map(x=>x.meta.dailyForm))]
       .sort((a,b)=>lastAt(id=>extraForm(id)===a)-lastAt(id=>extraForm(id)===b));
@@ -294,7 +306,7 @@
     }
     const q=leastRecent(inGroup);if(q)return q;
    }
-   return all.find(x=>fresh(x.text,x.meta))||null;
+   return eligible[0]||null;
   }
  function next(){
    refresh();const at=clock(),c=civil(at);if(!c||seen.some(x=>x.day===c.day))return null;
@@ -319,7 +331,7 @@
    const primary=seen.find(x=>x.day===c.day).id;
    const recent=recentIds(c.day);
    const all=variedCandidates(at,[primary,...today],recent);
-   const q=pickDispersed(all,fresh);
+   const q=pickDispersed(all,fresh,primary,c.day);
    if(!q)return null;
    extras=mergeExtras([...extras,{day:c.day,ids:[...today,q.meta.dailyTopicId]}]);gap=0;
    try{storage?.setItem(EXTRA_KEY,JSON.stringify({version:1,history:extras}));}catch{}

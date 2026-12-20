@@ -1492,6 +1492,14 @@ test("M39 anecdote supplements applied except two holds; collection links labell
  }
  assert.equal(applied,37);
  assert.deepEqual(ANECDOTES.filter(a=>a.review!=="source-linked").map(a=>a.id),["hanshan","tsuru"]);
+ // Pre-existing whole-collection links are labelled too, matching the
+ // inventory scope for every anecdote.
+ const inventory=require("../data/anecdotes/inventory.json");
+ for(const item of inventory){
+  const a=byId.get(item.id),supItem=supplement.find(x=>x.id===item.id);
+  const scope=supItem?.status==="verified"?supItem.url_scope:item.url_scope;
+  assert.equal(a.urlScope==="collection",scope==="collection"||scope==="catalogue",item.id);
+ }
  const collection=ANECDOTES.find(a=>a.urlScope==="collection");
  const info=lookupForSpeech(collection.text,{kind:"anecdote",anecdoteId:collection.id});
  assert.match(info.referenceLabel,/収録全体/);assert.match(info.note,/収録全体/);
@@ -1518,6 +1526,25 @@ test("M38 extra slots disperse across categories and rotate within them",()=>{
   r.extra();const e=r.extra();if(e)forms.push(e.meta.dailyForm);
  }
  assert.ok(new Set(forms).size>=3,forms.join(","));
+});
+test("M38 dispersion rotates within a day and ignores future history",()=>{
+ const now=new Date(2026,11,19,12).getTime(),day=DailyTopic.civil(now).day;
+ const map=new Map(),storage={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v)};
+ const p=DailyTopic.create({storage,clock:()=>now,random:()=>0});
+ assert.ok(p.next());
+ // A future-dated extra row (clock rollback) must not steer selection.
+ map.set(DailyTopic.EXTRA_KEY,JSON.stringify({version:1,history:[{day:day+30,ids:["waka-1","cat-0","fish-0"]}]}));
+ const groups=[];
+ for(let j=0;j<DailyTopic.EXTRA_LIMIT;j++){
+  for(let i=1;i<(j===0?DailyTopic.FIRST_EXTRA_GAP:DailyTopic.EXTRA_GAP);i++)assert.equal(p.extra(),null);
+  const q=p.extra();assert.ok(q);
+  groups.push(["fish","animal"].includes(q.meta.dailyForm)?"living":q.meta.dailyForm);
+ }
+ // Primary was the word, so word is unavailable as an extra; the first
+ // three extras cover living/cat/waka and the fourth returns to the
+ // longest-unused of those.
+ assert.equal(new Set(groups.slice(0,3)).size,3,groups.join(","));
+ assert.equal(groups[3],groups[0],groups.join(","));
 });
 test("M28 short visit daily extra frequency under fixed seeds",()=>{
  let hits=0;
