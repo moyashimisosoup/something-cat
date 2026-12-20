@@ -1,7 +1,7 @@
 {
  "version": 1,
- "production_connected": false,
- "production_note": "未校閲の歌意案（評価用）。通常版の吹き出し・調べるパネルには接続しない。採用にはオーナー校閲が別途必要。原文・作者は waka-catalog.js（koten固定版）通り。",
+ "production_connected": true,
+ "production_note": "通常版接続済み（オーナー判断2026-12-20）。lookup-data.js経由で調べるパネルに歌意表示。解釈分かれは一般解釈を本文に、猫の注記「〇〇ともいわれてるんだ」を分けて表示。吹き出しには混ぜない。",
  "checked_on": "2026-12-20",
  "items": [
   {
@@ -32,12 +32,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "都の東南の庵で静かに暮らしているのに、人は世を嫌って宇治山にこもったと言うそうだ。",
    "keyTerms": [
     "世をうぢ山"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -81,12 +81,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "多くの島々を目指して船は漕ぎ出したと、都の人に伝えておくれ、漁師の釣り船よ。",
    "keyTerms": [
     "人には告げよ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -130,12 +130,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "空の風よ、雲の通い道を閉じておくれ。天女のような舞姫の姿を、もう少しとどめておきたい。",
    "keyTerms": [
     "雲のかよひ路"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -179,12 +179,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "筑波の峰から落ちる男女川が深い淵になるように、恋の思いも積もって深くなった。",
    "keyTerms": [
     "こひぞつもりて"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -228,12 +228,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "しのぶもぢずりの乱れ模様のように心が乱れ始めたのは、誰のせいか。私のせいではないのに。",
    "keyTerms": [
     "しのぶもぢずり"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -277,12 +277,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "岸に寄る波ではないが、夜でさえ夢の通い路では、あなたは人目を避けるのだろうか。",
    "keyTerms": [
     "夢のかよひ路"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -326,12 +326,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "葦の節と節の短い間ほども逢えないまま、この世を過ごせと言うのですか。",
    "keyTerms": [
     "ふしのまも"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -375,12 +375,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "思い悩み果てた今は、どうなっても同じだ。難波の澪標のように、この身を尽くしても逢おうと思う。",
    "keyTerms": [
     "みをつくしても"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -424,12 +424,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "今回の旅は幣も用意できなかった。手向山の紅葉の錦を、神の心のままに受け取ってほしい。",
    "keyTerms": [
     "もみぢのにしき"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -473,12 +473,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "逢う・共寝の名を持つ逢坂山のさねかづらよ。蔓を繰るように、人に知られず通う方法がほしい。",
    "keyTerms": [
     "さねかづら"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -522,12 +522,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "小倉山の峰の紅葉よ、心があるなら散らずに待っていておくれ。もう一度の行幸まで。",
    "keyTerms": [
     "みゆき待たなむ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -571,12 +571,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "泉川の名ではないが、いつ逢ったというので、こんなに恋しいのだろうか。",
    "keyTerms": [
     "いつ見きとてか"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -620,12 +620,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "明け方に冷たく別れた朝以来、暁ほどつらいものはない。",
    "keyTerms": [
     "つれなく見えし"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -669,12 +669,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "山の川に風が掛けた柵は、流れきれずにたまった紅葉だったのだなあ。",
    "keyTerms": [
     "風のかけたるしがらみ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -718,12 +718,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "誰を親しい友とすればよいのか。長生きの高砂の松も、昔からの友ではないのに。",
    "keyTerms": [
     "高砂の松"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -767,12 +767,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "風がしきりに吹く秋の野では、白露が糸でつないでいない玉のように散っている。",
    "keyTerms": [
     "つらぬきとめぬ玉"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -816,12 +816,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "忘れられる私のことは構わない。誓いを破ったあなたの命が、罰で失われるのが惜しい。",
    "keyTerms": [
     "ちかひてし人のいのち"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -865,12 +865,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "篠原の「しの」ではないが、恋心を忍んでも忍びきれず、どうしてこんなに恋しいのだろう。",
    "keyTerms": [
     "しのぶれど"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -914,12 +914,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "隠してきた恋心が顔色に出てしまった。「何か思い悩んでいるのか」と人に聞かれるほどに。",
    "keyTerms": [
     "色にいでにけり"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -963,12 +963,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "恋をしているという噂が早くも立ってしまった。誰にも知られず思い始めたばかりなのに。",
    "keyTerms": [
     "わが名はまだき"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1012,12 +1012,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "涙の袖を絞りながら誓い合ったのに。末の松山を波が越えないように、心は変わらないと。",
    "keyTerms": [
     "末の松山"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1061,12 +1061,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "逢った後の今の心と比べれば、逢う前の悩みなど物思いではなかったのだなあ。",
    "keyTerms": [
     "あひみてののちの心"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1110,12 +1110,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "逢うことがまったくなかったなら、かえって相手も自分も恨まずに済んだだろうに。",
    "keyTerms": [
     "なかなかに"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1159,12 +1159,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "かわいそうだと言ってくれる人も思い浮かばず、この身はむなしく死んでしまうのだろう。",
    "keyTerms": [
     "身のいたづらに"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1208,12 +1208,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "つる草の茂る寂しい家に、訪れる人はいないが秋は来てしまった。",
    "keyTerms": [
     "人こそ見えね"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1257,12 +1257,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "風に岩へ打ちつけられ砕ける波のように、私だけ思い悩んでいる。",
    "keyTerms": [
     "おのれのみ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1306,12 +1306,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "衛士のかがり火のように、夜は燃え昼は消えそうな思いで恋い悩む。",
    "keyTerms": [
     "夜はもえ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1355,12 +1355,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "あなたのために惜しくなかった命まで、長くあってほしいと思う。",
    "keyTerms": [
     "長くもがなと"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1404,12 +1404,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "伊吹のさしも草のように燃える思いを言えず、あなたも知らないだろう。",
    "keyTerms": [
     "さしも草"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1453,12 +1453,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "夜が明ければまた暮れると知っていても、別れの朝はやはり恨めしい。",
    "keyTerms": [
     "なほうらめしき"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1502,12 +1502,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "嘆きながら一人寝る夜の、明けるまでの長さをあなたは知らないだろう。",
    "keyTerms": [
     "ひとりぬる夜の"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1551,12 +1551,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "忘れないという言葉が先まで続くとは思えず、今日限りの命でありたい。",
    "keyTerms": [
     "今日をかぎりの"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1600,12 +1600,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "私の命が尽きる前に、あの世への思い出としてもう一度逢いたい。",
    "keyTerms": [
     "いまひとたびの"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1649,12 +1649,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "猪名の笹原が風にそよぐように、そうですよ、あなたが私を忘れるはずがない。",
    "keyTerms": [
     "いでそよ人を"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1698,12 +1698,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "ためらわず寝ればよかった。待つうちに夜が更け、傾く月まで見てしまった。",
    "keyTerms": [
     "かたぶくまでの"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1747,12 +1747,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "大江山を越える道は遠く、天の橋立も母の手紙もまだ見ていない。",
    "keyTerms": [
     "まだふみも見ず"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1796,12 +1796,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "昔の奈良の都の八重桜が、今日は宮中で美しく咲き匂っている。",
    "keyTerms": [
     "八重桜"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1845,12 +1845,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "鶏の鳴きまねで夜明けとだまそうとしても、逢坂の関は決して開けない。",
    "keyTerms": [
     "鳥のそらねは"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1894,12 +1894,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "もう思いを断とう、その一言だけでも、人づてでなく直接言いたい。",
    "keyTerms": [
     "人づてならで"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1943,12 +1943,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "夜明け、宇治川の霧が途切れ途切れに晴れ、瀬の網代木が見えてくる。",
    "keyTerms": [
     "瀬々の網代木"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -1992,12 +1992,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "泣いて袖も乾かないのに、恋の噂で名が傷つくのが惜しい。",
    "keyTerms": [
     "名こそをしけれ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2041,12 +2041,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "春の夜の夢ほど短い手枕で、むなしく噂が立つのが惜しい。",
    "keyTerms": [
     "手枕に"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2090,12 +2090,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "本意でなくつらい世に生き長らえれば、今夜の月も恋しくなるだろう。",
    "keyTerms": [
     "夜半の月かな"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2139,12 +2139,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "嵐に吹かれる三室山の紅葉は、竜田川に流れて錦のようだ。",
    "keyTerms": [
     "竜田の川の"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2188,12 +2188,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "寂しくて家を出て眺めると、どこも同じ秋の夕暮れだった。",
    "keyTerms": [
     "秋の夕ぐれ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2237,12 +2237,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "夕暮れ、門田の稲葉を鳴らして、芦の小屋に秋風が吹いてくる。",
    "keyTerms": [
     "秋風ぞ吹く"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2286,12 +2286,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "浮気と噂の高師の浜の波のようなあなたには、心をかけまい。泣くことになるから。",
    "keyTerms": [
     "あだ波は"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2335,12 +2335,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "高砂の尾根の桜が咲いた。麓の山の霞よ、立たずにいておくれ。",
    "keyTerms": [
     "をのへの桜"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2384,12 +2384,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "つれないあの人が、初瀬の山おろしのように激しくなれとは祈らなかったのに。",
    "keyTerms": [
     "はげしかれとは祈らぬものを"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2433,12 +2433,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "息子への約束を命のように頼りにしたのに、今年の秋も過ぎていくようだ。",
    "keyTerms": [
     "させもが露をいのちにて"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2482,12 +2482,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "急流が岩に分かれても一つになるように、私たちもいつか会おうと思う。",
    "keyTerms": [
     "われても末にあはむとぞ思ふ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2531,12 +2531,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "淡路島から来る千鳥の声に、須磨の関守は幾夜も目を覚ましただろう。",
    "keyTerms": [
     "幾夜ねざめぬ須磨の関守"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2580,12 +2580,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "相手の心が長く続くか分からず、乱れた黒髪のように今朝は思い悩む。",
    "keyTerms": [
     "黒髪のみだれてけさは"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2629,12 +2629,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "ホトトギスの鳴いた方を見ると、明け方の月だけが空に残っていた。",
    "keyTerms": [
     "ただありあけの月ぞ残れる"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2678,12 +2678,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "こんなに悩んでも命は続くのに、つらさに耐えきれず流れるのは涙だった。",
    "keyTerms": [
     "憂きにたへぬは涙なりけり"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2727,12 +2727,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "世のつらさから逃れる道はなく、山奥でも鹿の悲しい声が聞こえる。",
    "keyTerms": [
     "道こそなけれ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2776,12 +2776,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "生き長らえれば、今のつらい世も懐かしく思われるだろう。昔のつらい世も今は恋しいのだから。",
    "keyTerms": [
     "憂しと見し世ぞ今は恋しき"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2825,12 +2825,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "一晩中思い悩むころは夜が明けきらず、戸の隙間までつれなく思える。",
    "keyTerms": [
     "閨のひまさへつれなかりけり"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2874,12 +2874,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "月が嘆けと言うのではないのに、涙は月を恨むような顔で流れる。",
    "keyTerms": [
     "かこち顔なるわが涙かな"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2923,12 +2923,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "にわか雨の露が残る真木の葉に、霧が立ちのぼる秋の夕暮れだ。",
    "keyTerms": [
     "霧たちのぼる秋の夕ぐれ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -2972,12 +2972,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "短い一夜を共にしたばかりに、身を尽くして恋し続けることになるのだろうか。",
    "keyTerms": [
     "みをつくしてや恋ひわたるべき"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3021,12 +3021,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "命よ、絶えるなら絶えてしまえ。生きれば秘めた恋を隠しきれなくなる。",
    "keyTerms": [
     "忍ぶることの弱りもぞする"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3070,12 +3070,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "見せたい。漁師の袖は濡れても色が変わらないのに、私の袖は涙で変わった。",
    "keyTerms": [
     "色はかはらず"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3119,12 +3119,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "コオロギの鳴く霜夜、狭い筵に衣を片方だけ敷いて一人で寝るのだろうか。",
    "keyTerms": [
     "衣かたしきひとりかも寝む"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3168,12 +3168,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "私の袖は沖の石のように、人は知らなくても涙で乾く間もない。",
    "keyTerms": [
     "かわくまもなし"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3217,12 +3217,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "吉野の山に秋風が吹き夜が更け、古い里では衣を打つ音が聞こえる。",
    "keyTerms": [
     "ふるさと寒く衣うつなり"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3266,12 +3266,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "身のほど知らずでも、比叡山の僧衣の袖でつらい世の人々を守りたい。",
    "keyTerms": [
     "墨染の袖"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3315,12 +3315,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "花びらの雪ではなく、老いてゆくのは私自身の身だったのだ。",
    "keyTerms": [
     "ふりゆくものはわが身なりけり"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3364,12 +3364,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "来ない人を待つ夕凪の浦で、藻塩を焼くように身も恋に焦がれている。",
    "keyTerms": [
     "身もこがれつつ"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3413,12 +3413,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "ならの小川の夕暮れは涼しく、禊だけがまだ夏であることを示している。",
    "keyTerms": [
     "みそぎぞ夏のしるしなりける"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3462,12 +3462,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "high",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "人はいとおしくも恨めしくもあり、ままならない世を思って悩む私だ。",
    "keyTerms": [
     "あぢきなく世を思ふゆゑに"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",
@@ -3511,12 +3511,12 @@
    },
    "checked_on": "2026-12-20",
    "confidence": "medium",
-   "status": "unreviewed",
+   "status": "approved",
    "meaning": "宮中の古い軒の忍ぶ草を見ても、昔への思いはなお尽きない。",
    "keyTerms": [
     "なほあまりある昔なりけり"
    ],
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "approved",
    "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）",
    "verification": {
     "status": "国語便覧照合済み",

@@ -15,7 +15,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E4%BD%99%E7%99%BD-649398"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "文字や絵のある紙面で、何も書かれずに残っている白い部分のこと。"
   },
   {
@@ -32,7 +32,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E9%9D%99%E5%AF%82-545321"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "物音がほとんどなく、あたりがひっそりと静まり返っているさま。"
   },
   {
@@ -49,7 +49,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E8%8A%B1%E9%B3%A5%E9%A2%A8%E6%9C%88-464023"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "花や鳥、風や月に代表される自然の美しさと、それを味わう風雅な趣のこと。"
   },
   {
@@ -66,7 +66,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E6%9C%A8%E6%BC%8F%E3%82%8C%E6%97%A5-504918"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "木の枝や葉のすき間を通って差し込む日の光のこと。"
   },
   {
@@ -83,7 +83,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E6%B8%A9%E6%95%85%E7%9F%A5%E6%96%B0-455768"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "昔のことを調べ直すことで、新しい知識や見方を得ること。"
   },
   {
@@ -100,7 +100,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E7%9F%A5%E8%B6%B3-565925"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は仏教の天の名ではなく、自分に足りている分を知って、それ以上をむやみに求めない心のあり方を指す。"
   },
   {
@@ -117,7 +117,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E7%84%A1%E5%B8%B8-140483"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は人の死そのものではなく、あらゆるものが移り変わり、同じ状態にとどまらないことを指す。"
   },
   {
@@ -134,7 +134,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E5%B0%8F%E6%98%A5%E6%97%A5%E5%92%8C-65821"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "春先ではなく、晩秋から初冬にかけての、春のように穏やかで暖かい晴天のこと。"
   },
   {
@@ -151,7 +151,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E9%A2%A8%E9%9B%85-615739"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は詩経や俳諧の用語ではなく、上品でみやびな趣があるさまを指す。"
   },
   {
@@ -168,7 +168,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E5%BE%92%E7%84%B6-573042"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は副詞の用法ではなく、することがなく手持ちぶさたで、もの寂しく物思いにふけるさまを指す。"
   },
   {
@@ -185,15 +185,14 @@
     "name": "レファレンス協同データベース（国立国会図書館）",
     "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000129064&page=ref_view"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "茶道に由来し、一生に一度きりの出会いと思って、その場の出会いを大切にすること。"
   },
   {
    "category": "今日の言葉",
    "checked_on": "2026-12-20",
-   "confidence": "low",
+   "confidence": "medium",
    "example": "月白の便箋に、短い手紙を書いた。",
-   "hold_reason": "JapanKnowledgeSchool国語辞典系（日本国語大辞典・デジタル大辞泉・岩波国語辞典、2026-12-20参照）では季語「つきしろ」（月明かり）と馬の額の白模様「つきじろ」は確認できたが、色名「げっぱく」は未収録だった。猫の反応文「窓辺で眺めていたい色だね」は色名側を示唆するため、色名として伝統色資料で裏付けるか、季語「つきしろ」へ寄せるかのオーナー判断待ち。",
    "id": "word-11",
    "label": "月白",
    "reading": "げっぱく",
@@ -203,7 +202,7 @@
     "name": "伝統色のいろは",
     "url": "https://irocore.com/geppaku/"
    },
-   "status": "hold",
+   "status": "approved",
    "summary": "今回は月が昇る前の空の明るさを指す「つきしろ」ではなく、月の光を思わせる薄く青みのある白色の色名として扱う。"
   },
   {
@@ -220,7 +219,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E5%B1%B1%E7%B4%AB%E6%B0%B4%E6%98%8E-513578"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "日に映える山と澄んだ水が織りなす、清らかで美しい山水の景色のこと。"
   },
   {
@@ -237,7 +236,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E8%96%84%E6%98%8E-113871"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "日の出前や日没後に、空がほのかに明るく見える状態のこと。"
   },
   {
@@ -254,7 +253,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E5%BE%AE%E7%9D%A1%E3%82%80-635325"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は熟睡ではなく、少しの間うとうとと浅く眠ることを指す。"
   },
   {
@@ -271,7 +270,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E9%80%8D%E9%81%A5-533557"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は香木の名ではなく、気の向くままにあちこちを歩き回ることを指す。"
   },
   {
@@ -288,7 +287,7 @@
     "name": "デジタル大辞泉「日和」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E6%97%A5%E5%92%8C&cids=&lid=2001015754600"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は物事の成り行きではなく、空模様、とりわけ晴れて何かをするのにちょうどよい天気を指す。"
   },
   {
@@ -305,7 +304,7 @@
     "name": "デジタル大辞泉「余韻」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E4%BD%99%E9%9F%BB&cids=&lid=2001018847500"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "音や出来事が終わったあとも、響きや味わいがしばらく残ること。"
   },
   {
@@ -322,7 +321,7 @@
     "name": "デジタル大辞泉「閑寂」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E9%96%91%E5%AF%82&cids=&lid=2001003886600"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は俳諧の理念ではなく、もの静かで趣があり、ひっそりと落ち着いているさまを指す。"
   },
   {
@@ -339,7 +338,7 @@
     "name": "デジタル大辞泉「凪」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E5%87%AA&cids=&lid=2001013710500"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "風がやんで波がなくなり、海面が静まること。"
   },
   {
@@ -356,7 +355,7 @@
     "name": "岩波国語辞典「朧」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E6%9C%A7&cids=&lid=20023066330/000"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は食品の名ではなく、月や景色がぼんやりとかすんで、はっきりしないさまを指す。"
   },
   {
@@ -373,7 +372,7 @@
     "name": "デジタル大辞泉「清風」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E6%B8%85%E9%A2%A8&cids=&lid=2001010241700"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は人名や香木の名ではなく、さわやかで清らかな風を指す。"
   },
   {
@@ -390,7 +389,7 @@
     "name": "デジタル大辞泉「風待ち（かざまち）」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E9%A2%A8%E5%BE%85%E3%81%A1&cids=&lid=2001003177000"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "船が出帆しようとして、順風が吹くのを待っていること。読みは「かざまち」が辞典の主形で、「かぜまち」も収録される。"
   },
   {
@@ -407,7 +406,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E9%81%A0%E6%99%AF-447533"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は画面の背景部分ではなく、遠くに見える景色そのものを指す。"
   },
   {
@@ -424,7 +423,7 @@
     "name": "デジタル大辞泉「心地」（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?q=%E5%BF%83%E5%9C%B0&cids=&lid=2001006454700"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は仏教用語の「しんじ」ではなく、外からの刺激で生じる心の状態や気持ちを指す。"
   },
   {
@@ -441,7 +440,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E6%B0%B4%E9%8F%A1-138577"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は歴史物語の書名ではなく、澄んだ水面に姿や景色が映って見えることを指す。"
   },
   {
@@ -458,7 +457,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://cdn.kotobank.jp/word/%E6%9A%81-422707"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は物事が実現する際ではなく、太陽が昇る前のほの暗い夜明けのころを指す。"
   },
   {
@@ -475,7 +474,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E9%A2%A8%E9%9F%B3-461605"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は歌舞伎の鳴物ではなく、風が吹く音そのものを指す。"
   },
   {
@@ -492,7 +491,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E5%B0%8F%E5%A4%9C-512170"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "「さ」を接頭語として、夜を表す古い言い方。"
   },
   {
@@ -509,7 +508,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E7%A9%BA%E8%9D%89-440813"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回はこの世や生きている人の意ではなく、蝉の抜け殻を指す。"
   },
   {
@@ -526,7 +525,7 @@
     "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）",
     "url": "https://kotobank.jp/word/%E7%81%AF%E7%81%AB-103169"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "今回は奨学金の意ではなく、ともした火や明かりを指し、読みは「とうか」ではなく「ともしび」とする。"
   },
   {
@@ -543,7 +542,7 @@
     "name": "東京動物園協会 葛西臨海水族園「マアジ」",
     "url": "https://www.tokyo-zoo.net/kasai/encyclopedia/japanese-jack-mackerel/index.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "日本でアジと呼ばれる魚はふつうマアジで、群れて岸近くから沖合を回遊し、体側に「ぜんご」と呼ばれる鋭い鱗が一列に並ぶ。"
   },
   {
@@ -560,7 +559,7 @@
     "name": "東京動物園協会 葛西臨海水族園「マイワシ」",
     "url": "https://www.tokyo-zoo.net/kasai/encyclopedia/japanese-pilchard/index.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "鰯の代表例マイワシは大きな群れで海面近くを回遊し、口を開けて泳ぎながら動物プランクトンをこし取って食べる。"
   },
   {
@@ -577,7 +576,7 @@
     "name": "宮城県「毎月第３水曜日はみやぎ水産の日」カツオ資料",
     "url": "https://www.pref.miyagi.jp/documents/16731/747499_2.pdf"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "春に黒潮に乗って北上し秋に南下する回遊魚で、鱗がほとんどない紡錘形の体で速く泳ぎ続ける。"
   },
   {
@@ -594,7 +593,7 @@
     "name": "宮城県内水面水産試験場「宮城の淡水魚」",
     "url": "https://www.pref.miyagi.jp/documents/17736/633495.pdf"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "代表例のシロザケは川でふ化して海へ下り、海洋で数年過ごしたのち生まれた川へ戻って産卵する。"
   },
   {
@@ -611,7 +610,7 @@
     "name": "コトバンク デジタル大辞泉「鯛」",
     "url": "https://kotobank.jp/word/%E9%AF%9B-556223"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "鯛はタイ科の海水魚の総称で、特にマダイを指すことが多く、楕円形で強く側扁した体が特徴とされる。"
   },
   {
@@ -628,7 +627,7 @@
     "name": "東京都島しょ農林水産総合センター「マサバ」",
     "url": "https://www.ifarc.metro.tokyo.lg.jp/archive/27,1097,55,227.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "鯖の代表例マサバは青緑色の背に虫食い状の斑紋があり、大群で沿岸から沖合の表層を回遊する。"
   },
   {
@@ -645,7 +644,7 @@
     "name": "環境省 せとうちネット「ハマチ」",
     "url": "https://www.env.go.jp/water/heisa/heisa_net/setouchiNet/seto/g1/g1chapter1/ikimono/hamachi.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "成長につれてワカシ・イナダ・ワラサなどと呼び名が変わる出世魚で、体側に幅広い黄色の帯が見られる。"
   },
   {
@@ -662,7 +661,7 @@
     "name": "京都府「丹後の海の生き物（マダラ）」",
     "url": "https://www.pref.kyoto.jp/kaiyo/madara.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "鱈の代表例マダラは冷たい深い海にすみ、冬の産卵期に浅場へ移動し、体にまだら模様が見られる。"
   },
   {
@@ -679,7 +678,7 @@
     "name": "国土交通省九州地方整備局「アユ」",
     "url": "https://www.qsr.mlit.go.jp/nobeoka/kasen/kawamachidukuri/kyorihyo/spot/gokase50/fishes.pdf"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "海で育った仔魚が春に川をのぼり、中流から上流の瀬に縄張りをつくって定着し、秋に下流の浅瀬で産卵する。"
   },
   {
@@ -696,7 +695,7 @@
     "name": "コトバンク 日本大百科全書「カレイ」",
     "url": "https://kotobank.jp/word/%E3%81%8B%E3%82%8C%E3%81%84-3148071"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "鰈はカレイ科などの魚類の総称で、体が扁平で、ふつう両目が体の右側にある。"
   },
   {
@@ -713,7 +712,7 @@
     "name": "神奈川県「おさかな図鑑（ヒラメ）」",
     "url": "https://www.pref.kanagawa.jp/docs/mx7/cnt/f430693/zukan-hirame.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "生まれた直後は体の両側に目があるが、成長すると右目が左側へ移り、沿岸の砂泥底で暮らすようになる。"
   },
   {
@@ -730,7 +729,7 @@
     "name": "岩手県水産技術センター「魚類図鑑／岩手の海にすむ魚たち」",
     "url": "https://www2.suigi.pref.iwate.jp/others/reference_guidance"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "太平洋の温帯域に分布し、夏に黒潮に乗って北上して秋に南下する回遊魚である。"
   },
   {
@@ -747,7 +746,7 @@
     "name": "コトバンク デジタル大辞泉・精選版日本国語大辞典「鱒」",
     "url": "https://kotobank.jp/word/%E9%B1%92-634227"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "鱒はサケ科の魚のうち名に「マス」のつく種類の総称的な呼び方で、サクラマスやニジマスなど、指す魚は文脈で変わる。"
   },
   {
@@ -764,7 +763,7 @@
     "name": "三重県水産研究所「旬のおさかな情報 No.27 サワラ」",
     "url": "https://www.pref.mie.lg.jp/suigi/hp/90549000001.htm"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "小さな頭に鋭い歯を持ち、イワシ類などの小魚を食べて速く成長する、魚食性の強い魚である。"
   },
   {
@@ -781,7 +780,7 @@
     "name": "東京都島しょ農林水産総合センター「スズキ」",
     "url": "https://www.ifarc.metro.tokyo.lg.jp/archive/27,948,55,226.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "成長につれてセイゴ・フッコなどと呼び名が変わる出世魚で、沿岸から河川の下流まで入り、魚などを捕食する。"
   },
   {
@@ -798,7 +797,7 @@
     "name": "広島大学デジタル博物館「ハモ」",
     "url": "https://www.digital-museum.hiroshima-u.ac.jp/~main/index.php/%E3%83%8F%E3%83%A2"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "砂泥底にすむ細長い魚で、体長2メートルほどに育ち、小骨が多いため骨切りして食べられる。"
   },
   {
@@ -815,7 +814,7 @@
     "name": "東京動物園協会 井の頭自然文化園「カピバラ」",
     "url": "https://www.tokyo-zoo.net/inokashira/encyclopedia/capybara/index.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "世界最大のげっ歯類で水辺にくらし、目・耳・鼻が顔の上側に並ぶため、水面からその部分だけ出して周囲を見られる。"
   },
   {
@@ -832,7 +831,7 @@
     "name": "鳥羽水族館「ラッコなんでもFAQ」",
     "url": "https://aquarium.co.jp/seaotter/pages/faq/"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "冷たい海にすみ、皮下脂肪が少ない代わりに密集した毛の中の空気層で体温を保つため、毛づくろいを欠かさない。"
   },
   {
@@ -849,7 +848,7 @@
     "name": "東京動物園協会 葛西臨海水族園「フンボルトペンギン」",
     "url": "https://www.tokyo-zoo.net/kasai/encyclopedia/humboldt-penguin/index.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "ペンギンは複数種を含む総称で、代表例のフンボルトペンギンはつばさ（フリッパー）を使って水中を泳ぎ、背は黒く腹は白い。"
   },
   {
@@ -866,7 +865,7 @@
     "name": "群馬サファリパーク「ヨツユビハリネズミ」",
     "url": "https://www.safari.co.jp/animal/275/"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "ハリネズミの代表例ヨツユビハリネズミは、危険を感じると背中の針を立てて身を守り、日没後に活動する。"
   },
   {
@@ -883,7 +882,7 @@
     "name": "国土交通省中国地方整備局「カワセミ」",
     "url": "https://www.cgr.mlit.go.jp/ootagawa/Monosiri/floor5/seitai/Kawasemi.htm"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "長いくちばしと頭から背にかけての青い色が目立ち、水辺の枝などから水中に飛び込んで魚を捕らえる。"
   },
   {
@@ -900,7 +899,7 @@
     "name": "中央動物専門学校 animal lab「カモノハシは何類？」",
     "url": "https://www.chuo-a.ac.jp/anilab/learn/2118/"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "哺乳類でありながら卵を産み、ふ化した子を母乳で育てる珍しい動物で、柔らかいくちばしを使って水中で獲物を探す。"
   },
   {
@@ -917,7 +916,7 @@
     "name": "横須賀市自然・人文博物館「ツバメの巣づくり」",
     "url": "https://www.museum.yokosuka.kanagawa.jp/archives/nature-history/38598"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "春から夏に南方から繁殖のために来る渡り鳥で、泥と植物の繊維を混ぜて人家の軒先などに巣をつくる。"
   },
   {
@@ -934,7 +933,7 @@
     "name": "コトバンク 改訂新版世界大百科事典「フクロウ」",
     "url": "https://kotobank.jp/word/%E3%81%B5%E3%81%8F%E3%82%8D%E3%81%86-756379"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "フクロウは広い意味ではフクロウ科の鳥の総称で、顔の前面に並んだ目を持ち、柔らかい羽毛で音を立てずに飛び、夜に採食する種が多い。"
   },
   {
@@ -951,7 +950,7 @@
     "name": "宮崎大学 博士学位論文要旨「天然記念物ニホンヤマネの生理生態に関する研究」",
     "url": "https://www.miyazaki-u.ac.jp/tech/agr_eng/mediafiles/degree/d201603.pdf"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "代表例のニホンヤマネは日本固有種で、主に森林の樹上で夜に活動し、冬は体温を下げて長く冬眠する。"
   },
   {
@@ -968,7 +967,7 @@
     "name": "京都府「ニホンモモンガ」",
     "url": "https://www.pref.kyoto.jp/kisyosyu/1218610259502.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "モモンガの代表例ニホンモモンガは、前肢と後肢の間の皮膜で滑空し、樹洞に営巣する夜行性のリス科の動物である。"
   },
   {
@@ -985,7 +984,7 @@
     "name": "環境省 皇居外苑「彼と彼女の見分け方」",
     "url": "https://www.env.go.jp/garden/kokyogaien/news/2015/06/post_62.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "白と黒・灰色の小鳥で、公園の芝生などを尾羽を上下に振りながら早足で歩く。"
   },
   {
@@ -1002,11 +1001,11 @@
     "name": "東京動物園協会 多摩動物公園「コツメカワウソ」",
     "url": "https://www.tokyo-zoo.net/tama/encyclopedia/oriental-small-clawed-otter/index.html"
    },
-   "status": "candidate",
+   "status": "approved",
    "summary": "カワウソの代表例コツメカワウソは、流線形の体と水かきのある手足で泳ぎ、前足を使って川底の甲殻類や貝を探す。"
   }
  ],
- "production_connected": false,
- "production_note": "通常版未接続。scripts/stage-site.sh は data/ を公開対象に含めないため Pages には出ない。接続する場合は stage-site.sh への追加と実ページ検査、オーナーの採用判断が別途必要。cat.js / daily-topic.js へは追記していない（既存ID・配列順は不変）。",
+ "production_connected": true,
+ "production_note": "通常版接続済み（オーナー判断2026-12-20）。lookup-data.js経由で調べるパネルに表示。月白は色名「げっぱく」採用、季語「つきしろ」は猫の注記で示す。",
  "version": 1
 }

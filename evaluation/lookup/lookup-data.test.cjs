@@ -29,7 +29,7 @@ test("M39 lookup data passes offline validation", () => {
 
 test("M39 validator rejects unapproved production connection and bad numbers", () => {
   const badNotes = JSON.parse(JSON.stringify(notes));
-  badNotes.production_connected = true;
+  badNotes.items[0].status = "candidate";
   assert.ok(validate({ inventory, notes: badNotes, drafts, fixture, stageScript }).length > 0);
   const badDrafts = JSON.parse(JSON.stringify(drafts));
   badDrafts.items[0].number = 1; // already has a gloss
@@ -39,11 +39,13 @@ test("M39 validator rejects unapproved production connection and bad numbers", (
   assert.ok(validate({ inventory, notes: dup, drafts, fixture, stageScript }).length > 0);
 });
 
-test("M39 drafts stay unreviewed and out of the staged site", () => {
-  assert.ok(drafts.items.every((d) => d.status === "unreviewed"));
-  assert.equal(drafts.production_connected, false);
-  assert.equal(notes.production_connected, false);
-  assert.ok(!/lookup-notes|waka-gloss-drafts/.test(stageScript));
+test("owner-approved lookup data is production-connected and staged", () => {
+  assert.ok(drafts.items.every((d) => d.status === "approved" && d.reviewStatus === "approved"));
+  assert.ok(notes.items.every((d) => d.status === "approved"));
+  assert.equal(drafts.production_connected, true);
+  assert.equal(notes.production_connected, true);
+  assert.ok(/lookup-data\.js/.test(stageScript));
+  assert.ok(/lookup-notes\.json/.test(stageScript));
 });
 
 test("M39 existing 28 waka review record is complete", () => {
