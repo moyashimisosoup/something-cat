@@ -16,7 +16,7 @@
 
 ## 収集結果（data/fish-stories.json）
 
-63件（candidate 62・hold 1）。checked_on は全件 2026-12-21。
+63件（candidate 47・hold 16）。checked_on は全件 2026-12-21。
 
 | カテゴリ | 件数 | 内容 |
 |---|---:|---|
@@ -36,10 +36,25 @@
 - 検査: `node scripts/check-fish-stories.cjs`（オフライン）、
   `node --test tests/fish-stories.test.cjs`
 
-## 保留
+## 百科事典の活用と保留
 
-- heike-gani（平家蟹）: 出典が観光サイトのみのため hold。
-  次の確認先は博物館・自治体・大学の資料で伝説の初出と甲羅の説明を裏付けること
+オーナー追加方針: 百科事典の中に知識がわりとあるので、他と合わせながら
+百科事典を活用する。魚の生態・名前の由来・行事などは百科事典
+（日本大百科全書・世界大百科事典）項目を想定した出典形式にし、
+直接確認できないものは確認すべき項目として保留に残す。
+
+- 全件に `encyclopedia` 欄（work / entry / status）を付けた。
+  status は `pending_jks_check`（JKSで直接確認待ち）が大半で、
+  コトバンク経由で世界大百科事典を確認できたもののみ
+  `confirmed_via_kotobank`
+- 現出典が商業・個人サイト等で弱い16件は hold にし、hold_reason に
+  確認すべき百科事典項目を明記した:
+  grimm-hirame、heike-gani、makura-ajiro、sake-osuke、tosa-tai、
+  iwashi-yowashi、unagi-nobori、buri-shusseuo、mizu-wo-eta-uo、
+  hirame-karei-me、sake-to-shake、aji-wa-aji、hinamatsuri-hamaguri、
+  cat-bluefish-caution、manekineko-tai、yoshinobori-sucker
+- 次のJKS調査バッチでは、hold 16件と candidate の生態・名前・行事系を
+  百科事典項目で確認し、確認できたものから status を更新する
 
 ## 次の増補候補
 

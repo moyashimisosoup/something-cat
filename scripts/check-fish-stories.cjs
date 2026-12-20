@@ -33,6 +33,10 @@ function validate(data) {
     if (!CONFIDENCE.has(it.confidence)) errors.push(`${it.id} confidence invalid`);
     if (!STATUS.has(it.status)) errors.push(`${it.id} status invalid`);
     if (it.status === "hold" && !it.hold_reason) errors.push(`${it.id} hold without hold_reason`);
+    const enc = it.encyclopedia || {};
+    if (!enc.work || !enc.entry || !["pending_jks_check", "confirmed_via_kotobank", "confirmed_jks"].includes(enc.status)) {
+      errors.push(`${it.id} encyclopedia check entry missing/invalid`);
+    }
     for (const r of it.related || []) {
       if (typeof r === "string" && r.startsWith("lookup:") && !lookupIds.has(r.slice(7))) {
         errors.push(`${it.id} related lookup id not found: ${r}`);

@@ -2,7 +2,7 @@
  "version": 1,
  "production_connected": false,
  "checked_on": "2026-12-21",
- "note": "魚が出てくる話の収集。出典は資料として引用し、factは独自要約、cat_lineは猫の一言案。転載しない。通常版表示への接続は未実施。",
+ "note": "魚が出てくる話の収集。出典は資料として引用し、factは独自要約、cat_lineは猫の一言案。転載しない。通常版表示への接続は未実施。 百科事典活用方針: 生態・名前の由来・行事は日本大百科全書・世界大百科事典項目を想定した出典形式（encyclopedia欄）とし、直接確認できないものは確認すべき項目として保留に残す。",
  "items": [
   {
    "cat_line": "魚の気持ちは、魚に聞くのがいちばん早いんだ。",
@@ -21,7 +21,13 @@
    },
    "status": "candidate",
    "title": "荘子と恵子の濠梁の魚",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "儵魚",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "滝を登る鯉は、泳ぐだけじゃ物足りなかったんだね。",
@@ -41,7 +47,13 @@
    },
    "status": "candidate",
    "title": "鯉の滝登りと登竜門",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯉",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "踊る鯛を見たら、帰る時刻も忘れそうだね。",
@@ -62,7 +74,13 @@
    },
    "status": "candidate",
    "title": "浦島太郎と鯛・比目魚の舞踊",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯛",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "願いごとは、ほどほどが一番おいしいんだ。",
@@ -80,9 +98,16 @@
     "name": "青空書院",
     "url": "https://aozorashoin.com/title/59746"
    },
-   "status": "candidate",
+   "status": "hold",
    "title": "漁師とそのおかみさん",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "平目",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 平目"
   },
   {
    "cat_line": "明日の大魚より、今日の小魚ってことだね。",
@@ -101,7 +126,13 @@
    },
    "status": "candidate",
    "title": "漁師と小さな魚",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "小魚",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "地面の下で暴れる魚は、さすがに止めてほしいね。",
@@ -118,7 +149,13 @@
    },
    "status": "candidate",
    "title": "地震鯰と鯰絵",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ナマズ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "背中の顔は、ちょっと怖くて見入っちゃうね。",
@@ -138,7 +175,13 @@
    "status": "hold",
    "title": "平家蟹の伝説",
    "hold_reason": "出典の信頼性・伝説の扱いをさらに確認する。",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ヘイケガニ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "季節外れの漁具は、魚も寄ってこないんだね。",
@@ -155,9 +198,16 @@
     "name": "二階の窓から",
     "url": "https://secondf.qc-plus.jp/classical_literature/susamazikimono.html"
    },
-   "status": "candidate",
+   "status": "hold",
    "title": "枕草子の春の網代",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮎",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鮎"
   },
   {
    "cat_line": "鯉は昔から、ちょっと格が違ったんだね。",
@@ -176,7 +226,13 @@
    },
    "status": "candidate",
    "title": "徒然草の鯉の羹",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯉",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "魚の出世にも、時代の波があるんだね。",
@@ -196,7 +252,13 @@
    },
    "status": "candidate",
    "title": "徒然草の鎌倉の鰹",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰹",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "鮭のおじいさん、助け方が渋いね。",
@@ -214,9 +276,16 @@
     "name": "日本伝承マップ",
     "url": "https://www.j-folklore.com/l/book_250_ep_181"
    },
-   "status": "candidate",
+   "status": "hold",
    "title": "鮭の大助",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮭",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鮭"
   },
   {
    "cat_line": "一頭で七つの浦が賑わうなんて、さすがの大きさだね。",
@@ -233,7 +302,13 @@
    },
    "status": "candidate",
    "title": "鯨一頭捕れば七浦潤う",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯨",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "逃がした鯉が嫁に来るなんて、昔話は大胆だね。",
@@ -250,7 +325,13 @@
    },
    "status": "candidate",
    "title": "鯉の報恩",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯉",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "葉っぱが魚になって戻るなんて、川の魔法だね。",
@@ -267,7 +348,13 @@
    },
    "status": "candidate",
    "title": "弘法大師とえつの魚",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "エツ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "船に跳び込む鱸は、縁起の自己主張が強いね。",
@@ -287,7 +374,13 @@
    },
    "status": "candidate",
    "title": "平家物語の鱸",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鱸",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "鯛と米の交換、船の上では立派な買い物だね。",
@@ -304,9 +397,16 @@
     "name": "青空文庫アーカイブ",
     "url": "https://aozora.karashi.biz/ki/kino/tosa.html"
    },
-   "status": "candidate",
+   "status": "hold",
    "title": "土佐日記の鯛と米",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯛",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯛"
   },
   {
    "cat_line": "見てしまったら、もう箸が進まない話だね。",
@@ -325,7 +425,13 @@
    },
    "status": "candidate",
    "title": "今昔物語集の鮨鮎",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮎",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "裳の糸で鮎を釣るなんて、即席の道具が冴えてるね。",
@@ -346,7 +452,13 @@
    },
    "status": "candidate",
    "title": "神功皇后の松浦の鮎釣り",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮎",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "cat_line": "鮎釣りの娘たち、川辺の歌の主役だね。",
@@ -366,7 +478,13 @@
    },
    "status": "candidate",
    "title": "万葉集の松浦川の鮎釣り娘",
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮎",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "tai-medetai-shu",
@@ -386,7 +504,13 @@
     "kusattemo-tai",
     "lookup:fish-4"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯛",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "katsuo-katauo",
@@ -406,7 +530,13 @@
     "neko-ni-katsuobushi",
     "lookup:fish-2"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰹",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "ayu-uranai",
@@ -426,7 +556,13 @@
     "jingu-ayu",
     "lookup:fish-8"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮎",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "iwashi-yowashi",
@@ -441,12 +577,19 @@
     "locator": "「なぜイワシは『弱し』なのか」節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "iwashi-atama-shinjin",
     "lookup:fish-1"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰯",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鰯"
   },
   {
    "id": "saba-wo-yomu",
@@ -465,7 +608,13 @@
    "related": [
     "lookup:fish-5"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯖",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "unagi-nobori",
@@ -480,11 +629,18 @@
     "locator": "「うなぎ登り」の由来を述べる段落"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "unagi-mariana-spawning"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ウナギ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: ウナギ"
   },
   {
    "id": "suzuki-chokan",
@@ -504,7 +660,13 @@
     "heike-suzuki",
     "lookup:fish-14"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鱸",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "buri-shusseuo",
@@ -519,11 +681,18 @@
     "locator": "「なぜ成長で名前が変わるのか」節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "lookup:fish-6"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰤",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鰤"
   },
   {
    "id": "uogokoro-mizugokoro",
@@ -543,7 +712,13 @@
     "mizu-wo-eta-uo",
     "uo-no-me-ni-mizu"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "魚全般",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "kusattemo-tai",
@@ -563,7 +738,13 @@
     "tai-medetai-shu",
     "lookup:fish-4"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯛",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "nigashita-sakana",
@@ -580,7 +761,13 @@
    "confidence": "high",
    "status": "candidate",
    "related": [],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "魚全般",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "uo-no-me-ni-mizu",
@@ -599,7 +786,13 @@
    "related": [
     "uogokoro-mizugokoro"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "魚全般",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "mizu-wo-eta-uo",
@@ -614,11 +807,18 @@
     "locator": "「語源は『三国志』にある」節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "uogokoro-mizugokoro"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "魚全般",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 魚全般"
   },
   {
    "id": "manaita-no-koi",
@@ -637,7 +837,13 @@
    "related": [
     "koi-to-koi"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯉",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "neko-ni-katsuobushi",
@@ -657,7 +863,13 @@
     "katsuo-katauo",
     "lookup:fish-2"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰹",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "sanma-aki-katana",
@@ -677,7 +889,13 @@
     "sanma-autumn-migration",
     "lookup:fish-11"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "秋刀魚",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "hirame-karei-me",
@@ -692,13 +910,20 @@
     "locator": "「『左ヒラメに右カレイ』」節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "flatfish-eye-migration",
     "lookup:fish-9",
     "lookup:fish-10"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "平目",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 平目"
   },
   {
    "id": "tarafuku-tara",
@@ -717,7 +942,13 @@
    "related": [
     "lookup:fish-7"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鱈",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "sake-to-shake",
@@ -732,12 +963,19 @@
     "locator": "「『しゃけ』の語源は？」節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "salmon-homing",
     "lookup:fish-3"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮭",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鮭"
   },
   {
    "id": "aji-wa-aji",
@@ -752,11 +990,18 @@
     "locator": "「アジの名前の由来に4つの説」節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "lookup:fish-0"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯵",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯵"
   },
   {
    "id": "koi-to-koi",
@@ -776,7 +1021,13 @@
     "manaita-no-koi",
     "koi-ryumon"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯉",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "hamo-hamu",
@@ -795,7 +1046,13 @@
    "related": [
     "lookup:fish-15"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鱧",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "iwashi-atama-shinjin",
@@ -816,7 +1073,13 @@
     "setsubun-hiiragi-iwashi",
     "lookup:fish-1"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰯",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "hatsukatsuo-edo",
@@ -836,7 +1099,13 @@
     "tsurezure-katsuo",
     "lookup:fish-2"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰹",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "doyo-unagi-gennai",
@@ -855,7 +1124,13 @@
    "related": [
     "unagi-mariana-spawning"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ウナギ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "setsubun-hiiragi-iwashi",
@@ -875,7 +1150,13 @@
     "iwashi-atama-shinjin",
     "lookup:fish-1"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鰯",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "koinobori-ryumon",
@@ -894,7 +1175,13 @@
    "related": [
     "koi-ryumon"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯉",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "hinamatsuri-hamaguri",
@@ -909,11 +1196,18 @@
     "locator": "はまぐりは縁起の良い貝だった、の節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "koinobori-ryumon"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ハマグリ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: ハマグリ"
   },
   {
    "id": "sanma-autumn-migration",
@@ -933,7 +1227,13 @@
     "sanma-aki-katana",
     "lookup:fish-11"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "秋刀魚",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "salmon-homing",
@@ -953,7 +1253,13 @@
     "sake-osuke",
     "lookup:fish-3"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮭",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "unagi-mariana-spawning",
@@ -972,7 +1278,13 @@
    "related": [
     "doyo-unagi-gennai"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ウナギ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "ayu-tomozuri-territory",
@@ -992,7 +1304,13 @@
     "ayu-uranai",
     "lookup:fish-8"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鮎",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "flatfish-eye-migration",
@@ -1013,7 +1331,13 @@
     "lookup:fish-9",
     "lookup:fish-10"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "平目",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "seahorse-male-pouch",
@@ -1032,7 +1356,13 @@
    "related": [
     "kumanomi-sex-change"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "タツノオトシゴ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "kumanomi-sex-change",
@@ -1051,7 +1381,13 @@
    "related": [
     "seahorse-male-pouch"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "クマノミ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "electric-eel-voltage",
@@ -1070,7 +1406,13 @@
    "related": [
     "fugu-tetrodotoxin"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "デンキウナギ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "fugu-tetrodotoxin",
@@ -1089,7 +1431,13 @@
    "related": [
     "cat-raw-fish-caution"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "フグ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "cat-taurine-fish",
@@ -1108,7 +1456,13 @@
    "related": [
     "cat-raw-fish-caution"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "魚介類全般",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "cat-raw-fish-caution",
@@ -1130,7 +1484,13 @@
     "lookup:fish-10",
     "lookup:fish-12"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鱒",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "cat-bluefish-caution",
@@ -1145,14 +1505,21 @@
     "locator": "黄色脂肪腫の原因の節"
    },
    "confidence": "high",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "cat-taurine-fish",
     "lookup:fish-0",
     "lookup:fish-2",
     "lookup:fish-5"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯵",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯵"
   },
   {
    "id": "manekineko-tai",
@@ -1167,12 +1534,19 @@
     "locator": "招き猫が持っているものの意味は？の節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "tai-medetai-shu",
     "lookup:fish-4"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "鯛",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯛"
   },
   {
    "id": "coelacanth-living-fossil",
@@ -1191,7 +1565,13 @@
    "related": [
     "lungfish-air-breathing"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "シーラカンス",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "lungfish-air-breathing",
@@ -1210,7 +1590,13 @@
    "related": [
     "coelacanth-living-fossil"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ハイギョ",
+    "status": "confirmed_via_kotobank",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   }
   },
   {
    "id": "yoshinobori-sucker",
@@ -1225,11 +1611,18 @@
     "locator": "吸盤状の腹びれの節"
    },
    "confidence": "medium",
-   "status": "candidate",
+   "status": "hold",
    "related": [
     "ayu-tomozuri-territory"
    ],
-   "checked_on": "2026-12-21"
+   "checked_on": "2026-12-21",
+   "encyclopedia": {
+    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "entry": "ヨシノボリ",
+    "status": "pending_jks_check",
+    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+   },
+   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: ヨシノボリ"
   }
  ]
 }
