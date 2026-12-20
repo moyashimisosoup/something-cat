@@ -1,0 +1,454 @@
+{
+ "version": 1,
+ "checked_on": "2026-12-20",
+ "items": [
+  {
+   "number": 1,
+   "author": "天智天皇",
+   "ku": [
+    "秋の田の",
+    "かりほの庵の",
+    "苫をあらみ",
+    "わが衣手は",
+    "露にぬれつつ"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "秋の田の仮小屋は屋根の苫が粗いので、袖が露にぬれ続けている。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 2,
+   "author": "持統天皇",
+   "ku": [
+    "春すぎて",
+    "夏来にけらし",
+    "白妙の",
+    "衣ほすてふ",
+    "天の香具山"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "春が過ぎて夏が来たらしい。天の香具山に白い衣を干すという。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 3,
+   "author": "柿本人麻呂",
+   "ku": [
+    "あしびきの",
+    "山鳥の尾の",
+    "しだり尾の",
+    "ながながし夜を",
+    "ひとりかも寝む"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "山鳥の長く垂れた尾のような長い夜を、私は一人で寝るのだろうか。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 4,
+   "author": "山部赤人",
+   "ku": [
+    "田子の浦に",
+    "うちいでて見れば",
+    "白妙の",
+    "富士の高嶺に",
+    "雪はふりつつ"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "田子の浦に出て眺めると、富士の高嶺には真っ白な雪が降り続いている。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 5,
+   "author": "猿丸大夫",
+   "ku": [
+    "奥山に",
+    "もみぢふみわけ",
+    "なく鹿の",
+    "声聞くときぞ",
+    "秋はかなしき"
+   ],
+   "gloss_status": "existing-chain",
+   "existing_gloss": "鹿の鳴き声に秋の寂しさを感じる歌。",
+   "variant_note": "既存chainの表記「奥山に 紅葉踏み分け 鳴く鹿の 声聞く時ぞ 秋は悲しき」はcatalog表記と異なる。waka-credits.txtの通り従来表記を維持し、黙って直さない。",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 6,
+   "author": "中納言家持",
+   "ku": [
+    "かさゝぎの",
+    "渡せる橋に",
+    "おく霜の",
+    "白きを見れば",
+    "夜ぞふけにける"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "かささぎが渡したという橋の霜が白く見える。夜も更けたのだなあ。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 7,
+   "author": "安倍仲麿",
+   "ku": [
+    "天の原",
+    "ふりさけ見れば",
+    "春日なる",
+    "三笠の山に",
+    "いでし月かも"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "大空を見上げると、故郷の三笠山に出たあの月なのだなあ。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 9,
+   "author": "小野小町",
+   "ku": [
+    "花の色は",
+    "うつりにけりな",
+    "いたづらに",
+    "わが身世にふる",
+    "ながめせしまに"
+   ],
+   "gloss_status": "existing-chain",
+   "existing_gloss": "長雨の間に花の色も、自分の美しさも衰えてしまった、という歌。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 10,
+   "author": "蝉丸",
+   "ku": [
+    "これやこの",
+    "行くも帰るも",
+    "わかれては",
+    "知るも知らぬも",
+    "あふ坂の関"
+   ],
+   "gloss_status": "existing-chain",
+   "existing_gloss": "知っている人も知らない人も、出会って別れる場所。",
+   "variant_note": "既存chainの表記「これやこの 行くも帰るも 別れては 知るも知らぬも 逢坂の関」はcatalog表記と異なる。waka-credits.txtの通り従来表記を維持し、黙って直さない。",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 15,
+   "author": "光孝天皇",
+   "ku": [
+    "君がため",
+    "春の野にいでて",
+    "若菜つむ",
+    "わが衣手に",
+    "雪はふりつつ"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "あなたのために春の野で若菜を摘む。私の袖には雪が降り続いている。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 16,
+   "author": "中納言行平",
+   "ku": [
+    "立ちわかれ",
+    "いなばの山の",
+    "峯に生ふる",
+    "まつとし聞かば",
+    "いま帰り来む"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "別れて因幡へ行っても、待っていると聞けばすぐに帰って来よう。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 17,
+   "author": "在原業平朝臣",
+   "ku": [
+    "ちはやぶる",
+    "神代もきかず",
+    "竜田川",
+    "からくれなゐに",
+    "水くくるとは"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "神代にも聞いたことがない。竜田川が紅に水をしぼり染めにするとは。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 21,
+   "author": "素性法師",
+   "ku": [
+    "いまこむと",
+    "いひしばかりに",
+    "長月の",
+    "ありあけの月を",
+    "待ちいでつるかな"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "すぐ来ると言ったので待つうちに、九月の明け方の月が出てしまった。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 22,
+   "author": "文屋康秀",
+   "ku": [
+    "吹くからに",
+    "秋の草木の",
+    "しをるれば",
+    "むべ山風を",
+    "嵐といふらむ"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "吹くとすぐ秋の草木がしおれるから、なるほど山の風を嵐というのだろう。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 23,
+   "author": "大江千里",
+   "ku": [
+    "月みれば",
+    "ちぢに物こそ",
+    "かなしけれ",
+    "わが身ひとつの",
+    "秋にはあらねど"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "月を見るとさまざまなことが悲しくなる。私一人の秋ではないのに。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 28,
+   "author": "源宗于朝臣",
+   "ku": [
+    "山里は",
+    "冬ぞ寂しさ",
+    "まさりける",
+    "人めも草も",
+    "かれぬと思へば"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "山里は冬に寂しさが増す。人の訪れも途絶え、草も枯れると思うと。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 29,
+   "author": "凡河内躬恒",
+   "ku": [
+    "心あてに",
+    "折らばや折らむ",
+    "初霜の",
+    "おきまどはせる",
+    "白菊の花"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "初霜で見分けがつかなくなった白菊を、当てずっぽうに折ってみようか。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 31,
+   "author": "坂上是則",
+   "ku": [
+    "朝ぼらけ",
+    "ありあけの月と",
+    "見るまでに",
+    "吉野の里に",
+    "ふれる白雪"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "明け方の月かと思うほど、吉野の里に白い雪が降り積もっている。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 33,
+   "author": "紀友則",
+   "ku": [
+    "ひさかたの",
+    "光のどけき",
+    "春の日に",
+    "しづ心なく",
+    "花のちるらむ"
+   ],
+   "gloss_status": "existing-chain",
+   "existing_gloss": "穏やかな春の日なのに、どうして桜は落ち着かず散るのだろう。",
+   "variant_note": "既存chainの表記「久方の 光のどけき 春の日に しづ心なく 花の散るらむ」はcatalog表記と異なる。waka-credits.txtの通り従来表記を維持し、黙って直さない。",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 35,
+   "author": "紀貫之",
+   "ku": [
+    "人はいさ",
+    "心もしらず",
+    "ふるさとは",
+    "花ぞ昔の",
+    "香ににほひける"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "人の心はどうか知らない。昔なじみの場所では花が昔と同じ香りを放つ。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 36,
+   "author": "清原深養父",
+   "ku": [
+    "夏の夜は",
+    "まだ宵ながら",
+    "あけぬるを",
+    "雲のいづこに",
+    "月やどるらむ"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "まだ宵だと思っているうちに明けてしまった。月は雲のどこに宿るのだろう。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 46,
+   "author": "曾禰好忠",
+   "ku": [
+    "由良のとを",
+    "わたる舟人",
+    "かぢをたえ",
+    "ゆくへも知らぬ",
+    "恋の道かな"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "漕ぐための櫂を失って漂う舟のように、恋の行方もわからない。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 55,
+   "author": "大納言公任",
+   "ku": [
+    "滝の音は",
+    "たえて久しく",
+    "なりぬれど",
+    "名こそ流れて",
+    "なほ聞こえけれ"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "滝の音は絶えて久しいが、その名声は今も流れて世に聞こえている。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 57,
+   "author": "紫式部",
+   "ku": [
+    "めぐりあひて",
+    "見しやそれとも",
+    "わかぬまに",
+    "雲がくれにし",
+    "夜半の月かな"
+   ],
+   "gloss_status": "existing-chain",
+   "existing_gloss": "久しぶりの再会が、月が雲に隠れるようにあっという間だった。",
+   "variant_note": "既存chainの表記「めぐり逢ひて 見しやそれとも わかぬ間に 雲がくれにし 夜半の月かな」はcatalog表記と異なる。waka-credits.txtの通り従来表記を維持し、黙って直さない。",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 66,
+   "author": "前大僧正行尊",
+   "ku": [
+    "もろともに",
+    "あはれと思へ",
+    "山桜",
+    "花よりほかに",
+    "しる人もなし"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "山桜よ、私と一緒にしみじみと感じておくれ。花のほかに知る人もいない。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 76,
+   "author": "法性寺入道前関白太政大臣",
+   "ku": [
+    "わたの原",
+    "こぎいでてみれば",
+    "久方の",
+    "雲ゐにまがふ",
+    "沖つ白波"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "大海原へ漕ぎ出して見ると、白い波が沖の白雲と見分けがつかない。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 79,
+   "author": "左京大夫顕輔",
+   "ku": [
+    "秋風に",
+    "たなびく雲の",
+    "たえ間より",
+    "もれいづる月の",
+    "かげのさやけさ"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "秋風に吹かれ、雲の切れ間から漏れる月の光は澄んでいる。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  },
+  {
+   "number": 93,
+   "author": "鎌倉右大臣",
+   "ku": [
+    "世の中は",
+    "つねにもがもな",
+    "なぎさこぐ",
+    "あまの小舟の",
+    "つなでかなしも"
+   ],
+   "gloss_status": "existing-gloss",
+   "existing_gloss": "世の中が変わらずにあってほしい。渚に舟を引く漁師の綱の光景に心を動かされた。",
+   "variant_note": "",
+   "review": "2026-12-20 M39校閲記録: 番号・作者・五句はkoten固定版fixtureと一致。歌意は現行の独自編集案として維持し、今回の増補では変更しない。解釈の再校閲はオーナー判断事項。",
+   "status": "existing-in-production"
+  }
+ ]
+}
