@@ -39,9 +39,16 @@ function short(){
  }
  return {trials:1000,first,hits,relationship,sample};
 }
-// Model actual input gate and rest, not browser timing; several days across
-// months with deliberate reload and skipped visits. No real user data.
-function mixed(year){
+// M38 timing correction: the presenter types first, then holds, so the gate
+// must be told the display ended at typing+hold, at that moment -- not at
+// the next tap, and not after hold alone (visit-probe.cjs model). Fish
+// shouts and single glyphs are not typed. legacy=true reproduces the M37
+// mixed numbers for comparison only; do not decide frequency from them.
+function displayDuration(text,voice){
+ const typing=C.speechStyle(text)==="fish"?0:C.speechTypingPlan(text).reduce((n,p)=>n+p.delay,0);
+ return typing+C.speechHold(text,voice);
+}
+function mixed(year,{legacy=false}={}){
  let now=new Date(year,0,1,12).getTime(),random=rng(year),map=new Map(),store={getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v)},r=setup(()=>now,random,store);
  const result={year,visits:0,taps:0,spoken:0,silent:0,restStarts:0,dayOrigins:0,overCap:0,duplicateDaily:0,relationship:0,duplicateRelationship:0,worldShown:0,worldAfterthought:0,missingWorld:0,forms:counter(),kinds:counter(),samples:[]};
  for(let n=0;n<60;n++){
@@ -52,8 +59,9 @@ function mixed(year){
   result.visits++;
   if(n%3===1){const a=r.env.spawn();if(a&&r.env.presented(a.event.id)){actual.add(now);result.worldShown++;r.memory.noteEnvironment(a.event.kind);r.meta.environment(a.event.kind);now=a.event.until+9000;}}
   for(let j=0;j<nTouches;j++){
-   now+=j===0?0:n%4===3?200:5500;
-   if(now>=lastEnd)gate.display("");
+   const target=now+(j===0?0:n%4===3?200:5500);
+   if(lastEnd<=target){now=legacy?target:lastEnd;gate.display("");lastEnd=Infinity;}
+   now=target;
    const region=["head","body","tail","belly"][j%4],gesture=n%4===3&&j%7===0&&j>0?"rapid":"tap";
    r.meta.touch({region,resting:rest.status().resting});
    const reaction=rest.touch(gesture,r.memory.mood(random));if(reaction.kind==="rest_start"){result.restStarts++;r.meta.rest();}
@@ -63,7 +71,7 @@ function mixed(year){
    const text=reaction.normal?(permit==="cat"?r.speaker.catReply(gesture,region):r.speaker.next(gesture,region)):r.speaker.interject(reaction.text,{kind:reaction.kind});
    const e=r.memory.snapshot().events.at(-1);if(!text){result.silent++;continue;}
    const kind=e.meta.kind,voice=C.CAT_MURMURS.includes(text)||kind==="contact_murmur"||kind==="gesture"||kind.startsWith("rest_")?"cat":"other";
-   result.spoken++;inc(result.kinds,kind);gate.display(text,voice);lastEnd=now+C.speechHold(text,voice);
+   result.spoken++;inc(result.kinds,kind);gate.display(text,voice);lastEnd=now+(legacy?C.speechHold(text,voice):displayDuration(text,voice));
    if(isDaily(e.meta)){dayOrigins++;result.dayOrigins++;inc(result.forms,e.meta.dailyForm);if(ids.has(e.meta.dailyTopicId))result.duplicateDaily++;ids.add(e.meta.dailyTopicId);}
    if(kind==="relationship"){result.relationship++;rel++;}
    if(kind==="world_afterthought"){result.worldAfterthought++;if(!actual.has(e.meta.environmentAt))result.missingWorld++;}
@@ -75,4 +83,4 @@ function mixed(year){
 }
 function report(){return {annual:[annual(2026),annual(2028)],short:short(),mixed:[mixed(2026),mixed(2028)]};}
 if(require.main===module)console.log(JSON.stringify(report(),null,2));
-module.exports={annual,short,mixed,report};
+module.exports={annual,short,mixed,report,displayDuration,setup,rng,isDaily};
