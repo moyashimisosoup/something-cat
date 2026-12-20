@@ -1,0 +1,117 @@
+{
+ "checked_on": "2026-12-20",
+ "items": [
+  {
+   "cat_line": "花も猫も、ずっと同じではいられないんだね。",
+   "category": "仏教",
+   "confidence": "high",
+   "fact": "無常は人の死そのものではなく、あらゆるものが移り変わり、同じ状態にとどまらないことを指す言葉。",
+   "id": "trivia-mujo",
+   "reading": "むじょう",
+   "related": [
+    "lookup:word-6"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "locator": "「無常」見出し、デジタル大辞泉の語釈1",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "title": "無常"
+  },
+  {
+   "cat_line": "足りてる分を知るって、むずかしいね。",
+   "category": "仏教",
+   "confidence": "high",
+   "fact": "知足は、自分に足りている分を知って、それ以上をむやみに求めない心のあり方を指す。仏教の天の名としても使われる語。",
+   "id": "trivia-chisoku",
+   "reading": "ちそく",
+   "related": [
+    "lookup:word-5"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "locator": "「知足」見出し、デジタル大辞泉の語釈1",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "title": "知足"
+  },
+  {
+   "cat_line": "今日の出会いも、一回きりなんだね。",
+   "category": "茶道・仏教背景",
+   "confidence": "high",
+   "fact": "一期一会は茶道に由来し、一生に一度きりの出会いと思って、その場の出会いを大切にすることをいう。",
+   "id": "trivia-ichigo-ichie",
+   "reading": "いちごいちえ",
+   "related": [
+    "lookup:word-10"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "locator": "「一期一会（いちごいちえ）について知りたい。」の回答本文（辞典・茶道書の紹介箇所）",
+    "name": "レファレンス協同データベース（国立国会図書館）"
+   },
+   "title": "一期一会"
+  },
+  {
+   "cat_line": "抜け殻の名前が、この世の名前でもあるんだ。",
+   "category": "言葉の多義",
+   "confidence": "medium",
+   "fact": "空蝉には蝉の抜け殻の意のほかに、この世や生きている人を指す意もある。",
+   "id": "trivia-utsusemi",
+   "reading": "うつせみ",
+   "related": [
+    "lookup:word-29"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "locator": "「空蝉」見出し、デジタル大辞泉の語釈2",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "title": "空蝉"
+  },
+  {
+   "cat_line": "手持ちぶさたな日も、悪くないね。",
+   "category": "古典語",
+   "confidence": "high",
+   "fact": "徒然は、することがなく手持ちぶさたで、もの寂しく物思いにふけるさまを指す。",
+   "id": "trivia-tsurezure",
+   "reading": "つれづれ",
+   "related": [
+    "lookup:word-9"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "locator": "「徒然」見出し、デジタル大辞泉の名詞・形容動詞の語釈1〜3",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "title": "徒然"
+  },
+  {
+   "cat_line": "花と鳥と風と月。ぜんぶ、ここにあるね。",
+   "category": "自然・風雅",
+   "confidence": "high",
+   "fact": "花鳥風月は、花や鳥、風や月に代表される自然の美しさと、それを味わう風雅な趣をいう。",
+   "id": "trivia-kacho-fugetsu",
+   "reading": "かちょうふうげつ",
+   "related": [
+    "lookup:word-2"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "locator": "「花鳥風月」見出し、デジタル大辞泉の語釈1・2",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "title": "花鳥風月"
+  }
+ ],
+ "production_connected": false,
+ "production_note": "豆知識集は設計・初期収集段階。通常版表示へは未接続。Google検索入口は従来どおり調べるパネルに残す。",
+ "rights": "出典は資料として引用し、豆知識文と猫の一言は独自作成。百科事典・辞典本文の転載は含まない。",
+ "version": 1
+}
