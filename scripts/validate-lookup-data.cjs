@@ -16,7 +16,7 @@ function isUrl(u) {
   try { const x = new URL(u); return x.protocol === "https:"; } catch { return false; }
 }
 
-function validate({ inventory, notes, drafts, fixture, stageScript }) {
+function validate({ inventory, notes, drafts, fixture, stageScript, existingReview }) {
   const errors = [];
   const err = (m) => errors.push(m);
 
@@ -94,6 +94,23 @@ function validate({ inventory, notes, drafts, fixture, stageScript }) {
     if (d.source && !isUrl(d.source.url || "")) err(d.number + " invalid source url");
     if (!["high", "medium", "low"].includes(d.confidence)) err(d.number + " bad confidence");
     if (d.status !== "unreviewed") err(d.number + " draft status must stay unreviewed until owner review");
+    // Kokugo-binran verification record (2026-12-20): source cited per poem,
+    // meaning stays an original summary, reviewStatus stays unreviewed.
+    const v = d.verification;
+    if (!v || v.status !== "国語便覧照合済み") err(d.number + " missing kokugo-binran verification");
+    else {
+      if (!["aligned", "revised"].includes(v.result)) err(d.number + " bad verification result");
+      if (!v.source || !isUrl(v.source.url || "") || !/lid=52910VC\d+/.test(v.source.url)) err(d.number + " bad verification source url");
+      if (!v.checked_on || !/^\d{4}-\d{2}-\d{2}$/.test(v.checked_on)) err(d.number + " bad verification checked_on");
+    }
+    if (d.reviewStatus !== "unreviewed") err(d.number + " reviewStatus must stay unreviewed until owner review");
+  }
+  if (drafts.pending_verification) err("drafts pending_verification must be resolved after kokugo-binran check");
+  for (const r of (existingReview && existingReview.items) || []) {
+    const v = r.verification;
+    if (!v || v.status !== "国語便覧照合済み" || !v.source || !isUrl(v.source.url || "")) {
+      err(r.number + " existing review missing kokugo-binran verification");
+    }
   }
   for (const n of missing) if (!draftSeen.has(n)) err("missing draft for number: " + n);
 
@@ -114,6 +131,7 @@ function main() {
     notes: load("data/lookup-notes.json"),
     drafts: load("evaluation/lookup/waka-gloss-drafts.json"),
     fixture: load("evaluation/lookup/fixtures/koten-poems-reduced.json"),
+    existingReview: load("evaluation/lookup/waka-existing-review.json"),
     stageScript: fs.readFileSync(path.join(root, "scripts/stage-site.sh"), "utf8"),
   });
   if (errors.length) {

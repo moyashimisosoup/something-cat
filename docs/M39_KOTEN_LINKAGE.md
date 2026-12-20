@@ -28,7 +28,12 @@
   "meaning": "（独自の短い歌意案）",
   "keyTerms": ["世をうぢ山"],
   "notes": "解釈の分かれ目など",
-  "source": { "name": "...", "url": "...", "locator": "..." },
+  "source": { "name": "...", "url": "...", "locator": "...",
+              "also_verified_by": { "name": "国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）",
+                                    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=52910VC106000",
+                                    "locator": "第8番", "checked_on": "2026-12-20" } },
+  "verification": { "status": "国語便覧照合済み", "result": "aligned",
+                    "key_points": "解釈要点（独自要約）" },
   "confidence": "medium",
   "reviewStatus": "unreviewed",
   "koten_match": "author/kuはkoten固定版4555c386のpoems.jsonと一致（fixture突合済み）"
@@ -54,7 +59,14 @@
 
 ## 校閲状態の扱い
 
-- 現在72首すべて `unreviewed`。根拠は公開資料＋国語便覧『小倉百人一首』
-  （JapanKnowledgeSchool、2026-12-20参照、個別照合進行中）。
+- 現在72首すべて `unreviewed`。2026-12-20に国語便覧『小倉百人一首』各歌項目
+  （JapanKnowledgeSchool）で全100首を個別参照し、歌意案72首（整合69・修正3: 30,58,84）と
+  既存28首（全件整合、差異0）を照合済み。各項目に lid 付き出典と `verification` を記録した。
+  照合済みでもオーナー校閲前なので `reviewStatus` は `unreviewed` のまま。
+- 補助資料: ビギナーズ・クラシックス『百人一首』（谷知子編、JapanKnowledgeSchool搭載確認）と
+  小学館『日本古典文学全集』（古今・新古今の巻は閲覧可、後撰・拾遺・金葉・詞花の単独巻なし）。
+  関連歌の初出・詞書・異同は全集で、歌意・解説は国語便覧／ビギナーズ・クラシックスで照合する。
+- 掲載方針: 出典は資料として引用し、掲載する歌意は独自にまとめ直す。現代語訳・解説は転載しない。
+  koten 側へ取り込む場合もこの方針と出典・照合記録を一緒に移す。
 - 解釈の分かれ目がある歌は `notes` に明記し、confidence を medium に留める。
 - 校閲で意味が変わった場合は、歌意案の差し替えと根拠の更新を同じコミットで行う。

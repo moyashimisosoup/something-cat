@@ -13,7 +13,7 @@ main統合・公開・原画変更は対象外。未校閲情報は通常版に�
 | `evaluation/lookup/waka-gloss-drafts.json` | 未収録72首の独自歌意案（24首×3群）。全件 `status: unreviewed` | **接続禁止**（評価用） |
 | `evaluation/lookup/waka-existing-review.json` | 既存28首（chain 5＋gloss 23）の校閲記録 | 既存表示のまま変更なし |
 | `evaluation/lookup/fixtures/koten-poems-reduced.json` | koten固定版 poems.json の number/author/ku 抽出（CC BY 4.0、オフライン検査用） | なし |
-| `scripts/validate-lookup-data.cjs` | オフライン検査器（欠番・重複・読み欠落・URL形式・出典なし・循環参照・表示長・歌番号誤り・未承認混入） | CI組込は未実施（`evaluation/lookup/lookup-data.test.cjs` で実行可） |
+| `scripts/validate-lookup-data.cjs` | オフライン検査器（欠番・重複・読み欠落・URL形式・出典なし・循環参照・表示長・歌番号誤り・未承認混入） | M43の評価CIで実行 |
 | `scripts/check-lookup-links.cjs` | リンク確認（手動実行専用、通常CIでは実行しない） | — |
 
 既存ID（word-N / fish-N / animal-N）は配列位置由来で固定し並べ替えていない。
@@ -56,8 +56,10 @@ main統合・公開・原画変更は対象外。未校閲情報は通常版に�
 
 - 突合: 番号・作者・五句は `waka-catalog.js` と koten固定版（4555c386）poems.json が**全100首一致**（fixtureで機械検査）。
 - 既存歌意あり: 28首（chain 5首: 5,9,10,33,57／gloss 23首）。校閲記録を作成。既存chain 5首の表記は catalog と異なる箇所があるが、waka-credits.txt の通り従来表記を維持し黙って直していない。
-- 未収録72首: 24首×3群で独自歌意案を作成。全件 `unreviewed`、confidence high 27 / medium 45。解釈の分かれ目・技法の notes 付き69件。
-- 歌意の根拠: 公開資料（嵯峨嵐山文華館ほか）を開いて確認した範囲で記録。加えて国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool、2026-12-20参照）での個別照合が統合担当側で進行中。照合が済んだ歌から confidence/status を更新する。現代語訳の転載はせず独自要約のみ。
+- 未収録72首: 24首×3群で独自歌意案を作成。全件 `unreviewed`。解釈の分かれ目・技法の notes 付き69件。
+- 歌意の根拠と照合（2026-12-20完了）: 国語便覧『小倉百人一首』各歌項目（JapanKnowledgeSchool）で**全100首を個別参照**し、歌意案72首・既存28首と照合した。各項目に lid 付き出典URLと `verification`（国語便覧照合済み、aligned/revised、解釈要点）を記録。72首は整合69首・修正3首（30: 冷たく別れた朝へ、58: 忘れない主体を相手へ、84: 懐かしくなる対象と根拠を分離）。既存28首は全件整合で差異0件（5「もみぢ」、6「鵲の橋」の解釈分かれは記録）。43は出典歌集との本文異同注記を notes に追加。照合後 confidence は high 43 / medium 29（別解・背景補いが残る歌は medium 維持）。**照合済みでも `reviewStatus`/`status` は `unreviewed` のまま**（オーナー校閲前）。
+- 補助資料の搭載確認（JapanKnowledgeSchool、2026-12-20）: ビギナーズ・クラシックス『百人一首』（谷知子編）は搭載あり・閲覧可。小学館『日本古典文学全集』は古今和歌集・新古今和歌集の巻が閲覧可で、関連歌の初出・詞書・異同の照合に使える。後撰・拾遺・金葉・詞花の単独巻はなく、小倉百人一首自体の巻もないため、それらの出典歌は国語便覧・ビギナーズ・クラシックス側の出典注記で補う。
+- 掲載方針: 出典は資料として引用し、掲載する歌意は独自にまとめ直す。現代語訳・解説は転載しない。
 - 実装接続済み: 0件（評価用データとして分離）。
 
 解釈の分かれ目が大きい番号（notes参照、オーナー校閲時の重点）:
@@ -75,6 +77,5 @@ main統合・公開・原画変更は対象外。未校閲情報は通常版に�
 ## 残り（M39後半・判断事項）
 
 - hold 9件の本文確認と月白・空蝉の意味判断
-- JapanKnowledgeSchool 国語便覧による72首＋既存28首の個別照合と status 更新
 - 追加候補（季節語・生活語60語、動植物24件、暦日36件）と逸話121件の出典棚卸しは後半
 - 通常版接続の範囲（調べるパネルへ何を出すか）はオーナー判断
