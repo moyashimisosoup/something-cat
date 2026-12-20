@@ -11,6 +11,10 @@ on:
       - 'scripts/check-knowledge-links.cjs'
       - 'scripts/build-knowledge-links.cjs'
       - 'tests/knowledge-links.test.cjs'
+      - 'scripts/build-knowledge-data.cjs'
+      - 'tests/knowledge-display.test.cjs'
+      - 'knowledge-data.js'
+      - 'daily-topic.js'
       - 'scripts/check-fish-stories.cjs'
       - 'tests/fish-stories.test.cjs'
       - 'scripts/check-holds-anecdotes.cjs'
@@ -57,6 +61,9 @@ jobs:
         run: |
           node scripts/check-knowledge-links.cjs
           node --test tests/knowledge-links.test.cjs
+          node scripts/build-knowledge-data.cjs
+          git diff --exit-code knowledge-data.js
+          node --test tests/knowledge-display.test.cjs
           node scripts/check-fish-stories.cjs
           node --test tests/fish-stories.test.cjs
           node scripts/check-holds-anecdotes.cjs
