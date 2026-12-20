@@ -126,7 +126,8 @@
    "related": [
     "thales",
     "plato"
-   ]
+   ],
+   "encyclopedia_check": "JKS日本大百科全書「ピタゴラス」・世界大百科事典とも豆の禁忌に言及なし（2026-12-21確認）。保留継続。"
   },
   {
    "id": "democritus",
@@ -495,11 +496,12 @@
    },
    "checked_on": "2026-12-21",
    "confidence": "low",
-   "status": "hold",
+   "status": "candidate",
    "related": [
     "epicurus",
     "democritus"
-   ]
+   ],
+   "encyclopedia_check": "JKS世界大百科事典「ルクレティウス」が媚薬伝承を紹介（2026-12-21確認）。伝承として確定可。"
   },
   {
    "id": "plotinus",
@@ -561,7 +563,8 @@
    "related": [
     "plotinus",
     "aristotle"
-   ]
+   ],
+   "encyclopedia_check": "JKS世界大百科事典「ヒュパティア」は最期に触れるが言葉の引用なし（2026-12-21確認）。言葉は保留継続。"
   },
   {
    "id": "augustine",
@@ -1164,7 +1167,8 @@
     "kierkegaard",
     "sartre",
     "derrida"
-   ]
+   ],
+   "encyclopedia_check": "JKS日本大百科全書・世界大百科事典「ニーチェ」とも馬の逸話に言及なし（2026-12-21確認）。保留継続。"
   },
   {
    "id": "marx",
