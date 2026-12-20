@@ -3,6 +3,44 @@
  "note": "全集の頭注・詞書からの補足と関連話の手がかり。出典は資料として引用し、要約は独自作成、転載しない。",
  "items": [
   {
+   "cardNo": 5,
+   "poemId": "p005",
+   "author": "猿丸大夫",
+   "anthology": "古今和歌集",
+   "anthology_no": 215,
+   "supplement": "古今集では読人しらずとして秋下に置かれ、猿丸大夫作とするのは後の伝承。紅葉の景から鹿の声へ移る構成で秋の寂しさを詠む。",
+   "related": [
+    "読人しらず",
+    "猿丸集",
+    "藤原定家の作者認定",
+    "鹿",
+    "紅葉"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』103ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110103",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 8,
+   "poemId": "p008",
+   "author": "喜撰法師",
+   "anthology": "古今和歌集",
+   "anthology_no": 983,
+   "supplement": "雑下の末尾近く、遁世を詠む読人しらずの歌に続いて置かれる。宇治山の庵での静かな生活を、世間が憂しと結びつけるのと裏腹に本人は安らかに住む対比。",
+   "related": [
+    "宇治山",
+    "遁世・隠棲",
+    "六歌仙"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』371ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110371",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
    "cardNo": 9,
    "poemId": "p009",
    "author": "小野小町",
@@ -38,6 +76,65 @@
    "source": {
     "name": "小学館『日本古典文学全集』11『古今和歌集』131ページ（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110131",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 21,
+   "poemId": "p021",
+   "author": "素性法師",
+   "anthology": "古今和歌集",
+   "anthology_no": 691,
+   "supplement": "恋四に置かれ贈答相手の詞書はない。直前の待つ歌との並びや、父の僧正遍照にも似た発想の歌があることが注で触れられ、親子二代の響き合いが関連話の糸口になる。",
+   "related": [
+    "僧正遍照",
+    "有明の月",
+    "長月",
+    "待つ恋"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』268ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110268",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 22,
+   "poemId": "p022",
+   "author": "文屋康秀",
+   "anthology": "古今和歌集",
+   "anthology_no": 249,
+   "supplement": "是貞親王家の歌合で詠まれた題詠。秋風が吹くや否や草木がしおれる即時的な因果と、山風を荒ぶる存在として擬人化する機知。",
+   "related": [
+    "是貞親王家歌合",
+    "六歌仙",
+    "秋風",
+    "山風"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』115ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110115",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 30,
+   "poemId": "p030",
+   "author": "壬生忠岑",
+   "anthology": "古今和歌集",
+   "anthology_no": 625,
+   "supplement": "恋三、詞書なし。解釈の異説が多い歌で、顕昭の読み（別れの明け方、有明の月が相手の無情さに見えた）を定家や宣長も支持し、定家が妖艶と評して名歌とされてきた。",
+   "related": [
+    "源宗于",
+    "顕昭",
+    "藤原定家",
+    "本居宣長",
+    "有明の月",
+    "後朝の別れ"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』245ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110245",
     "checked_on": "2026-12-21"
    }
   },
@@ -78,25 +175,6 @@
    "source": {
     "name": "小学館『日本古典文学全集』11『古今和歌集』45ページ（JapanKnowledgeSchool）",
     "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110045",
-    "checked_on": "2026-12-21"
-   }
-  },
-  {
-   "cardNo": 22,
-   "poemId": "p022",
-   "author": "文屋康秀",
-   "anthology": "古今和歌集",
-   "anthology_no": 249,
-   "supplement": "是貞親王家の歌合で詠まれた題詠。秋風が吹くや否や草木がしおれる即時的な因果と、山風を荒ぶる存在として擬人化する機知。",
-   "related": [
-    "是貞親王家歌合",
-    "六歌仙",
-    "秋風",
-    "山風"
-   ],
-   "source": {
-    "name": "小学館『日本古典文学全集』11『古今和歌集』115ページ（JapanKnowledgeSchool）",
-    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110115",
     "checked_on": "2026-12-21"
    }
   }
