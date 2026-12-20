@@ -1,0 +1,104 @@
+{
+ "version": 1,
+ "note": "全集の頭注・詞書からの補足と関連話の手がかり。出典は資料として引用し、要約は独自作成、転載しない。",
+ "items": [
+  {
+   "cardNo": 9,
+   "poemId": "p009",
+   "author": "小野小町",
+   "anthology": "古今和歌集",
+   "anthology_no": 113,
+   "supplement": "独立した詞書はなく、散る花を詠む歌の並びの中で読む歌。花の色あせと自分の盛りの過ぎ去りを重ねる二重の嘆きで、後世には無常観を投影して読まれてきた。",
+   "related": [
+    "読人知らずの前歌",
+    "春下の落花の歌群",
+    "色",
+    "ながめ"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』68ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110068",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 17,
+   "poemId": "p017",
+   "author": "在原業平",
+   "anthology": "古今和歌集",
+   "anthology_no": 294,
+   "supplement": "詞書は前歌の素性法師と共通し、二条后が春宮の御息所だった頃の屏風絵、龍田川に紅葉が流れる図を題材にした歌。実景ではなく絵の鮮やかさを誇張した屏風歌。",
+   "related": [
+    "二条后（藤原高子）",
+    "素性法師",
+    "屏風歌",
+    "龍田川",
+    "伊勢物語"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』131ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110131",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 33,
+   "poemId": "p033",
+   "author": "紀友則",
+   "anthology": "古今和歌集",
+   "anthology_no": 84,
+   "supplement": "詞書は桜の散ることを詠んだ旨のみ。のどかな春の光と散る桜の対比の中で、景色は穏やかなのに心だけ落ち着かない逆説。前後の落花を惜しむ歌と合わせて読める。",
+   "related": [
+    "紀貫之ら撰者周辺",
+    "古今六帖",
+    "友則集",
+    "桜",
+    "落花"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』59ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110059",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 35,
+   "poemId": "p035",
+   "author": "紀貫之",
+   "anthology": "古今和歌集",
+   "anthology_no": 42,
+   "supplement": "初瀬詣のたびに泊まっていた家に久しく行かず、再訪時に主人が素っ気ない応対をしたため、庭の梅を折って詠んだ歌。梅の香りの不変と人の心の移ろいの対比。次に置かれた伊勢の梅の歌とも響き合う。",
+   "related": [
+    "初瀬（長谷寺）",
+    "宿の主人",
+    "梅",
+    "伊勢",
+    "藤原定家"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』45ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110045",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 22,
+   "poemId": "p022",
+   "author": "文屋康秀",
+   "anthology": "古今和歌集",
+   "anthology_no": 249,
+   "supplement": "是貞親王家の歌合で詠まれた題詠。秋風が吹くや否や草木がしおれる即時的な因果と、山風を荒ぶる存在として擬人化する機知。",
+   "related": [
+    "是貞親王家歌合",
+    "六歌仙",
+    "秋風",
+    "山風"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』115ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110115",
+    "checked_on": "2026-12-21"
+   }
+  }
+ ]
+}
