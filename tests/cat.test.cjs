@@ -1622,3 +1622,5 @@ test("M34 first daily topic wins, then a relationship line is eligible without i
 });
 
 require("../evaluation/daily-feed/snapshot.test.cjs");
+
+require("../evaluation/experience/audit.test.cjs");
