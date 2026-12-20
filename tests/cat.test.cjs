@@ -1476,6 +1476,26 @@ test("M28 first extra opportunity and daily waka quote use existing lookup",()=>
  assert.match(require("../cat.js").lookupForSpeech(e.text,e.meta).label,/9番/);
  for(const line of c.lines.slice(1))assert.equal(s.next(),line);
 });
+test("M39 anecdote supplements applied except two holds; collection links labelled",()=>{
+ const supplement=require("../data/anecdotes/supplement.json");
+ const byId=new Map(ANECDOTES.map(a=>[a.id,a]));
+ let applied=0;
+ for(const item of supplement){
+  const a=byId.get(item.id);assert.ok(a,item.id);
+  if(item.status==="verified"){
+   applied++;assert.equal(a.source,item.proposed_source);assert.equal(a.url,item.proposed_url);
+   assert.equal(a.review,"source-linked");
+   assert.equal(a.urlScope==="collection",item.url_scope==="collection",item.id);
+  }else{
+   assert.equal(a.url,"",item.id);assert.equal(a.review,"bibliographic-review-pending",item.id);
+  }
+ }
+ assert.equal(applied,37);
+ assert.deepEqual(ANECDOTES.filter(a=>a.review!=="source-linked").map(a=>a.id),["hanshan","tsuru"]);
+ const collection=ANECDOTES.find(a=>a.urlScope==="collection");
+ const info=lookupForSpeech(collection.text,{kind:"anecdote",anecdoteId:collection.id});
+ assert.match(info.referenceLabel,/収録全体/);assert.match(info.note,/収録全体/);
+});
 test("M38 extra slots disperse across categories and rotate within them",()=>{
  // Seed stored extra history: word used most recently, then living, cat,
  // waka oldest. The next extra must be waka, not the word (old policy).
