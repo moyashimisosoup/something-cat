@@ -160,7 +160,7 @@
   {
    "cat_line": "背中の顔は、ちょっと怖くて見入っちゃうね。",
    "category": "古典・昔話",
-   "confidence": "medium",
+   "confidence": "high",
    "fact": "壇ノ浦で滅んだ平家の武士の霊が宿ったとされる平家蟹は、甲羅の凹凸が怒った人の顔のように見えることから伝説と結びついた。",
    "fish": "ヘイケガニ（蟹）",
    "id": "heike-gani",
@@ -172,21 +172,21 @@
     "name": "関門時間旅行",
     "url": "https://kanmontime.com/heike-gani/"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "平家蟹の伝説",
-   "hold_reason": "出典の信頼性・伝説の扱いをさらに確認する。",
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "work": "日本大百科全書",
     "entry": "ヘイケガニ",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000204683",
+    "checked_on": "2026-12-21"
    }
   },
   {
    "cat_line": "季節外れの漁具は、魚も寄ってこないんだね。",
    "category": "古典・昔話",
-   "confidence": "medium",
+   "confidence": "high",
    "fact": "『枕草子』「すさまじきもの」では春の網代が興ざめなものに挙げられ、網代は冬に氷魚を捕る仕掛けと説明される。",
    "fish": "鮎（氷魚）",
    "id": "makura-ajiro",
@@ -198,16 +198,16 @@
     "name": "二階の窓から",
     "url": "https://secondf.qc-plus.jp/classical_literature/susamazikimono.html"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "枕草子の春の網代",
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鮎",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鮎"
+    "work": "全文全訳古語辞典",
+    "entry": "あじろ【網代】",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=200380000047000",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "cat_line": "鯉は昔から、ちょっと格が違ったんだね。",
@@ -263,7 +263,7 @@
   {
    "cat_line": "鮭のおじいさん、助け方が渋いね。",
    "category": "古典・昔話",
-   "confidence": "medium",
+   "confidence": "high",
    "fact": "岩手の伝承では、鷲に攫われた娘を淵から現れた老翁が送り届け、その正体は鮭の大助で、子孫は鮭を食べないと伝えられる。",
    "fish": "鮭",
    "id": "sake-osuke",
@@ -276,16 +276,16 @@
     "name": "日本伝承マップ",
     "url": "https://www.j-folklore.com/l/book_250_ep_181"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "鮭の大助",
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鮭",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鮭"
+    "work": "日本大百科全書",
+    "entry": "サケ",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000100473",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "cat_line": "一頭で七つの浦が賑わうなんて、さすがの大きさだね。",
@@ -397,16 +397,16 @@
     "name": "青空文庫アーカイブ",
     "url": "https://aozora.karashi.biz/ki/kino/tosa.html"
    },
-   "status": "hold",
+   "status": "candidate",
    "title": "土佐日記の鯛と米",
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鯛",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯛"
+    "work": "日本大百科全書",
+    "entry": "タイ（魚）",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000141257",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "cat_line": "見てしまったら、もう箸が進まない話だね。",
@@ -576,20 +576,20 @@
     "url": "https://fm38.jp/iwashi-kanji/",
     "locator": "「なぜイワシは『弱し』なのか」節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "iwashi-atama-shinjin",
     "lookup:fish-1"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鰯",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鰯"
+    "work": "日本国語大辞典",
+    "entry": "いわし【鰯】",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2002005701aeUpdx8SKl",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "saba-wo-yomu",
@@ -628,19 +628,19 @@
     "url": "https://recipe.suntory.co.jp/sp/topics/002/016/column",
     "locator": "「うなぎ登り」の由来を述べる段落"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "unagi-mariana-spawning"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "ウナギ",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: ウナギ"
+    "work": "デジタル大辞泉",
+    "entry": "うなぎのぼり",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001001589800",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "suzuki-chokan",
@@ -680,19 +680,19 @@
     "url": "https://www.woldviewfisheries.com/howto/burishusseuonamae-47269/",
     "locator": "「なぜ成長で名前が変わるのか」節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "lookup:fish-6"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鰤",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鰤"
+    "work": "デジタル大辞泉",
+    "entry": "ぶり【鰤】",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001016320300",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "uogokoro-mizugokoro",
@@ -806,19 +806,19 @@
     "url": "https://biz.trans-suite.jp/49235",
     "locator": "「語源は『三国志』にある」節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "uogokoro-mizugokoro"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "魚全般",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 魚全般"
+    "work": "デジタル大辞泉",
+    "entry": "水を得た魚のよう",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001017590700",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "manaita-no-koi",
@@ -909,8 +909,8 @@
     "url": "https://daily-drops.com/articles/hirame-name-tokyo-standard-karei-split",
     "locator": "「『左ヒラメに右カレイ』」節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "flatfish-eye-migration",
     "lookup:fish-9",
@@ -918,12 +918,12 @@
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "平目",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 平目"
+    "work": "日本大百科全書",
+    "entry": "ヒラメ",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000194462",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "tarafuku-tara",
@@ -962,20 +962,20 @@
     "url": "https://fustany.com/recipe/shakesakechigai-91248/",
     "locator": "「『しゃけ』の語源は？」節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "salmon-homing",
     "lookup:fish-3"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鮭",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鮭"
+    "work": "デジタル大辞泉",
+    "entry": "さけ【鮭】",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001007261000",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "aji-wa-aji",
@@ -989,19 +989,19 @@
     "url": "https://run-digital.com/kanji-jiten/sakanahen-san/",
     "locator": "「アジの名前の由来に4つの説」節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "lookup:fish-0"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鯵",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯵"
+    "work": "改訂新版 世界大百科事典",
+    "entry": "アジ",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102000108300",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "koi-to-koi",
@@ -1195,19 +1195,19 @@
     "url": "https://weathernews.jp/s/topics/202203/020055/amp.html",
     "locator": "はまぐりは縁起の良い貝だった、の節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "koinobori-ryumon"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "work": "日本大百科全書",
     "entry": "ハマグリ",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: ハマグリ"
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000190332",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "sanma-autumn-migration",
@@ -1505,7 +1505,7 @@
     "locator": "黄色脂肪腫の原因の節"
    },
    "confidence": "high",
-   "status": "hold",
+   "status": "candidate",
    "related": [
     "cat-taurine-fish",
     "lookup:fish-0",
@@ -1514,12 +1514,12 @@
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
-    "entry": "鯵",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯵"
+    "work": "改訂新版 世界大百科事典",
+    "entry": "ネコ",
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102005675900",
+    "checked_on": "2026-12-21"
+   }
   },
   {
    "id": "manekineko-tai",
@@ -1610,19 +1610,19 @@
     "url": "https://nittanwith.com/yoshinobori/",
     "locator": "吸盤状の腹びれの節"
    },
-   "confidence": "medium",
-   "status": "hold",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "ayu-tomozuri-territory"
    ],
    "checked_on": "2026-12-21",
    "encyclopedia": {
-    "work": "日本大百科全書／世界大百科事典（JapanKnowledgeSchool）",
+    "work": "改訂新版 世界大百科事典",
     "entry": "ヨシノボリ",
-    "status": "pending_jks_check",
-    "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
-   },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: ヨシノボリ"
+    "status": "confirmed_jks",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102007881700",
+    "checked_on": "2026-12-21"
+   }
   }
  ]
 }
