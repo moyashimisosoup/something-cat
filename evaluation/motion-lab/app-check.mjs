@@ -38,6 +38,17 @@ try{
  await earlyPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="ear-left"&&!document.querySelector(".environment-object"),null,{timeout:25000});
  await earlyPage.waitForSelector(".environment-object[data-kind=mouse]",{timeout:3000});
  await earlyPage.close();checks.push("M33 early awake idle notice precedes an actually visible event");
+ const relationPage=await regressionPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
+ relationPage.on("pageerror",e=>errors.push(e.message));
+ await relationPage.addInitScript(()=>{Math.random=()=>0;const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+ if(!localStorage.getItem("something-cat.meta.v1"))localStorage.setItem("something-cat.meta.v1",JSON.stringify({version:1,day:day-8,today:{touch:2},total:{touch:2}}));
+ if(!localStorage.getItem("something-cat.memory.v1"))localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));
+ });
+ await relationPage.goto("http://127.0.0.1:8766/_site/");await relationPage.locator("#cat").press("Enter");
+ assert.equal(await relationPage.locator("#speech").textContent(),"……おかえり。");
+ await relationPage.reload();await relationPage.locator("#cat").press("Enter");
+ assert.equal(await relationPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.filter(e=>e.meta.kind==="relationship").length),1);
+ await relationPage.close();checks.push("M34 real return greeting on an eight-day gap, no duplication after reload");
  const page=await regressionPage({viewport:{width:390,height:844},deviceScaleFactor:1});
  page.on("pageerror",e=>errors.push(e.message));await page.addInitScript(()=>{Math.random=()=>0;});
  await page.goto("http://127.0.0.1:8766/_site/");
