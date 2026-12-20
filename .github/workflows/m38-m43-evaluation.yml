@@ -11,6 +11,8 @@ on:
       - 'scripts/check-knowledge-links.cjs'
       - 'scripts/build-knowledge-links.cjs'
       - 'tests/knowledge-links.test.cjs'
+      - 'scripts/check-fish-stories.cjs'
+      - 'tests/fish-stories.test.cjs'
       - 'scripts/validate-lookup-data.cjs'
       - 'tests/candidates.test.cjs'
       - 'tests/lookup-connect.test.cjs'
@@ -51,6 +53,8 @@ jobs:
         run: |
           node scripts/check-knowledge-links.cjs
           node --test tests/knowledge-links.test.cjs
+          node scripts/check-fish-stories.cjs
+          node --test tests/fish-stories.test.cjs
       - name: M40-M42 evolving-world tests
         run: node --test evaluation/evolving-world/world-state.test.cjs
       - name: Upload comparison artifacts

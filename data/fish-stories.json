@@ -1,0 +1,1235 @@
+{
+ "version": 1,
+ "production_connected": false,
+ "checked_on": "2026-12-21",
+ "note": "魚が出てくる話の収集。出典は資料として引用し、factは独自要約、cat_lineは猫の一言案。転載しない。通常版表示への接続は未実施。",
+ "items": [
+  {
+   "cat_line": "魚の気持ちは、魚に聞くのがいちばん早いんだ。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『荘子』秋水篇では、濠のほとりで小魚の泳ぎを見た荘子が魚の楽しみを知ると言い、恵子と「魚でないのにどうして分かるか」をめぐって問答する。",
+   "fish": "儵魚（小魚）",
+   "id": "zhuangzi-hao-fish",
+   "related": [
+    "anecdote:zhuangzi-fish"
+   ],
+   "source": {
+    "locator": "『荘子』17.13の引用箇所",
+    "name": "University of Pennsylvania Language Log",
+    "url": "https://languagelog.ldc.upenn.edu/nll/?p=56790"
+   },
+   "status": "candidate",
+   "title": "荘子と恵子の濠梁の魚",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "滝を登る鯉は、泳ぐだけじゃ物足りなかったんだね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "中国の言い伝えでは激流を登りきった鯉だけが龍になるとされ、その姿は立身出世の願いを表す意匠になった。",
+   "fish": "鯉",
+   "id": "koi-ryumon",
+   "related": [
+    "koinobori-ryumon",
+    "koi-to-koi"
+   ],
+   "source": {
+    "locator": "水滴「龍門の鯉」の解説",
+    "name": "東京国立博物館1089ブログ",
+    "url": "http://www.tnm.jp/modules/rblog/1/2011/12/28/?lang=ja"
+   },
+   "status": "candidate",
+   "title": "鯉の滝登りと登竜門",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "踊る鯛を見たら、帰る時刻も忘れそうだね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "文部省唱歌「浦島太郎」では竜宮城のもてなしとして鯛や比目魚の舞踊が歌われるが、古代の浦島伝承には竜宮城やこの場面がないなど時代により内容が異なる。",
+   "fish": "鯛・平目",
+   "id": "urashima-tai-hirame",
+   "related": [
+    "anecdote:urashima",
+    "lookup:fish-4",
+    "lookup:fish-10"
+   ],
+   "source": {
+    "locator": "文部省唱歌「浦島太郎」二番",
+    "name": "お茶の水女子大学図書館リポジトリ",
+    "url": "https://teapot.lib.ocha.ac.jp/record/7808/files/40_163-169.pdf"
+   },
+   "status": "candidate",
+   "title": "浦島太郎と鯛・比目魚の舞踊",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "願いごとは、ほどほどが一番おいしいんだ。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "グリム童話では、魔法をかけられた王子だというヒラメを逃がした漁師が、妻の膨らみ続ける願いを繰り返し伝えに行く。",
+   "fish": "平目",
+   "id": "grimm-hirame",
+   "related": [
+    "anecdote:grimm-fisher",
+    "lookup:fish-10"
+   ],
+   "source": {
+    "locator": "「漁師とそのおかみさんの話」冒頭と底本情報",
+    "name": "青空書院",
+    "url": "https://aozorashoin.com/title/59746"
+   },
+   "status": "candidate",
+   "title": "漁師とそのおかみさん",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "明日の大魚より、今日の小魚ってことだね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "イソップ寓話では、大きく育ったら捕まえてほしいと命乞いする小魚に対し、漁師は確かな小さな獲物を不確かな約束より選ぶ。",
+   "fish": "小魚",
+   "id": "aesop-little-fish",
+   "related": [
+    "anecdote:aeso-fisher-small"
+   ],
+   "source": {
+    "locator": "The Fisherman & the Little Fish",
+    "name": "Library of Congress Read.gov",
+    "url": "https://read.gov/aesop/031.html"
+   },
+   "status": "candidate",
+   "title": "漁師と小さな魚",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "地面の下で暴れる魚は、さすがに止めてほしいね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "江戸時代には地中の鯰が動いて地震を起こすと考えられ、1855年の安政江戸地震後には地震鯰と鹿島大明神を題材にした鯰絵が江戸市中に出回った。",
+   "fish": "ナマズ",
+   "id": "namazu-e",
+   "related": [],
+   "source": {
+    "locator": "鯰絵紹介の冒頭解説",
+    "name": "東京大学地震研究所図書室",
+    "url": "https://www.eri.u-tokyo.ac.jp/tosho/panko/panko2024/works.html"
+   },
+   "status": "candidate",
+   "title": "地震鯰と鯰絵",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "背中の顔は、ちょっと怖くて見入っちゃうね。",
+   "category": "古典・昔話",
+   "confidence": "medium",
+   "fact": "壇ノ浦で滅んだ平家の武士の霊が宿ったとされる平家蟹は、甲羅の凹凸が怒った人の顔のように見えることから伝説と結びついた。",
+   "fish": "ヘイケガニ（蟹）",
+   "id": "heike-gani",
+   "related": [
+    "heike-suzuki"
+   ],
+   "source": {
+    "locator": "平家蟹の伝説と甲羅の解説",
+    "name": "関門時間旅行",
+    "url": "https://kanmontime.com/heike-gani/"
+   },
+   "status": "hold",
+   "title": "平家蟹の伝説",
+   "hold_reason": "出典の信頼性・伝説の扱いをさらに確認する。",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "季節外れの漁具は、魚も寄ってこないんだね。",
+   "category": "古典・昔話",
+   "confidence": "medium",
+   "fact": "『枕草子』「すさまじきもの」では春の網代が興ざめなものに挙げられ、網代は冬に氷魚を捕る仕掛けと説明される。",
+   "fish": "鮎（氷魚）",
+   "id": "makura-ajiro",
+   "related": [
+    "lookup:fish-8"
+   ],
+   "source": {
+    "locator": "「すさまじきもの」現代語訳と注",
+    "name": "二階の窓から",
+    "url": "https://secondf.qc-plus.jp/classical_literature/susamazikimono.html"
+   },
+   "status": "candidate",
+   "title": "枕草子の春の網代",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "鯉は昔から、ちょっと格が違ったんだね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『徒然草』第118段では、鯉は膠にも作られる粘りのある魚で、御前でも切られる高貴な魚だと述べられる。",
+   "fish": "鯉",
+   "id": "tsurezure-koi",
+   "related": [
+    "tsurezure-katsuo"
+   ],
+   "source": {
+    "locator": "第118段",
+    "name": "Wikisource『徒然草（國文大觀）』",
+    "url": "https://ja.wikisource.org/wiki/%E5%BE%92%E7%84%B6%E8%8D%89_%28%E5%9C%8B%E6%96%87%E5%A4%A7%E8%A7%80%29?oldid=240239"
+   },
+   "status": "candidate",
+   "title": "徒然草の鯉の羹",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "魚の出世にも、時代の波があるんだね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『徒然草』第119段では、鎌倉で珍重されるようになった鰹が、年寄りの若い頃には立派な人の前へ出されず頭も捨てられていたと語られる。",
+   "fish": "鰹",
+   "id": "tsurezure-katsuo",
+   "related": [
+    "hatsukatsuo-edo",
+    "lookup:fish-2"
+   ],
+   "source": {
+    "locator": "第119段",
+    "name": "Wikisource『徒然草（國文大觀）』",
+    "url": "https://ja.wikisource.org/wiki/%E5%BE%92%E7%84%B6%E8%8D%89_%28%E5%9C%8B%E6%96%87%E5%A4%A7%E8%A7%80%29?oldid=240239"
+   },
+   "status": "candidate",
+   "title": "徒然草の鎌倉の鰹",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "鮭のおじいさん、助け方が渋いね。",
+   "category": "古典・昔話",
+   "confidence": "medium",
+   "fact": "岩手の伝承では、鷲に攫われた娘を淵から現れた老翁が送り届け、その正体は鮭の大助で、子孫は鮭を食べないと伝えられる。",
+   "fish": "鮭",
+   "id": "sake-osuke",
+   "related": [
+    "salmon-homing",
+    "lookup:fish-3"
+   ],
+   "source": {
+    "locator": "鷲に攫われた娘を救った鮭の大助、『佐々木喜善全集1』出典表示",
+    "name": "日本伝承マップ",
+    "url": "https://www.j-folklore.com/l/book_250_ep_181"
+   },
+   "status": "candidate",
+   "title": "鮭の大助",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "一頭で七つの浦が賑わうなんて、さすがの大きさだね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "「鯨一頭捕れば七浦が潤う」という言い方は、鯨の肉・油・骨・鬚などが余すところなく利用され多くの人々を潤したことに由来すると説明される。",
+   "fish": "鯨（哺乳類）",
+   "id": "kujira-nanaura",
+   "related": [],
+   "source": {
+    "locator": "『七浦大漁繁昌之圖』の解説",
+    "name": "水産研究・教育機構『おさかな瓦版』No.24",
+    "url": "https://www.fra.go.jp/home/kenkyushokai/book/kawaraban/files/no24.pdf"
+   },
+   "status": "candidate",
+   "title": "鯨一頭捕れば七浦潤う",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "逃がした鯉が嫁に来るなんて、昔話は大胆だね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "新潟県南魚沼郡に伝わる昔話では、池へ放した鯉が娘の姿で現れて嫁となり、殿さまの三つの難題を解いて恩返しをする。",
+   "fish": "鯉",
+   "id": "koi-hoon",
+   "related": [],
+   "source": {
+    "locator": "『鯉の報恩』",
+    "name": "青山学院大学図書館 要素事典",
+    "url": "https://www.lib.agu.ac.jp/yousojiten/u.htm"
+   },
+   "status": "candidate",
+   "title": "鯉の報恩",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "葉っぱが魚になって戻るなんて、川の魔法だね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "佐賀の昔話では、筑後川を渡してくれた漁師へ弘法大師が葦の葉を託し、翌年その葉のようなエツが多く上がってきたとされ、葉を流した人物を徐福とする話もある。",
+   "fish": "エツ",
+   "id": "kobo-etsu",
+   "related": [],
+   "source": {
+    "locator": "内容紹介のあらすじと注記",
+    "name": "佐賀市電子図書館（佐賀県立図書館公開資料）",
+    "url": "https://web.d-library.jp/saga/g0102/libcontentsinfo/?conid=382383"
+   },
+   "status": "candidate",
+   "title": "弘法大師とえつの魚",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "船に跳び込む鱸は、縁起の自己主張が強いね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『平家物語』巻第一では、熊野参詣の船へ大きな鱸が躍り込み、平清盛らが吉兆として受け止めて食べたと語られる。",
+   "fish": "鱸",
+   "id": "heike-suzuki",
+   "related": [
+    "suzuki-chokan",
+    "lookup:fish-14"
+   ],
+   "source": {
+    "locator": "平家物語 巻第一「鱸の事」第三節",
+    "name": "古典ライブラリー",
+    "url": "https://kotenlibrary.jp/heike/01-03/"
+   },
+   "status": "candidate",
+   "title": "平家物語の鱸",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "鯛と米の交換、船の上では立派な買い物だね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『土佐日記』正月十四日の条では、精進を解くにあたり銭がなかったため、楫取が釣った鯛と米を取り替えたことが記される。",
+   "fish": "鯛",
+   "id": "tosa-tai",
+   "related": [
+    "lookup:fish-4"
+   ],
+   "source": {
+    "locator": "正月十四日の条",
+    "name": "青空文庫アーカイブ",
+    "url": "https://aozora.karashi.biz/ki/kino/tosa.html"
+   },
+   "status": "candidate",
+   "title": "土佐日記の鯛と米",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "見てしまったら、もう箸が進まない話だね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『今昔物語集』巻31第32話では、酔った物売りの女が売り物の鮨鮎の桶に吐いて混ぜたのを見た男が、以後鮨鮎を一切食べなくなったと語られる。",
+   "fish": "鮎",
+   "id": "konjaku-sushi-ayu",
+   "related": [
+    "lookup:fish-8"
+   ],
+   "source": {
+    "locator": "巻第三十一第三十二話",
+    "name": "古典ライブラリー",
+    "url": "https://kotenlibrary.jp/konjaku/31-32/"
+   },
+   "status": "candidate",
+   "title": "今昔物語集の鮨鮎",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "裳の糸で鮎を釣るなんて、即席の道具が冴えてるね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『日本書紀』では、神功皇后が針を曲げ裳の糸を釣り糸にして祈りながら釣ると鮎がかかり、松浦の女たちが四月に鮎を釣る習わしの由来になったと記される。",
+   "fish": "鮎",
+   "id": "jingu-ayu",
+   "related": [
+    "ayu-uranai",
+    "manyo-matsuura-ayu",
+    "lookup:fish-8"
+   ],
+   "source": {
+    "locator": "日本書紀 第75章 松浦の鮎釣り",
+    "name": "古典ライブラリー",
+    "url": "https://kotenlibrary.jp/nihonshoki/075/"
+   },
+   "status": "candidate",
+   "title": "神功皇后の松浦の鮎釣り",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "cat_line": "鮎釣りの娘たち、川辺の歌の主役だね。",
+   "category": "古典・昔話",
+   "confidence": "high",
+   "fact": "『万葉集』巻第五の松浦川に遊ぶ歌群では、玉島川で鮎を釣る娘たちとの贈答が歌われ、神功皇后の鮎釣り伝説の地とも結びつけて説明される。",
+   "fish": "鮎",
+   "id": "manyo-matsuura-ayu",
+   "related": [
+    "jingu-ayu",
+    "lookup:fish-8"
+   ],
+   "source": {
+    "locator": "万葉集 巻第五 853〜863番",
+    "name": "古典ライブラリー",
+    "url": "https://kotenlibrary.jp/manyoshu/05/0853/"
+   },
+   "status": "candidate",
+   "title": "万葉集の松浦川の鮎釣り娘",
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "tai-medetai-shu",
+   "title": "鯛と「めでたい」",
+   "fish": "鯛",
+   "category": "漢字・ことわざ・名前",
+   "fact": "鯛は姿の美しさに加え「めでたい」と音が通じることから祝いの魚とされ、魚偏に周を付けた字の由来には諸説がある。",
+   "cat_line": "めでたい日に、たいが出てくるのは音のご縁だね。",
+   "source": {
+    "name": "コトバンク『デジタル大辞泉』「鯛」",
+    "url": "https://kotobank.jp/word/%E9%AF%9B-556223",
+    "locator": "デジタル大辞泉「鯛」項"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "kusattemo-tai",
+    "lookup:fish-4"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "katsuo-katauo",
+   "title": "鰹と「堅魚」",
+   "fish": "鰹",
+   "category": "漢字・ことわざ・名前",
+   "fact": "カツオは干すと堅くなることから「堅魚（かたうお）」が縮まったという説があるが、もとの呼び名に後から当て字したという見方もあり諸説ある。",
+   "cat_line": "堅い魚と書いて、かつお。干すと本当に堅そうだね。",
+   "source": {
+    "name": "国立歴史民俗博物館研究報告第221集",
+    "url": "https://rekihaku.repo.nii.ac.jp/record/2791/files/kenkyuhokoku_221_06.pdf",
+    "locator": "カツオの語源を論じる冒頭部分"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "neko-ni-katsuobushi",
+    "lookup:fish-2"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "ayu-uranai",
+   "title": "鮎は占いの魚",
+   "fish": "鮎",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「鮎」の字は、神功皇后が遠征の成否を占ってアユを釣ったという伝承から魚偏に占を合わせたとする説があるが、縄張りを占める生態に結びつける説など諸説ある。",
+   "cat_line": "占いで釣れた魚だから、魚に占。なんだか当たる気がするね。",
+   "source": {
+    "name": "環境省せとうちネット「アユ」",
+    "url": "https://www.env.go.jp/water/heisa/heisa_net/setouchiNet/seto/g1/g1chapter1/ikimono/ayu.html",
+    "locator": "「鮎」の字と神功皇后の伝承を述べる段落"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "jingu-ayu",
+    "lookup:fish-8"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "iwashi-yowashi",
+   "title": "鰯は弱い魚",
+   "fish": "鰯",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「鰯」は日本で作られた国字で、水から上げるとすぐ弱る性質や「卑し」から転じたなど、名前と字の由来には諸説ある。",
+   "cat_line": "弱いと書くけど、群れで泳ぐ姿はちっとも弱そうじゃないね。",
+   "source": {
+    "name": "さかなのさ「魚へんに弱いと書いて『鰯』」",
+    "url": "https://fm38.jp/iwashi-kanji/",
+    "locator": "「なぜイワシは『弱し』なのか」節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "iwashi-atama-shinjin",
+    "lookup:fish-1"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "saba-wo-yomu",
+   "title": "鯖を読む",
+   "fish": "鯖",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「鯖を読む」は数をごまかす意味で、傷みやすい鯖を魚市で急いで数えた説や二尾一組で数えた説など由来は諸説ある。",
+   "cat_line": "数を数えるときは、さばを読まずにゆっくり数えよう。",
+   "source": {
+    "name": "コトバンク『ことわざを知る辞典』「鯖を読む」",
+    "url": "https://kotobank.jp/word/%E9%AF%96%E3%82%92%E8%AA%AD%E3%82%80-511586",
+    "locator": "ことわざを知る辞典「鯖を読む」解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "lookup:fish-5"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "unagi-nobori",
+   "title": "鰻登り",
+   "fish": "ウナギ",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「鰻登り」は、濡れた岩や滝さえ伝って登れるウナギの力にちなみ、物価などが急に上がる様子を表すとされる。",
+   "cat_line": "うなぎみたいに、ぐんぐん登っていくんだね。",
+   "source": {
+    "name": "サントリー レシピッタ",
+    "url": "https://recipe.suntory.co.jp/sp/topics/002/016/column",
+    "locator": "「うなぎ登り」の由来を述べる段落"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "unagi-mariana-spawning"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "suzuki-chokan",
+   "title": "鱸と張翰の帰郷",
+   "fish": "鱸",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「蓴羹鱸膾」は、秋風に故郷のじゅんさいの汁と鱸のなますを思い出して官職を捨て帰郷した張翰の故事から、故郷の味や望郷の念を表す。",
+   "cat_line": "秋風が吹くと、ふるさとの味を思い出すんだね。",
+   "source": {
+    "name": "コトバンク「蓴羹鱸膾」",
+    "url": "https://kotobank.jp/word/%E8%93%B4%E7%BE%B9%E9%B1%B8%E8%86%BE-689016",
+    "locator": "ことわざを知る辞典「蓴羹鱸膾」解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "heike-suzuki",
+    "lookup:fish-14"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "buri-shusseuo",
+   "title": "鰤は出世魚",
+   "fish": "鰤",
+   "category": "漢字・ことわざ・名前",
+   "fact": "ブリは成長につれて関東ではワカシ・イナダ・ワラサ、関西ではツバス・ハマチ・メジロなどと呼び名が変わり、元服や昇進で改名する風習に重ねて出世魚と呼ばれる。",
+   "cat_line": "大きくなるたび名前が変わるなんて、出世みたいだね。",
+   "source": {
+    "name": "ブリとハマチ・ワラサの違いは何？出世魚の呼び名",
+    "url": "https://www.woldviewfisheries.com/howto/burishusseuonamae-47269/",
+    "locator": "「なぜ成長で名前が変わるのか」節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "lookup:fish-6"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "uogokoro-mizugokoro",
+   "title": "魚心あれば水心",
+   "fish": "魚全般",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「魚心あれば水心」は相手の好意に応える気持ちを表し、もとは「魚、心あれば、水、心あり」という形だったと考えられている。",
+   "cat_line": "魚が水を思えば、水も魚を思う。仲良しだね。",
+   "source": {
+    "name": "コトバンク『ことわざを知る辞典』「魚心あれば水心」",
+    "url": "https://kotobank.jp/word/%E9%AD%9A%E5%BF%83%E3%81%82%E3%82%8C%E3%81%B0%E6%B0%B4%E5%BF%83-438938",
+    "locator": "ことわざを知る辞典解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "mizu-wo-eta-uo",
+    "uo-no-me-ni-mizu"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "kusattemo-tai",
+   "title": "腐っても鯛",
+   "fish": "鯛",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「腐っても鯛」は優れたものは衰えても値打ちを保つたとえで、祝いの最高級魚とされた鯛の格と、古くなっても姿の品位が残る様子が背景にあるとされる。",
+   "cat_line": "たいは、ちょっと古くなってもたいの顔をしているんだね。",
+   "source": {
+    "name": "コトバンク『ことわざを知る辞典』「腐っても鯛」",
+    "url": "https://kotobank.jp/word/%E8%85%90%E3%81%A4%E3%81%A6%E3%82%82%E9%AF%9B-3210022",
+    "locator": "ことわざを知る辞典解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "tai-medetai-shu",
+    "lookup:fish-4"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "nigashita-sakana",
+   "title": "逃がした魚は大きい",
+   "fish": "魚全般",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「逃がした魚は大きい」は、手に入れ損なったものが惜しさのために実際より価値があるように思えることを表す。",
+   "cat_line": "逃げた魚ほど、大きく見えるんだね。",
+   "source": {
+    "name": "コトバンク『デジタル大辞泉』「逃がした魚は大きい」",
+    "url": "https://kotobank.jp/word/%E9%80%83%E3%81%8C%E3%81%97%E3%81%9F%E9%AD%9A%E3%81%AF%E5%A4%A7%E3%81%8D%E3%81%84-591102",
+    "locator": "デジタル大辞泉項"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "uo-no-me-ni-mizu",
+   "title": "魚の目に水見えず",
+   "fish": "魚全般",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「魚の目に水見えず」は、水の中にいる魚が水に気づかないように、身近で関わりの深いものほどかえって気づきにくいことを表す。",
+   "cat_line": "いつもそばにあるものは、見えにくいんだね。",
+   "source": {
+    "name": "コトバンク『デジタル大辞泉』「魚の目に水見えず」",
+    "url": "https://kotobank.jp/word/%E9%AD%9A%E3%81%AE%E7%9B%AE%E3%81%AB%E6%B0%B4%E8%A6%8B%E3%81%88%E3%81%9A-438848",
+    "locator": "デジタル大辞泉項"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "uogokoro-mizugokoro"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "mizu-wo-eta-uo",
+   "title": "水を得た魚",
+   "fish": "魚全般",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「水を得た魚」は適した環境で生き生き活躍する様子を表し、『三国志』で劉備が諸葛亮を得たことを魚にとっての水にたとえた言葉に由来するとされる。",
+   "cat_line": "合う場所を見つけると、すいすい泳げるんだね。",
+   "source": {
+    "name": "TRANS.Biz「『水を得た魚』の意味とは？」",
+    "url": "https://biz.trans-suite.jp/49235",
+    "locator": "「語源は『三国志』にある」節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "uogokoro-mizugokoro"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "manaita-no-koi",
+   "title": "俎板の鯉",
+   "fish": "鯉",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「俎板の鯉」は料理されようとする鯉のように相手や運命に任せるしかない状態を表し、古くは「俎板の魚」とする例も多かった。",
+   "cat_line": "まな板の上では、もう泳げないね。",
+   "source": {
+    "name": "コトバンク『ことわざを知る辞典』「俎板の鯉」",
+    "url": "https://kotobank.jp/word/%E4%BF%8E%E6%9D%BF%E3%81%AE%E9%AF%89-635352",
+    "locator": "ことわざを知る辞典解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "koi-to-koi"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "neko-ni-katsuobushi",
+   "title": "猫に鰹節",
+   "fish": "鰹",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「猫に鰹節」は好物をそばに置いて過ちが起きやすい危険な状況を表し、江戸時代には猫を譲るとき鰹節を添える風習もあったとされる。",
+   "cat_line": "猫のそばに鰹節……それは我慢できないね。",
+   "source": {
+    "name": "コトバンク『ことわざを知る辞典』「猫に鰹節」",
+    "url": "https://kotobank.jp/word/%E7%8C%AB%E3%81%AB%E9%B0%B9%E7%AF%80-594783",
+    "locator": "ことわざを知る辞典解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "katsuo-katauo",
+    "lookup:fish-2"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "sanma-aki-katana",
+   "title": "秋刀魚は秋の刀",
+   "fish": "秋刀魚",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「秋刀魚」の表記は明治後半から大正にかけて一般化し、秋に多く獲れて銀色に光る細い体が刀を思わせることに由来するとされる。",
+   "cat_line": "秋の刀みたいに、きらりと光る魚だね。",
+   "source": {
+    "name": "MRO北陸放送「方言の世界を泳ぐ『秋刀魚』と『飛び魚』」",
+    "url": "https://newsdig.tbs.co.jp/articles/mro/1937176?display=1",
+    "locator": "「秋刀魚」表記の一般化を述べる段落"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "sanma-autumn-migration",
+    "lookup:fish-11"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "hirame-karei-me",
+   "title": "左平目に右鰈",
+   "fish": "平目・鰈",
+   "category": "漢字・ことわざ・名前",
+   "fact": "通常は目のある面を上にして腹側を手前に置くとヒラメは頭が左、カレイ類は右を向くが、ヌマガレイなど例外もあり絶対の法則ではない。",
+   "cat_line": "左がひらめ、右がかれい。でも例外もあるんだね。",
+   "source": {
+    "name": "DailyDrops Info「ヒラメの名前の由来は？」",
+    "url": "https://daily-drops.com/articles/hirame-name-tokyo-standard-karei-split",
+    "locator": "「『左ヒラメに右カレイ』」節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "flatfish-eye-migration",
+    "lookup:fish-9",
+    "lookup:fish-10"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "tarafuku-tara",
+   "title": "鱈腹とタラ",
+   "fish": "鱈",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「鱈腹（たらふく）食う」は貪食なタラに由来するという辞典の説明がある一方、「足らふ」に由来し鱈は当て字とする説もあり諸説ある。",
+   "cat_line": "たらふく食べたら、おなかがぽんぽんだね。",
+   "source": {
+    "name": "コトバンク「たら」",
+    "url": "https://kotobank.jp/word/%E3%81%9F%E3%82%89-563172",
+    "locator": "「鱈腹食べる」の由来を述べる段落"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "lookup:fish-7"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "sake-to-shake",
+   "title": "鮭は「さけ」か「しゃけ」か",
+   "fish": "鮭",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「しゃけ」は「さけ」の発音が変わった形とされ、酒との混同を避けた説やアイヌ語に結びつける説など由来には諸説ある。",
+   "cat_line": "さけとしゃけ、同じ魚なのに呼び方が二つあるね。",
+   "source": {
+    "name": "「しゃけ」と「鮭（さけ）」の違い・語源をプロが解説",
+    "url": "https://fustany.com/recipe/shakesakechigai-91248/",
+    "locator": "「『しゃけ』の語源は？」節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "salmon-homing",
+    "lookup:fish-3"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "aji-wa-aji",
+   "title": "鯵は味のよい魚",
+   "fish": "鯵",
+   "category": "漢字・ことわざ・名前",
+   "fact": "アジの名は味がよいことに由来するという説が新井白石『東雅』にも記される一方、「鯵」の旁の参については旬の旧暦3月説など諸説ある。",
+   "cat_line": "味がいいからあじ。覚えやすい名前だね。",
+   "source": {
+    "name": "RUN「魚へんに参で何と読む？」",
+    "url": "https://run-digital.com/kanji-jiten/sakanahen-san/",
+    "locator": "「アジの名前の由来に4つの説」節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "lookup:fish-0"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "koi-to-koi",
+   "title": "鯉と恋のしゃれ",
+   "fish": "鯉",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「及ばぬ鯉の滝登り」は「鯉」に「恋」を掛けたしゃれで、かなう見込みのない恋や、とうてい不可能なことを表す。",
+   "cat_line": "こいと恋、音が同じでしゃれになるんだね。",
+   "source": {
+    "name": "コトバンク『ことわざを知る辞典』「及ばぬ鯉の滝登り」",
+    "url": "https://kotobank.jp/word/%E5%8F%8A%E3%81%B0%E3%81%AC%E9%AF%89%E3%81%AE%E6%BB%9D%E7%99%BB%E3%82%8A-2236097",
+    "locator": "ことわざを知る辞典解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "manaita-no-koi",
+    "koi-ryumon"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "hamo-hamu",
+   "title": "鱧と「食む」",
+   "fish": "鱧",
+   "category": "漢字・ことわざ・名前",
+   "fact": "ハモの名は鋭い歯で「咬む」「食む」が訛ったとする説があり、「鱧」の字は本来別の魚を指し日本独自の用法でハモに当てられた。",
+   "cat_line": "はむ、はも。歯が鋭いから、かむ名前になったのかな。",
+   "source": {
+    "name": "徳島県「徳島水研だより」第59号",
+    "url": "https://www.pref.tokushima.lg.jp/file/attachment/178154.pdf",
+    "locator": "ハモの漢字と名前の由来を述べる段落"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "lookup:fish-15"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "iwashi-atama-shinjin",
+   "title": "鰯の頭も信心から",
+   "fish": "鰯",
+   "category": "漢字・ことわざ・名前",
+   "fact": "「鰯の頭も信心から」はつまらないものでも信じる人には尊く思われることを表し、節分に鰯の頭を柊に刺して魔よけとする風習が背景にあるとされる。",
+   "cat_line": "信じる気持ちがあれば、鰯の頭もありがたく見えるんだね。",
+   "source": {
+    "name": "コトバンク『ことわざを知る辞典』「鰯の頭も信心から」",
+    "url": "https://kotobank.jp/word/%E9%B0%AF%E3%81%AE%E9%A0%AD%E3%82%82%E4%BF%A1%E5%BF%83%E3%81%8B%E3%82%89-436927",
+    "locator": "ことわざを知る辞典解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "iwashi-yowashi",
+    "setsubun-hiiragi-iwashi",
+    "lookup:fish-1"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "hatsukatsuo-edo",
+   "title": "初鰹は旧暦四月の風物詩",
+   "fish": "鰹",
+   "category": "季節・生態・猫",
+   "fact": "江戸では旧暦4月に現れる初鰹が季節の訪れを告げる風物詩として浮世絵にも描かれた。",
+   "cat_line": "青葉のころに来る初ものだね、ぼくも匂いで季節を知るよ。",
+   "source": {
+    "name": "江戸東京博物館",
+    "url": "https://www.edo-tokyo-museum.or.jp/s-exhibition/nihonbashi2012/",
+    "locator": "歌川広重「東都名所年中行事 四月 日本橋初かつお」解説"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "tsurezure-katsuo",
+    "lookup:fish-2"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "doyo-unagi-gennai",
+   "title": "土用の丑の日と鰻、源内説は諸説の一つ",
+   "fish": "ウナギ",
+   "category": "季節・生態・猫",
+   "fact": "夏の土用の丑の日に鰻を食べる習慣は江戸時代に生まれたとされ、平賀源内の看板説のほか春木屋善兵衛説など諸説があり定説はない。",
+   "cat_line": "看板がきっかけかは諸説あり、でも夏の匂いは本物だね。",
+   "source": {
+    "name": "国立国会図書館 レファレンス協同データベース",
+    "url": "https://crd.ndl.go.jp/reference/detail?page=ref_view&id=1000190581",
+    "locator": "回答本文：諸説あるが一説では平賀源内が看板を書いたことから起こったという"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "unagi-mariana-spawning"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "setsubun-hiiragi-iwashi",
+   "title": "節分の柊鰯は鬼よけ",
+   "fish": "鰯",
+   "category": "季節・生態・猫",
+   "fact": "節分には焼いたイワシの頭をヒイラギの枝に刺した柊鰯を門口に置き、とげと魚の臭気で鬼を遠ざける魔よけとした。",
+   "cat_line": "鬼は臭いが苦手でも、ぼくは焼き魚の匂いが大好きだよ。",
+   "source": {
+    "name": "碧南市 広報へきなん／海浜水族館",
+    "url": "https://www.city.hekinan.lg.jp/material/files/group/4/1806_22.pdf",
+    "locator": "ヒイラギイワシの説明段落"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "iwashi-atama-shinjin",
+    "lookup:fish-1"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "koinobori-ryumon",
+   "title": "鯉のぼりと登龍門",
+   "fish": "鯉",
+   "category": "季節・生態・猫",
+   "fact": "鯉のぼりは江戸後期に生まれ、激流を上りきった鯉が竜になるという中国の竜門伝説が発想のもとになったとされる。",
+   "cat_line": "空を泳ぐ鯉はつかまえられないけど、願いは高く泳ぐね。",
+   "source": {
+    "name": "日本玩具博物館",
+    "url": "https://japan-toy-museum.org/archives/exhibition/special/%e3%80%8c%e7%ab%af%e5%8d%88%e3%81%ae%e7%af%80%e5%8f%a5%eef%bd%9e%e6%ad%a6%e8%80%85%e4%ba%a2%e5%bd%a2%e3%81%a8%e9%af%89%e3%81%ae%e3%81%bc%e3%82%8a%e3%80%8d",
+    "locator": "●鯉のぼり●の段落"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "koi-ryumon"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "hinamatsuri-hamaguri",
+   "title": "雛祭りの蛤は対の貝",
+   "fish": "ハマグリ",
+   "category": "季節・生態・猫",
+   "fact": "蛤の二枚の殻は同じ個体の対でなければ合わないことから夫婦和合の象徴とされ、雛祭りや婚礼の吸い物に用いられてきたと伝えられる。",
+   "cat_line": "ぴたりと合う相手がいるって、貝もなかなかロマンチックだね。",
+   "source": {
+    "name": "ウェザーニュース（歳時記×食文化研究所取材）",
+    "url": "https://weathernews.jp/s/topics/202203/020055/amp.html",
+    "locator": "はまぐりは縁起の良い貝だった、の節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "koinobori-ryumon"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "sanma-autumn-migration",
+   "title": "秋刀魚は秋に南下する",
+   "fish": "秋刀魚",
+   "category": "季節・生態・猫",
+   "fact": "サンマは回遊魚で、8月ごろ北海道沖から南下を始め9〜10月ごろ三陸沖、さらに南へと漁場が移り、秋の脂ののった魚として親しまれてきた。",
+   "cat_line": "秋の海から刀みたいな魚が下りてくる、煙の匂いでわかるよ。",
+   "source": {
+    "name": "川崎市",
+    "url": "https://www.city.kawasaki.jp/280/page/0000023820.html",
+    "locator": "くらし・産地：季節ごとの南下の説明"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "sanma-aki-katana",
+    "lookup:fish-11"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "salmon-homing",
+   "title": "鮭の母川回帰は高いが絶対ではない",
+   "fish": "鮭",
+   "category": "季節・生態・猫",
+   "fact": "シロザケは稚魚のときに覚えた川のにおいを手がかりに母川へ戻る回帰性が高いが、母川以外の川へ遡上する個体も数％以上確認されている。",
+   "cat_line": "故郷の匂いを覚えて帰るなんて、ぼくの帰り道よりずっと遠いね。",
+   "source": {
+    "name": "標津サーモン科学館館長寄稿／北海道広報",
+    "url": "https://www.hkk.or.jp/kouhou/file/no714_hokkaido.pdf",
+    "locator": "サケ（シロザケ）の生活史と誤解②の段落"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "sake-osuke",
+    "lookup:fish-3"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "unagi-mariana-spawning",
+   "title": "ニホンウナギの卵は西マリアナ海嶺で見つかった",
+   "fish": "ウナギ",
+   "category": "季節・生態・猫",
+   "fact": "2009年5月の新月期に西マリアナ海嶺南端部で天然のニホンウナギ受精卵31粒が採集され、産卵場の位置と時期を特定する決定的証拠となった。",
+   "cat_line": "川の魚だと思っていたら、産卵は遠い海の山のそばなんだね。",
+   "source": {
+    "name": "東京大学大気海洋研究所",
+    "url": "http://www.aori.u-tokyo.ac.jp/research/news/2011/files/unagi20110202.pdf",
+    "locator": "要旨および成果の概要1）ウナギ卵の発見"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "doyo-unagi-gennai"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "ayu-tomozuri-territory",
+   "title": "鮎の友釣りは縄張りを利用する",
+   "fish": "鮎",
+   "category": "季節・生態・猫",
+   "fact": "アユは苔のついた石を縄張りにして近づく他のアユに体当たりするため、その習性を利用して体当たりしたアユを釣る友釣りが生まれた。",
+   "cat_line": "自分の石を守る気持ちはわかるよ、ぼくにもお気に入りの場所があるから。",
+   "source": {
+    "name": "京都水族館（オリックス不動産プレスリリース）",
+    "url": "https://orix-realestate.co.jp/news/pdf/press_130710.pdf",
+    "locator": "アユの友釣り紹介段落"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "ayu-uranai",
+    "lookup:fish-8"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "flatfish-eye-migration",
+   "title": "平目と鰈は成長で目が片側へ回る",
+   "fish": "平目・鰈",
+   "category": "季節・生態・猫",
+   "fact": "ヒラメやカレイの幼魚は左右対称で両側に目があるが、成長にともない片方の目がもう一方の側へ回り、着底生活をする左右非対称な姿になる。",
+   "cat_line": "子どものころは普通の顔だったんだね、引っ越し上手な目だね。",
+   "source": {
+    "name": "葛西臨海水族園／東京ズーネット",
+    "url": "https://www.tokyo-zoo.net/news/temp/2002_01/takeda/topics.htm",
+    "locator": "〜変態の話〜の段落"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "hirame-karei-me",
+    "lookup:fish-9",
+    "lookup:fish-10"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "seahorse-male-pouch",
+   "title": "タツノオトシゴは雄が育児嚢で卵を守る",
+   "fish": "タツノオトシゴ",
+   "category": "季節・生態・猫",
+   "fact": "タツノオトシゴの仲間では雄の腹に育児嚢があり、雌が産み付けた卵を孵化するまで雄がその中で守る。",
+   "cat_line": "お父さんのポケットで育つなんて、温かそうでいいね。",
+   "source": {
+    "name": "鳥羽水族館 生きもの図鑑",
+    "url": "https://aquarium.co.jp/picturebook/hippocampus-coronatus.html",
+    "locator": "タツノオトシゴ解説文"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "kumanomi-sex-change"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "kumanomi-sex-change",
+   "title": "クマノミは群れの順位で性転換する",
+   "fish": "クマノミ",
+   "category": "季節・生態・猫",
+   "fact": "クマノミは成長にともないオスからメスへ性転換し、群れで最も大きい個体がメス、2番目がオスとなり、メスがいなくなるとオスがメスに変わる。",
+   "cat_line": "一番大きい子がお母さん役になる、群れのルールはきっちりしてるね。",
+   "source": {
+    "name": "葛西臨海水族園／東京ズーネット",
+    "url": "https://www.tokyo-zoo.net/kasai/encyclopedia/yellowtail-clownfish/index.html",
+    "locator": "クマノミの性転換の節"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "seahorse-male-pouch"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "electric-eel-voltage",
+   "title": "デンキウナギは探査と攻撃で電気を使い分ける",
+   "fish": "デンキウナギ",
+   "category": "季節・生態・猫",
+   "fact": "デンキウナギは体の後半の弱い電気で餌を探し、前半の強い電気で餌や敵をしびれさせ、電圧は800Vほどにもなるという。",
+   "cat_line": "800ボルトは近づけないね、ぼくは静電気でもびっくりするのに。",
+   "source": {
+    "name": "ミツカン水の文化センター 機関誌『水の文化』44号",
+    "url": "https://www.mizu.gr.jp/kikanshi/no44/06.html",
+    "locator": "デンキウナギの感電体験の段落"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "fugu-tetrodotoxin"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "fugu-tetrodotoxin",
+   "title": "フグ毒テトロドトキシンは部位で強さが違う",
+   "fish": "フグ",
+   "category": "季節・生態・猫",
+   "fact": "フグは猛毒テトロドトキシンを持ち、毒力は種類や部位で大きく異なって一般に肝臓・卵巣・皮が強いため、食用できる種類と部位が定められている。",
+   "cat_line": "美味しそうでも素人判断はだめだね、毒は目に見えないから。",
+   "source": {
+    "name": "厚生労働省 自然毒のリスクプロファイル",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_01.html",
+    "locator": "概要版：フグの種および有毒部位"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "cat-raw-fish-caution"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "cat-taurine-fish",
+   "title": "猫はタウリンを体内で作れない",
+   "fish": "魚介類全般",
+   "category": "季節・生態・猫",
+   "fact": "猫は人間や犬と違って生理的に必要なタウリンを体内で作れないため食事から取る必要があり、タウリンは魚介類や動物の内臓に多く含まれる。",
+   "cat_line": "ぼくが魚を欲しがるのには、体の事情もあるんだよ。",
+   "source": {
+    "name": "環境省 飼い主のためのペットフード・ガイドライン",
+    "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide/pdf/full.pdf",
+    "locator": "1-1 必要な栄養素の違い、猫のタウリン欠乏症メモ"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "cat-raw-fish-caution"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "cat-raw-fish-caution",
+   "title": "猫への生魚にはビタミンB1分解酵素などの注意がある",
+   "fish": "鱒・鱈・鰊・平目・鯉等",
+   "category": "季節・生態・猫",
+   "fact": "一部の生魚はビタミンB1を分解する酵素を持ち欠乏症を起こしやすいため加熱が勧められ、生の肉魚は寄生虫や細菌性中毒の可能性からも加熱した方が安全とされる。",
+   "cat_line": "生のままが好きでも、火を通した方がぼくには安心なんだね。",
+   "source": {
+    "name": "環境省 飼い主のためのペットフード・ガイドライン",
+    "url": "https://www.env.go.jp/nature/dobutsu/aigo/2_data/pamph/petfood_guide/pdf/full.pdf",
+    "locator": "注意が必要なもの、および生魚に関する段落"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "cat-bluefish-caution",
+    "lookup:fish-7",
+    "lookup:fish-10",
+    "lookup:fish-12"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "cat-bluefish-caution",
+   "title": "青魚ばかりの偏食は黄色脂肪症の原因になりうる",
+   "fish": "鯵・鯖・鰹等",
+   "category": "季節・生態・猫",
+   "fact": "魚に多い不飽和脂肪酸を過剰に取りビタミンEが相対的に不足すると、猫の脂肪が酸化・変性して炎症を起こす黄色脂肪症につながることがある。",
+   "cat_line": "好きな魚ばかり食べ続けるのは、ぼくにも良くないんだね。",
+   "source": {
+    "name": "アニコム損保 猫との暮らし大百科（獣医師監修）",
+    "url": "https://www.anicom-sompo.co.jp/nekonoshiori/5171.html",
+    "locator": "黄色脂肪腫の原因の節"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "cat-taurine-fish",
+    "lookup:fish-0",
+    "lookup:fish-2",
+    "lookup:fish-5"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "manekineko-tai",
+   "title": "招き猫が持つ鯛は富と繁栄の象徴とされる",
+   "fish": "鯛",
+   "category": "季節・生態・猫",
+   "fact": "招き猫の由来は定かでなく諸説あるが、持っている小判や鯛などのアイテムにはそれぞれ意味があり、鯛は富や繁栄の象徴と紹介される。",
+   "cat_line": "ぼくが鯛を抱えたら、福もお魚も招けるかな。",
+   "source": {
+    "name": "JAL SKYWARD+",
+    "url": "https://skywardplus.jal.co.jp/plus_one/other/manekineko",
+    "locator": "招き猫が持っているものの意味は？の節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "tai-medetai-shu",
+    "lookup:fish-4"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "coelacanth-living-fossil",
+   "title": "シーラカンスは生きる化石と呼ばれる",
+   "fish": "シーラカンス",
+   "category": "季節・生態・猫",
+   "fact": "シーラカンスは3億5千万年前から深海で生き続けてきた生きる化石とされ、沼津では冷凍個体と剥製が展示されている。",
+   "cat_line": "3億年以上も海にいる先輩だね、ぼくは昼寝で負けてるよ。",
+   "source": {
+    "name": "沼津観光ポータル",
+    "url": "https://numazukanko.jp/spot/10022",
+    "locator": "沼津港深海水族館～シーラカンス・ミュージアム～紹介文"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "lungfish-air-breathing"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "lungfish-air-breathing",
+   "title": "肺魚は乾季に空気呼吸でしのぐ",
+   "fish": "ハイギョ",
+   "category": "季節・生態・猫",
+   "fact": "肺魚は溶存酸素が十分な水中ではえら呼吸をするが、乾季には泥底に潜って休眠し、その間はうきぶくろで空気呼吸をしてしのぐ。",
+   "cat_line": "水がなくなっても息をして待つなんて、寝て待つ達人だね。",
+   "source": {
+    "name": "コトバンク 改訂新版 世界大百科事典",
+    "url": "https://kotobank.jp/word/%E3%81%AF%E3%81%84%E3%81%8E%E3%82%88-3133981",
+    "locator": "ハイギョ解説の生態段落"
+   },
+   "confidence": "high",
+   "status": "candidate",
+   "related": [
+    "coelacanth-living-fossil"
+   ],
+   "checked_on": "2026-12-21"
+  },
+  {
+   "id": "yoshinobori-sucker",
+   "title": "ヨシノボリは吸盤状の腹びれで石に張り付く",
+   "fish": "ヨシノボリ",
+   "category": "季節・生態・猫",
+   "fact": "ヨシノボリは左右の腹びれが癒合した吸盤で川底の石に体を固定し、流れの速い瀬でも流されずに定位できる。",
+   "cat_line": "足の裏でぺたりと張り付くんだね、ぼくの肉球とは違う技だね。",
+   "source": {
+    "name": "日淡といっしょ",
+    "url": "https://nittanwith.com/yoshinobori/",
+    "locator": "吸盤状の腹びれの節"
+   },
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [
+    "ayu-tomozuri-territory"
+   ],
+   "checked_on": "2026-12-21"
+  }
+ ]
+}
