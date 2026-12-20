@@ -1,0 +1,2134 @@
+{
+ "checked_on": "2026-12-21",
+ "items": [
+  {
+   "cat_line": "最初のゴールは、桃を入れる籠だったんだね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「バスケットボール」項目で確認すべき（未直接確認）",
+   "fact": "バスケットボールは1891年12月にアメリカのネイスミスの授業で18人の学生が9対9に分かれて初めて行われ、ゴールには桃の収穫用の籠が使われた。",
+   "id": "trivia-broad-basketball",
+   "reading": "ばすけっとぼーる",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「バスケットボール」",
+    "locator": "日本大百科全書「バスケットボール」1891年12月の初ゲームの段落",
+    "name": "コトバンク（日本大百科全書）",
+    "url": "https://kotobank.jp:443/word/%E3%81%B0%E3%81%99%E3%81%91%E3%81%A4%E3%81%A8%E3%81%BC%E3%83%BC%E3%82%8B-3164147"
+   },
+   "status": "candidate",
+   "title": "バスケットボールの誕生"
+  },
+  {
+   "cat_line": "京都から東京まで、たすきでつないだんだね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「駅伝競走」項目で確認すべき（未直接確認）",
+   "fact": "駅伝が日本で初めて開催されたのは1917年で、京都・東京間の約500kmを2チーム各23名の走者が3日間かけて走り継いだ東海道駅伝徒歩競走が始まりである。",
+   "id": "trivia-broad-ekiden",
+   "reading": "えきでん",
+   "related": [
+    "trivia-broad-marathon"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「駅伝競走」",
+    "locator": "1917年東海道駅伝徒歩競走の段落",
+    "name": "内閣府 Highlighting Japan 公式「人と人とをつなぐ駅伝」",
+    "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/201910/201910_04_jp.html"
+   },
+   "status": "candidate",
+   "title": "駅伝のはじまり"
+  },
+  {
+   "cat_line": "輪っか五つで、世界が集まる印なんだね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「オリンピック・シンボル」項目で確認すべき（未直接確認）",
+   "fact": "五輪マークの結び合う5つの輪は5大陸の団結と世界中から選手が集まることを表し、5色に地色の白を加えると世界の国旗のほとんどを描けるとクーベルタンが書き残した。",
+   "id": "trivia-broad-gorin",
+   "reading": "ごりんまーく",
+   "related": [
+    "trivia-broad-marathon"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「オリンピック・シンボル」",
+    "locator": "五輪マークの意味を説明する冒頭段落",
+    "name": "日本オリンピック委員会（JOC）公式「オリンピック・シンボル」",
+    "url": "https://www.joc.or.jp/olympism/principles/symbol/"
+   },
+   "status": "candidate",
+   "title": "五輪マーク"
+  },
+  {
+   "cat_line": "碁盤は宇宙、碁石は星、という話もあるね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「囲碁」項目で確認すべき（未直接確認）",
+   "fact": "囲碁のはじまりは約四千年前の中国といわれるが、インドやチベット発祥の異説もあり、はっきりしたことは分かっていない。",
+   "id": "trivia-broad-igo",
+   "reading": "いごのきげん",
+   "related": [
+    "trivia-broad-shogi-mochigoma"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「囲碁」",
+    "locator": "「囲碁の起源」の項",
+    "name": "日本棋院 公式「囲碁の歴史」",
+    "url": "https://www.nihonkiin.or.jp/teach/history/"
+   },
+   "status": "candidate",
+   "title": "囲碁の起源"
+  },
+  {
+   "cat_line": "蛙と蛇となめくじが、ぐるぐる勝ち合うんだね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「じゃんけん」項目で確認すべき（未直接確認）",
+   "fact": "じゃんけんのもとは中国から伝来した拳遊びとされ、蛙・蛇・なめくじの三すくみの虫拳から石拳が生まれた時期は1804年から1843年ごろと推定される説がある。",
+   "id": "trivia-broad-janken",
+   "reading": "じゃんけんとむしけん",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「じゃんけん」",
+    "locator": "回答(2)『伝承遊び考4』と(3)『拳の文化史』の紹介箇所",
+    "name": "レファレンス協同データベース（国立国会図書館）",
+    "url": "https://crd.ndl.go.jp/reference/entry/reference/show?dtltbs=1&mcmd=25&st=update&asc=desc&tt=2210008&tt_lk=1&tcd=2210008&tcd_lk=1&page=ref_view&ldtl=1&id=1000362787"
+   },
+   "status": "candidate",
+   "title": "じゃんけんと虫拳"
+  },
+  {
+   "cat_line": "一度静かになって、また人気が戻ったんだね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「けん玉」項目で確認すべき（未直接確認）",
+   "fact": "けん玉の前身である日月ボールは1900年代前半から半ばに人気があったが衰え、1976年に東京けん玉クラブと日本けん玉協会の活動が注目されて再びブームになった。",
+   "id": "trivia-broad-kendama",
+   "reading": "けんだまとにちげつぼーる",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「けん玉」",
+    "locator": "冒頭の日月ボールと1976年ブームの段落",
+    "name": "日本けん玉協会 公式 JKA History",
+    "url": "https://kendama.or.jp/english/history/jka-history/"
+   },
+   "status": "candidate",
+   "title": "けん玉と日月ボール"
+  },
+  {
+   "cat_line": "半端な数字には、王女さまの話がついてるね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "マラソンの42.195kmは1924年のパリ大会から正式な距離とされ、1908年のロンドン大会で王女の希望によりスタート地点が移って延びた距離にならったといわれている。",
+   "id": "trivia-broad-marathon",
+   "reading": "まらそん",
+   "related": [
+    "trivia-broad-gorin",
+    "trivia-broad-ekiden"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「マラソン」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102007261300",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "回答③児童書の「マラソンの由来と距離のなぞ」紹介箇所",
+    "name": "レファレンス協同データベース（国立国会図書館）",
+    "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000276595&page=ref_view"
+   },
+   "status": "candidate",
+   "title": "マラソンの42.195km"
+  },
+  {
+   "cat_line": "取った駒が、味方になって戻ってくるんだね。",
+   "category": "スポーツ・遊び",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「将棋」項目で確認すべき（未直接確認）",
+   "fact": "将棋では相手から取った駒を自分の駒として盤上に打てる持ち駒のルールが日本で始まり、この日本独自の再使用が将棋を複雑で奥深いものにした。",
+   "id": "trivia-broad-shogi-mochigoma",
+   "reading": "しょうぎのもちごま",
+   "related": [
+    "trivia-broad-igo"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「将棋」",
+    "locator": "「画期的な駒の再使用ルール」の項",
+    "name": "日本将棋連盟 公式「日本将棋の歴史(1)」",
+    "url": "https://www.shogi.or.jp/history/story/"
+   },
+   "status": "candidate",
+   "title": "将棋の持ち駒"
+  },
+  {
+   "cat_line": "1秒を、原子の振動で数えるんだね。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "1秒は1967年から天文ではなく原子で定義され、セシウム133原子の遷移に対応する放射の周期の91億9263万1770倍の継続時間とされる。",
+   "id": "trivia-broad-byou-teigi",
+   "reading": "いちびょうのていぎ",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "日本大百科全書「秒」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000194083",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "「国際単位系SIにおける秒の定義」節",
+    "name": "情報通信研究機構「日本標準時」",
+    "url": "https://www.nict.go.jp/sts/jst.html"
+   },
+   "status": "candidate",
+   "title": "1秒の定義"
+  },
+  {
+   "cat_line": "12は、分けやすい数なんだね。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "1ダースは12個、12ダースは1グロスで144個。12でまとめる考えは、1年が月の周期のほぼ12倍であることに由来するともいわれてるんだ。",
+   "id": "trivia-broad-dozen-juuni",
+   "reading": "だーすとじゅうに",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「ダース」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102004535000",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "世界大百科事典「十二進法」冒頭（ダース・グロス）",
+    "name": "コトバンク「十二進法」（世界大百科事典収録）",
+    "url": "https://kotobank.jp/word/%E5%8D%81%E4%BA%8C%E9%80%B2%E6%B3%95-527430"
+   },
+   "status": "candidate",
+   "title": "ダースと12"
+  },
+  {
+   "cat_line": "丸の大きさが変わっても、比は同じなんだ。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "円周率は円周の直径に対する比で、どの円でも一定の約3.14159。アルキメデスは正96角形を用いてその範囲を理論的に示した。",
+   "id": "trivia-broad-enshuritsu",
+   "reading": "えんしゅうりつ",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "日本大百科全書「円周率」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000033626",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "世界大百科事典「円周率」冒頭とアルキメデスの段落",
+    "name": "コトバンク「円周率」（世界大百科事典収録）",
+    "url": "https://kotobank.jp/word/%E5%86%86%E5%91%A8%E7%8E%87-38162"
+   },
+   "status": "candidate",
+   "title": "円周率"
+  },
+  {
+   "cat_line": "4桁ずつ、名前が変わるんだ。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "日本語の大きな数は4桁ごとに区切り、万は10の4乗、億は10の8乗、兆は10の12乗、京は10の16乗と、1万倍ごとに新しい名が付く。",
+   "id": "trivia-broad-kanji-ookina-kazu",
+   "reading": "まんおくちょうけい",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "日本大百科全書「命数法」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000224172",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "ブリタニカ「命数法」（万・億・兆・京の値）",
+    "name": "コトバンク「命数法」（ブリタニカ国際大百科事典収録）",
+    "url": "https://kotobank.jp/word/%E5%91%BD%E6%95%B0%E6%B3%95-141112"
+   },
+   "status": "candidate",
+   "title": "万・億・兆・京"
+  },
+  {
+   "cat_line": "分銅じゃなく、自然の決まりが基準なんだ。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "キログラムは2019年5月20日から、国際キログラム原器という分銅ではなく、普遍的な物理定数であるプランク定数に基づいて定義されるようになった。なお百科事典項目は国際キログラム原器基準の旧説明のため、2019年のプランク定数基準への変更は別資料で裏付ける。",
+   "id": "trivia-broad-kilogram-teigi",
+   "reading": "きろぐらむのていぎへんこう",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "日本大百科全書「キログラム」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000070566",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "冒頭要旨（2019年5月20日、原器からプランク定数へ）",
+    "name": "産業技術総合研究所「キログラムの新しい定義」",
+    "url": "https://staff.aist.go.jp/n.kuramoto/1221-1227_電通会誌12月_05.pdf"
+   },
+   "status": "candidate",
+   "title": "キログラムの定義変更"
+  },
+  {
+   "cat_line": "地球を測って、ものさしを作ったんだ。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "メートルは当初、地球の子午線の赤道から北極までの長さの1000万分の1と定められ、測量に基づいてメートル原器が作られた。",
+   "id": "trivia-broad-meter-yurai",
+   "reading": "めーとるのゆらい",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "日本大百科全書「メートル」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000224513",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "「メートルの定義の変遷」節",
+    "name": "産業技術総合研究所 計量標準総合センター「長さ：メートル」",
+    "url": "https://unit.aist.go.jp/nmij/library/mise_en_pratique/length/"
+   },
+   "status": "candidate",
+   "title": "メートルの由来"
+  },
+  {
+   "cat_line": "尺も升も、昔のものさしなんだ。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "尺貫法は長さの尺、容積の升、質量の貫を基本とする日本の伝統的な単位系で、1959年に原則廃止され、1966年以後はメートル法に統一された。",
+   "id": "trivia-broad-shakkanho",
+   "reading": "しゃっかんほう",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「尺貫法」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102003420900",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "世界大百科事典「尺貫法」冒頭（廃止と統一の年）",
+    "name": "コトバンク「尺貫法」（世界大百科事典収録）",
+    "url": "https://kotobank.jp/word/%E5%B0%BA%E8%B2%AB%E6%B3%95-76054"
+   },
+   "status": "candidate",
+   "title": "尺貫法"
+  },
+  {
+   "cat_line": "何もない、を数にするってすごいね。",
+   "category": "単位・数",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "0を空位の記号としてだけでなく数として扱い計算法を確立したのはインドとされ、7世紀のブラフマグプタが0の計算を扱ったともいわれてるんだ。",
+   "id": "trivia-broad-zero-hakken",
+   "reading": "ぜろのはっけん",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "日本大百科全書「ゼロ」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000133250",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "世界大百科事典「ゼロ」インドとブラフマグプタの段落",
+    "name": "コトバンク「ゼロ」（世界大百科事典・日本大百科全書収録）",
+    "url": "https://kotobank.jp/word/%E3%81%9C%E3%82%8D-3157501"
+   },
+   "status": "candidate",
+   "title": "0の発見"
+  },
+  {
+   "cat_line": "湖の形が、楽器に見えたんだね。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "滋賀県の琵琶湖は日本最大の湖で、古くは淡海や近江の海と呼ばれた。琵琶湖の名は楽器の琵琶に形が似ることに由来するともいわれてるんだ。",
+   "id": "trivia-broad-biwako-namae",
+   "reading": "びわこのなとかたち",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "世界大百科事典「琵琶湖」",
+    "locator": "世界大百科事典「琵琶湖」冒頭と日本大百科全書「歴史」節",
+    "name": "コトバンク「琵琶湖」（世界大百科事典・日本大百科全書収録）",
+    "url": "https://kotobank.jp/word/%E7%90%B5%E7%90%B6%E6%B9%96-122029"
+   },
+   "status": "candidate",
+   "title": "琵琶湖の名と形"
+  },
+  {
+   "cat_line": "山の高さは、角度で測るんだね。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "富士山の標高3776mが決まったのは1926年で、陸地測量部が水準原点から麓の三角点まで水準測量し、山頂へは高低角を測って間接的に求めた。",
+   "id": "trivia-broad-fujisan-takasa",
+   "reading": "ふじさんのたかさ",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「富士山」",
+    "locator": "「富士山の高さ（標高）は」節",
+    "name": "国土地理院 ことばのミニ辞典第32回「標高－富士山の高さ－」",
+    "url": "https://www.gsi.go.jp/common/000222935.pdf"
+   },
+   "status": "candidate",
+   "title": "富士山の高さ3776m"
+  },
+  {
+   "cat_line": "名前の候補から選ばれた地名なんだね。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "1869年に蝦夷地は北海道と命名された。松浦武四郎が候補に挙げた「北加伊道」がもとになったともいわれてるんだ。",
+   "id": "trivia-broad-hokkaido-namae",
+   "reading": "ほっかいどうのなづけ",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「北海道」",
+    "locator": "B節（北加伊道）とE節（1869年命名）",
+    "name": "北海道立文書館 展示解説「文書が語る北海道の歴史」",
+    "url": "https://www.pref.hokkaido.lg.jp/sm/mnj/tenji/old/tenji.html"
+   },
+   "status": "candidate",
+   "title": "北海道の名付け"
+  },
+  {
+   "cat_line": "見えない線の上に、建物が立ってるんだ。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "東経135度子午線は1886年に日本標準時として制定され1888年から施行された。明石市では子午線が通ることを示す標識や天文科学館が建てられた。",
+   "id": "trivia-broad-hyojunji-shigosen",
+   "reading": "にほんひょうじゅんじしごせんとあかし",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「標準時」",
+    "locator": "概要（1886年制定、1888年施行、標識と天文科学館）",
+    "name": "明石市「日本標準時子午線関係資料」",
+    "url": "https://www.city.akashi.lg.jp/bunka/b_shinkou_ka/nihonhyoujyunji.html"
+   },
+   "status": "candidate",
+   "title": "日本標準時子午線と明石"
+  },
+  {
+   "cat_line": "東京が、東のはしと南のはしなんだね。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "国土地理院の表では日本の最東端は東京都の南鳥島、最西端は沖縄県の与那国島、最南端は東京都の沖ノ鳥島、最北端は北海道の択捉島とされる。",
+   "id": "trivia-broad-nihon-hashikko",
+   "reading": "にほんのとうざいなんぼくたん",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「南鳥島」「沖ノ鳥島」",
+    "locator": "東西南北端の経度緯度表",
+    "name": "国土地理院「日本の東西南北端点の経度緯度」",
+    "url": "https://www.gsi.go.jp/KOKUJYOHO/center.htm"
+   },
+   "status": "candidate",
+   "title": "日本の東西南北端"
+  },
+  {
+   "cat_line": "島が増えたんじゃなく、数え方が細かくなったんだ。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "国土地理院が2023年に電子国土基本図で一定条件のもと数えた日本の島は14125島で、従来の6852島との差は測量と地図表現の詳細化による。",
+   "id": "trivia-broad-nihon-shima-kazu",
+   "reading": "にほんのしまのかず",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「島」",
+    "locator": "概要（14125島、周囲長0.1km以上、6852島との比較）",
+    "name": "国土地理院「我が国の島を数えました」2023年2月28日",
+    "url": "https://www.gsi.go.jp/kihonjohochousa/pressrelease20230228.html"
+   },
+   "status": "candidate",
+   "title": "日本の島の数14125"
+  },
+  {
+   "cat_line": "山の名前が、県の名前になったんだね。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "静岡県名の由来には諸説あり、1869年に府中藩の改称で「静岡」が採用され、「シズ」は賤機山に由来するともいわれてるんだ。",
+   "id": "trivia-broad-shizuoka-namae",
+   "reading": "しずおかのなのゆらい",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": {
+     "name": "改訂新版 世界大百科事典「静岡［市］」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=102003252800",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "静岡県の変遷・県名由来の注記",
+    "name": "静岡県統計「県・市町村の変遷」",
+    "url": "http://toukei.pref.shizuoka.jp/toukeikikakuhan/page/nenkan/documents/01_1.pdf"
+   },
+   "status": "candidate",
+   "title": "静岡の名の由来"
+  },
+  {
+   "cat_line": "東京は、詔書で決まった名前なんだ。",
+   "category": "地理・地名の由来",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "1868年7月17日、「江戸を東京と称す」との詔書が出され、江戸は東国第一の大鎮として位置付けられたうえで東京と定められた。",
+   "id": "trivia-broad-tokyo-namae",
+   "reading": "えどからとうきょうへ",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「東京」",
+    "locator": "本文（1868年7月17日、東国第一の大鎮）",
+    "name": "国立公文書館 デジタル展示「江戸を東京と定める」",
+    "url": "https://www.archives.go.jp/exhibition/digital/henbou/contents/03.html"
+   },
+   "status": "candidate",
+   "title": "江戸から東京へ"
+  },
+  {
+   "cat_line": "地球の夕焼けが、月に映ってるんだね。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "皆既月食の月は真っ暗にならず赤銅色に見える。地球の大気を通り抜けた赤い光が屈折して影の中に入り、月面をかすかに照らすためである。",
+   "id": "trivia-broad-gesshoku-aka",
+   "reading": "かいきげっしょくのあかいつき",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「月食」",
+    "locator": "「皆既中の月の色」節",
+    "name": "国立天文台「月食とは」",
+    "url": "https://www.nao.ac.jp/astro/basic/lunar-eclipse.html"
+   },
+   "status": "candidate",
+   "title": "皆既月食の赤い月"
+  },
+  {
+   "cat_line": "北の目印も、長い目で見れば交代するんだ。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "地軸の向きは約23.4度傾いたまま約26000年周期で円を描く歳差運動をするため、将来はこと座のベガ付近の星が北極星の役目を担う。",
+   "id": "trivia-broad-hokkyokusei-saisha",
+   "reading": "ほっきょくせいとさいさ",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「歳差」",
+    "locator": "本文第2段落（23.4度、約26000年、ベガ）",
+    "name": "国立天文台「歳差ってなに？」",
+    "url": "https://www.nao.ac.jp/faq/a1007.html"
+   },
+   "status": "candidate",
+   "title": "北極星と歳差"
+  },
+  {
+   "cat_line": "年ってつくのに、長さの話なんだ。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "光年は時間ではなく距離の単位で、光が1年間に進む距離を表し、約9兆5千億キロメートル、約6万3千天文単位にあたる。",
+   "id": "trivia-broad-kou-nen",
+   "reading": "こうねん",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「光年」",
+    "locator": "スケール線の単位表「光年」行",
+    "name": "国立天文台4次元デジタル宇宙プロジェクト Mitakaチュートリアル",
+    "url": "https://4d2u.nao.ac.jp/mitaka/tutorial/tutorial_01/"
+   },
+   "status": "candidate",
+   "title": "光年"
+  },
+  {
+   "cat_line": "季節にも、細かい目盛りがあるんだ。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "二十四節気は太陽黄経の値で定義される季節の目印で、春分は0度、秋分は180度、四季を各6つに分けて節気と中気を交互に配する。",
+   "id": "trivia-broad-nijushi-sekki",
+   "reading": "にじゅうしせっき",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「二十四節気」",
+    "locator": "冒頭の定義段落と一覧表",
+    "name": "国立天文台暦計算室 こよみ用語解説「二十四節気」",
+    "url": "http://eco.mtk.nao.ac.jp/koyomi/faq/24sekki.html"
+   },
+   "status": "candidate",
+   "title": "二十四節気"
+  },
+  {
+   "cat_line": "太陽までの道のりが、ものさし1本分なんだ。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "天文単位は地球と太陽の平均距離を1とする距離の単位で、約1億5000万キロメートル。太陽系の惑星の位置を表すのに使われる。",
+   "id": "trivia-broad-tenmon-tani",
+   "reading": "てんもんたんい",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「天文単位」",
+    "locator": "「1天文単位＝地球と太陽間の平均距離」の定義行",
+    "name": "国立天文台 天文シミュレーションプロジェクト「新しい単位：天文単位」",
+    "url": "https://www.cfca.nao.ac.jp/~cfca/hpc/ADAC/cc/openhouse/hier/units2.html"
+   },
+   "status": "candidate",
+   "title": "天文単位"
+  },
+  {
+   "cat_line": "月は欠けてるんじゃなく、見え方が変わるんだ。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "月は平均約29.5日で新月・上弦・満月・下弦を繰り返し、太陽に照らされた面のうち地球から見える部分が変わることで形が変わって見える。",
+   "id": "trivia-broad-tsuki-michikake",
+   "reading": "つきのみちかけ",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「月の満ち欠け」",
+    "locator": "冒頭段落と表1（月齢）",
+    "name": "国立天文台「月はいつどんなふうに見える？」",
+    "url": "https://www.nao.ac.jp/faq/a0201.html"
+   },
+   "status": "candidate",
+   "title": "月の満ち欠け"
+  },
+  {
+   "cat_line": "時計に1秒、おまけがつく日があるんだね。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "地球の自転による時刻と原子時計の時刻の差を±0.9秒以内に保つため、1秒を挿入したり省いたりする調整がうるう秒で、日本では午前8時59分の末に実施される。",
+   "id": "trivia-broad-uruubyou",
+   "reading": "うるうびょう",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「閏秒」",
+    "locator": "本文第2〜4段落（±0.9秒、59分60秒、日本時間）",
+    "name": "国立天文台「うるう秒ってなに？」",
+    "url": "https://www.nao.ac.jp/faq/a0403.html"
+   },
+   "status": "candidate",
+   "title": "うるう秒"
+  },
+  {
+   "cat_line": "4年に一度、だけじゃないんだね。",
+   "category": "天文・暦",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "グレゴリオ暦では西暦が4で割り切れる年をうるう年とし、100で割り切れて400で割り切れない年は平年に戻すため、2100年は平年になる。",
+   "id": "trivia-broad-uruudoshi",
+   "reading": "うるうどし",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「閏年」",
+    "locator": "決め方（1）（2）と2100年の例",
+    "name": "国立天文台「どの年がうるう年になるの？」",
+    "url": "https://www.nao.ac.jp/faq/a0306.html"
+   },
+   "status": "candidate",
+   "title": "うるう年"
+  },
+  {
+   "cat_line": "朝顔なのに、暗いうちに咲くんだね。",
+   "category": "植物",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "アサガオは光の当たらない時間が約10時間に達すると花を咲かせる性質があり、季節によっては夜明け前の暗いうちに開くこともある。",
+   "id": "trivia-broad-asagao",
+   "reading": "あさがお",
+   "related": [
+    "タンポポ"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「アサガオ」",
+    "locator": "日本花の会研究員への取材「光が当たらない時間が約10時間」",
+    "name": "ウェザーニュース「朝顔が咲くのは必ずしも朝ではなかった!?」",
+    "url": "https://weathernews.jp/news/202507/030126/"
+   },
+   "status": "candidate",
+   "title": "アサガオ"
+  },
+  {
+   "cat_line": "男の木と女の木があるんだね。",
+   "category": "植物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "イチョウは中国原産の裸子植物で雄株と雌株が分かれる雌雄異株であり、「生きている化石」と呼ばれることもある。",
+   "id": "trivia-broad-ginkgo",
+   "reading": "いちょう",
+   "related": [
+    "ソメイヨシノ"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「イチョウ」",
+    "locator": "特徴の項",
+    "name": "広島大学デジタル博物館「イチョウ 広島大学東広島キャンパス」",
+    "url": "https://www.digital-museum.hiroshima-u.ac.jp/~main/index.php?title=イチョウ_広島大学東広島キャンパス&oldid=125481"
+   },
+   "status": "candidate",
+   "title": "イチョウ"
+  },
+  {
+   "cat_line": "色づくこと自体が、名前だったんだ。",
+   "category": "植物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "モミジの名は草木が赤や黄に変わることを意味した古い動詞「もみづ」が名詞化したもので、のちに紅葉の美しいカエデの仲間を指すようになった。",
+   "id": "trivia-broad-momiji",
+   "reading": "もみじ",
+   "related": [
+    "ソメイヨシノ",
+    "イチョウ"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「モミジ」",
+    "locator": "回答・資料③の記述",
+    "name": "レファレンス協同データベース（国立国会図書館）「モミジとカエデの違い」",
+    "url": "https://crd.ndl.go.jp/reference/entry/index.php?page=ref_view&id=1000129330"
+   },
+   "status": "candidate",
+   "title": "モミジ"
+  },
+  {
+   "cat_line": "67年待って、やっと咲くんだね。",
+   "category": "植物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "モウソウチクが見本園で種から育てられた系統では、66〜69年ほどで一斉に花を咲かせて種を作り、生涯を終える例が記録されている。",
+   "id": "trivia-broad-moso-bamboo",
+   "reading": "もうそうちくのはな",
+   "related": [
+    "竹"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「モウソウチク」",
+    "locator": "2023年2月10日掲載記事本文",
+    "name": "京都大学 上賀茂試験地 研究紹介「1950年代にタネから育てられたモウソウチクがついに一斉開花しました」",
+    "url": "https://fserc.kyoto-u.ac.jp/wp/kamigamo/research/introduction/"
+   },
+   "status": "candidate",
+   "title": "モウソウチクの花"
+  },
+  {
+   "cat_line": "みんな同じ桜だから、一斉に咲くんだね。",
+   "category": "植物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "ソメイヨシノは全国に植えられた栽培品種で、クローンであるため同じ環境ではほぼ同時に咲き、桜前線の観測に利用されている。",
+   "id": "trivia-broad-somei-yoshino",
+   "reading": "そめいよしの",
+   "related": [
+    "モミジ"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「サクラ」",
+    "locator": "解説「クローンであるため、桜前線の観測に利用」",
+    "name": "広島大学デジタル博物館「ソメイヨシノ 広島大学東広島キャンパス」",
+    "url": "https://www.digital-museum.hiroshima-u.ac.jp/~main/index.php?title=%E3%82%BD%E3%83%A1%E3%82%A4%E3%83%A8%E3%82%B7%E3%83%8E_%E5%BA%83%E5%B3%B6%E5%A4%A7%E5%AD%A6%E6%9D%B1%E5%BA%83%E5%B3%B6%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%91%E3%82%B9&direction=prev&oldid=137328"
+   },
+   "status": "candidate",
+   "title": "ソメイヨシノ"
+  },
+  {
+   "cat_line": "寝て待ってから、飛ぶんだね。",
+   "category": "植物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "タンポポは花が終わると花茎を寝かせて種子を熟させ、熟すと長く伸び上がって白い綿毛のついた種を風に乗せて飛ばす。",
+   "id": "trivia-broad-tanpopo",
+   "reading": "たんぽぽ",
+   "related": [
+    "アサガオ"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「タンポポ」",
+    "locator": "カンサイタンポポの解説文",
+    "name": "近畿大学薬学部薬用植物園「四季便り」vol.24",
+    "url": "https://kindai.repo.nii.ac.jp/record/4572/files/shikidayori-20120417-0024.pdf"
+   },
+   "status": "candidate",
+   "title": "タンポポ"
+  },
+  {
+   "cat_line": "穴があると、触っても分かりやすいね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「硬貨」項目で確認すべき（未直接確認）",
+   "fact": "五円玉と五十円玉の穴は、ほかの硬貨と見分けやすくするために開けられ、偽造を防ぐ意味もあるといわれている。",
+   "id": "trivia-broad-coin-hole",
+   "reading": "かへいのあな",
+   "related": [
+    "trivia-broad-wadokaichin"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「硬貨」",
+    "locator": "硬貨の形と穴の理由に関する記述",
+    "name": "日本銀行「教えて！にちぎん」",
+    "url": "https://www.boj.or.jp/about/education/oshiete/money/c20.htm"
+   },
+   "status": "candidate",
+   "title": "貨幣の穴"
+  },
+  {
+   "cat_line": "手紙を運ぶ足が、郵便の始まりだったんだね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "飛脚は手紙や金銭、小荷物を運ぶ仕事で、江戸時代には幕府公用の継飛脚、大名飛脚、民間の町飛脚があり、1871年の郵便制度開始で廃止された。",
+   "id": "trivia-broad-hikyaku",
+   "reading": "ひきゃく",
+   "related": [
+    "trivia-broad-sankin-kotai",
+    "trivia-broad-terakoya"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「飛脚」",
+    "locator": "「飛脚」見出し、種類と1871年の廃止に関する記述",
+    "name": "コトバンク（デジタル大辞泉／世界大百科事典／日本大百科全書ニッポニカ）",
+    "url": "https://kotobank.jp/word/%E9%A3%9B%E8%84%9A-119325"
+   },
+   "status": "candidate",
+   "title": "飛脚"
+  },
+  {
+   "cat_line": "暦にも、日本と中国の時差があったんだね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「貞享暦」項目で確認すべき（未直接確認）",
+   "fact": "貞享暦は渋川春海が選んだ日本で初めての独自の暦で、北京と京都の経度差を里差として取り入れ、1685年から70年間使われた。",
+   "id": "trivia-broad-jokyoreki",
+   "reading": "じょうきょうれきとしぶかわはるみ",
+   "related": [
+    "trivia-broad-meiji-kaireki"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「貞享暦」",
+    "locator": "「貞享暦」ページ、選者・使用期間・里差に関する記述",
+    "name": "国立天文台 暦計算室「暦Wiki」",
+    "url": "https://eco.mtk.nao.ac.jp/koyomi/wiki/C4E7B5FDCEF1.html"
+   },
+   "status": "candidate",
+   "title": "貞享暦と渋川春海"
+  },
+  {
+   "cat_line": "ある日、暦の上で日付が跳んだんだね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「改暦」項目で確認すべき（未直接確認）",
+   "fact": "明治政府は1872年に太陰暦を廃して太陽暦を採用し、旧暦の明治5年12月3日を新暦の明治6年1月1日とした。",
+   "id": "trivia-broad-meiji-kaireki",
+   "reading": "めいじのかいれき",
+   "related": [
+    "trivia-broad-jokyoreki"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「改暦」",
+    "locator": "「太陽暦が採用される」解説、布告と日付の切り替えに関する記述",
+    "name": "国立公文書館「日本のあゆみ」",
+    "url": "https://www.archives.go.jp/ayumi/kobetsu/m05_1872_05.html"
+   },
+   "status": "candidate",
+   "title": "明治の改暦"
+  },
+  {
+   "cat_line": "ごつごつした石でも、長く城を支えるんだね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「石垣」項目で確認すべき（未直接確認）",
+   "fact": "浜松城の石垣は加工しない自然石を積む野面積みで、見た目は粗くても背後の栗石が水はけと強さを支え、約400年も残ってきた。",
+   "id": "trivia-broad-nozura-ishigaki",
+   "reading": "のづらづみのいしがき",
+   "related": [
+    "trivia-broad-sankin-kotai"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「石垣」",
+    "locator": "野面積みの構造と栗石の役割に関する記述",
+    "name": "浜松市（浜松城公園）",
+    "url": "https://www.city.hamamatsu.shizuoka.jp/kouen/isigaki/isigaki.html"
+   },
+   "status": "candidate",
+   "title": "野面積みの石垣"
+  },
+  {
+   "cat_line": "毎年、引っ越しみたいな旅だったんだね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "参勤交代は1635年に制度化され、大名は原則として江戸と領地を1年ごとに交代し、妻子は江戸に住むことを義務づけられた。",
+   "id": "trivia-broad-sankin-kotai",
+   "reading": "さんきんこうたい",
+   "related": [
+    "trivia-broad-hikyaku",
+    "trivia-broad-nozura-ishigaki"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「参勤交代」",
+    "locator": "「参勤交代」見出し、制度化の年と交代の原則に関する記述",
+    "name": "コトバンク（デジタル大辞泉／世界大百科事典／日本大百科全書ニッポニカ）",
+    "url": "https://kotobank.jp/word/%E5%8F%82%E5%8B%A4%E4%BA%A4%E4%BB%A3-70574"
+   },
+   "status": "candidate",
+   "title": "参勤交代"
+  },
+  {
+   "cat_line": "小さな教室が、全国にたくさんあったんだね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "寺子屋は江戸時代に広がった庶民の教育機関で、20人から30人ほどの子どもが読み書きやそろばんを学び、その数は約1万5000校に達したとされる。",
+   "id": "trivia-broad-terakoya",
+   "reading": "てらこや",
+   "related": [
+    "trivia-broad-hikyaku"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「寺子屋」",
+    "locator": "「寺子屋」見出し、規模・学習内容・校数に関する記述",
+    "name": "コトバンク（日本大百科全書ニッポニカ／世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E5%AF%BA%E5%AD%90%E5%B1%8B-101763"
+   },
+   "status": "candidate",
+   "title": "寺子屋"
+  },
+  {
+   "cat_line": "お金は、国の名刺みたいなものだったんだね。",
+   "category": "歴史の小話",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「和同開珎」項目で確認すべき（未直接確認）",
+   "fact": "和同開珎は708年に唐の開元通宝を手本として発行された銭貨で、国家の独立と権威を示す意味も込められていた。",
+   "id": "trivia-broad-wadokaichin",
+   "reading": "わどうかいちん",
+   "related": [
+    "trivia-broad-coin-hole"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「和同開珎」",
+    "locator": "「8世紀初頭 和同開珎の登場」の節",
+    "name": "日本銀行金融研究所 貨幣博物館「日本貨幣史」",
+    "url": "https://www.imes.boj.or.jp/cm/history/content/index.html"
+   },
+   "status": "candidate",
+   "title": "和同開珎"
+  },
+  {
+   "cat_line": "作る場所と、出ていく港の名前が違うんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "有田焼は佐賀県有田周辺で作られる磁器だが、江戸時代は伊万里港から船積みされたため、伊万里焼の名で広く知られた。",
+   "id": "trivia-broad-arita-yaki",
+   "reading": "ありたやき",
+   "related": [
+    "trivia-broad-kinpaku"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "世界大百科事典「有田焼」",
+    "locator": "「有田焼」見出し、産地と伊万里焼の呼称に関する記述",
+    "name": "コトバンク（世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E6%9C%89%E7%94%B0%E7%84%BC-28055"
+   },
+   "status": "candidate",
+   "title": "有田焼"
+  },
+  {
+   "cat_line": "海を渡ってきた青が、浮世絵を変えたんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「紺青」項目で確認すべき（「ベロ藍」項目の有無含め未直接確認）",
+   "fact": "ベロ藍は江戸後期にオランダ経由で入った鮮やかな青い顔料プルシアンブルーのことで、北斎や広重ら浮世絵師に好んで使われた。",
+   "id": "trivia-broad-bero-ai",
+   "reading": "べろあい",
+   "related": [
+    "trivia-broad-nishiki-e",
+    "trivia-broad-gunjou"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「紺青」",
+    "locator": "『色彩用語事典』引用箇所、輸入経路と浮世絵師の使用に関する記述",
+    "name": "レファレンス協同データベース（国立国会図書館）",
+    "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000048075&page=ref_view"
+   },
+   "status": "candidate",
+   "title": "ベロ藍"
+  },
+  {
+   "cat_line": "遠い国から、音を運んできたんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "fact": "琵琶の起源はペルシアにあるとみられ、中央アジアや中国、朝鮮半島を経て奈良時代に日本へ伝わったと考えられている。",
+   "id": "trivia-broad-biwa",
+   "reading": "びわ",
+   "related": [
+    "trivia-broad-shamisen",
+    "trivia-broad-sho"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「琵琶」",
+    "locator": "「琵琶」見出し、起源と伝来経路に関する記述",
+    "name": "コトバンク（デジタル大辞泉／日本大百科全書ニッポニカ）",
+    "url": "https://kotobank.jp/word/%E7%90%B5%E7%90%B6-122022"
+   },
+   "status": "candidate",
+   "title": "琵琶"
+  },
+  {
+   "cat_line": "光を通すくらい薄い金なんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "fact": "金は薄く伸ばしやすい金属で、金箔は0.1マイクロメートルほどまで薄くでき、国内生産の98パーセント以上が金沢市で作られている。",
+   "id": "trivia-broad-kinpaku",
+   "reading": "きんぱく",
+   "related": [
+    "trivia-broad-arita-yaki"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「金箔」",
+    "locator": "「金箔」見出し、薄さと金沢市の生産割合に関する記述",
+    "name": "コトバンク（日本大百科全書ニッポニカ／世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E9%87%91%E7%AE%94"
+   },
+   "status": "candidate",
+   "title": "金箔"
+  },
+  {
+   "cat_line": "目印ひとつで、色がぴたりと合うんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「錦絵」項目で確認すべき（未直接確認）",
+   "fact": "錦絵は色ごとに分けた版木を重ねて摺る多色刷り浮世絵で、版木の見当という目印のおかげで色の位置を合わせられるようになった。",
+   "id": "trivia-broad-nishiki-e",
+   "reading": "にしきえとけんとう",
+   "related": [
+    "trivia-broad-bero-ai"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「錦絵」",
+    "locator": "展覧会解説、見当の導入と錦絵の成立に関する記述",
+    "name": "すみだ北斎美術館",
+    "url": "https://hokusai-museum.jp/modules/Exhibition/exhibitions/view/4332"
+   },
+   "status": "candidate",
+   "title": "錦絵と見当"
+  },
+  {
+   "cat_line": "名前がそのまま、長さの目安なんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "fact": "尺八の名は標準の管の長さが1尺8寸、約54.5センチであることに由来し、普化宗にまつわる起源の伝承は史実とは確認できていない。",
+   "id": "trivia-broad-shakuhachi",
+   "reading": "しゃくはち",
+   "related": [
+    "trivia-broad-sho"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "世界大百科事典「尺八」",
+    "locator": "「尺八」見出し、名の由来と起源伝承への留保に関する記述",
+    "name": "コトバンク（世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E5%B0%BA%E5%85%AB-75849"
+   },
+   "status": "candidate",
+   "title": "尺八"
+  },
+  {
+   "cat_line": "旅をしてきた楽器が、日本の音になったんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "fact": "三味線は中国の三絃が琉球を経て16世紀後半に堺へ伝わったという説が有力で、日本で皮や棹の形が変えられて今の姿になった。",
+   "id": "trivia-broad-shamisen",
+   "reading": "しゃみせん",
+   "related": [
+    "trivia-broad-biwa"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「三味線」",
+    "locator": "「三味線」見出し、伝来経路の有力説と日本での改良に関する記述",
+    "name": "コトバンク（日本大百科全書ニッポニカ／世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E4%B8%89%E5%91%B3%E7%B7%9A-76278"
+   },
+   "status": "candidate",
+   "title": "三味線"
+  },
+  {
+   "cat_line": "鳳凰みたいな姿で、音を出すんだね。",
+   "category": "美術・音楽",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "笙は長さの違う17本の竹管を円形に並べた雅楽の楽器で、翼をたたんだ鳳凰に似た姿から鳳笙とも呼ばれる。",
+   "id": "trivia-broad-sho",
+   "reading": "しょう",
+   "related": [
+    "trivia-broad-shakuhachi",
+    "trivia-broad-biwa"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「笙」",
+    "locator": "「笙」見出し、管の本数と鳳笙の別名に関する記述",
+    "name": "コトバンク（日本大百科全書ニッポニカ／世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E7%AC%99-78791"
+   },
+   "status": "candidate",
+   "title": "笙"
+  },
+  {
+   "cat_line": "葱の色なのに、青っぽいんだね。ふしぎ。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "浅葱は名前こそ淡い葱の葉の色を思わせるが、実際は緑がかった淡い藍色を指し、平安時代から使われてきた色名である。",
+   "id": "trivia-broad-asagi",
+   "reading": "あさぎ",
+   "related": [
+    "trivia-broad-moegi",
+    "trivia-broad-gunjou"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「浅葱」",
+    "locator": "「浅葱」見出し、名と実際の色味のずれに関する記述",
+    "name": "コトバンク（デジタル大辞泉／日本大百科全書ニッポニカ）",
+    "url": "https://kotobank.jp/word/%E6%B5%85%E8%91%B1-424019"
+   },
+   "status": "candidate",
+   "title": "浅葱"
+  },
+  {
+   "cat_line": "子どもの健やかな成長を願う模様なんだね。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "麻の葉模様は六つのひし形が中心で集まる幾何学模様で、まっすぐ丈夫に育つ麻にちなみ、江戸時代には子どもの衣類によく使われた。",
+   "id": "trivia-broad-asanoha",
+   "reading": "あさのはもよう",
+   "related": [
+    "trivia-broad-seigaiha",
+    "trivia-broad-ichimatsu"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "世界大百科事典「麻の葉模様」",
+    "locator": "「麻の葉模様」見出し、図柄と子ども衣類への使用に関する記述",
+    "name": "コトバンク（世界大百科事典／百科事典マイペディア）",
+    "url": "https://kotobank.jp/word/%E9%BA%BB%E3%81%AE%E8%91%89%E6%A8%A1%E6%A7%98-814891"
+   },
+   "status": "candidate",
+   "title": "麻の葉模様"
+  },
+  {
+   "cat_line": "石を砕いて、あんなに深い青になるんだね。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "群青は天然の瑠璃石などを砕いて作る高価な青い顔料で、1828年にドイツで人工的に作る方法が考え出された。",
+   "id": "trivia-broad-gunjou",
+   "reading": "ぐんじょう",
+   "related": [
+    "trivia-broad-bero-ai",
+    "trivia-broad-asagi"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「群青」",
+    "locator": "「群青」見出し、日本大百科全書の天然顔料と合成法に関する記述",
+    "name": "コトバンク（日本大百科全書ニッポニカ／デジタル大辞泉）",
+    "url": "https://kotobank.jp/word/%E7%BE%A4%E9%9D%92-58374"
+   },
+   "status": "candidate",
+   "title": "群青"
+  },
+  {
+   "cat_line": "模様より先に、役者さんの名前が残ったんだね。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "fact": "市松模様の格子柄自体は古くからあったが、1741年に歌舞伎役者の佐野川市松が舞台で使って人気となり、その名で呼ばれるようになったとされる。",
+   "id": "trivia-broad-ichimatsu",
+   "reading": "いちまつもよう",
+   "related": [
+    "trivia-broad-asanoha",
+    "trivia-broad-kamon"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "世界大百科事典「市松模様」",
+    "locator": "「市松模様」見出し、柄の古さと名の由来に関する記述",
+    "name": "コトバンク（世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E5%B8%82%E6%9D%BE%E6%A7%8B-433698"
+   },
+   "status": "candidate",
+   "title": "市松模様"
+  },
+  {
+   "cat_line": "少し変えるだけで、別の家の印になるんだね。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典「家紋」項目で種類数の数え方を確認すべき（未直接確認）",
+   "fact": "家紋は細かな図柄の違いまで数えると3万種を超えるとされ、分家が本家の紋を少し変えて使うなどして種類が増えていった。",
+   "id": "trivia-broad-kamon",
+   "reading": "かもんのしゅるい",
+   "related": [
+    "trivia-broad-ichimatsu",
+    "trivia-broad-seigaiha"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「家紋」",
+    "locator": "家紋の種類数と、分家による紋の変形に関する記述",
+    "name": "内閣府広報誌 Highlighting Japan（政府広報オンライン）",
+    "url": "https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202212/202212_03_jp.html"
+   },
+   "status": "candidate",
+   "title": "家紋の種類"
+  },
+  {
+   "cat_line": "つるがどこまでも伸びていく模様だね。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "fact": "唐草文はつる草が伸びて絡む植物文様の総称で、中国から伝わったという説と「からみ草」から来たという説があり、名の由来ははっきりしていない。",
+   "id": "trivia-broad-karakusa",
+   "reading": "からくさもん",
+   "related": [
+    "trivia-broad-seigaiha",
+    "trivia-broad-asanoha"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「唐草文」",
+    "locator": "「唐草文」見出し、文様の定義と名の由来の諸説に関する記述",
+    "name": "コトバンク（日本大百科全書ニッポニカ／世界大百科事典）",
+    "url": "https://kotobank.jp/word/%E5%94%90%E8%8D%89%E6%96%87-47068"
+   },
+   "status": "candidate",
+   "title": "唐草文"
+  },
+  {
+   "cat_line": "若葉の色を、着物の名前にもしたんだね。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "萌黄は芽吹く若葉のような少し青みのある黄緑色で、平安時代から貴族の衣装の色の組み合わせに使われてきた。",
+   "id": "trivia-broad-moegi",
+   "reading": "もえぎ",
+   "related": [
+    "trivia-broad-asagi",
+    "trivia-broad-gunjou"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「萌黄」",
+    "locator": "「萌黄」見出し、色味と平安時代以来の使用に関する記述",
+    "name": "コトバンク（色名がわかる辞典／日本大百科全書ニッポニカ）",
+    "url": "https://kotobank.jp/word/%E8%90%8C%E9%BB%84-193016"
+   },
+   "status": "candidate",
+   "title": "萌黄"
+  },
+  {
+   "cat_line": "波がずっと続くみたいで、縁起がいいんだね。",
+   "category": "色・紋様",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "fact": "青海波は半円を重ねて波を表す模様で、その名は雅楽『青海波』の舞人の衣装の波文に由来するという説がある。",
+   "id": "trivia-broad-seigaiha",
+   "reading": "せいがいは",
+   "related": [
+    "trivia-broad-asanoha",
+    "trivia-broad-karakusa"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「青海波」",
+    "locator": "「青海波」見出し、模様の形と名の由来に関する記述",
+    "name": "コトバンク（世界大百科事典／日本大百科全書ニッポニカ）",
+    "url": "https://kotobank.jp/word/%E9%9D%92%E6%B5%B7%E6%B3%A2-85545"
+   },
+   "status": "candidate",
+   "title": "青海波"
+  },
+  {
+   "cat_line": "めったにないものに出会えたら、ありがとうだね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「ありがとう」項目で確認すべき（未直接確認）",
+   "fact": "「ありがとう」は、もとは「有ることが難しい＝めったにない・貴重だ」を表す「有り難し」から生まれ、近世以降に一般的な感謝の言葉へ広がった。",
+   "id": "trivia-broad-arigatou",
+   "reading": "ありがとう",
+   "related": [
+    "trivia-broad-ohayou",
+    "trivia-broad-sayounara"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「ありがとう」",
+    "locator": "回答プロセス『暮らしのことば語源辞典』p44の引用箇所",
+    "name": "レファレンス協同データベース（国立国会図書館）",
+    "url": "https://crd.ndl.go.jp/reference/entry/index.php?page=ref_view&id=1000221942"
+   },
+   "status": "candidate",
+   "title": "ありがとう"
+  },
+  {
+   "cat_line": "冷たい石も、座ってれば温かくなるんだね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「石の上にも三年」項目で確認すべき（未直接確認）",
+   "fact": "「石の上にも三年」は江戸初期には「石の上にも三年いれば温まる」という形で、冷たい石も座り続ければ温まることに辛抱の報われを重ねたことわざである。",
+   "id": "trivia-broad-ishi-no-ue",
+   "reading": "いしのうえにもさんねん",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「石の上にも三年」",
+    "locator": "「石の上にも三年」解説、江戸初期の長い形への言及箇所",
+    "name": "コトバンク（ことわざを知る辞典／デジタル大辞泉）",
+    "url": "https://kotobank.jp/word/%E7%9F%B3%E3%81%AE%E4%B8%8A%E3%81%AB%E3%82%82%E4%B8%89%E5%B9%B4-431901"
+   },
+   "status": "candidate",
+   "title": "石の上にも三年"
+  },
+  {
+   "cat_line": "木が集まると、字の中でも森になるね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 世界大百科事典「会意」項目で確認すべき（未直接確認）",
+   "fact": "会意は二つ以上の漢字を組み合わせて意味を合成する漢字の作り方で、「木」を三つ合わせた「森」や「木」を二つ合わせた「林」がその例とされる。",
+   "id": "trivia-broad-kaii-mori",
+   "reading": "かいいともり",
+   "related": [
+    "trivia-broad-kokuji-touge",
+    "trivia-broad-mei-kanji"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "世界大百科事典「会意」",
+    "locator": "デジタル大辞泉「会意」とブリタニカ「会意」の例示箇所",
+    "name": "コトバンク（デジタル大辞泉／ブリタニカ国際大百科事典）",
+    "url": "https://kotobank.jp/word/%E4%BC%9A%E6%84%8F-42089"
+   },
+   "status": "candidate",
+   "title": "会意と森"
+  },
+  {
+   "cat_line": "山のてっぺんの字は、日本生まれなんだね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「国字」項目で確認すべき（未直接確認）",
+   "fact": "「峠」は中国由来ではなく日本で作られた国字の一つで、山の上りと下りの境界を表す会意の構成とされ、国字は原則として訓のみで音を持たない。",
+   "id": "trivia-broad-kokuji-touge",
+   "reading": "こくじととうげ",
+   "related": [
+    "trivia-broad-kaii-mori"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「国字」",
+    "locator": "日本大百科全書「国字」語義3と構成法の解説箇所",
+    "name": "コトバンク（日本大百科全書）",
+    "url": "https://kotobank.jp/word/国字"
+   },
+   "status": "candidate",
+   "title": "国字と峠"
+  },
+  {
+   "cat_line": "明るさは、窓から入る月明かりかもしれないね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「明」項目で確認すべき（未直接確認）",
+   "fact": "「明」は日と月の会意と説明されることが多い一方、『字通』は正字を窓の形と月からなり窓から月光が入るさまとする説を示しており、成り立ちには諸説がある。",
+   "id": "trivia-broad-mei-kanji",
+   "reading": "めい・あかるい",
+   "related": [
+    "trivia-broad-kaii-mori",
+    "trivia-broad-yasumu-kanji"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「明」",
+    "locator": "普及版 字通「明」字形欄",
+    "name": "コトバンク（普及版 字通）",
+    "url": "https://kotobank.jp/word/%E6%98%8E-139997"
+   },
+   "status": "candidate",
+   "title": "明という漢字"
+  },
+  {
+   "cat_line": "早く来たね、が朝の挨拶になったんだね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「おはよう」項目で確認すべき（未直接確認）",
+   "fact": "江戸時代の「おはよう」は、相手が早く出てきたことへの声かけから、朝早く会ったときの挨拶へ、さらに朝の挨拶言葉へと広がったとされる。",
+   "id": "trivia-broad-ohayou",
+   "reading": "おはよう",
+   "related": [
+    "trivia-broad-arigatou",
+    "trivia-broad-sayounara"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「おはよう」",
+    "locator": "回答『暮らしのことば新語源辞典』の紹介箇所",
+    "name": "レファレンス協同データベース（国立国会図書館）",
+    "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000219264&page=ref_view"
+   },
+   "status": "candidate",
+   "title": "おはよう"
+  },
+  {
+   "cat_line": "それならば、また明日ね、ってことだね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「さようなら」項目で確認すべき（未直接確認）",
+   "fact": "「さようなら」は「それならば」を意味する接続詞「さようならば」が変化した語で、近世後期に独立した別れの挨拶として一般化した。",
+   "id": "trivia-broad-sayounara",
+   "reading": "さようなら",
+   "related": [
+    "trivia-broad-arigatou",
+    "trivia-broad-ohayou"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「さようなら」",
+    "locator": "「さようなら」見出し、語義1・2と語誌",
+    "name": "コトバンク（精選版 日本国語大辞典）",
+    "url": "https://kotobank.jp/word/%E3%81%95%E3%82%88%E3%81%86%E3%81%AA%E3%82%89-2043504"
+   },
+   "status": "candidate",
+   "title": "さようなら"
+  },
+  {
+   "cat_line": "木のそばで休む、だけじゃない説もあるんだね。",
+   "category": "言葉・漢字",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「休」項目で確認すべき（未直接確認）",
+   "fact": "「休」は人と木の会意とされるが、『説文解字』の「人が木に依る」という説明を『字通』は誤りとし、表木の前で功を表彰する意から説くなど、成り立ちには諸説がある。",
+   "id": "trivia-broad-yasumu-kanji",
+   "reading": "やすむ・きゅう",
+   "related": [
+    "trivia-broad-mei-kanji",
+    "trivia-broad-kaii-mori"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「休」",
+    "locator": "普及版 字通「休」字形欄",
+    "name": "コトバンク（普及版 字通）",
+    "url": "https://kotobank.jp/word/%E4%BC%91-476543"
+   },
+   "status": "candidate",
+   "title": "休という漢字"
+  },
+  {
+   "cat_line": "静かに歩けるのは、このぷにぷにのおかげ。",
+   "category": "身体・動物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "猫の足の裏は柔らかく厚い肉球からなり、歩くときに音を立てないように忍び足で獲物に近づくことができる。",
+   "id": "trivia-broad-cat-paw",
+   "reading": "ねこのにくきゅう",
+   "related": [
+    "猫のひげ",
+    "指紋"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "locator": "7 猫の体の仕組みと一生【かかと・肉球】",
+    "name": "下関市「猫の適正飼養に関するガイドライン」令和7年版",
+    "url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/94214.pdf"
+   },
+   "status": "candidate",
+   "title": "猫の肉球"
+  },
+  {
+   "cat_line": "暑い日は、ぼくも苦手なんだ。",
+   "category": "身体・動物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "犬や猫は密な毛に覆われ、汗腺が足の裏などにしかないため、人間のように全身で汗をかいて体温を調節することはできない。",
+   "id": "trivia-broad-cat-sweat",
+   "reading": "ねこのかんせん",
+   "related": [
+    "猫の肉球"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「汗腺」",
+    "locator": "本文冒頭「汗腺が足の裏などにしかありません」",
+    "name": "千葉県「ペットの熱中症に注意しましょう」",
+    "url": "https://www.pref.chiba.lg.jp/eishi/pet/inu-neko/petnettyuusyo.html"
+   },
+   "status": "candidate",
+   "title": "猫の汗腺"
+  },
+  {
+   "cat_line": "ぼくのひげ、ちゃんと測ってるんだよ。",
+   "category": "身体・動物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "猫のひげは狭いところを通れるかどうかを計る働きを持ち、体の幅とすき間を見比べる物差しのように使われる。",
+   "id": "trivia-broad-cat-whisker",
+   "reading": "ねこのひげ",
+   "related": [
+    "猫の肉球",
+    "犬の鼻"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "locator": "7 猫の体の仕組みと一生【ひげ】",
+    "name": "下関市「猫の適正飼養に関するガイドライン」令和7年版",
+    "url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/94214.pdf"
+   },
+   "status": "candidate",
+   "title": "猫のひげ"
+  },
+  {
+   "cat_line": "ぬれた鼻は、においの網なんだね。",
+   "category": "身体・動物",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "犬の鼻先がぬれているのは涙や分泌液によるもので、水分が空気中のにおいの分子を吸着して感度を高め、蒸発で体温調節も助ける。",
+   "id": "trivia-broad-dog-nose",
+   "reading": "いぬのはな",
+   "related": [
+    "猫のひげ"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「イヌ」",
+    "locator": "本文「鼻がぬれていることの利点」",
+    "name": "学研キッズネット 科学なぜなぜ110番「イヌの鼻はなぜ、ぬれているの？」",
+    "url": "https://kids.gakken.co.jp/en/kagaku/kagaku110/science0104/"
+   },
+   "status": "candidate",
+   "title": "犬の鼻"
+  },
+  {
+   "cat_line": "ぼくの肉球にも、模様があるのかな。",
+   "category": "身体・動物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "指紋と掌紋は人ごとに異なり一生変わらない「万人不同」「終生不変」の特性を持つため、個人を識別する資料として使われる。",
+   "id": "trivia-broad-fingerprint",
+   "reading": "しもん",
+   "related": [
+    "猫の肉球"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「指紋」",
+    "locator": "（2）指掌紋自動識別システム",
+    "name": "警察庁 警察白書「科学技術の活用」",
+    "url": "https://www.npa.go.jp/hakusyo/h21/honbun/html/l1220000.html"
+   },
+   "status": "candidate",
+   "title": "指紋"
+  },
+  {
+   "cat_line": "目が動かない分、首ががんばるんだ。",
+   "category": "身体・動物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "ホンドフクロウは首を270度ぐらい回せるが、これは首の骨が人間の7個に対して14個あり、動かせない目のかわりに視野を補うためである。",
+   "id": "trivia-broad-owl-neck",
+   "reading": "ふくろうのくび",
+   "related": [
+    "猫のひげ"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「フクロウ」",
+    "locator": "2023年1月23日記事本文",
+    "name": "京都市動物園 飼育員ブログ「ここがすごい！ホンドフクロウ」",
+    "url": "https://zoo.city.kyoto.lg.jp/zoo/enjoy/blog/breeder-blog/20230123-70085.html"
+   },
+   "status": "candidate",
+   "title": "フクロウの首"
+  },
+  {
+   "cat_line": "辛いのは、味じゃなく痛みなんだね。",
+   "category": "身体・動物",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "味は甘味・うま味・苦味・酸味・塩味の5つの基本味に分類され、辛味は痛覚を介するため基本味ではなく補助味とされる。",
+   "id": "trivia-broad-taste",
+   "reading": "みかく",
+   "related": [
+    "うま味",
+    "わさび"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「味覚」",
+    "locator": "「はじめに」の節",
+    "name": "京都女子大学 成川真隆「味を感じる仕組み」（日本味と匂学会誌掲載稿）",
+    "url": "https://ssl.mac.or.jp/mail/220701/01.shtml"
+   },
+   "status": "candidate",
+   "title": "味覚"
+  },
+  {
+   "cat_line": "小さな玉がころころ転がって、字を運ぶんだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「ボールペン」項目で確認すべき（未直接確認）",
+   "fact": "ハンガリーのビーローは化学者の兄と粘度の合うインクを開発し、1938年にボールペンの特許を出願して、回る玉でインクを紙へ運ぶ実用化への道を開いた。",
+   "id": "trivia-broad-ballpen",
+   "reading": "ぼーるぺん",
+   "related": [
+    "trivia-broad-enpitsu"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「ボールペン」",
+    "locator": "ビーローのインク開発と1938年特許出願の段落",
+    "name": "ドイツ特許商標庁（DPMA）公式 Ballpoint Pen",
+    "url": "https://www.dpma.de/en/explore/milestones/inventions-that-made-history/ballpoint-pen"
+   },
+   "status": "candidate",
+   "title": "ボールペン"
+  },
+  {
+   "cat_line": "黒鉛と粘土のまぜ具合で、硬さが決まるんだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「鉛筆」項目で確認すべき（未直接確認）",
+   "fact": "1795年にフランスのコンテが黒鉛に粘土を混ぜて焼き固める芯の作り方を考案し、混合比率で硬度が変わることも見いだして、現在の鉛筆芯の基本となった。",
+   "id": "trivia-broad-enpitsu",
+   "reading": "えんぴつのしん",
+   "related": [
+    "trivia-broad-sharp-pencil",
+    "trivia-broad-plastic-keshigomu"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「鉛筆」",
+    "locator": "「えんぴつはいつ誕生したの？」1795年コンテの段落",
+    "name": "三菱鉛筆株式会社 公式「えんぴつの歴史」",
+    "url": "https://www.mpuni.co.jp/special/qa/history.html"
+   },
+   "status": "candidate",
+   "title": "鉛筆の芯"
+  },
+  {
+   "cat_line": "天ぷらを見て、ラーメンの保存を思いついたんだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「インスタントラーメン」項目で確認すべき（未直接確認）",
+   "fact": "安藤百福は天ぷらの衣が油で水分をはじく様子から瞬間油熱乾燥法のヒントを得て、1958年8月25日に世界初のインスタントラーメンを発売した。",
+   "id": "trivia-broad-instant-ramen",
+   "reading": "いんすたんとらーめん",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「インスタントラーメン」",
+    "locator": "「魔法のラーメン『チキンラーメン』の発明」の項",
+    "name": "日清食品グループ 公式「安藤百福クロニクル」",
+    "url": "https://www.nissin.com/jp/company/chronicle/?sfnsn=mo"
+   },
+   "status": "candidate",
+   "title": "インスタントラーメン"
+  },
+  {
+   "cat_line": "最初の自転車は、足で蹴って進んだんだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「自転車」項目で確認すべき（未直接確認）",
+   "fact": "自転車の始祖とされるのは1817年にドイツのドライスが発明したドライジーネで、ペダルはなく足で地面を蹴って進む乗り物だった。",
+   "id": "trivia-broad-jitensha",
+   "reading": "じてんしゃ・どらいじーね",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「自転車」",
+    "locator": "ドライジーネと陸船車に触れた段落",
+    "name": "本庄市 公式（シマノ自転車博物館特別展の紹介）",
+    "url": "https://www.city.honjo.lg.jp/soshiki/kikakuzaisei/hisyo/shichokoramu_shingenohitokotomesseji/R06/19055.html"
+   },
+   "status": "candidate",
+   "title": "自転車の始祖ドライジーネ"
+  },
+  {
+   "cat_line": "消しゴムは、ゴムじゃないものもあるんだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「消しゴム」項目で確認すべき（未直接確認）",
+   "fact": "シードは塩化ビニル樹脂に着目して研究を重ね、1956年9月に世界に先駆けてプラスチック消しゴムの生産を始めた。",
+   "id": "trivia-broad-plastic-keshigomu",
+   "reading": "ぷらすちっくけしごむ",
+   "related": [
+    "trivia-broad-enpitsu",
+    "trivia-broad-shusei-tape"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「消しゴム」",
+    "locator": "「世界に先駆けてプラスチック消しゴムを生産」の項",
+    "name": "株式会社シード 公式「SEED 100年の歩み」",
+    "url": "https://www.seedr.co.jp/seed100/"
+   },
+   "status": "candidate",
+   "title": "プラスチック消しゴム"
+  },
+  {
+   "cat_line": "水晶のふるえで、時を数えるんだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「クオーツ時計」項目で確認すべき（未直接確認）",
+   "fact": "1969年12月25日にセイコーが世界初のクオーツ腕時計を発売し、月差±5秒という精度と特許技術の公開がクオーツ腕時計の普及を促した。",
+   "id": "trivia-broad-quartz-watch",
+   "reading": "くおーつうでどけい",
+   "related": [],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「クオーツ時計」",
+    "locator": "The world's first quartz wristwatch emerges の項",
+    "name": "THE SEIKO MUSEUM GINZA 公式",
+    "url": "https://museum.seiko.co.jp/en/knowledge/Quartz01/"
+   },
+   "status": "candidate",
+   "title": "クオーツ腕時計"
+  },
+  {
+   "cat_line": "文房具の名前が、会社の名前になったんだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「シャープペンシル」項目で確認すべき（未直接確認）",
+   "fact": "1915年に早川徳次が金属軸の早川式繰出鉛筆を作り、改良品の「エバー・レディ・シャープ・ペンシル」の名が、のちの会社名シャープの由来になった。",
+   "id": "trivia-broad-sharp-pencil",
+   "reading": "しゃーぷぺんしる",
+   "related": [
+    "trivia-broad-enpitsu"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「シャープペンシル」",
+    "locator": "1915 Hayakawa Mechanical Pencil の項",
+    "name": "シャープ株式会社 公式 Product Story",
+    "url": "https://global.sharp/corporate/info/history/product/"
+   },
+   "status": "candidate",
+   "title": "シャープペンシルと社名"
+  },
+  {
+   "cat_line": "音楽のテープが、文字を消す道具のヒントだね。",
+   "category": "道具・発明",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書「修正テープ」項目で確認すべき（未直接確認）",
+   "fact": "シードはカセットテープの構造に着想を得て修正テープの基本構造を考案し、約5年を経て1989年9月に世界初の修正テープを世に出した。",
+   "id": "trivia-broad-shusei-tape",
+   "reading": "しゅうせいてーぷ",
+   "related": [
+    "trivia-broad-plastic-keshigomu"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「修正テープ」",
+    "locator": "STORY03と「ケシワードの発売」の項",
+    "name": "株式会社シード 公式「修正テープ開発秘話」",
+    "url": "https://www.seedr.co.jp/secretstory/"
+   },
+   "status": "candidate",
+   "title": "修正テープ"
+  },
+  {
+   "cat_line": "葉っぱを粉にして飲むんだね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "茶は奈良時代には日本にもたらされていたといい、鎌倉時代に栄西が粉末を湯に溶かす抹茶の方法と『喫茶養生記』を伝えた。",
+   "id": "trivia-broad-cha",
+   "reading": "ちゃ",
+   "related": [
+    "味噌"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「茶」",
+    "locator": "歴史、文化「茶」の記述",
+    "name": "農林水産省 にっぽん伝統食図鑑「飲料」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/inryou.html"
+   },
+   "status": "candidate",
+   "title": "茶"
+  },
+  {
+   "cat_line": "遠回りしてやって来た味なんだね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "日本でカレーが広まるきっかけの一つはイギリスから伝わったカレー粉で、明治初期には洋食店のライスカレーが人気を集めた。",
+   "id": "trivia-broad-curry",
+   "reading": "かれー",
+   "related": [
+    "長崎天ぷら"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「カレー」",
+    "locator": "1871年「肉食解禁と洋食ブーム」の節",
+    "name": "ハウス食品 カレーハウス「日本のカレーの歴史」",
+    "url": "https://housefoods.jp/data/curryhouse/know/trends01.html"
+   },
+   "status": "candidate",
+   "title": "カレー"
+  },
+  {
+   "cat_line": "待つほど味が変わるんだね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "味噌は蒸した大豆に麹と塩を混ぜて発酵・熟成させる調味料で、666年に高句麗から伝わったとの説もあるともいわれてるんだ。",
+   "id": "trivia-broad-miso",
+   "reading": "みそ",
+   "related": [
+    "醤油",
+    "納豆"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「味噌」",
+    "locator": "＜味噌＞の項（伝来説・製法）",
+    "name": "農林水産省 にっぽん伝統食図鑑「醤油、味噌、その他調味料」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/shouyu-miso.html"
+   },
+   "status": "candidate",
+   "title": "味噌"
+  },
+  {
+   "cat_line": "糸を引くのは、片方だけなんだね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "納豆には糸引き納豆と塩辛納豆があり、前者は煮大豆を納豆菌で発酵させた無塩食品、後者は大豆麹を塩水に漬けて発酵・乾燥させたものである。",
+   "id": "trivia-broad-natto",
+   "reading": "なっとう",
+   "related": [
+    "豆腐",
+    "味噌"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「納豆」",
+    "locator": "＜大豆発酵食品＞の項",
+    "name": "農林水産省 にっぽん伝統食図鑑「豆類加工品」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/mamerui-kakou.html"
+   },
+   "status": "candidate",
+   "title": "納豆"
+  },
+  {
+   "cat_line": "薩摩の名前を背負って旅したんだね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "さつまいもは熱帯アメリカ生まれで、1600年ごろ中国から琉球を経て薩摩へ伝わったため、その名で呼ばれるようになった。",
+   "id": "trivia-broad-satsumaimo",
+   "reading": "さつまいも",
+   "related": [
+    "トマト"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「サツマイモ」",
+    "locator": "「日本での広がりかた」の節",
+    "name": "農林水産省「サツマイモはどこからきたの？」",
+    "url": "https://www.maff.go.jp/j//kids/agri/satuma/s01.html"
+   },
+   "status": "candidate",
+   "title": "さつまいも"
+  },
+  {
+   "cat_line": "名前より先に、味があったんだね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "醤油の原形は中国から伝わった塩で発酵させる「醤」とされ、今のような醤油は室町時代末期に形になったと伝えられる。",
+   "id": "trivia-broad-shoyu",
+   "reading": "しょうゆ",
+   "related": [
+    "味噌",
+    "うま味"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「醤油」",
+    "locator": "＜醤油＞の項（原形・名称の初出）",
+    "name": "農林水産省 にっぽん伝統食図鑑「醤油、味噌、その他調味料」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/shouyu-miso.html"
+   },
+   "status": "candidate",
+   "title": "醤油"
+  },
+  {
+   "cat_line": "衣に味がついてるなら、そのままでいいね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "長崎天ぷらは約400年前から伝わり、衣に味の付いたポルトガル人の揚げ物が原型とされ、天ぷら全般の起源ともいわれてるんだ。",
+   "id": "trivia-broad-tempura",
+   "reading": "ながさきてんぷら",
+   "related": [
+    "カレー"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「てんぷら」",
+    "locator": "歴史・由来・関連行事の項",
+    "name": "農林水産省 うちの郷土料理「長崎天ぷら」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/46_18_nagasaki.html"
+   },
+   "status": "candidate",
+   "title": "長崎天ぷら"
+  },
+  {
+   "cat_line": "白くてやわらかいのに、旅をしてきたんだ。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "豆腐は中国で生まれ、奈良時代ごろ仏教とともに日本へ伝えられたと推定され、当初は貴族や僧侶の食べ物で、庶民に身近になったのは江戸時代からである。",
+   "id": "trivia-broad-tofu",
+   "reading": "とうふ",
+   "related": [
+    "納豆",
+    "味噌"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「豆腐」",
+    "locator": "＜代表的大豆加工品・豆腐＞の項",
+    "name": "農林水産省 にっぽん伝統食図鑑「豆類加工品」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/mamerui-kakou.html"
+   },
+   "status": "candidate",
+   "title": "豆腐"
+  },
+  {
+   "cat_line": "赤いのに、最初は見るだけだったんだ。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "トマトが日本に伝わったのは17世紀なかばで、当初は食べ物ではなく珍しい観賞用植物として扱われ、食用になったのは明治以降である。",
+   "id": "trivia-broad-tomato",
+   "reading": "とまと",
+   "related": [
+    "さつまいも"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「トマト」",
+    "locator": "特集冒頭「日本にトマトが伝わったのは17世紀なかば」",
+    "name": "カゴメ 統合報告書2018「特集 カゴメとトマト」",
+    "url": "https://www.kagome.co.jp/library/company/ir/data/integratedreport/2018/pdf/2018_2.pdf"
+   },
+   "status": "candidate",
+   "title": "トマト"
+  },
+  {
+   "cat_line": "昆布の中に、味が隠れてたんだね。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "1908年、池田菊苗は昆布だしからグルタミン酸を結晶化し、甘味・塩味・酸味・苦味とは別の味の要素として「うま味」と名づけた。",
+   "id": "trivia-broad-umami",
+   "reading": "うまみ",
+   "related": [
+    "味覚",
+    "醤油"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「うま味」",
+    "locator": "「ついにうま味成分を発見」の節",
+    "name": "味の素グループ ストーリー「うま味発見から商品化への軌跡」",
+    "url": "https://story.ajinomoto.co.jp/history/020.html"
+   },
+   "status": "candidate",
+   "title": "うま味"
+  },
+  {
+   "cat_line": "置いておいたら、すっぱくなったんだ。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "食酢は人類最古の調味料とされ、穀物や果実が酒を経てさらに発酵し、酸味に変わることを知って利用されるようになった。",
+   "id": "trivia-broad-vinegar",
+   "reading": "す",
+   "related": [
+    "醤油",
+    "味噌"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「酢」",
+    "locator": "＜酢＞の項",
+    "name": "農林水産省 にっぽん伝統食図鑑「醤油、味噌、その他調味料」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/shouyu-miso.html"
+   },
+   "status": "candidate",
+   "title": "酢"
+  },
+  {
+   "cat_line": "鼻にぬけるのは、ぼくも苦手だよ。",
+   "category": "食・調味料",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "わさびは日本固有のアブラナ科植物で、平安時代にはすでに香辛料として使われた記録が残り、江戸時代に寿司やそばとともに広まった。",
+   "id": "trivia-broad-wasabi",
+   "reading": "わさび",
+   "related": [
+    "醤油"
+   ],
+   "source": {
+    "checked_on": "2026-12-21",
+    "encyclopedia": "日本大百科全書「ワサビ」",
+    "locator": "＜わさび＞の項",
+    "name": "農林水産省 にっぽん伝統食図鑑「醤油、味噌、その他調味料」",
+    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/traditional-foods/bunrui/shouyu-miso.html"
+   },
+   "status": "candidate",
+   "title": "わさび"
+  }
+ ],
+ "production_connected": false
+}

@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "note": "全集の頭注・詞書からの補足と関連話の手がかり。出典は資料として引用し、要約は独自作成、転載しない。",
+ "items": [
+  {
+   "cardNo": 5,
+   "poemId": "p005",
+   "author": "猿丸大夫",
+   "anthology": "古今和歌集",
+   "anthology_no": 215,
+   "supplement": "古今集では読人しらずとして秋下に置かれ、猿丸大夫作とするのは後の伝承。紅葉の景から鹿の声へ移る構成で秋の寂しさを詠む。",
+   "related": [
+    "読人しらず",
+    "猿丸集",
+    "藤原定家の作者認定",
+    "鹿",
+    "紅葉"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』103ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110103",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 8,
+   "poemId": "p008",
+   "author": "喜撰法師",
+   "anthology": "古今和歌集",
+   "anthology_no": 983,
+   "supplement": "雑下の末尾近く、遁世を詠む読人しらずの歌に続いて置かれる。宇治山の庵での静かな生活を、世間が憂しと結びつけるのと裏腹に本人は安らかに住む対比。",
+   "related": [
+    "宇治山",
+    "遁世・隠棲",
+    "六歌仙"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』371ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110371",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 9,
+   "poemId": "p009",
+   "author": "小野小町",
+   "anthology": "古今和歌集",
+   "anthology_no": 113,
+   "supplement": "独立した詞書はなく、散る花を詠む歌の並びの中で読む歌。花の色あせと自分の盛りの過ぎ去りを重ねる二重の嘆きで、後世には無常観を投影して読まれてきた。",
+   "related": [
+    "読人知らずの前歌",
+    "春下の落花の歌群",
+    "色",
+    "ながめ"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』68ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110068",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 17,
+   "poemId": "p017",
+   "author": "在原業平",
+   "anthology": "古今和歌集",
+   "anthology_no": 294,
+   "supplement": "詞書は前歌の素性法師と共通し、二条后が春宮の御息所だった頃の屏風絵、龍田川に紅葉が流れる図を題材にした歌。実景ではなく絵の鮮やかさを誇張した屏風歌。",
+   "related": [
+    "二条后（藤原高子）",
+    "素性法師",
+    "屏風歌",
+    "龍田川",
+    "伊勢物語"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』131ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110131",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 21,
+   "poemId": "p021",
+   "author": "素性法師",
+   "anthology": "古今和歌集",
+   "anthology_no": 691,
+   "supplement": "恋四に置かれ贈答相手の詞書はない。直前の待つ歌との並びや、父の僧正遍照にも似た発想の歌があることが注で触れられ、親子二代の響き合いが関連話の糸口になる。",
+   "related": [
+    "僧正遍照",
+    "有明の月",
+    "長月",
+    "待つ恋"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』268ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110268",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 22,
+   "poemId": "p022",
+   "author": "文屋康秀",
+   "anthology": "古今和歌集",
+   "anthology_no": 249,
+   "supplement": "是貞親王家の歌合で詠まれた題詠。秋風が吹くや否や草木がしおれる即時的な因果と、山風を荒ぶる存在として擬人化する機知。",
+   "related": [
+    "是貞親王家歌合",
+    "六歌仙",
+    "秋風",
+    "山風"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』115ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110115",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 30,
+   "poemId": "p030",
+   "author": "壬生忠岑",
+   "anthology": "古今和歌集",
+   "anthology_no": 625,
+   "supplement": "恋三、詞書なし。解釈の異説が多い歌で、顕昭の読み（別れの明け方、有明の月が相手の無情さに見えた）を定家や宣長も支持し、定家が妖艶と評して名歌とされてきた。",
+   "related": [
+    "源宗于",
+    "顕昭",
+    "藤原定家",
+    "本居宣長",
+    "有明の月",
+    "後朝の別れ"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』245ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110245",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 33,
+   "poemId": "p033",
+   "author": "紀友則",
+   "anthology": "古今和歌集",
+   "anthology_no": 84,
+   "supplement": "詞書は桜の散ることを詠んだ旨のみ。のどかな春の光と散る桜の対比の中で、景色は穏やかなのに心だけ落ち着かない逆説。前後の落花を惜しむ歌と合わせて読める。",
+   "related": [
+    "紀貫之ら撰者周辺",
+    "古今六帖",
+    "友則集",
+    "桜",
+    "落花"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』59ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110059",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 35,
+   "poemId": "p035",
+   "author": "紀貫之",
+   "anthology": "古今和歌集",
+   "anthology_no": 42,
+   "supplement": "初瀬詣のたびに泊まっていた家に久しく行かず、再訪時に主人が素っ気ない応対をしたため、庭の梅を折って詠んだ歌。梅の香りの不変と人の心の移ろいの対比。次に置かれた伊勢の梅の歌とも響き合う。",
+   "related": [
+    "初瀬（長谷寺）",
+    "宿の主人",
+    "梅",
+    "伊勢",
+    "藤原定家"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』11『古今和歌集』45ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00110045",
+    "checked_on": "2026-12-21"
+   }
+  },
+  {
+   "cardNo": 87,
+   "poemId": "p087",
+   "author": "寂蓮法師",
+   "anthology": "新古今和歌集",
+   "anthology_no": 491,
+   "supplement": "詞書は五十首歌を奉った折の歌。建仁元年に後鳥羽院が主催した老若五十首歌合の一首で、にわか雨のあと槙の葉の露も乾かぬうちに夕霧が立ちのぼる秋の夕暮れを詠む。",
+   "related": [
+    "後鳥羽院",
+    "老若五十首歌合",
+    "建仁元年",
+    "秋の夕霧"
+   ],
+   "source": {
+    "name": "小学館『日本古典文学全集』43『新古今和歌集』151ページ（JapanKnowledgeSchool）",
+    "url": "https://school.japanknowledge.com/jks/display/?cids=80110&lid=80110V00430151",
+    "checked_on": "2026-12-21"
+   }
+  }
+ ]
+}

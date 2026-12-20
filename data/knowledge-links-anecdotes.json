@@ -1,0 +1,654 @@
+{
+ "checked_on": "2026-12-21",
+ "edges": [
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "両者『史記』秦始皇本紀"
+   },
+   "from": "anecdote:qin-tomb",
+   "id": "related_story:anecdote:qin-tomb->anecdote:xu-fu",
+   "note": "同一出典でつながる話。",
+   "relation": "同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:xu-fu",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "始皇帝／『史記』秦始皇本紀"
+   },
+   "from": "anecdote:qin-mercury",
+   "id": "related_story:anecdote:qin-mercury->anecdote:qin-tomb",
+   "note": "同一人物・同一出典でつながる話。",
+   "relation": "同一人物・同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:qin-tomb",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "和氏の璧（『史記』廉頗藺相如列伝／『韓非子』和氏）"
+   },
+   "from": "anecdote:lin-xiangru",
+   "id": "related_story:anecdote:lin-xiangru->anecdote:bian-he",
+   "note": "同一の物でつながる話。",
+   "relation": "同一の物",
+   "reviewStatus": "candidate",
+   "to": "anecdote:bian-he",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "アレクサンドロス／プルタルコス『アレクサンドロス伝』14・18.1"
+   },
+   "from": "anecdote:diogenes-sun",
+   "id": "related_story:anecdote:diogenes-sun->anecdote:alexander-knot",
+   "note": "同一人物・同一出典でつながる話。",
+   "relation": "同一人物・同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:alexander-knot",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "荘周／『荘子』斉物論・秋水"
+   },
+   "from": "anecdote:butterfly",
+   "id": "related_story:anecdote:butterfly->anecdote:zhuangzi-fish",
+   "note": "同一人物・同一出典でつながる話。",
+   "relation": "同一人物・同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:zhuangzi-fish",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『荘子』養生主・人間世"
+   },
+   "from": "anecdote:cook-ding",
+   "id": "related_story:anecdote:cook-ding->anecdote:useless-tree",
+   "note": "同一出典でつながる話。",
+   "relation": "同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:useless-tree",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『韓非子』五蠹・和氏"
+   },
+   "from": "anecdote:rabbit-stump",
+   "id": "related_story:anecdote:rabbit-stump->anecdote:bian-he",
+   "note": "同一出典でつながる話。",
+   "relation": "同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:bian-he",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『淮南子』覧冥訓・人間訓"
+   },
+   "from": "anecdote:chang-e",
+   "id": "related_story:anecdote:chang-e->anecdote:horse-frontier",
+   "note": "同一出典でつながる話。",
+   "relation": "同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:horse-frontier",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『列子』天瑞・湯問"
+   },
+   "from": "anecdote:sky-fall",
+   "id": "related_story:anecdote:sky-fall->anecdote:yugong",
+   "note": "同一出典でつながる話。",
+   "relation": "同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:yugong",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "両者 Herschel Museum of Astronomy FAQ"
+   },
+   "from": "anecdote:herschel-uranus",
+   "id": "related_story:anecdote:herschel-uranus->anecdote:caroline-comets",
+   "note": "同一出典でつながる話。",
+   "relation": "同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:caroline-comets",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "安倍晴明（宇治拾遺・晴明蔵人少将を封ずる事／今昔24-16）"
+   },
+   "from": "anecdote:uji-026",
+   "id": "related_story:anecdote:uji-026->anecdote:konjaku-24-16",
+   "note": "同一人物でつながる話。",
+   "relation": "同一人物",
+   "reviewStatus": "candidate",
+   "to": "anecdote:konjaku-24-16",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "百鬼夜行／鬼の行列"
+   },
+   "from": "anecdote:uji-017",
+   "id": "related_story:anecdote:uji-017->anecdote:konjaku-24-16",
+   "note": "同一モチーフでつながる話。",
+   "relation": "同一モチーフ",
+   "reviewStatus": "candidate",
+   "to": "anecdote:konjaku-24-16",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "楠山正雄再話（青空文庫）"
+   },
+   "from": "anecdote:urashima",
+   "id": "related_story:anecdote:urashima->anecdote:kintaro",
+   "note": "同一再話者でつながる話。",
+   "relation": "同一再話者",
+   "reviewStatus": "candidate",
+   "to": "anecdote:kintaro",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "楠山正雄再話（青空文庫）"
+   },
+   "from": "anecdote:bunbuku",
+   "id": "related_story:anecdote:bunbuku->anecdote:hanasaka",
+   "note": "同一再話者でつながる話。",
+   "relation": "同一再話者",
+   "reviewStatus": "candidate",
+   "to": "anecdote:hanasaka",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "Olcott編 Grimm's Fairy Tales（Gutenberg #52521）"
+   },
+   "from": "anecdote:grimm-fisher",
+   "id": "related_story:anecdote:grimm-fisher->anecdote:grimm-shoemaker",
+   "note": "同一出典でつながる話。",
+   "relation": "同一出典",
+   "reviewStatus": "candidate",
+   "to": "anecdote:grimm-shoemaker",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『徒然草』第52段・第53段（法師の話）"
+   },
+   "from": "anecdote:tsurezure-52",
+   "id": "related_story:anecdote:tsurezure-52->anecdote:tsurezure-53",
+   "note": "同一出典・同種主人公でつながる話。",
+   "relation": "同一出典・同種主人公",
+   "reviewStatus": "candidate",
+   "to": "anecdote:tsurezure-53",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "鶴の恩返し／『宇治拾遺物語』雀報恩の事"
+   },
+   "from": "anecdote:tsuru",
+   "id": "related_story:anecdote:tsuru->anecdote:uji-048",
+   "note": "同一モチーフ（報恩）でつながる話。",
+   "relation": "同一モチーフ（報恩）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:uji-048",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "鶴の恩返し／笠地蔵（鳥取県採録）"
+   },
+   "from": "anecdote:tsuru",
+   "id": "related_story:anecdote:tsuru->anecdote:kasa-jizo",
+   "note": "同一モチーフ（報恩）でつながる話。",
+   "relation": "同一モチーフ（報恩）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:kasa-jizo",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "田螺長者／鶴女房系異類女房譚"
+   },
+   "from": "anecdote:tanishi",
+   "id": "related_story:anecdote:tanishi->anecdote:tsuru",
+   "note": "同一モチーフ（異類婚姻）でつながる話。",
+   "relation": "同一モチーフ（異類婚姻）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:tsuru",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『竹取物語』／『淮南子』覧冥訓・姮娥奔月"
+   },
+   "from": "anecdote:kaguya",
+   "id": "related_story:anecdote:kaguya->anecdote:chang-e",
+   "note": "同一モチーフ（月への帰還）でつながる話。",
+   "relation": "同一モチーフ（月への帰還）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:chang-e",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "イソップ「兎と亀」／『韓非子』守株"
+   },
+   "from": "anecdote:aeso-hare-tortoise",
+   "id": "related_story:anecdote:aeso-hare-tortoise->anecdote:rabbit-stump",
+   "note": "同一動物（兎）でつながる話。",
+   "relation": "同一動物（兎）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:rabbit-stump",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『戦国策』画蛇添足／宇治拾遺・石橋の下の蛇の事"
+   },
+   "from": "anecdote:snake-feet",
+   "id": "related_story:anecdote:snake-feet->anecdote:uji-057",
+   "note": "同一動物（蛇）でつながる話。",
+   "relation": "同一動物（蛇）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:uji-057",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "ブレーメンの音楽隊／猫の首に鈴"
+   },
+   "from": "anecdote:grimm-musicians",
+   "id": "related_story:anecdote:grimm-musicians->anecdote:aeso-bell-cat",
+   "note": "同一動物（猫）でつながる話。",
+   "relation": "同一動物（猫）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:aeso-bell-cat",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "四天王寺・木彫りの猫伝説／狐と猫"
+   },
+   "from": "anecdote:jingoro-cat",
+   "id": "related_story:anecdote:jingoro-cat->anecdote:aeso-fox-cat",
+   "note": "同一動物（猫）でつながる話。",
+   "relation": "同一動物（猫）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:aeso-fox-cat",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "徒然草89段／今昔28-29"
+   },
+   "from": "anecdote:tsurezure-89",
+   "id": "related_story:anecdote:tsurezure-89->anecdote:konjaku-28-29",
+   "note": "同一モチーフ（犬を怪異と誤認）でつながる話。",
+   "relation": "同一モチーフ（犬を怪異と誤認）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:konjaku-28-29",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "宇治拾遺・絵仏師良秀／狐家に火つくる事"
+   },
+   "from": "anecdote:uji-038",
+   "id": "related_story:anecdote:uji-038->anecdote:uji-052",
+   "note": "同一モチーフ（火・家）でつながる話。",
+   "relation": "同一モチーフ（火・家）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:uji-052",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "グリム「漁師とその妻」／イソップ「漁師と小魚」"
+   },
+   "from": "anecdote:grimm-fisher",
+   "id": "related_story:anecdote:grimm-fisher->anecdote:aeso-fisher-small",
+   "note": "同一モチーフ（漁師と魚）でつながる話。",
+   "relation": "同一モチーフ（漁師と魚）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:aeso-fisher-small",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "デュマ料理大辞典／『荘子』庖丁"
+   },
+   "from": "anecdote:dumas-cook",
+   "id": "related_story:anecdote:dumas-cook->anecdote:cook-ding",
+   "note": "同一モチーフ（料理）でつながる話。",
+   "relation": "同一モチーフ（料理）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:cook-ding",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "プルタルコス14／風と太陽"
+   },
+   "from": "anecdote:diogenes-sun",
+   "id": "related_story:anecdote:diogenes-sun->anecdote:aeso-wind",
+   "note": "同一モチーフ（太陽）でつながる話。",
+   "relation": "同一モチーフ（太陽）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:aeso-wind",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "スエトニウス25.4／『孟子』公孫丑上・助長"
+   },
+   "from": "anecdote:augustus-haste",
+   "id": "related_story:anecdote:augustus-haste->anecdote:seedling",
+   "note": "同一モチーフ（急ぎの戒め）でつながる話。",
+   "relation": "同一モチーフ（急ぎの戒め）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:seedling",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "ウィトルウィウス建築書9巻序文／『三国志』鄧哀王沖伝"
+   },
+   "from": "anecdote:archimedes",
+   "id": "related_story:anecdote:archimedes->anecdote:cao-chong",
+   "note": "同一モチーフ（水で量る）でつながる話。",
+   "relation": "同一モチーフ（水で量る）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:cao-chong",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "伊勢物語9段・杜若の折句／十訓抄・小式部内侍"
+   },
+   "from": "anecdote:ise-09-kakitsubata",
+   "id": "related_story:anecdote:ise-09-kakitsubata->anecdote:jikkun-3-2",
+   "note": "同一モチーフ（即興の和歌）でつながる話。",
+   "relation": "同一モチーフ（即興の和歌）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:jikkun-3-2",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "宇治拾遺・大童子鮭盗みたる事／調べもの「鮭」"
+   },
+   "from": "anecdote:uji-015",
+   "id": "related_story:anecdote:uji-015->lookup:fish-3",
+   "note": "同一動物・食物でつながる話。",
+   "relation": "同一動物・食物",
+   "reviewStatus": "candidate",
+   "to": "lookup:fish-3",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "宇治拾遺・五色鹿の事／百人一首第83番「山の奥にも鹿ぞ鳴くなる」"
+   },
+   "from": "anecdote:uji-092",
+   "id": "related_story:anecdote:uji-092->waka:p083",
+   "note": "同一動物（鹿）でつながる話。",
+   "relation": "同一動物（鹿）",
+   "reviewStatus": "candidate",
+   "to": "waka:p083",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『世説新語』任誕・王子猷／枕草子・香炉峰の雪"
+   },
+   "from": "anecdote:wangzi-you",
+   "id": "related_story:anecdote:wangzi-you->anecdote:makura-snow",
+   "note": "同一モチーフ（雪）でつながる話。",
+   "relation": "同一モチーフ（雪）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:makura-snow",
+   "type": "related_story"
+  },
+  {
+   "confidence": "high",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "『徒然草』第52段／調べもの「徒然」"
+   },
+   "from": "anecdote:tsurezure-52",
+   "id": "related_story:anecdote:tsurezure-52->lookup:word-9",
+   "note": "同一語でつながる話。",
+   "relation": "同一語",
+   "reviewStatus": "candidate",
+   "to": "lookup:word-9",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "鶴の恩返し／イソップ「狐と鶴」（原題storkはコウノトリ、訳語差異に注意）"
+   },
+   "from": "anecdote:tsuru",
+   "id": "related_story:anecdote:tsuru->anecdote:aeso-fox-stork",
+   "note": "同一動物（鶴）でつながる話。",
+   "relation": "同一動物（鶴）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:aeso-fox-stork",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "飛梅伝説の菅原道真／百人一首第24番・菅家"
+   },
+   "from": "anecdote:tobiume",
+   "id": "related_story:anecdote:tobiume->waka:p024",
+   "note": "同一人物でつながる話。",
+   "relation": "同一人物",
+   "reviewStatus": "candidate",
+   "to": "waka:p024",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "寒山・拾得伝承／宇治拾遺・鼻長き僧の事"
+   },
+   "from": "anecdote:hanshan",
+   "id": "related_story:anecdote:hanshan->anecdote:uji-025",
+   "note": "同一モチーフ（僧）でつながる話。",
+   "relation": "同一モチーフ（僧）",
+   "reviewStatus": "candidate",
+   "to": "anecdote:uji-025",
+   "type": "related_story"
+  },
+  {
+   "confidence": "medium",
+   "directed": false,
+   "evidence": {
+    "checked_on": "2026-12-21",
+    "locator": "逸話inventoryの出典箇所表記と本文・調べもの/歌意データに基づく",
+    "source_name": "調べもの「無常」／百人一首第9番・小野小町"
+   },
+   "from": "lookup:word-6",
+   "id": "related_story:lookup:word-6->waka:p009",
+   "note": "同一モチーフ（無常）でつながる話。",
+   "relation": "同一モチーフ（無常）",
+   "reviewStatus": "candidate",
+   "to": "waka:p009",
+   "type": "related_story"
+  }
+ ],
+ "production_connected": false,
+ "production_note": "関連話リンク候補。通常版表示へは未接続。knowledge-links.jsonへの統合は表示設計とあわせて判断。",
+ "rights": "出典は資料として引用し、注記は独自要約。本文転載は含まない。",
+ "summary": {
+  "edges": 40,
+  "high": 30,
+  "medium": 10
+ },
+ "version": 1
+}

@@ -8,6 +8,19 @@ on:
       - 'evaluation/lookup/**'
       - 'evaluation/evolving-world/**'
       - 'scripts/check-candidates.cjs'
+      - 'scripts/check-knowledge-links.cjs'
+      - 'scripts/build-knowledge-links.cjs'
+      - 'tests/knowledge-links.test.cjs'
+      - 'scripts/build-knowledge-data.cjs'
+      - 'tests/knowledge-display.test.cjs'
+      - 'knowledge-data.js'
+      - 'daily-topic.js'
+      - 'scripts/check-fish-stories.cjs'
+      - 'tests/fish-stories.test.cjs'
+      - 'scripts/check-holds-anecdotes.cjs'
+      - 'tests/holds-anecdotes.test.cjs'
+      - 'scripts/check-trivia.cjs'
+      - 'tests/trivia.test.cjs'
       - 'scripts/validate-lookup-data.cjs'
       - 'tests/candidates.test.cjs'
       - 'tests/lookup-connect.test.cjs'
@@ -44,6 +57,23 @@ jobs:
         run: |
           node scripts/check-candidates.cjs
           node --test tests/candidates.test.cjs
+      - name: Knowledge network links validation
+        run: |
+          node scripts/check-knowledge-links.cjs
+          node --test tests/knowledge-links.test.cjs
+          node scripts/build-knowledge-data.cjs
+          git diff --exit-code knowledge-data.js
+          node --test tests/knowledge-display.test.cjs
+          node scripts/check-fish-stories.cjs
+          node --test tests/fish-stories.test.cjs
+          node scripts/check-holds-anecdotes.cjs
+          node --test tests/holds-anecdotes.test.cjs
+          node scripts/check-trivia.cjs
+          node --test tests/trivia.test.cjs
+          node scripts/check-philosophy.cjs
+          node --test tests/philosophy.test.cjs
+          node scripts/check-waka-relations.cjs
+          node --test tests/waka-relations.test.cjs
       - name: M40-M42 evolving-world tests
         run: node --test evaluation/evolving-world/world-state.test.cjs
       - name: Upload comparison artifacts

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p _site/assets _site/vendor _site/evaluation/motion-lab _site/data/candidates _site/data/anecdotes
-cp index.html style.css environment.js pose.js body-motion.js motion-director.js lookup-data.js daily-topic.js world.js waka-catalog.js waka-credits.txt cat.js _site/
+cp index.html style.css environment.js pose.js body-motion.js motion-director.js lookup-data.js knowledge-data.js daily-topic.js world.js waka-catalog.js waka-credits.txt cat.js _site/
 # Shared reference materials (owner decision 2026-12-20): cited sources, original summaries.
 cp data/lookup-notes.json _site/data/
 cp data/candidates/words.json data/candidates/organisms.json data/candidates/calendar.json _site/data/candidates/

@@ -1,0 +1,1814 @@
+{
+ "checked_on": "2026-12-21",
+ "items": [
+  {
+   "cat_line": "花も猫も、ずっと同じではいられないんだね。",
+   "category": "仏教",
+   "checked_on": "2026-12-20",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "無常は人の死そのものではなく、あらゆるものが移り変わり、同じ状態にとどまらないことを指す言葉。",
+   "id": "trivia-mujo",
+   "reading": "むじょう",
+   "related": [
+    "lookup:word-6"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "「無常」見出し、デジタル大辞泉の語釈1",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "status": "candidate",
+   "title": "無常"
+  },
+  {
+   "cat_line": "足りてる分を知るって、むずかしいね。",
+   "category": "仏教",
+   "checked_on": "2026-12-20",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "知足は、自分に足りている分を知って、それ以上をむやみに求めない心のあり方を指す。仏教の天の名としても使われる語。",
+   "id": "trivia-chisoku",
+   "reading": "ちそく",
+   "related": [
+    "lookup:word-5"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "「知足」見出し、デジタル大辞泉の語釈1",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "status": "candidate",
+   "title": "知足"
+  },
+  {
+   "cat_line": "今日の出会いも、一回きりなんだね。",
+   "category": "茶道・仏教背景",
+   "checked_on": "2026-12-20",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "一期一会は茶道に由来し、一生に一度きりの出会いと思って、その場の出会いを大切にすることをいう。",
+   "id": "trivia-ichigo-ichie",
+   "reading": "いちごいちえ",
+   "related": [
+    "lookup:word-10"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "encyclopedia": null,
+    "locator": "「一期一会（いちごいちえ）について知りたい。」の回答本文（辞典・茶道書の紹介箇所）",
+    "name": "レファレンス協同データベース（国立国会図書館）"
+   },
+   "status": "candidate",
+   "title": "一期一会"
+  },
+  {
+   "cat_line": "抜け殻の名前が、この世の名前でもあるんだ。",
+   "category": "言葉の多義",
+   "checked_on": "2026-12-20",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "空蝉には蝉の抜け殻の意のほかに、この世や生きている人を指す意もある。",
+   "id": "trivia-utsusemi",
+   "reading": "うつせみ",
+   "related": [
+    "lookup:word-29"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "「空蝉」見出し、デジタル大辞泉の語釈2",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "status": "candidate",
+   "title": "空蝉"
+  },
+  {
+   "cat_line": "手持ちぶさたな日も、悪くないね。",
+   "category": "古典語",
+   "checked_on": "2026-12-20",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "徒然は、することがなく手持ちぶさたで、もの寂しく物思いにふけるさまを指す。",
+   "id": "trivia-tsurezure",
+   "reading": "つれづれ",
+   "related": [
+    "lookup:word-9"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "「徒然」見出し、デジタル大辞泉の名詞・形容動詞の語釈1〜3",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "status": "candidate",
+   "title": "徒然"
+  },
+  {
+   "cat_line": "花と鳥と風と月。ぜんぶ、ここにあるね。",
+   "category": "自然・風雅",
+   "checked_on": "2026-12-20",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "花鳥風月は、花や鳥、風や月に代表される自然の美しさと、それを味わう風雅な趣をいう。",
+   "id": "trivia-kacho-fugetsu",
+   "reading": "かちょうふうげつ",
+   "related": [
+    "lookup:word-2"
+   ],
+   "reviewStatus": "candidate",
+   "source": {
+    "checked_on": "2026-12-20",
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "「花鳥風月」見出し、デジタル大辞泉の語釈1・2",
+    "name": "コトバンク（小学館デジタル大辞泉／精選版 日本国語大辞典）"
+   },
+   "status": "candidate",
+   "title": "花鳥風月"
+  },
+  {
+   "cat_line": "ひなたの場所も、ずっと同じじゃないんだ。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "仏教の根本を示す三法印の一つで、条件によって生じたものはすべて移り変わり、永遠に同じ姿ではいられないという考え方である。",
+   "id": "trivia-shogyo-mujo",
+   "reading": "しょぎょうむじょう",
+   "related": [
+    "無常",
+    "涅槃",
+    "悟り"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "デジタル大辞泉／日本大百科全書(ニッポニカ)「諸行無常」",
+    "name": "コトバンク「諸行無常」",
+    "url": "https://kotobank.jp/word/%E8%AB%B8%E8%A1%8C%E7%84%A1%E5%B8%B8-80081"
+   },
+   "status": "candidate",
+   "title": "諸行無常"
+  },
+  {
+   "cat_line": "おもちゃも、ずっとぼくのものとは限らないんだ。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "『般若心経』に見える言葉で、形ある物質的な存在も、それだけで独立した実体を持つわけではないという空の考え方を表す。",
+   "id": "trivia-shiki-sokuze-ku",
+   "reading": "しきそくぜくう",
+   "related": [
+    "空即是色",
+    "般若心経",
+    "煩悩"
+   ],
+   "source": {
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "デジタル大辞泉／四字熟語を知る辞典「色即是空」",
+    "name": "コトバンク「色即是空」",
+    "url": "https://kotobank.jp/word/%E8%89%B2%E5%8D%B3%E6%98%AF%E7%A9%BA-517754"
+   },
+   "status": "candidate",
+   "title": "色即是空"
+  },
+  {
+   "cat_line": "ないようで、目の前にあるんだね。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "色即是空に続く言葉で、実体がないとされる空が、そのまま目に見えるさまざまな事物として現れているという見方を表す。",
+   "id": "trivia-ku-sokuze-shiki",
+   "reading": "くうそくぜしき",
+   "related": [
+    "色即是空",
+    "般若心経"
+   ],
+   "source": {
+    "encyclopedia": "四字熟語を知る辞典",
+    "locator": "四字熟語を知る辞典「色即是空」解説",
+    "name": "コトバンク「色即是空」",
+    "url": "https://kotobank.jp/word/%E8%89%B2%E5%8D%B3%E6%98%AF%E7%A9%BA-517754"
+   },
+   "status": "candidate",
+   "title": "空即是色"
+  },
+  {
+   "cat_line": "したことは、めぐって返ってくるんだ。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "仏教で、善い行いには善い結果、悪い行いには悪い結果が報いとして現れるという、行為と結果の対応をいう。",
+   "id": "trivia-inga-oho",
+   "reading": "いんがおうほう",
+   "related": [
+    "自業自得",
+    "業",
+    "功徳"
+   ],
+   "source": {
+    "encyclopedia": "ブリタニカ国際大百科事典",
+    "locator": "四字熟語を知る辞典／ブリタニカ国際大百科事典 小項目事典「因果応報」",
+    "name": "コトバンク「因果応報」",
+    "url": "https://kotobank.jp/word/%E5%9B%A0%E6%9E%9C%E5%BF%9C%E5%A0%B1-32783"
+   },
+   "status": "candidate",
+   "title": "因果応報"
+  },
+  {
+   "cat_line": "自分でまいた種は、自分で見るんだ。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "仏教語で、自分が行った善悪の行為の報いを、ほかの誰でもなく自分自身が受けることをいう。",
+   "id": "trivia-jigo-jitoku",
+   "reading": "じごうじとく",
+   "related": [
+    "因果応報",
+    "業"
+   ],
+   "source": {
+    "encyclopedia": "ブリタニカ国際大百科事典",
+    "locator": "デジタル大辞泉／ブリタニカ国際大百科事典 小項目事典「自業自得」",
+    "name": "コトバンク「自業自得」",
+    "url": "https://kotobank.jp/word/%E8%87%AA%E6%A5%AD%E8%87%AA%E5%BE%97-73015"
+   },
+   "status": "candidate",
+   "title": "自業自得"
+  },
+  {
+   "cat_line": "「人まかせ」とは、もとは違うんだって。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "浄土真宗などで阿弥陀仏の本願に頼って成仏することをいい、日常の「人まかせ」という使い方は本来と違うともいわれてるんだ。",
+   "id": "trivia-tariki-hongan",
+   "reading": "たりきほんがん",
+   "related": [
+    "阿弥陀仏",
+    "本願",
+    "回向"
+   ],
+   "source": {
+    "encyclopedia": "四字熟語を知る辞典",
+    "locator": "四字熟語を知る辞典「仏教に由来する四字熟語」他力本願の段落",
+    "name": "コトバンク「仏教に由来する四字熟語」",
+    "url": "https://kotobank.jp/word/%E4%BB%8F%E6%95%99%E3%81%AB%E7%94%B1%E6%9D%A5%E3%81%99%E3%82%8B%E5%9B%9B%E5%AD%97%E7%86%9F%E8%AA%9E-2236971"
+   },
+   "status": "candidate",
+   "title": "他力本願"
+  },
+  {
+   "cat_line": "同じ蓮の上、ぎゅうぎゅうかもしれない。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "死後に極楽浄土の同じ蓮華の上に生まれるという仏教の言葉から転じて、結果がどうなっても行動や運命を共にすることをいう。",
+   "id": "trivia-ichiren-takusho",
+   "reading": "いちれんたくしょう",
+   "related": [
+    "極楽浄土",
+    "阿弥陀仏"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "デジタル大辞泉／日本大百科全書(ニッポニカ)「一蓮托生」",
+    "name": "コトバンク「一蓮托生」",
+    "url": "https://kotobank.jp/word/%E4%B8%80%E8%93%AE%E6%89%98%E7%94%9F-433874"
+   },
+   "status": "candidate",
+   "title": "一蓮托生"
+  },
+  {
+   "cat_line": "じゃらしを見ると、われを忘れるんだ。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "一つのことに心を奪われて我を忘れることをいい、もとの仏教語「無我」は自分への執着を離れた状態を指す。",
+   "id": "trivia-muga-muchu",
+   "reading": "むがむちゅう",
+   "related": [
+    "無我",
+    "夢中"
+   ],
+   "source": {
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "デジタル大辞泉／四字熟語を知る辞典「無我夢中」",
+    "name": "コトバンク「無我夢中」",
+    "url": "https://kotobank.jp/word/%E7%84%A1%E6%88%91%E5%A4%A2%E4%B8%AD-640982"
+   },
+   "status": "candidate",
+   "title": "無我夢中"
+  },
+  {
+   "cat_line": "ぼく、ぼく、を少し置いてみるんだ。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "仏教語としては、自分というものへの執着を脱した状態にあることを指すと説明される。",
+   "id": "trivia-muga",
+   "reading": "むが",
+   "related": [
+    "無我夢中",
+    "諸行無常"
+   ],
+   "source": {
+    "encyclopedia": "四字熟語を知る辞典",
+    "locator": "四字熟語を知る辞典「無我夢中」解説",
+    "name": "コトバンク「無我夢中」",
+    "url": "https://kotobank.jp/word/%E7%84%A1%E6%88%91%E5%A4%A2%E4%B8%AD-640982"
+   },
+   "status": "candidate",
+   "title": "無我"
+  },
+  {
+   "cat_line": "心の中の、ざわざわするものだね。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "サンスクリット語kleśaの訳で、身心を悩まし苦しめ、悟りを妨げる精神作用の総称である。",
+   "id": "trivia-bonno",
+   "reading": "ぼんのう",
+   "related": [
+    "三毒",
+    "悟り",
+    "涅槃"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「煩悩」",
+    "name": "コトバンク「煩悩」",
+    "url": "https://kotobank.jp/word/%E7%85%A9%E6%82%A9-135225"
+   },
+   "status": "candidate",
+   "title": "煩悩"
+  },
+  {
+   "cat_line": "ほしい、むかっ、わからない、の三つだね。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "煩悩の中でも根本的とされる、むさぼる貪・怒り憎む瞋・道理に暗い痴の三つをいう。",
+   "id": "trivia-sandoku",
+   "reading": "さんどく",
+   "related": [
+    "煩悩",
+    "貪",
+    "瞋",
+    "痴"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "デジタル大辞泉／日本大百科全書(ニッポニカ)「煩悩」",
+    "name": "コトバンク「煩悩」",
+    "url": "https://kotobank.jp/word/%E7%85%A9%E6%82%A9-135225"
+   },
+   "status": "candidate",
+   "title": "三毒"
+  },
+  {
+   "cat_line": "四と八で十二、じゃないんだって。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "生・老・病・死の四苦に、愛別離苦など四つを加えた八苦を指す仏教語で、転じて非常に苦労することもいう。",
+   "id": "trivia-shiku-hakku",
+   "reading": "しくはっく",
+   "related": [
+    "生老病死",
+    "愛別離苦"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "デジタル大辞泉／日本大百科全書(ニッポニカ)「四苦八苦」",
+    "name": "コトバンク「四苦八苦」",
+    "url": "https://kotobank.jp/word/%E5%9B%9B%E8%8B%A6%E5%85%AB%E8%8B%A6-72853"
+   },
+   "status": "candidate",
+   "title": "四苦八苦"
+  },
+  {
+   "cat_line": "生きることの、四つの山だね。",
+   "category": "四字熟語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "生まれること、老いること、病気になること、死ぬことという、人間として避けられない四つの苦しみの総称である。",
+   "id": "trivia-seiro-byoshi",
+   "reading": "しょうろうびょうし",
+   "related": [
+    "四苦八苦",
+    "四苦"
+   ],
+   "source": {
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "デジタル大辞泉／四字熟語を知る辞典「生老病死」",
+    "name": "コトバンク「生老病死」",
+    "url": "https://kotobank.jp/word/%E7%94%9F%E8%80%81%E7%97%85%E6%AD%BB-533769"
+   },
+   "status": "candidate",
+   "title": "生老病死"
+  },
+  {
+   "cat_line": "好きな人と離れるのは、つらいんだ。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "八苦の一つで、愛するものと別れなければならない苦しみをいう。",
+   "id": "trivia-aibetsuriku",
+   "reading": "あいべつりく",
+   "related": [
+    "四苦八苦",
+    "八苦"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "日本大百科全書(ニッポニカ)／ブリタニカ国際大百科事典 小項目事典「四苦八苦」",
+    "name": "コトバンク「四苦八苦」",
+    "url": "https://kotobank.jp/word/%E5%9B%9B%E8%8B%A6%E5%85%AB%E8%8B%A6-72853"
+   },
+   "status": "candidate",
+   "title": "愛別離苦"
+  },
+  {
+   "cat_line": "心の火が、ふっと消えた静けさだね。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "サンスクリット語nirvāṇaの音写で、煩悩の火が消えて悟りの智慧が完成した、安らかな境地をいう。",
+   "id": "trivia-nehan",
+   "reading": "ねはん",
+   "related": [
+    "煩悩",
+    "菩提",
+    "悟り"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "デジタル大辞泉／日本大百科全書(ニッポニカ)「涅槃」",
+    "name": "コトバンク「涅槃」",
+    "url": "https://kotobank.jp/word/%E6%B6%85%E6%A7%83-111495"
+   },
+   "status": "candidate",
+   "title": "涅槃"
+  },
+  {
+   "cat_line": "目覚めるような、知恵のことだね。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "サンスクリット語bodhiの音写で、迷いや煩悩を断って得られる悟りの智慧をいい、死後の冥福の意味でも使われる。",
+   "id": "trivia-bodai",
+   "reading": "ぼだい",
+   "related": [
+    "悟り",
+    "涅槃",
+    "煩悩"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "デジタル大辞泉／日本大百科全書(ニッポニカ)「菩提」",
+    "name": "コトバンク「菩提」",
+    "url": "https://kotobank.jp/word/%E8%8F%A9%E6%8F%90-133311"
+   },
+   "status": "candidate",
+   "title": "菩提"
+  },
+  {
+   "cat_line": "はっと目が覚めるようなことかな。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": null,
+   "fact": "仏教では迷いを去って真理を知り、生死の世界を超えることをいい、その表し方は時代や地域でさまざまともいわれてるんだ。",
+   "id": "trivia-satori",
+   "reading": "さとり",
+   "related": [
+    "菩提",
+    "涅槃",
+    "座禅"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「悟り」",
+    "name": "コトバンク「悟り」",
+    "url": "https://kotobank.jp/word/%E6%82%9F%E3%82%8A-511451"
+   },
+   "status": "candidate",
+   "title": "悟り"
+  },
+  {
+   "cat_line": "うれしいを分けて、つらいを減らすんだ。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "人々に楽しみを与える慈と、苦しみを取り除く悲を合わせた言葉で、仏や菩薩のいつくしみの心を表す。",
+   "id": "trivia-jihi",
+   "reading": "じひ",
+   "related": [
+    "菩薩",
+    "供養"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「慈悲」",
+    "name": "コトバンク「慈悲」",
+    "url": "https://kotobank.jp/word/%E6%85%88%E6%82%B2-74800"
+   },
+   "status": "candidate",
+   "title": "慈悲"
+  },
+  {
+   "cat_line": "前足をそろえるみたいに、ていねいにね。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "顔や胸の前で両手のひらと指を合わせて仏や菩薩を拝む礼法で、インド古来の敬礼が仏教とともに日本へ伝わった。",
+   "id": "trivia-gassho",
+   "reading": "がっしょう",
+   "related": [
+    "供養",
+    "礼拝"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「合掌」",
+    "name": "コトバンク「合掌」",
+    "url": "https://kotobank.jp/word/%E5%90%88%E6%8E%8C-45244"
+   },
+   "status": "candidate",
+   "title": "合掌"
+  },
+  {
+   "cat_line": "大事な相手に、心を込めて供えるんだ。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "仏・法・僧の三宝や死者に供物を供えたり、死者の冥福を祈って法会を営んだりすることをいう。",
+   "id": "trivia-kuyo",
+   "reading": "くよう",
+   "related": [
+    "回向",
+    "合掌",
+    "菩提"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「供養」",
+    "name": "コトバンク「供養」",
+    "url": "http://kotobank.jp/word/%E4%BE%9B%E9%A4%8A"
+   },
+   "status": "candidate",
+   "title": "供養"
+  },
+  {
+   "cat_line": "いいことを、みんなの方へ向けるんだ。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": null,
+   "fact": "自分が修めた善行の功徳を他者へ振り向け、自他ともに悟りへ向かう助けとすることをいい、宗派で捉え方が違うともいわれてるんだ。",
+   "id": "trivia-eko",
+   "reading": "えこう",
+   "related": [
+    "功徳",
+    "供養",
+    "他力本願"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「回向」",
+    "name": "コトバンク「回向」",
+    "url": "https://kotobank.jp/word/%E5%9B%9E%E5%90%91-36336"
+   },
+   "status": "candidate",
+   "title": "回向"
+  },
+  {
+   "cat_line": "いい行いは、よい実を結ぶんだね。",
+   "category": "仏教概念",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "現在や未来に幸福をもたらす善行をいい、その報いとして得られる神仏の恵みや利益の意味でも使われる。",
+   "id": "trivia-kudoku",
+   "reading": "くどく",
+   "related": [
+    "回向",
+    "因果応報",
+    "供養"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「功徳」",
+    "name": "コトバンク「功徳」",
+    "url": "https://kotobank.jp/word/%E5%8A%9F%E5%BE%B3-55652"
+   },
+   "status": "candidate",
+   "title": "功徳"
+  },
+  {
+   "cat_line": "答えを急がず、じっと考える問いだね。",
+   "category": "禅語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "禅宗で、参禅者が考える手がかりとして示される祖師の言葉や行動をいい、もとは公文書を指す言葉だった。",
+   "id": "trivia-koan",
+   "reading": "こうあん",
+   "related": [
+    "座禅",
+    "悟り",
+    "禅問答"
+   ],
+   "source": {
+    "encyclopedia": "日本大百科全書（ニッポニカ）",
+    "locator": "デジタル大辞泉／日本大百科全書(ニッポニカ)「公案」",
+    "name": "コトバンク「公案」",
+    "url": "https://kotobank.jp/word/%E5%85%AC%E6%A1%88-61378"
+   },
+   "status": "candidate",
+   "title": "公案"
+  },
+  {
+   "cat_line": "静かに座って、心をそろえるんだ。",
+   "category": "禅語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "主に禅宗で行う修行法で、足を組んで半眼の姿勢をとり、精神を統一して悟りを求める。",
+   "id": "trivia-zazen",
+   "reading": "ざぜん",
+   "related": [
+    "公案",
+    "悟り",
+    "無我夢中"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉／改訂新版 世界大百科事典「座禅」",
+    "name": "コトバンク「座禅」",
+    "url": "https://kotobank.jp/word/%E5%BA%A7%E7%A6%85-510775"
+   },
+   "status": "candidate",
+   "title": "座禅"
+  },
+  {
+   "cat_line": "おはよう、って実は真剣勝負だったんだね。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "挨拶は禅の「一挨一拶」、問答で相手の悟りの深さを試すやり取りから、応答や返礼を経て出会い・別れの言葉になった。",
+   "id": "trivia-aisatsu",
+   "reading": "あいさつ",
+   "related": [
+    "玄関",
+    "覚悟"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "挨拶の項",
+    "name": "ウォーカープラス「実は仏教由来の言葉30選」",
+    "url": "https://www.walkerplus.com/trend/matome/article/1121514/amp/"
+   },
+   "status": "candidate",
+   "title": "挨拶"
+  },
+  {
+   "cat_line": "えらい我慢じゃなくて、意地っ張りだったんだ。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "我慢はもともと七慢の一つで、自分に執着して思い上がる煩悩を指し、意地を張る姿から耐え忍ぶ意味へ転じたともいわれてるんだ。",
+   "id": "trivia-gaman",
+   "reading": "がまん",
+   "related": [
+    "退屈",
+    "覚悟"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "『我慢』見出し",
+    "name": "お墓きわめびとの会「実は身近な仏教用語」",
+    "url": "https://ohakakiwame.jp/column/memorial-service/buddhist-terminology.html"
+   },
+   "status": "candidate",
+   "title": "我慢"
+  },
+  {
+   "cat_line": "大丈夫って、自分で言うとすごい人みたいだね。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "大丈夫は立派な人を指す丈夫に大が付き、仏や菩薩の呼び名にもなって、やがて安全・確実なさまを表すようになったともいわれてるんだ。",
+   "id": "trivia-daijoubu",
+   "reading": "だいじょうぶ",
+   "related": [
+    "無事",
+    "玄関"
+   ],
+   "source": {
+    "encyclopedia": {
+     "name": "デジタル大辞泉「だいじょうぶ【大丈夫】」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001011185800",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "大丈夫の項",
+    "name": "ウォーカープラス「実は仏教由来の言葉30選」",
+    "url": "https://www.walkerplus.com/trend/matome/article/1121514/amp/"
+   },
+   "status": "candidate",
+   "title": "大丈夫"
+  },
+  {
+   "cat_line": "家の入口、悟りへの入口だったんだ。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "玄関は奥深い悟りの道へ入る門を意味し、禅寺の入口から武家や一般の家の正面出入口へ広がった。",
+   "id": "trivia-genkan",
+   "reading": "げんかん",
+   "related": [
+    "挨拶",
+    "覚悟"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "玄関の項",
+    "name": "ウォーカープラス「実は仏教由来の言葉30選」",
+    "url": "https://www.walkerplus.com/trend/matome/article/1121514/amp/"
+   },
+   "status": "candidate",
+   "title": "玄関"
+  },
+  {
+   "cat_line": "まばたきより短いかもね。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "刹那はサンスクリット語クシャナの音を漢字に当てた仏教語で、極めて短い時間の単位を表す。",
+   "id": "trivia-setsuna",
+   "reading": "せつな",
+   "related": [
+    "億劫"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "刹那の由来は仏教",
+    "name": "Oggi.jp「刹那とは極めて短い時間のこと」",
+    "url": "https://oggi.jp/6988379"
+   },
+   "status": "candidate",
+   "title": "刹那"
+  },
+  {
+   "cat_line": "面倒くささの単位、でかすぎるね。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "億劫は、とてつもなく長い時間を表す劫の一億倍という仏教語から、時間がかかって気が進まない意味になったともいわれてるんだ。",
+   "id": "trivia-okkuu",
+   "reading": "おっくう",
+   "related": [
+    "刹那",
+    "退屈"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "億劫の語源",
+    "name": "Oggi.jp「億劫の意味や使い方とは」",
+    "url": "https://oggi.jp/6327187"
+   },
+   "status": "candidate",
+   "title": "億劫"
+  },
+  {
+   "cat_line": "ひまじゃなくて、くじけてたんだね。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "退屈はもともと仏道修行の苦しさに退き屈すること、つまり心がくじけて挫折することを指した。",
+   "id": "trivia-taikutsu",
+   "reading": "たいくつ",
+   "related": [
+    "億劫",
+    "道楽"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "退屈見出し",
+    "name": "納骨堂辞典「仏教が由来の日常の言葉」",
+    "url": "https://xn--i6q32n248aispxtm.com/column/1179"
+   },
+   "status": "candidate",
+   "title": "退屈"
+  },
+  {
+   "cat_line": "まじめな楽しみが、遊びになっちゃった。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "道楽はもともと仏道に励んで悟りを得る楽しみを指し、やがて趣味や遊興にふける意味へ転じたともいわれてるんだ。",
+   "id": "trivia-douraku",
+   "reading": "どうらく",
+   "related": [
+    "退屈",
+    "極楽"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "道楽見出し",
+    "name": "日本語教師のネタ帳「仏教用語を起源にもつ日本語」",
+    "url": "https://nantong-japanese.com/2021/11/07/%e3%80%90%e8%aa%9e%e6%ba%90%e3%80%91%e4%bb%8f%e6%95%99%e7%94%a8%e8%aa%9e%e3%82%92%e8%b5%b7%e6%ba%90%e3%81%ab%e3%82%82%e3%81%a4%e6%97%a5%e6%9c%ac%e8%aa%9e/"
+   },
+   "status": "candidate",
+   "title": "道楽"
+  },
+  {
+   "cat_line": "迷ってるのは、かけたほうだったんだ。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "迷惑はもともと正しい仏道を見つけられず道に迷い戸惑うことを指し、困惑から他人に困らされる意味へ広がったともいわれてるんだ。",
+   "id": "trivia-meiwaku",
+   "reading": "めいわく",
+   "related": [
+    "邪魔",
+    "覚悟"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "迷惑見出し",
+    "name": "納骨堂辞典「仏教が由来の日常の言葉」",
+    "url": "https://xn--i6q32n248aispxtm.com/column/1179"
+   },
+   "status": "candidate",
+   "title": "迷惑"
+  },
+  {
+   "cat_line": "お邪魔します、魔が来たわけじゃないよ。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "邪魔はもともと仏道修行を妨げる魔を指し、魔はサンスクリット語マーラに由来して、日常の妨げ全般へ広がった。",
+   "id": "trivia-jama",
+   "reading": "じゃま",
+   "related": [
+    "迷惑",
+    "挨拶"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "邪魔の語源は修行を妨げる魔",
+    "name": "みんなの仏教WEB大学校「邪魔とは」",
+    "url": "https://tellaco.site/glossary/jama/"
+   },
+   "status": "candidate",
+   "title": "邪魔"
+  },
+  {
+   "cat_line": "覚悟って、目が覚めることだったんだ。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "覚悟は仏教語で迷いを去って道理をさとることを指し、そこから心構えや観念する意味でも使われるようになった。",
+   "id": "trivia-kakugo",
+   "reading": "かくご",
+   "related": [
+    "諦める",
+    "玄関"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "覚悟(かくご)本文",
+    "name": "浄土真宗本願寺派「覚悟｜仏教語豆事典」",
+    "url": "https://www.hongwanji.or.jp/mioshie/words/002306.html"
+   },
+   "status": "candidate",
+   "title": "覚悟"
+  },
+  {
+   "cat_line": "あきらめる前に、よく見るんだね。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "諦めるは物事のあり方を明らかにする明らめることと語源を同じくし、仏教の諦は真理や悟りを表す。",
+   "id": "trivia-akirameru",
+   "reading": "あきらめる",
+   "related": [
+    "覚悟",
+    "縁起"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "諦めるも明らめるも語源は一緒",
+    "name": "Book Bang「ポジティブにあきらめる仏教の知恵」",
+    "url": "https://www.bookbang.jp/article/524056"
+   },
+   "status": "candidate",
+   "title": "諦める"
+  },
+  {
+   "cat_line": "縁起がいい、だけの話じゃないんだ。",
+   "category": "仏教の考え方",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "縁起は本来、すべての物事が様々な原因と条件が集まって起こるという仏教の根本原理で、吉凶の前兆という意味とは異なる。",
+   "id": "trivia-engi",
+   "reading": "えんぎ",
+   "related": [
+    "因縁",
+    "諦める"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "縁起の言葉の意味",
+    "name": "日本仏教学院「縁起とは」",
+    "url": "https://true-buddhism.com/teachings/engi/"
+   },
+   "status": "candidate",
+   "title": "縁起"
+  },
+  {
+   "cat_line": "種だけじゃ、芽は出ないんだね。",
+   "category": "仏教の考え方",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "因縁は結果を生む直接の原因である因と、それを助ける間接の条件である縁を合わせた仏教の言葉である。",
+   "id": "trivia-innen",
+   "reading": "いんねん",
+   "related": [
+    "縁起"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "因縁果の道理",
+    "name": "日本仏教学院「縁起とは」",
+    "url": "https://true-buddhism.com/teachings/engi/"
+   },
+   "status": "candidate",
+   "title": "因縁"
+  },
+  {
+   "cat_line": "天国とは、ちょっと違うんだって。",
+   "category": "六道と浄土",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "極楽は阿弥陀仏の浄土の名で、念仏する人が命を終えた後に生まれて六道に迷わなくなると説かれる世界である。",
+   "id": "trivia-gokuraku",
+   "reading": "ごくらく",
+   "related": [
+    "地獄",
+    "道楽"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "六道から離れる道、浄土真宗では念仏に出あう",
+    "name": "得藏寺「六道とは」",
+    "url": "https://tokuzoji.or.jp/rokudou/"
+   },
+   "status": "candidate",
+   "title": "極楽"
+  },
+  {
+   "cat_line": "怒りで焼けてるときも、地獄みたいだね。",
+   "category": "六道と浄土",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "地獄は六道の中で最も苦しみの重い世界とされ、論書では大地のはるか下に八つの地獄が重なると説かれる。",
+   "id": "trivia-jigoku",
+   "reading": "じごく",
+   "related": [
+    "極楽",
+    "餓鬼",
+    "畜生",
+    "修羅"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "地獄道",
+    "name": "得藏寺「六道とは」",
+    "url": "https://tokuzoji.or.jp/rokudou/"
+   },
+   "status": "candidate",
+   "title": "地獄"
+  },
+  {
+   "cat_line": "欲しいのに、食べられないのはつらいね。",
+   "category": "六道と浄土",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "餓鬼は六道の一つで、常に飢えと渇きに苦しみ、食べ物を口に運ぼうとすると炎に変わると説かれる世界である。",
+   "id": "trivia-gaki",
+   "reading": "がき",
+   "related": [
+    "地獄",
+    "畜生"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "餓鬼道",
+    "name": "得藏寺「六道とは」",
+    "url": "https://tokuzoji.or.jp/rokudou/"
+   },
+   "status": "candidate",
+   "title": "餓鬼"
+  },
+  {
+   "cat_line": "勝ち負けばかりだと、休めないね。",
+   "category": "六道と浄土",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "修羅は阿修羅が住む六道の一つで、怒りや疑いに満ちて争いが絶えず、心が休まらない世界とされる。",
+   "id": "trivia-shura",
+   "reading": "しゅら",
+   "related": [
+    "地獄",
+    "餓鬼",
+    "畜生"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "修羅道",
+    "name": "得藏寺「六道とは」",
+    "url": "https://tokuzoji.or.jp/rokudou/"
+   },
+   "status": "candidate",
+   "title": "修羅"
+  },
+  {
+   "cat_line": "動物の世界が、悪口になっちゃった。",
+   "category": "六道と浄土",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "畜生はサンスクリット語ティリヤンチュに由来するとされ、輪廻の三悪道の一つ畜生道から、人を罵る言葉にもなったともいわれてるんだ。",
+   "id": "trivia-chikushou",
+   "reading": "ちくしょう",
+   "related": [
+    "地獄",
+    "餓鬼",
+    "修羅"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "畜生の項",
+    "name": "ウォーカープラス「実は仏教由来の言葉30選」",
+    "url": "https://www.walkerplus.com/trend/matome/article/1121514/amp/"
+   },
+   "status": "candidate",
+   "title": "畜生"
+  },
+  {
+   "cat_line": "坊主って、えらい呼び方だったんだ。",
+   "category": "僧と仏具",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "坊主は本来、房主と書いて僧房の主である住持や住職だけを指す尊称で、後に一般の僧の総称になった。",
+   "id": "trivia-bouzu",
+   "reading": "ぼうず",
+   "related": [
+    "袈裟",
+    "数珠"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "冒頭定義",
+    "name": "Wikipedia「坊主」",
+    "url": "http://ja.wikipedia.org/wiki/坊主"
+   },
+   "status": "candidate",
+   "title": "坊主"
+  },
+  {
+   "cat_line": "ぼろ布が、田んぼみたいな模様になったんだ。",
+   "category": "僧と仏具",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "袈裟は古代インドのカシャーヤを中国で音写した語で、当初は捨てられたぼろ布をつなぎ合わせて作ったとされる。",
+   "id": "trivia-kesa",
+   "reading": "けさ",
+   "related": [
+    "坊主",
+    "数珠"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "③袈裟（けさ）",
+    "name": "勝光寺「よくわかる仏事」",
+    "url": "https://www.shoukouji.org/butuji.html"
+   },
+   "status": "candidate",
+   "title": "袈裟"
+  },
+  {
+   "cat_line": "数えるための珠だったんだね。",
+   "category": "僧と仏具",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "数珠は念珠ともいい、念仏や真言を唱えた回数を数えるのが本来の役割で、百八珠を基本とする形がある。",
+   "id": "trivia-juzu",
+   "reading": "じゅず",
+   "related": [
+    "坊主",
+    "袈裟",
+    "位牌"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "④念珠（ねんじゅ）",
+    "name": "勝光寺「よくわかる仏事」",
+    "url": "https://www.shoukouji.org/butuji.html"
+   },
+   "status": "candidate",
+   "title": "数珠"
+  },
+  {
+   "cat_line": "お坊さんと一緒に、海を渡ってきたんだ。",
+   "category": "僧と仏具",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "位牌は仏教伝来時にはなく鎌倉時代に禅宗と共に伝わったとされ、儒教の位版など複数の思想が結びついて生まれたともいわれてるんだ。",
+   "id": "trivia-ihai",
+   "reading": "いはい",
+   "related": [
+    "数珠",
+    "坊主"
+   ],
+   "source": {
+    "encyclopedia": {
+     "name": "日本大百科全書「位牌」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000022270",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "⑭位牌（いはい）",
+    "name": "勝光寺「よくわかる仏事」",
+    "url": "https://www.shoukouji.org/butuji.html"
+   },
+   "status": "candidate",
+   "title": "位牌"
+  },
+  {
+   "cat_line": "何もないって、いいことなんだね。",
+   "category": "仏教由来の日常語",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "fact": "無事は仏教で平穏で障害のないさまや、こだわりなく心が凪いだ状態を指し、事故や病気のない現在の意味と重なる。",
+   "id": "trivia-buji",
+   "reading": "ぶじ",
+   "related": [
+    "大丈夫"
+   ],
+   "source": {
+    "encyclopedia": {
+     "name": "デジタル大辞泉「ぶじ【無事】」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001016057200",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "locator": "無事見出し",
+    "name": "納骨堂辞典「仏教が由来の日常の言葉」",
+    "url": "https://xn--i6q32n248aispxtm.com/column/1179"
+   },
+   "status": "candidate",
+   "title": "無事"
+  },
+  {
+   "cat_line": "向こう岸って、川の向こうで昼寝する場所じゃないんだね。",
+   "category": "年中行事",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "彼岸は迷いの此岸に対して悟りの向こう岸を指す言葉で、春分・秋分の頃に太陽が真西へ沈むことから法要が営まれてきた、日本に定着した仏教行事である。",
+   "id": "trivia-higan",
+   "reading": "ひがん",
+   "related": [
+    "此岸",
+    "春分",
+    "秋分",
+    "彼岸会",
+    "墓参り"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "お彼岸（彼岸会）",
+    "name": "浄土真宗本願寺派 蓮光山 願勝寺「仏事の意味」",
+    "url": "https://ganshouji.jp/meaning.html"
+   },
+   "status": "candidate",
+   "title": "彼岸"
+  },
+  {
+   "cat_line": "迎え火は、帰り道を照らす小さな目印なんだね。",
+   "category": "年中行事",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "お盆は旧暦7月15日を中心とする行事で、釈迦の弟子・目連が餓鬼道で苦しむ母を供養して救った故事に由来するともいわれてるんだ。",
+   "id": "trivia-urabon",
+   "reading": "うらぼん（おぼん）",
+   "related": [
+    "目連",
+    "迎え火",
+    "送り火",
+    "施餓鬼",
+    "先祖供養"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "お盆とは（盂欄盆会）",
+    "name": "浄土真宗本願寺派 蓮光山 願勝寺「仏事の意味」",
+    "url": "https://ganshouji.jp/meaning.html"
+   },
+   "status": "candidate",
+   "title": "盂蘭盆（お盆）"
+  },
+  {
+   "cat_line": "108回も数えたら、ぼくは途中で寝ちゃうよ。",
+   "category": "年中行事",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "大晦日の除夜の鐘は、むさぼり・いかり・おろかさなど苦しみの原因となる煩悩が108種あると説かれることから、煩悩を払い清らかな気持ちで新年を迎える願いを込めて108回撞かれる。",
+   "id": "trivia-joya-no-kane",
+   "reading": "じょやのかね",
+   "related": [
+    "煩悩",
+    "大晦日",
+    "梵鐘",
+    "三毒"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "本文第2段落",
+    "name": "浄土宗公式サイト「煩悩と向き合う 除夜の鐘」",
+    "url": "https://jodo.or.jp/newspaper/news/21886/"
+   },
+   "status": "candidate",
+   "title": "除夜の鐘"
+  },
+  {
+   "cat_line": "静かに横たわる姿にも、大事な教えが残ってるんだね。",
+   "category": "年中行事",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "涅槃会は釈迦が入滅したとされる旧暦2月15日に営まれる法要で、寺院では釈迦の最期を描いた涅槃図を掲げて遺教経を読むことが多い。",
+   "id": "trivia-nehane",
+   "reading": "ねはんえ",
+   "related": [
+    "釈迦",
+    "入滅",
+    "涅槃図",
+    "遺教経",
+    "三仏会"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "涅槃会の基礎知識／釈迦の命日をまつる涅槃会",
+    "name": "京阪電気鉄道公式サイト「京都ツウのススメ 第二十三回 涅槃会」",
+    "url": "https://www.keihan.co.jp/navi/kyoto_tsu/tsu201003.html"
+   },
+   "status": "candidate",
+   "title": "涅槃会"
+  },
+  {
+   "cat_line": "甘茶をそっと注ぐのは、お祝いの雨なんだね。",
+   "category": "年中行事",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "灌仏会は4月8日に釈迦の誕生を祝う行事で、花御堂の誕生仏に甘茶を注ぐ作法は、誕生時に竜が甘露水を注いで祝福したという伝承を象徴している。",
+   "id": "trivia-kanbutsue",
+   "reading": "かんぶつえ（はなまつり）",
+   "related": [
+    "花まつり",
+    "誕生仏",
+    "花御堂",
+    "甘茶",
+    "ルンビニー"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "本文第1〜3段落",
+    "name": "浄土宗公式サイト「お釈迦さまの誕生を祝って 花まつり」",
+    "url": "https://jodo.or.jp/newspaper/news/19876/"
+   },
+   "status": "candidate",
+   "title": "灌仏会（花まつり）"
+  },
+  {
+   "cat_line": "悟りの日には、お粥でほっとするんだね。",
+   "category": "年中行事",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "成道会は12月8日に釈迦が悟りを開いたことを記念する法会で、灌仏会・涅槃会とともに三仏会と呼ばれ、禅寺では臘八粥を食べる習わしもある。",
+   "id": "trivia-jodoe",
+   "reading": "じょうどうえ",
+   "related": [
+    "釈迦",
+    "悟り",
+    "臘八会",
+    "臘八粥",
+    "三仏会"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "改訂新版 世界大百科事典「成道会」",
+    "name": "コトバンク「成道会」改訂新版 世界大百科事典",
+    "url": "https://kotobank.jp/word/%E6%88%90%E9%81%93%E4%BC%9A-79586"
+   },
+   "status": "candidate",
+   "title": "成道会"
+  },
+  {
+   "cat_line": "知らない誰かにも分けるって、やさしい考えだね。",
+   "category": "年中行事",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "施餓鬼は飢えや渇きに苦しむ餓鬼や無縁の亡者に飲食を施して供養する法会で、本来は時期を限らないが、お盆の時期に行われることが多い。",
+   "id": "trivia-segaki",
+   "reading": "せがき",
+   "related": [
+    "餓鬼道",
+    "無縁仏",
+    "盂蘭盆",
+    "供養"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "改訂新版 世界大百科事典「施餓鬼」",
+    "name": "コトバンク「施餓鬼」改訂新版 世界大百科事典",
+    "url": "https://kotobank.jp/word/%E6%96%BD%E9%A4%93%E9%AC%BC-86722"
+   },
+   "status": "candidate",
+   "title": "施餓鬼"
+  },
+  {
+   "cat_line": "五つの屋根は、五つの世界を重ねた形なんだね。",
+   "category": "寺院建築",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "五重塔は地・水・火・風・空の五大にかたどって五層の屋根を重ねた仏塔で、本来は仏舎利を奉安することを目的とし、中央には心柱が立つ。",
+   "id": "trivia-goju-no-to",
+   "reading": "ごじゅうのとう",
+   "related": [
+    "五大",
+    "仏舎利",
+    "心柱",
+    "相輪",
+    "伽藍"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "デジタル大辞泉「五重の塔」および改訂新版 世界大百科事典「五重塔」",
+    "name": "コトバンク「五重の塔」デジタル大辞泉／改訂新版 世界大百科事典",
+    "url": "https://kotobank.jp/word/%E4%BA%94%E9%87%8D%E3%81%AE%E5%A1%94-501400"
+   },
+   "status": "candidate",
+   "title": "五重塔"
+  },
+  {
+   "cat_line": "伽藍って、建物だけじゃなく修行の場所のことなんだね。",
+   "category": "寺院建築",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "伽藍はもともと僧が集まって修行する清浄閑静な場所を意味し、転じて寺院の建物全体を指すようになり、主要な七つの建物を備えたものを七堂伽藍という。",
+   "id": "trivia-garan",
+   "reading": "がらん",
+   "related": [
+    "七堂伽藍",
+    "山門",
+    "仏殿",
+    "法堂",
+    "僧堂"
+   ],
+   "source": {
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "デジタル大辞泉「伽藍」および日本大百科全書「伽藍」",
+    "name": "コトバンク「伽藍」デジタル大辞泉／日本大百科全書",
+    "url": "https://kotobank.jp/word/%E4%BC%BD%E8%97%8D-47302"
+   },
+   "status": "candidate",
+   "title": "伽藍"
+  },
+  {
+   "cat_line": "阿と吽、ふたりで門番をしてるんだね。",
+   "category": "仏像",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "仁王像は伽藍を守護するため寺門に置かれる一対の像で、口を開いた阿像と口を閉じた吽像からなり、東大寺南大門の運慶・快慶作が傑作とされる。",
+   "id": "trivia-nio",
+   "reading": "におうぞう（こんごうりきしぞう）",
+   "related": [
+    "阿吽",
+    "山門",
+    "東大寺",
+    "運慶",
+    "快慶"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "旺文社日本史事典 三訂版「金剛力士像」",
+    "name": "コトバンク「金剛力士像」旺文社日本史事典 三訂版",
+    "url": "https://kotobank.jp/word/%E9%87%91%E5%89%9B%E5%8A%9B%E5%A3%AB%E5%83%8F-2129956"
+   },
+   "status": "candidate",
+   "title": "仁王像（金剛力士像）"
+  },
+  {
+   "cat_line": "三つの顔で、気持ちも三つ見えるんだね。",
+   "category": "仏像",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "興福寺の阿修羅像は734年に造られた国宝で、三つの顔と六本の腕を持ち、仏教に取り入れられた後は仏とその教えを守る存在として表されている。",
+   "id": "trivia-ashura",
+   "reading": "あしゅらぞう",
+   "related": [
+    "興福寺",
+    "八部衆",
+    "国宝",
+    "三面六臂"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "阿修羅像国宝 冒頭段落",
+    "name": "国土交通省 多言語解説文データベース「興福寺国宝館 阿修羅像」",
+    "url": "https://www.mlit.go.jp/tagengo-db/common/001553248.pdf"
+   },
+   "status": "candidate",
+   "title": "阿修羅像"
+  },
+  {
+   "cat_line": "ずっと先の約束を、静かに考えてるんだね。",
+   "category": "仏像",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "弥勒は釈迦の滅後56億7000万年後にこの世へ降りて人々を救うとされ、それまでは兜率天で救いの方法を考えている姿として半跏思惟像に表されることが多い。",
+   "id": "trivia-miroku",
+   "reading": "みろくぼさつ",
+   "related": [
+    "半跏思惟像",
+    "兜率天",
+    "下生",
+    "菩薩"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "弥勒如来",
+    "name": "コトバンク「仏像」日本大百科全書",
+    "url": "https://kotobank.jp/word/%E4%BB%8F%E5%83%8F-125200"
+   },
+   "status": "candidate",
+   "title": "弥勒菩薩"
+  },
+  {
+   "cat_line": "手が多いのは、助けたい気持ちが多いからかな。",
+   "category": "仏像",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "観音菩薩は正式には観世音菩薩といい、宝冠などに小さな阿弥陀像を付け蓮華を持つことが多く、千手観音や十一面観音など多くの姿に変化して衆生を救うとされる。",
+   "id": "trivia-kannon",
+   "reading": "かんのんぼさつ",
+   "related": [
+    "観世音菩薩",
+    "千手観音",
+    "十一面観音",
+    "阿弥陀如来"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "観音菩薩",
+    "name": "コトバンク「仏像」日本大百科全書",
+    "url": "https://kotobank.jp/word/%E4%BB%8F%E5%83%8F-125200"
+   },
+   "status": "candidate",
+   "title": "観音菩薩"
+  },
+  {
+   "cat_line": "道ばたで見守ってくれる、やさしいお地蔵さんだね。",
+   "category": "仏像",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "地蔵菩薩は釈迦の滅後から弥勒が現れるまでの長い時期に衆生を救う役目を持つとされ、子どもの守護仏として信仰され、六地蔵は道案内の辻の地蔵へも転化した。",
+   "id": "trivia-jizo",
+   "reading": "じぞうぼさつ",
+   "related": [
+    "六地蔵",
+    "宝珠",
+    "錫杖",
+    "閻魔王",
+    "子ども"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "地蔵菩薩",
+    "name": "コトバンク「仏像」日本大百科全書",
+    "url": "https://kotobank.jp/word/%E4%BB%8F%E5%83%8F-125200"
+   },
+   "status": "candidate",
+   "title": "地蔵菩薩"
+  },
+  {
+   "cat_line": "怖い顔だけど、裁くのは善悪なんだね。",
+   "category": "仏像",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "閻魔王はインド神話の神が仏教に取り入れられた存在で、冥界や地獄の王として死後に人間の善悪を裁くとされ、地蔵菩薩の化身とも説かれる。",
+   "id": "trivia-enma",
+   "reading": "えんまおう",
+   "related": [
+    "閻魔大王",
+    "地獄",
+    "十王",
+    "地蔵菩薩"
+   ],
+   "source": {
+    "encyclopedia": "ブリタニカ国際大百科事典",
+    "locator": "デジタル大辞泉「閻魔王」およびブリタニカ国際大百科事典「閻魔王」",
+    "name": "コトバンク「閻魔王」デジタル大辞泉／ブリタニカ国際大百科事典",
+    "url": "https://kotobank.jp/word/%E9%96%BB%E9%AD%94%E7%8E%8B-38383"
+   },
+   "status": "candidate",
+   "title": "閻魔王"
+  },
+  {
+   "cat_line": "風と雷が、金色の空を走ってるみたいだね。",
+   "category": "仏教美術",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "風神は風を、雷神は雷や雨を司る自然を神格化した存在で、日本では千手観音の眷属とされ、俵屋宗達の金地の屏風絵が国宝として知られる。",
+   "id": "trivia-fujin-raijin",
+   "reading": "ふうじんらいじん",
+   "related": [
+    "俵屋宗達",
+    "建仁寺",
+    "千手観音",
+    "屏風"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "解説",
+    "name": "キヤノン 綴プロジェクト「風神雷神図屏風」",
+    "url": "https://global.canon/ja/tsuzuri/works/fujinraijinzu-sotatsu/"
+   },
+   "status": "candidate",
+   "title": "風神雷神"
+  },
+  {
+   "cat_line": "水がないのに、海みたいに見えるんだね。",
+   "category": "庭園",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "枯山水は水を使わず石や砂で自然を抽象化して表す庭園で、龍安寺方丈庭園は白砂の中に5群15個の石組を配した代表例として知られる。",
+   "id": "trivia-karesansui",
+   "reading": "かれさんすい",
+   "related": [
+    "龍安寺",
+    "石庭",
+    "白砂",
+    "禅寺"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "方丈庭園の説明段落",
+    "name": "京都市「世界遺産 古都京都の文化財 O．龍安寺」",
+    "url": "https://www.city.kyoto.lg.jp/bunshi/page/0000005637.html"
+   },
+   "status": "candidate",
+   "title": "枯山水"
+  },
+  {
+   "cat_line": "苔のじゅうたん、踏んだら怒られちゃうね。",
+   "category": "庭園",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "西芳寺は庭を覆う苔から苔寺と呼ばれ、黄金池を囲む池泉回遊式庭園は120余種の苔で覆われ、参拝は写経を中心とする宗教行事として事前申込制になっている。",
+   "id": "trivia-kokedera",
+   "reading": "こけでら（さいほうじ）",
+   "related": [
+    "西芳寺",
+    "黄金池",
+    "夢窓疎石",
+    "写経",
+    "世界遺産"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "冒頭説明および庭園",
+    "name": "京都市公式 京都観光Navi「西芳寺（苔寺）」",
+    "url": "https://ja.kyoto.travel/tourism/single01.php?category_id=7&tourism_id=301"
+   },
+   "status": "candidate",
+   "title": "苔寺（西芳寺）"
+  },
+  {
+   "cat_line": "野菜だけでも、心が整うごはんになるんだね。",
+   "category": "食文化",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": null,
+   "fact": "精進料理は魚や肉を用いず菜食を中心とし、香りの強い野菜も避けることがある料理で、もともと仏道修行に励み身心を清める精進の考えから生まれた。",
+   "id": "trivia-shojin-ryori",
+   "reading": "しょうじんりょうり",
+   "related": [
+    "精進",
+    "菜食",
+    "六波羅蜜",
+    "修行"
+   ],
+   "source": {
+    "encyclopedia": "世界大百科事典",
+    "locator": "改訂新版 世界大百科事典「精進」",
+    "name": "コトバンク「精進」改訂新版 世界大百科事典",
+    "url": "https://kotobank.jp/word/%E7%B2%BE%E9%80%B2-79379"
+   },
+   "status": "candidate",
+   "title": "精進料理"
+  },
+  {
+   "cat_line": "一文字ずつ写すと、心も静かになりそうだね。",
+   "category": "修行・文化",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "写経は仏教経典を書き写すこと、または書き写された経典を指し、経文を広く伝えるためだけでなく、書写そのものに功徳があると考えられて行われてきた。",
+   "id": "trivia-shakyo",
+   "reading": "しゃきょう",
+   "related": [
+    "経典",
+    "功徳",
+    "般若心経",
+    "納経",
+    "御朱印"
+   ],
+   "source": {
+    "encyclopedia": "デジタル大辞泉",
+    "locator": "デジタル大辞泉「写経」および精選版 日本国語大辞典「写経」",
+    "name": "コトバンク「写経」デジタル大辞泉／精選版 日本国語大辞典",
+    "url": "https://kotobank.jp/word/%E5%86%99%E7%B5%8C-75766"
+   },
+   "status": "candidate",
+   "title": "写経"
+  },
+  {
+   "cat_line": "スタンプじゃなくて、お経の受取が始まりなんだね。",
+   "category": "巡礼・文化",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "御朱印の起源は、奈良・平安時代に神社仏閣へ書写した経典を奉納した際に受けた納経受取の書付ではないかともいわれてるんだ。",
+   "id": "trivia-goshuin",
+   "reading": "ごしゅいん",
+   "related": [
+    "納経",
+    "写経",
+    "平家納経",
+    "参拝"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "御朱印の起源―神社仏閣への写経奉納",
+    "name": "神社本庁公式サイト「御朱印について」",
+    "url": "https://www.jinjahoncho.or.jp/omairi/osahou/goshuin"
+   },
+   "status": "candidate",
+   "title": "御朱印"
+  },
+  {
+   "cat_line": "88のお寺、ぼくの足だと何日かかるかな。",
+   "category": "巡礼・文化",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "四国遍路は四国四県にある空海ゆかりの札所寺院88箇所を巡る全長約1400kmの巡礼道で、地域社会と一体となった遍路文化が数百年伝承されてきた。",
+   "id": "trivia-ohenro",
+   "reading": "おへんろ（しこくはちじゅうはっかしょ）",
+   "related": [
+    "空海",
+    "弘法大師",
+    "札所",
+    "巡礼",
+    "結願"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "15．四国八十八箇所霊場と遍路道（3）資産のコンセプト",
+    "name": "文化庁「資料9 世界遺産暫定一覧表追加記載への再提案」",
+    "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/bunkazai/sekaitokubetsu/10/shiryo_9.html"
+   },
+   "status": "candidate",
+   "title": "お遍路（四国八十八箇所）"
+  },
+  {
+   "cat_line": "象さんの足元に、ちゃんと猫もいるんだね。",
+   "category": "猫と仏教",
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "東福寺の大涅槃図には50種類以上の動物が描かれ、通常の涅槃図では見られない猫が象の足元に描かれていることから猫入り涅槃図と呼ばれている。",
+   "id": "trivia-nehan-zu-neko",
+   "reading": "ねはんずとねこ",
+   "related": [
+    "涅槃図",
+    "東福寺",
+    "吉山明兆",
+    "寺猫"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "涅槃図 東福寺／ココがツウ（猫入り涅槃図）",
+    "name": "京阪電気鉄道公式サイト「京都ツウのススメ 第二十三回 涅槃会」",
+    "url": "https://www.keihan.co.jp/navi/kyoto_tsu/tsu201003.html"
+   },
+   "status": "candidate",
+   "title": "涅槃図と猫"
+  },
+  {
+   "cat_line": "小判じゃなくて、ご縁を招くのが役目なんだね。",
+   "category": "猫と仏教",
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき",
+   "fact": "豪徳寺では、鷹狩り帰りの井伊直孝が門前の猫に手招きされて立ち寄り雷雨を避けたという伝承から招福猫児が祀られ、招き猫発祥の地の一つともいわれてるんだ。",
+   "id": "trivia-maneki-neko",
+   "reading": "まねきねこ",
+   "related": [
+    "豪徳寺",
+    "招福猫児",
+    "井伊直孝",
+    "寺猫",
+    "縁"
+   ],
+   "source": {
+    "encyclopedia": null,
+    "locator": "はじまりは、一匹の猫が鷹狩り帰りの殿様を寺へ招いたこと／小判を持たない招福猫児",
+    "name": "大谿山 豪徳寺公式サイト「豪徳寺と招福猫児」",
+    "url": "https://gotokuji.jp/manekineko/"
+   },
+   "status": "candidate",
+   "title": "招き猫"
+  }
+ ],
+ "production_connected": false,
+ "production_note": "通常版未接続。豆知識集として収集中。Google検索入口は従来どおり調べるパネルに残す。",
+ "version": 1
+}
