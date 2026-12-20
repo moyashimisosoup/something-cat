@@ -1,0 +1,1208 @@
+{
+ "version": 1,
+ "production_connected": false,
+ "checked_on": "2026-12-21",
+ "note": "技法・題材の共通要素による候補リンク。既存 notes/key_points と国語便覧照合記録を土台に抽出。表示接続前に個別校閲が必要。",
+ "groups": [
+  {
+   "type": "掛詞",
+   "label": "うぢ（宇治／憂し）",
+   "cards": [
+    8
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "ふる・ながめ",
+   "cards": [
+    9
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "逢坂／逢ふ",
+   "cards": [
+    10,
+    25,
+    62
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "いなば・まつ",
+   "cards": [
+    16,
+    97
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "みをつくし",
+   "cards": [
+    20,
+    88
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "かれ",
+   "cards": [
+    28
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "しのぶ",
+   "cards": [
+    14,
+    39,
+    40,
+    100
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "ふり（降る／古る）",
+   "cards": [
+    96
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "なら（楢／奈良）",
+   "cards": [
+    98
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "かひなく（甲斐なく／腕）",
+   "cards": [
+    67
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "かりね・ひとよ",
+   "cards": [
+    88
+   ]
+  },
+  {
+   "type": "掛詞",
+   "label": "たかし・あだ波",
+   "cards": [
+    72
+   ]
+  },
+  {
+   "type": "枕詞",
+   "label": "あしびきの",
+   "cards": [
+    3
+   ]
+  },
+  {
+   "type": "枕詞",
+   "label": "ちはやぶる",
+   "cards": [
+    17
+   ]
+  },
+  {
+   "type": "枕詞",
+   "label": "ひさかたの",
+   "cards": [
+    33,
+    76
+   ]
+  },
+  {
+   "type": "枕詞",
+   "label": "浅茅生の",
+   "cards": [
+    39
+   ]
+  },
+  {
+   "type": "枕詞",
+   "label": "ももしき",
+   "cards": [
+    100
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "山鳥の尾→長々し",
+   "cards": [
+    3
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "筑波嶺→恋の淵",
+   "cards": [
+    13
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "しのぶもぢずり→乱れ",
+   "cards": [
+    14
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "住の江の波→よる",
+   "cards": [
+    18
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "さねかづら→くる",
+   "cards": [
+    25
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "泉川→いつ見",
+   "cards": [
+    27
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "篠原→しのぶ",
+   "cards": [
+    39
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "由良の舟→行方",
+   "cards": [
+    46
+   ]
+  },
+  {
+   "type": "序詞",
+   "label": "笹原→そよ",
+   "cards": [
+    58
+   ]
+  },
+  {
+   "type": "縁語",
+   "label": "露・玉・糸",
+   "cards": [
+    37
+   ]
+  },
+  {
+   "type": "縁語",
+   "label": "滝・流れて・聞こえ",
+   "cards": [
+    55
+   ]
+  },
+  {
+   "type": "縁語",
+   "label": "袖・涙・色",
+   "cards": [
+    42,
+    65,
+    90,
+    92
+   ]
+  },
+  {
+   "type": "縁語",
+   "label": "波・砕けて・心",
+   "cards": [
+    48
+   ]
+  },
+  {
+   "type": "縁語",
+   "label": "藻塩・焼く・焦がれる",
+   "cards": [
+    97
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "有り明けの月",
+   "cards": [
+    21,
+    30,
+    31,
+    81
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "竜田川の紅葉",
+   "cards": [
+    17,
+    69
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "もみぢ",
+   "cards": [
+    5,
+    17,
+    26,
+    32,
+    69
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "鹿の声",
+   "cards": [
+    5,
+    83
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "袖の涙",
+   "cards": [
+    42,
+    65,
+    90,
+    92
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "秋の夕暮れ",
+   "cards": [
+    70,
+    87
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "逢坂の関",
+   "cards": [
+    10,
+    25,
+    62
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "末の松山・波",
+   "cards": [
+    42
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "夜半の月",
+   "cards": [
+    57,
+    68
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "衣手・袖と雪／露",
+   "cards": [
+    1,
+    15
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "山桜",
+   "cards": [
+    61,
+    66,
+    73
+   ]
+  },
+  {
+   "type": "題材",
+   "label": "ほととぎす",
+   "cards": [
+    81
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "technique-link-1",
+   "type": "掛詞",
+   "label": "逢坂／逢ふ",
+   "from": {
+    "poemId": "p010",
+    "cardNo": 10
+   },
+   "to": {
+    "poemId": "p025",
+    "cardNo": 25
+   },
+   "summary": "両首とも「逢坂／逢ふ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「逢坂／逢ふで、25番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-2",
+   "type": "掛詞",
+   "label": "逢坂／逢ふ",
+   "from": {
+    "poemId": "p010",
+    "cardNo": 10
+   },
+   "to": {
+    "poemId": "p062",
+    "cardNo": 62
+   },
+   "summary": "両首とも「逢坂／逢ふ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「逢坂／逢ふで、62番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-3",
+   "type": "掛詞",
+   "label": "逢坂／逢ふ",
+   "from": {
+    "poemId": "p025",
+    "cardNo": 25
+   },
+   "to": {
+    "poemId": "p062",
+    "cardNo": 62
+   },
+   "summary": "両首とも「逢坂／逢ふ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「逢坂／逢ふで、62番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-4",
+   "type": "掛詞",
+   "label": "いなば・まつ",
+   "from": {
+    "poemId": "p016",
+    "cardNo": 16
+   },
+   "to": {
+    "poemId": "p097",
+    "cardNo": 97
+   },
+   "summary": "両首とも「いなば・まつ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「いなば・まつで、97番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-5",
+   "type": "掛詞",
+   "label": "みをつくし",
+   "from": {
+    "poemId": "p020",
+    "cardNo": 20
+   },
+   "to": {
+    "poemId": "p088",
+    "cardNo": 88
+   },
+   "summary": "両首とも「みをつくし」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「みをつくしで、88番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-6",
+   "type": "掛詞",
+   "label": "しのぶ",
+   "from": {
+    "poemId": "p014",
+    "cardNo": 14
+   },
+   "to": {
+    "poemId": "p039",
+    "cardNo": 39
+   },
+   "summary": "両首とも「しのぶ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「しのぶで、39番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-7",
+   "type": "掛詞",
+   "label": "しのぶ",
+   "from": {
+    "poemId": "p014",
+    "cardNo": 14
+   },
+   "to": {
+    "poemId": "p040",
+    "cardNo": 40
+   },
+   "summary": "両首とも「しのぶ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「しのぶで、40番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-8",
+   "type": "掛詞",
+   "label": "しのぶ",
+   "from": {
+    "poemId": "p014",
+    "cardNo": 14
+   },
+   "to": {
+    "poemId": "p100",
+    "cardNo": 100
+   },
+   "summary": "両首とも「しのぶ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「しのぶで、100番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-9",
+   "type": "掛詞",
+   "label": "しのぶ",
+   "from": {
+    "poemId": "p039",
+    "cardNo": 39
+   },
+   "to": {
+    "poemId": "p040",
+    "cardNo": 40
+   },
+   "summary": "両首とも「しのぶ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「しのぶで、40番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-10",
+   "type": "掛詞",
+   "label": "しのぶ",
+   "from": {
+    "poemId": "p039",
+    "cardNo": 39
+   },
+   "to": {
+    "poemId": "p100",
+    "cardNo": 100
+   },
+   "summary": "両首とも「しのぶ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「しのぶで、100番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-11",
+   "type": "掛詞",
+   "label": "しのぶ",
+   "from": {
+    "poemId": "p040",
+    "cardNo": 40
+   },
+   "to": {
+    "poemId": "p100",
+    "cardNo": 100
+   },
+   "summary": "両首とも「しのぶ」の掛詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「しのぶで、100番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-12",
+   "type": "枕詞",
+   "label": "ひさかたの",
+   "from": {
+    "poemId": "p033",
+    "cardNo": 33
+   },
+   "to": {
+    "poemId": "p076",
+    "cardNo": 76
+   },
+   "summary": "両首とも「ひさかたの」の枕詞／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「ひさかたので、76番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-13",
+   "type": "縁語",
+   "label": "袖・涙・色",
+   "from": {
+    "poemId": "p042",
+    "cardNo": 42
+   },
+   "to": {
+    "poemId": "p065",
+    "cardNo": 65
+   },
+   "summary": "両首とも「袖・涙・色」の縁語／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖・涙・色で、65番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-14",
+   "type": "縁語",
+   "label": "袖・涙・色",
+   "from": {
+    "poemId": "p042",
+    "cardNo": 42
+   },
+   "to": {
+    "poemId": "p090",
+    "cardNo": 90
+   },
+   "summary": "両首とも「袖・涙・色」の縁語／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖・涙・色で、90番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-15",
+   "type": "縁語",
+   "label": "袖・涙・色",
+   "from": {
+    "poemId": "p042",
+    "cardNo": 42
+   },
+   "to": {
+    "poemId": "p092",
+    "cardNo": 92
+   },
+   "summary": "両首とも「袖・涙・色」の縁語／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖・涙・色で、92番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-16",
+   "type": "縁語",
+   "label": "袖・涙・色",
+   "from": {
+    "poemId": "p065",
+    "cardNo": 65
+   },
+   "to": {
+    "poemId": "p090",
+    "cardNo": 90
+   },
+   "summary": "両首とも「袖・涙・色」の縁語／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖・涙・色で、90番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-17",
+   "type": "縁語",
+   "label": "袖・涙・色",
+   "from": {
+    "poemId": "p065",
+    "cardNo": 65
+   },
+   "to": {
+    "poemId": "p092",
+    "cardNo": 92
+   },
+   "summary": "両首とも「袖・涙・色」の縁語／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖・涙・色で、92番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-18",
+   "type": "縁語",
+   "label": "袖・涙・色",
+   "from": {
+    "poemId": "p090",
+    "cardNo": 90
+   },
+   "to": {
+    "poemId": "p092",
+    "cardNo": 92
+   },
+   "summary": "両首とも「袖・涙・色」の縁語／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖・涙・色で、92番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-19",
+   "type": "題材",
+   "label": "有り明けの月",
+   "from": {
+    "poemId": "p021",
+    "cardNo": 21
+   },
+   "to": {
+    "poemId": "p030",
+    "cardNo": 30
+   },
+   "summary": "両首とも「有り明けの月」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「有り明けの月で、30番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-20",
+   "type": "題材",
+   "label": "有り明けの月",
+   "from": {
+    "poemId": "p021",
+    "cardNo": 21
+   },
+   "to": {
+    "poemId": "p031",
+    "cardNo": 31
+   },
+   "summary": "両首とも「有り明けの月」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「有り明けの月で、31番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-21",
+   "type": "題材",
+   "label": "有り明けの月",
+   "from": {
+    "poemId": "p021",
+    "cardNo": 21
+   },
+   "to": {
+    "poemId": "p081",
+    "cardNo": 81
+   },
+   "summary": "両首とも「有り明けの月」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「有り明けの月で、81番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-22",
+   "type": "題材",
+   "label": "有り明けの月",
+   "from": {
+    "poemId": "p030",
+    "cardNo": 30
+   },
+   "to": {
+    "poemId": "p031",
+    "cardNo": 31
+   },
+   "summary": "両首とも「有り明けの月」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「有り明けの月で、31番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-23",
+   "type": "題材",
+   "label": "有り明けの月",
+   "from": {
+    "poemId": "p030",
+    "cardNo": 30
+   },
+   "to": {
+    "poemId": "p081",
+    "cardNo": 81
+   },
+   "summary": "両首とも「有り明けの月」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「有り明けの月で、81番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-24",
+   "type": "題材",
+   "label": "有り明けの月",
+   "from": {
+    "poemId": "p031",
+    "cardNo": 31
+   },
+   "to": {
+    "poemId": "p081",
+    "cardNo": 81
+   },
+   "summary": "両首とも「有り明けの月」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「有り明けの月で、81番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-25",
+   "type": "題材",
+   "label": "竜田川の紅葉",
+   "from": {
+    "poemId": "p017",
+    "cardNo": 17
+   },
+   "to": {
+    "poemId": "p069",
+    "cardNo": 69
+   },
+   "summary": "両首とも「竜田川の紅葉」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「竜田川の紅葉で、69番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-26",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p005",
+    "cardNo": 5
+   },
+   "to": {
+    "poemId": "p017",
+    "cardNo": 17
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、17番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-27",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p005",
+    "cardNo": 5
+   },
+   "to": {
+    "poemId": "p026",
+    "cardNo": 26
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、26番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-28",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p005",
+    "cardNo": 5
+   },
+   "to": {
+    "poemId": "p032",
+    "cardNo": 32
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、32番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-29",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p005",
+    "cardNo": 5
+   },
+   "to": {
+    "poemId": "p069",
+    "cardNo": 69
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、69番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-30",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p017",
+    "cardNo": 17
+   },
+   "to": {
+    "poemId": "p026",
+    "cardNo": 26
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、26番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-31",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p017",
+    "cardNo": 17
+   },
+   "to": {
+    "poemId": "p032",
+    "cardNo": 32
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、32番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-32",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p017",
+    "cardNo": 17
+   },
+   "to": {
+    "poemId": "p069",
+    "cardNo": 69
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、69番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-33",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p026",
+    "cardNo": 26
+   },
+   "to": {
+    "poemId": "p032",
+    "cardNo": 32
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、32番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-34",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p026",
+    "cardNo": 26
+   },
+   "to": {
+    "poemId": "p069",
+    "cardNo": 69
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、69番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-35",
+   "type": "題材",
+   "label": "もみぢ",
+   "from": {
+    "poemId": "p032",
+    "cardNo": 32
+   },
+   "to": {
+    "poemId": "p069",
+    "cardNo": 69
+   },
+   "summary": "両首とも「もみぢ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「もみぢで、69番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-36",
+   "type": "題材",
+   "label": "鹿の声",
+   "from": {
+    "poemId": "p005",
+    "cardNo": 5
+   },
+   "to": {
+    "poemId": "p083",
+    "cardNo": 83
+   },
+   "summary": "両首とも「鹿の声」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「鹿の声で、83番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-37",
+   "type": "題材",
+   "label": "袖の涙",
+   "from": {
+    "poemId": "p042",
+    "cardNo": 42
+   },
+   "to": {
+    "poemId": "p065",
+    "cardNo": 65
+   },
+   "summary": "両首とも「袖の涙」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖の涙で、65番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-38",
+   "type": "題材",
+   "label": "袖の涙",
+   "from": {
+    "poemId": "p042",
+    "cardNo": 42
+   },
+   "to": {
+    "poemId": "p090",
+    "cardNo": 90
+   },
+   "summary": "両首とも「袖の涙」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖の涙で、90番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-39",
+   "type": "題材",
+   "label": "袖の涙",
+   "from": {
+    "poemId": "p042",
+    "cardNo": 42
+   },
+   "to": {
+    "poemId": "p092",
+    "cardNo": 92
+   },
+   "summary": "両首とも「袖の涙」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖の涙で、92番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-40",
+   "type": "題材",
+   "label": "袖の涙",
+   "from": {
+    "poemId": "p065",
+    "cardNo": 65
+   },
+   "to": {
+    "poemId": "p090",
+    "cardNo": 90
+   },
+   "summary": "両首とも「袖の涙」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖の涙で、90番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-41",
+   "type": "題材",
+   "label": "袖の涙",
+   "from": {
+    "poemId": "p065",
+    "cardNo": 65
+   },
+   "to": {
+    "poemId": "p092",
+    "cardNo": 92
+   },
+   "summary": "両首とも「袖の涙」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖の涙で、92番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-42",
+   "type": "題材",
+   "label": "袖の涙",
+   "from": {
+    "poemId": "p090",
+    "cardNo": 90
+   },
+   "to": {
+    "poemId": "p092",
+    "cardNo": 92
+   },
+   "summary": "両首とも「袖の涙」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「袖の涙で、92番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-43",
+   "type": "題材",
+   "label": "秋の夕暮れ",
+   "from": {
+    "poemId": "p070",
+    "cardNo": 70
+   },
+   "to": {
+    "poemId": "p087",
+    "cardNo": 87
+   },
+   "summary": "両首とも「秋の夕暮れ」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「秋の夕暮れで、87番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-44",
+   "type": "題材",
+   "label": "逢坂の関",
+   "from": {
+    "poemId": "p010",
+    "cardNo": 10
+   },
+   "to": {
+    "poemId": "p025",
+    "cardNo": 25
+   },
+   "summary": "両首とも「逢坂の関」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「逢坂の関で、25番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-45",
+   "type": "題材",
+   "label": "逢坂の関",
+   "from": {
+    "poemId": "p010",
+    "cardNo": 10
+   },
+   "to": {
+    "poemId": "p062",
+    "cardNo": 62
+   },
+   "summary": "両首とも「逢坂の関」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「逢坂の関で、62番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-46",
+   "type": "題材",
+   "label": "逢坂の関",
+   "from": {
+    "poemId": "p025",
+    "cardNo": 25
+   },
+   "to": {
+    "poemId": "p062",
+    "cardNo": 62
+   },
+   "summary": "両首とも「逢坂の関」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「逢坂の関で、62番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-47",
+   "type": "題材",
+   "label": "夜半の月",
+   "from": {
+    "poemId": "p057",
+    "cardNo": 57
+   },
+   "to": {
+    "poemId": "p068",
+    "cardNo": 68
+   },
+   "summary": "両首とも「夜半の月」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「夜半の月で、68番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-48",
+   "type": "題材",
+   "label": "衣手・袖と雪／露",
+   "from": {
+    "poemId": "p001",
+    "cardNo": 1
+   },
+   "to": {
+    "poemId": "p015",
+    "cardNo": 15
+   },
+   "summary": "両首とも「衣手・袖と雪／露」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「衣手・袖と雪／露で、15番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-49",
+   "type": "題材",
+   "label": "山桜",
+   "from": {
+    "poemId": "p061",
+    "cardNo": 61
+   },
+   "to": {
+    "poemId": "p066",
+    "cardNo": 66
+   },
+   "summary": "両首とも「山桜」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「山桜で、66番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-50",
+   "type": "題材",
+   "label": "山桜",
+   "from": {
+    "poemId": "p061",
+    "cardNo": 61
+   },
+   "to": {
+    "poemId": "p073",
+    "cardNo": 73
+   },
+   "summary": "両首とも「山桜」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「山桜で、73番の歌ともつながってるんだ。」"
+  },
+  {
+   "id": "technique-link-51",
+   "type": "題材",
+   "label": "山桜",
+   "from": {
+    "poemId": "p066",
+    "cardNo": 66
+   },
+   "to": {
+    "poemId": "p073",
+    "cardNo": 73
+   },
+   "summary": "両首とも「山桜」の題材／題材を共有する。",
+   "confidence": "medium",
+   "reviewStatus": "unreviewed",
+   "cat_note": "「山桜で、73番の歌ともつながってるんだ。」"
+  }
+ ]
+}
