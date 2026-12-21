@@ -51,17 +51,25 @@ test("nature trivia has 60+ items, no overlap with existing 175, not production-
     assert.ok(it.source.encyclopedia, `encyclopedia citation: ${it.id}`);
     if (it.status === "hold") assert.ok(it.hold_reason, it.id);
   }
+});
+
 test("life trivia has 60+ items, no overlap with existing 175, not production-connected", () => {
   const life = JSON.parse(fs.readFileSync(path.join(root, "data/trivia/trivia-life.json"), "utf8"));
   assert.ok(life.items.length >= 60, `items=${life.items.length}`);
   assert.strictEqual(life.production_connected, false);
   for (const it of life.items) {
     if (it.status === "candidate") assert.ok(it.source.url, it.id);
+  }
   const cats = new Set(life.items.map((i) => i.category));
+  assert.ok(cats.size >= 8, `categories=${cats.size}`);
+});
+
 test("culture trivia has 60+ items across fields, not production-connected", () => {
   const culture = JSON.parse(fs.readFileSync(path.join(root, "data/trivia/trivia-culture.json"), "utf8"));
   assert.ok(culture.items.length >= 60, `items=${culture.items.length}`);
   assert.strictEqual(culture.production_connected, false);
   const cats = new Set(culture.items.map((i) => i.category));
+  assert.ok(cats.size >= 8, `categories=${cats.size}`);
+  const titles = new Set(data.items.map((i) => i.title));
   for (const it of culture.items) assert.ok(!titles.has(it.title), `duplicate with existing trivia: ${it.title}`);
 });
