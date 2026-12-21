@@ -1,0 +1,1447 @@
+{
+ "checked_on": "2026-12-21",
+ "production_connected": false,
+ "items": [
+  {
+   "id": "trivia-culture-neko-no-hitai",
+   "category": "慣用句・ことわざ",
+   "title": "猫の額",
+   "reading": "ねこのひたい",
+   "fact": "「猫の額」は猫の額が狭いことから場所の狭さをたとえる言い方で、辞典は1700年の浮世草子『御前義経記』に下関をそう表した用例を挙げる。",
+   "cat_line": "ぼくの額、庭の単位にされてるんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・精選版 日本国語大辞典「猫の額」",
+    "url": "https://kotobank.jp/word/%E7%8C%AB%E3%81%AE%E9%A1%8D-594840",
+    "encyclopedia": "デジタル大辞泉「猫の額」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-nekojita",
+   "category": "言葉の由来",
+   "title": "猫舌",
+   "reading": "ねこじた",
+   "fact": "「猫舌」は猫が熱い食べ物を嫌うことから熱いものを飲食できない人を指し、1648年の俳諧集『山の井』に用例がある。",
+   "cat_line": "熱いのは、冷めるまで待てばいいんだよ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・精選版 日本国語大辞典・日本大百科全書「猫舌」",
+    "url": "https://kotobank.jp/word/%E7%8C%AB%E8%88%8C-594823",
+    "encyclopedia": "日本大百科全書「猫舌」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-neko-wo-kaburu",
+   "category": "慣用句・ことわざ",
+   "title": "猫を被る",
+   "reading": "ねこをかぶる",
+   "fact": "「猫を被る」は本性を隠しておとなしそうに見せること、また知っていながら知らないふりをすることもいい、1886年の歌舞伎の台詞に用例がある。",
+   "cat_line": "かぶってるのは、ぼくじゃないよ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・精選版 日本国語大辞典「猫を被る」",
+    "url": "https://kotobank.jp/word/%E7%8C%AB%E3%82%92%E8%A2%AB%E3%82%8B-594791",
+    "encyclopedia": "デジタル大辞泉「猫を被る」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-abura-wo-uru",
+   "category": "慣用句・ことわざ",
+   "title": "油を売る",
+   "reading": "あぶらをうる",
+   "fact": "「油を売る」は江戸時代に髪油の行商人が客と話し込みながら商った様子から、無駄話をして仕事を怠ける意味になった。",
+   "cat_line": "おしゃべりも、商売のうちだったんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・精選版 日本国語大辞典「油を売る」",
+    "url": "https://kotobank.jp/word/%E6%B2%B9%E3%82%92%E5%A3%B2%E3%82%8B-426545",
+    "encyclopedia": "デジタル大辞泉「油を売る」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-saji-wo-nageru",
+   "category": "慣用句・ことわざ",
+   "title": "匙を投げる",
+   "reading": "さじをなげる",
+   "fact": "「匙を投げる」は薬を調合する匙を投げ出す意から、医者が治療法がないと病人を見放すこと、転じて見込みがないと手を引くことをいう。",
+   "cat_line": "投げる前に、できることはしたのかな。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・精選版 日本国語大辞典・ことわざを知る辞典「匙を投げる」",
+    "url": "https://kotobank.jp/word/%E5%8C%99%E3%82%92%E6%8A%95%E3%81%92%E3%82%8B-510298",
+    "encyclopedia": "デジタル大辞泉「匙を投げる」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-hame-wo-hazusu",
+   "category": "慣用句・ことわざ",
+   "title": "羽目を外す",
+   "reading": "はめをはずす",
+   "fact": "「羽目を外す」は興に乗って度を過ごすことで、馬の口にかませる馬銜（はめ）を外された馬が走り回る意からともいわれる。",
+   "cat_line": "外れたら走る、馬もぼくも同じだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉「羽目を外す」補説",
+    "url": "https://kotobank.jp/word/%E7%BE%BD%E7%9B%AE%E3%82%92%E5%A4%96%E3%81%99-604519",
+    "encyclopedia": "デジタル大辞泉「羽目を外す」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-donburi-kanjo",
+   "category": "言葉の由来",
+   "title": "どんぶり勘定",
+   "reading": "どんぶりかんじょう",
+   "fact": "「どんぶり勘定」のどんぶりは丼鉢ではなく、職人の腹掛けの物入れ、または金を入れて持ち歩く大きな袋に由来するともいわれ、両説が辞典に紹介される。",
+   "cat_line": "器じゃなくて、ポケットの方なんだ。",
+   "source": {
+    "name": "国立国会図書館 レファレンス協同データベース",
+    "locator": "丼勘定の「丼」についてのレファレンス事例（滋賀県立図書館提供）",
+    "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000164080&page=ref_view",
+    "encyclopedia": "デジタル大辞泉「丼勘定」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-me-kara-uroko",
+   "category": "慣用句・ことわざ",
+   "title": "目から鱗が落ちる",
+   "reading": "めからうろこがおちる",
+   "fact": "「目から鱗が落ちる」は新約聖書「使徒行伝」第9章でサウロの目から鱗のようなものが落ちて見えるようになった話から、急に物事が理解できるたとえになった。",
+   "cat_line": "見えなかったものが、急に見えるんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・故事成語を知る辞典「目から鱗が落ちる」",
+    "url": "https://kotobank.jp/word/%E7%9B%AE%E3%81%8B%E3%82%89%E9%B1%97%E3%81%8C%E8%90%BD%E3%81%A1%E3%82%8B-642682",
+    "encyclopedia": "デジタル大辞泉「目から鱗が落ちる」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-tana-kara-botamochi",
+   "category": "慣用句・ことわざ",
+   "title": "棚から牡丹餅",
+   "reading": "たなからぼたもち",
+   "fact": "「棚から牡丹餅」は労せず思いがけない幸運を得るたとえで略して「たなぼた」ともいい、1786年の『譬喩尽』に「棚から牡丹餠落したやうな」の用例がある。",
+   "cat_line": "落ちてくるなら、口を開けて待つよ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・精選版 日本国語大辞典・ことわざを知る辞典「棚から牡丹餅」",
+    "url": "https://kotobank.jp/word/%E6%A3%9A%E3%81%8B%E3%82%89%E7%89%A1%E4%B8%B9%E9%A4%85-561800",
+    "encyclopedia": "デジタル大辞泉「棚から牡丹餅」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-hiragana-seiritsu",
+   "category": "漢字・仮名・文字",
+   "title": "平仮名の成立",
+   "reading": "ひらがなのせいりつ",
+   "fact": "平仮名は万葉仮名の全画を極度に草書化して生まれ、9世紀末には現行のような字体が成立していたらしく、特定の作者による創案ではないとされる。",
+   "cat_line": "くずして書くうちに、新しい字になったんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「仮名」平仮名の項・改訂新版 世界大百科事典「仮名」",
+    "url": "https://kotobank.jp/word/%E4%BB%AE%E5%90%8D-45691",
+    "encyclopedia": "日本大百科全書「仮名」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-katakana-seiritsu",
+   "category": "漢字・仮名・文字",
+   "title": "片仮名の成立",
+   "reading": "かたかなのせいりつ",
+   "fact": "片仮名は万葉仮名の字画の一部を捨て一部を残して作られた音節文字で、最初は漢文の訓点記入のために発達し、最古例は平安初期9世紀初頭の訓点本に見える。",
+   "cat_line": "漢字のかけらで、音を書くんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「仮名」片仮名の項・改訂新版 世界大百科事典「仮名」",
+    "url": "https://kotobank.jp/word/%E4%BB%AE%E5%90%8D-45691",
+    "encyclopedia": "日本大百科全書「仮名」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-manyogana",
+   "category": "漢字・仮名・文字",
+   "title": "万葉仮名",
+   "reading": "まんようがな",
+   "fact": "万葉仮名は漢字の意味を捨てて発音だけを借りて日本語を書く用法で、8世紀の『古事記』『日本書紀』や『万葉集』で盛んに使われた。",
+   "cat_line": "意味を置いて、音だけ借りるんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「仮名」万葉仮名の項",
+    "url": "https://kotobank.jp/word/%E4%BB%AE%E5%90%8D-45691",
+    "encyclopedia": "日本大百科全書「仮名」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-kana-name",
+   "category": "漢字・仮名・文字",
+   "title": "「仮名」は「仮り名」から",
+   "reading": "かなはかりなから",
+   "fact": "「かな」は漢字を「真名（まな）」と呼ぶのに対して簡略な文字を「仮り名（かりな）」と呼んだことから生じ、「かんな」を経て「かな」になったとされる。",
+   "cat_line": "本物と仮もの、名前で分けてたんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典・日本大百科全書「仮名」",
+    "url": "https://kotobank.jp/word/%E4%BB%AE%E5%90%8D-45691",
+    "encyclopedia": "世界大百科事典「仮名」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-rokusho",
+   "category": "漢字・仮名・文字",
+   "title": "漢字の六書",
+   "reading": "かんじのりくしょ",
+   "fact": "六書は指事・象形・形声・会意・転注・仮借の六つで、後漢の許慎『説文解字』が漢字の分析に用い、前四者は文字の構成、後二者は運用法とされる。",
+   "cat_line": "字の作り方にも、六つの道があるんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書・改訂新版 世界大百科事典「説文解字」",
+    "url": "https://kotobank.jp/word/%E8%AA%AC%E6%96%87%E8%A7%A3%E5%AD%97-87429",
+    "encyclopedia": "日本大百科全書「六書」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-bushu",
+   "category": "漢字・仮名・文字",
+   "title": "部首は540から214へ",
+   "reading": "ぶしゅは540から214へ",
+   "fact": "部首による分類は『説文解字』の540部から始まり、『玉篇』の542部などを経て『康熙字典』の214部に至り、現在の漢和辞典の多くがこれに倣う。",
+   "cat_line": "引き出しの数、ずいぶん減ったんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・日本大百科全書「部首」",
+    "url": "https://kotobank.jp/word/%E9%83%A8%E9%A6%96-124528",
+    "encyclopedia": "日本大百科全書「部首」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-okurigana",
+   "category": "漢字・仮名・文字",
+   "title": "送り仮名",
+   "reading": "おくりがな",
+   "fact": "送り仮名は奈良時代の万葉仮名の表記にもすでに見える工夫だが付け方は一様でなく、公的な基準が定められたのは1959年、改定された現行の付け方は1973年の告示による。",
+   "cat_line": "添える仮名にも、長い迷いがあるんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「送り仮名」送り仮名の歴史",
+    "url": "https://kotobank.jp/word/%E9%80%81%E3%82%8A%E4%BB%AE%E5%90%8D-40106",
+    "encyclopedia": "日本大百科全書「送り仮名」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-dakuten",
+   "category": "漢字・仮名・文字",
+   "title": "濁点の歴史",
+   "reading": "だくてんのれきし",
+   "fact": "濁点は漢字の声調を示す声点から発達し、10世紀ごろ漢文の訓点記入に起こって片仮名や平仮名にも広まり、近世以降に仮名の右肩へ付ける形に固定した。",
+   "cat_line": "点ふたつで、音がにごるんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書・精選版 日本国語大辞典「濁点」",
+    "url": "https://kotobank.jp/word/濁点",
+    "encyclopedia": "日本大百科全書「濁点」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-odoriji",
+   "category": "漢字・仮名・文字",
+   "title": "々・ゝなどの繰り返し符号",
+   "reading": "くりかえしふごう",
+   "fact": "同じ文字を繰り返す代わりに使う符号をおどり字といい、漢字1字には「々」、仮名1字には「ゝ」「ゞ」が用いられ、中国の古い用法に倣って仮名にも及んだ。",
+   "cat_line": "同じ字は、記号でおかわりできるんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「おどり字」",
+    "url": "https://kotobank.jp/word/%E3%81%8A%E3%81%A9%E3%82%8A%E5%AD%97-1514029",
+    "encyclopedia": "日本大百科全書「おどり字」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-taika-era-name",
+   "category": "日本史の小話",
+   "title": "日本最初の元号「大化」",
+   "reading": "たいか",
+   "fact": "孝徳天皇の大化（645〜650年）は日本最初の年号とされるが、実際に実施されたか疑問視する学説もあり、確実に継続したのは701年の大宝からである。",
+   "cat_line": "年の名前にも、はじまりと謎があったんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書(ニッポニカ)「年号」",
+    "url": "https://kotobank.jp/word/%E5%B9%B4%E5%8F%B7-111669",
+    "encyclopedia": "日本大百科全書「年号」、世界大百科事典「元号」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-edo-machibikeshi-iroha",
+   "category": "日本史の小話",
+   "title": "江戸の町火消「いろは48組」",
+   "reading": "えどのまちびけし",
+   "fact": "江戸の町火消「いろは48組」では、いろは47文字のうち「へ・ら・ひ」が使われず「百・千・万」が用いられ、のちに「本」が加わったとされる。",
+   "cat_line": "火の字は、火消しの名前には向かなかったんだね。",
+   "source": {
+    "name": "江戸東京博物館",
+    "locator": "レファレンス「町火消しの組の名前に『いろは47文字』の中で使われなかった組名は？」",
+    "url": "https://www.edo-tokyo-museum.or.jp/library/reference/10643.html",
+    "encyclopedia": "日本大百科全書「町火消」、世界大百科事典「町火消」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-dejima",
+   "category": "日本史の小話",
+   "title": "出島と鎖国の窓口",
+   "reading": "でじま",
+   "fact": "長崎の出島は1636年に完成した扇形の人工島で、1641年に平戸のオランダ商館が移され、開国まで西欧に開かれた窓口となった。",
+   "cat_line": "扇の形の島が、世界への細い窓だったんだね。",
+   "source": {
+    "name": "奈良文化財研究所リポジトリ",
+    "locator": "『出島和蘭商館跡の史跡整備と活用』「出島の歴史」",
+    "url": "https://repository.nabunken.go.jp/dspace/bitstream/11177/6919/1/BB27450643_145_152.pdf",
+    "encyclopedia": "日本大百科全書「出島」、世界大百科事典「出島」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-perry-arrival",
+   "category": "日本史の小話",
+   "title": "ペリー来航",
+   "reading": "ぺりーらいこう",
+   "fact": "1853年7月8日、ペリーは軍艦4隻で浦賀沖に来航して大統領の国書を幕府に受理させ、翌年には日米和親条約が結ばれた。",
+   "cat_line": "黒い船が来て、国の扉が動き出したんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書(ニッポニカ)「開国」ペリー来航と日本の開国",
+    "url": "https://kotobank.jp/word/%E9%96%8B%E5%9B%BD-42364",
+    "encyclopedia": "日本大百科全書「開国」「ペリー」、世界大百科事典「開国」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-kentoshi-first",
+   "category": "日本史の小話",
+   "title": "最初の遣唐使",
+   "reading": "けんとうし",
+   "fact": "630年、犬上御田鍬と薬師恵日が第一次遣唐使となり、632年に唐の送使や留学していた学問僧らとともに帰国した。",
+   "cat_line": "海を渡る勉強は、命がけだったんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書(ニッポニカ)・改訂新版 世界大百科事典「犬上御田鍬」",
+    "url": "https://kotobank.jp/word/%E7%8A%AC%E4%B8%8A%E5%BE%A1%E7%94%B0%E9%8D%AC-31880",
+    "encyclopedia": "日本大百科全書「遣唐使」「犬上御田鍬」、世界大百科事典「遣唐使」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-heijo-kyo",
+   "category": "日本史の小話",
+   "title": "平城京への遷都",
+   "reading": "へいじょうきょう",
+   "fact": "710年に藤原京から遷都した平城京は唐の長安をモデルとし、幅約74メートルの朱雀大路の東を左京、西を右京と分けた。",
+   "cat_line": "碁盤の目みたいな都、迷子になりにくそうだね。",
+   "source": {
+    "name": "国土交通省 近畿地方整備局 国営飛鳥歴史公園事務所",
+    "locator": "「平城京とは？」",
+    "url": "https://www.kkr.mlit.go.jp/asuka/initiatives-heijo/about.html",
+    "encyclopedia": "日本大百科全書「平城京」、世界大百科事典「平城京」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-rosetta-stone",
+   "category": "世界の歴史",
+   "title": "ロゼッタ石の解読",
+   "reading": "ろぜったいし",
+   "fact": "ロゼッタ石には同じ勅令がヒエログリフ・デモティック・古代ギリシア文字で刻まれ、1822年にシャンポリオンがヒエログリフ解読を発表した。",
+   "cat_line": "読める文字が、読めない文字の鍵になったんだね。",
+   "source": {
+    "name": "Smithsonian Magazine",
+    "locator": "What Is the Rosetta Stone? How Was the Rosetta Stone Deciphered? (2022-09-27)",
+    "url": "https://www.smithsonianmag.com/history/rosetta-stone-hieroglyphs-champollion-decipherment-egypt-180980834/",
+    "encyclopedia": "日本大百科全書「ロゼッタ石」、世界大百科事典「ロゼッタ石」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-gutenberg-printing",
+   "category": "世界の歴史",
+   "title": "グーテンベルクの活版印刷",
+   "reading": "ぐーてんべるく",
+   "fact": "グーテンベルクは鉛合金活字・印刷機・油性インクなどを組み合わせた印刷システムを考案したとされ、1455年ごろ『42行聖書』の印刷を始めた。",
+   "cat_line": "本が写すものから、刷るものになったんだね。",
+   "source": {
+    "name": "JAGAT（印刷博物館企画展紹介）",
+    "locator": "「グーテンベルクを起点とした活版印刷の発展」",
+    "url": "https://www.jagat.or.jp/die-schwarze-kunst",
+    "encyclopedia": "日本大百科全書「グーテンベルク」、世界大百科事典「グーテンベルク」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-great-wall",
+   "category": "世界の歴史",
+   "title": "万里の長城",
+   "reading": "ばんりのちょうじょう",
+   "fact": "万里の長城は春秋・戦国時代の諸国の城壁を秦の始皇帝が連結・延長したのに始まり、現存する長城の多くは明代に築かれたものである。",
+   "cat_line": "一度にできた壁じゃなく、つなぎ足された壁なんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典・日本大百科全書(ニッポニカ)「万里の長城」",
+    "url": "https://kotobank.jp/word/%E4%B8%87%E9%87%8C%E3%81%AE%E9%95%B7%E5%9F%8E-118725",
+    "encyclopedia": "日本大百科全書「万里の長城」、世界大百科事典「万里の長城」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-khufu-pyramid",
+   "category": "世界の歴史",
+   "title": "クフ王のピラミッド",
+   "reading": "くふおうのぴらみっど",
+   "fact": "ギザのクフ王の大ピラミッドは底辺約230メートル、完成時の高さ約146.5メートルで、底辺の方位の誤差は1度の10分の1以下とされる。",
+   "cat_line": "石の山じゃなく、計算された山なんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典「クフ」",
+    "url": "https://kotobank.jp:443/word/%E3%82%AF%E3%83%95-3149806",
+    "encyclopedia": "日本大百科全書「クフ」、世界大百科事典「クフ」「ピラミッド」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-ancient-olympics",
+   "category": "世界の歴史",
+   "title": "古代オリンピック",
+   "reading": "こだいおりんぴっく",
+   "fact": "古代オリンピックはギリシアのオリュンピアでゼウスの祭典に催された競技で、公式には紀元前776年に始まり4年ごとに開催されたとされる。",
+   "cat_line": "競技の前には、神さまへの祭りがあったんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典「オリュンピア」",
+    "url": "https://kotobank.jp/word/%E3%81%8A%E3%82%8A%E3%82%86%E3%82%93%E3%81%B4%E3%81%82-3178956",
+    "encyclopedia": "日本大百科全書「オリンピック」、世界大百科事典「オリュンピア」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-silk-road-name",
+   "category": "世界の歴史",
+   "title": "シルクロードの名付け",
+   "reading": "しるくろーど",
+   "fact": "「シルクロード」は古代の呼び名ではなく、中国の絹が西方へ運ばれたことにちなみ、19世紀にドイツの地理学者リヒトホーフェンが名付けた。",
+   "cat_line": "道の名前は、ずっと後から付いたんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書(ニッポニカ)・改訂新版 世界大百科事典「シルクロード」",
+    "url": "https://kotobank.jp/word/%E3%81%97%E3%82%8B%E3%81%8F%E3%82%8D%E3%83%BC%E3%81%A9-3154828",
+    "encyclopedia": "日本大百科全書「シルクロード」、世界大百科事典「シルクロード」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-yamata-no-orochi",
+   "category": "神話・民話",
+   "title": "八岐大蛇",
+   "reading": "やまたのおろち",
+   "fact": "記紀神話の伝承では、素戔嗚尊が酒槽を用意して八岐大蛇を退治し、その尾の中から現れた神剣を天照大神に奉献したと語られる。",
+   "cat_line": "尾の中に剣、物語って大胆だね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書(ニッポニカ)・改訂新版 世界大百科事典「八岐大蛇」",
+    "url": "https://kotobank.jp/word/%E5%85%AB%E5%B2%90%E5%A4%A7%E8%9B%87-144161",
+    "encyclopedia": "日本大百科全書「八岐大蛇」、世界大百科事典「八岐大蛇」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-inaba-white-rabbit",
+   "category": "神話・民話",
+   "title": "因幡の白兎",
+   "reading": "いなばのしろうさぎ",
+   "fact": "『古事記』の伝承では、鮫をだまして皮をはがれた白兎を大国主神が救い、兎は大国主神の求婚が成功すると予言したとされる。",
+   "cat_line": "だますのも、助けるのも、物語の転機だね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書(ニッポニカ)・改訂新版 世界大百科事典「因幡の白兎」",
+    "url": "https://kotobank.jp/word/%E5%9B%A0%E5%B9%A1%E3%81%AE%E7%99%BD%E5%85%8E-435174",
+    "encyclopedia": "日本大百科全書「因幡の白兎」、世界大百科事典「因幡の白兎」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-urashima-taro-emaki",
+   "category": "神話・民話",
+   "title": "浦島太郎絵巻の結末",
+   "reading": "うらしまたろう",
+   "fact": "国立国会図書館の室町後期作とみられる『浦島太郎』絵巻の伝承では、玉手箱を開けた浦島は700歳ほどの翁となり、数日後に鶴の姿になった。",
+   "cat_line": "箱を開ける前と後で、時間が追いついてくるね。",
+   "source": {
+    "name": "国立国会図書館",
+    "locator": "電子展示会「御伽草子を描いた絵巻」浦島太郎",
+    "url": "https://www.ndl.go.jp/d_exhibitions/emaki/14",
+    "encyclopedia": "日本大百科全書「浦島太郎」、世界大百科事典「浦島太郎」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-taketori-kaguya",
+   "category": "神話・民話",
+   "title": "竹取物語とかぐや姫",
+   "reading": "たけとりものがたり",
+   "fact": "『竹取物語』は平安前期に成立したとみられる仮名物語で、作者・成立時期には諸説があり、かぐや姫は八月十五夜に月の世界へ帰る。",
+   "cat_line": "月へ帰る姫は、求婚より空を選んだんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典・日本大百科全書(ニッポニカ)「竹取物語」",
+    "url": "https://kotobank.jp/word/%E7%AB%B9%E5%8F%96%E7%89%A9%E8%AA%9E-93083",
+    "encyclopedia": "日本大百科全書「竹取物語」、世界大百科事典「竹取物語」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-momotaro-formation",
+   "category": "神話・民話",
+   "title": "桃太郎の成立",
+   "reading": "ももたろう",
+   "fact": "桃太郎の確実な成立年は判明しておらず、口承の昔話として室町末期から江戸初期に成立したとする見方がほぼ定説と紹介されている。",
+   "cat_line": "有名な話ほど、始まりは霧の中なんだね。",
+   "source": {
+    "name": "京都先端科学大学 人文学会",
+    "locator": "永峰一樹「桃太郎、瀬戸内海を渡る」第2章第1節",
+    "url": "https://lab.kuas.ac.jp/~jinbungakkai/pdf/2022/h2022_02.pdf",
+    "encyclopedia": "日本大百科全書「桃太郎」、世界大百科事典「桃太郎」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "hold",
+   "hold_reason": "成立時期は諸説あり、確認できた公開出典が大学ゼミ論文で百科事典級の裏付けが未確認のため。JapanKnowledgeSchoolで「桃太郎」項目を確認してからcandidate化する。",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-orion-scorpius",
+   "category": "神話・民話",
+   "title": "オリオン座とさそり座",
+   "reading": "おりおんざ",
+   "fact": "ギリシア神話の伝承では狩人オリオンは神の放った大サソリに刺されて死んだともいわれ、オリオン座とさそり座は天球の反対側にあって同時には現れない。",
+   "cat_line": "空の上でも、苦手な相手からは逃げてるんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典「オリオン座」",
+    "url": "https://kotobank.jp/word/%E3%81%8A%E3%82%8A%E3%81%8A%E3%82%93%E5%BA%A7-3146676",
+    "encyclopedia": "日本大百科全書「オリオン座」「オリオン」、世界大百科事典「オリオン座」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-gion-yamahoko",
+   "category": "祭り・年中行事",
+   "title": "祇園祭の山鉾",
+   "reading": "ぎおんまつりのやまほこ",
+   "fact": "祇園祭は八坂神社の祭礼で7月1日から31日まで続き、34基の山鉾は豪華な装飾から「動く美術館」とも呼ばれる。",
+   "cat_line": "一か月も続くお祭り、ぼくは途中で昼寝するね。",
+   "source": {
+    "name": "【京都市公式】京都観光Navi",
+    "locator": "祇園祭「山鉾一覧・用語解説」 祇園祭の概要・山鉾の説明",
+    "url": "https://ja.kyoto.travel/event/major/gion/understand.php",
+    "encyclopedia": "日本大百科全書・世界大百科事典「祇園祭」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-nebuta",
+   "category": "祭り・年中行事",
+   "title": "ねぶた",
+   "reading": "ねぶた",
+   "fact": "ねぶたは旧暦7月7日の行事に由来し、紙を張った大きな飾物に灯をともして引き回す。名は睡魔を流す「眠り流し」に由来するという説がある。",
+   "cat_line": "眠気を流すお祭りなら、ぼくは流されちゃうかも。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典・日本大百科全書「ねぶた」",
+    "url": "https://kotobank.jp/word/%E3%81%AD%E3%81%B6%E3%81%9F-111526",
+    "encyclopedia": "日本大百科全書・世界大百科事典「ねぶた」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-awa-odori",
+   "category": "祭り・年中行事",
+   "title": "阿波おどり",
+   "reading": "あわおどり",
+   "fact": "阿波おどりの起源には築城・風流おどり・盆おどりの三説があり、徳島市では毎年8月12日から15日に「連」が二拍子のぞめきで踊る。",
+   "cat_line": "起源が三つあるなんて、踊りながら考えよう。",
+   "source": {
+    "name": "徳島県公式サイト",
+    "locator": "阿波おどり｜ようこそ徳島県へ",
+    "url": "https://www.pref.tokushima.lg.jp/japanese/natural_culture/traditional_culture/awa-odori",
+    "encyclopedia": "日本大百科全書・世界大百科事典「阿波踊」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-tanabata-tanzaku",
+   "category": "祭り・年中行事",
+   "title": "七夕の短冊",
+   "reading": "たなばたのたんざく",
+   "fact": "七夕の短冊は、手芸などの上達を織女星に願う中国の乞巧奠に由来するとされ、五色の糸から絹布、江戸時代には紙へと変わった。",
+   "cat_line": "願いごとは、ちゅーる多めでお願いします。",
+   "source": {
+    "name": "JAL SKYWARD+",
+    "locator": "七夕とは？ 短冊に願い事。その起源とは？",
+    "url": "https://skywardplus.jal.co.jp/plus_one/calendar/tanabata/",
+    "encyclopedia": "日本大百科全書・世界大百科事典「七夕」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-setsubun-mamemaki",
+   "category": "祭り・年中行事",
+   "title": "節分の豆まき",
+   "reading": "せつぶんのまめまき",
+   "fact": "節分はもとは立春など四季の変わり目の前日で、豆まきは宮中で疫鬼を追った追儺と結びつき室町時代ごろ節分の行事になった。",
+   "cat_line": "鬼は外、福とぼくは内に入れてね。",
+   "source": {
+    "name": "警固神社",
+    "locator": "節分とは？ 豆まきのもとは宮中の追儺",
+    "url": "https://kegojinja.or.jp/taizen/setsubun/",
+    "encyclopedia": "日本大百科全書・世界大百科事典「節分」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-hinamatsuri",
+   "category": "祭り・年中行事",
+   "title": "ひな祭り",
+   "reading": "ひなまつり",
+   "fact": "3月3日のひな祭りは上巳の節句で、災いを人形に移して祓う風習が起源とされ、江戸時代に雛人形を飾る形が定着した。",
+   "cat_line": "おひなさま、ぼくよりじっと座ってるね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「雛祭」",
+    "url": "https://kotobank.jp/word/%E9%9B%9B%E7%A5%AD-120474",
+    "encyclopedia": "日本大百科全書・世界大百科事典「雛祭」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-koinobori",
+   "category": "祭り・年中行事",
+   "title": "端午の節句と鯉のぼり",
+   "reading": "たんごのせっくとこいのぼり",
+   "fact": "鯉のぼりは滝を登った鯉が龍になるという中国の龍門伝説にちなみ、子どもの健やかな成長と立身出世を願って揚げられる。",
+   "cat_line": "鯉さん、空を泳ぐの上手だねえ。",
+   "source": {
+    "name": "ウェザーニュース",
+    "locator": "最初は黒と赤の2色のみだった？鯉のぼりの3つの秘密",
+    "url": "https://weathernews.jp/news/202505/020175/",
+    "encyclopedia": "日本大百科全書・世界大百科事典「鯉幟」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-kadomatsu",
+   "category": "祭り・年中行事",
+   "title": "正月の門松",
+   "reading": "しょうがつのかどまつ",
+   "fact": "門松は正月に門口などに立てる生木で、単なる飾りではなく来臨する年神の依代であったと考えられている。",
+   "cat_line": "年神さま、松の枝で爪とぎしちゃだめかな。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書・改訂新版 世界大百科事典「門松」",
+    "url": "https://kotobank.jp/word/%E9%96%80%E6%9D%BE-45629",
+    "encyclopedia": "日本大百科全書・世界大百科事典「門松」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-tori-no-ichi",
+   "category": "祭り・年中行事",
+   "title": "酉の市",
+   "reading": "とりのいち",
+   "fact": "酉の市は11月の酉の日に鷲神社などで開かれ、幸運や財運をかき込む縁起物として熊手が売られる。",
+   "cat_line": "熊手で幸運をかき集めるんだって。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書・改訂新版 世界大百科事典「酉の市」",
+    "url": "https://kotobank.jp/word/%E9%85%89%E3%81%AE%E5%B8%82-106482",
+    "encyclopedia": "日本大百科全書・世界大百科事典「酉の市」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-kimono-migimae",
+   "category": "着物・文様・工芸",
+   "title": "着物の右前",
+   "reading": "きもののみぎまえ",
+   "fact": "着物は男女とも右側の衿を下にして左を重ねる右前が正しく、古墳時代の左前から奈良時代719年の命令で右前が一般的になった。",
+   "cat_line": "右と左、ぼくも時々まちがえるよ。",
+   "source": {
+    "name": "国立国会図書館 レファレンス協同データベース",
+    "locator": "着物の衿が右前なのはどうしてかが分かる児童書",
+    "url": "https://crd.ndl.go.jp/reference/entry/index.php?id=1000309728&page=ref_view",
+    "encyclopedia": "日本大百科全書・世界大百科事典「着物」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-yuzenzome",
+   "category": "着物・文様・工芸",
+   "title": "友禅染",
+   "reading": "ゆうぜんぞめ",
+   "fact": "友禅染は糊で防染して花鳥などの絵模様を多彩に染める技法で、元禄期の絵師宮崎友禅斎の名にちなむとされる。",
+   "cat_line": "絵みたいな着物、ぼくが描かれてるかな。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・ブリタニカ「友禅染」",
+    "url": "https://kotobank.jp/word/%E5%8F%8B%E7%A6%85%E6%9F%93-144787",
+    "encyclopedia": "日本大百科全書・世界大百科事典「友禅染」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-shiborizome",
+   "category": "着物・文様・工芸",
+   "title": "絞り染め",
+   "reading": "しぼりぞめ",
+   "fact": "絞り染めは布の一部を糸でくくったり縫い締めたりして染料の浸透を防ぎ、白く染め残した部分で文様を作る染色法である。",
+   "cat_line": "くくったところが白く残るんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典・日本大百科全書「絞染」",
+    "url": "https://kotobank.jp/word/%E7%B5%9E%E3%82%8A%E6%9F%93%E3%82%81-1543142",
+    "encyclopedia": "日本大百科全書・世界大百科事典「絞染」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-aizome",
+   "category": "着物・文様・工芸",
+   "title": "藍染め",
+   "reading": "あいぞめ",
+   "fact": "藍染めは藍の葉を発酵させた蒅などを発酵させて染液を作り、布を浸して空気にさらす酸化で青く発色させることを繰り返す。",
+   "cat_line": "空気に触れて青くなるの、不思議だね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「藍染め」",
+    "url": "https://kotobank.jp/word/%E8%97%8D%E6%9F%93%E3%82%81-1497948",
+    "encyclopedia": "日本大百科全書・世界大百科事典「藍染め」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-makie",
+   "category": "着物・文様・工芸",
+   "title": "漆器の蒔絵",
+   "reading": "しっきのまきえ",
+   "fact": "蒔絵は器物に漆で文様を描き、乾かないうちに金銀などの粉を蒔きつけて付着させる日本独自の漆工芸で奈良時代に始まる。",
+   "cat_line": "きらきら粉を蒔く絵、ぼくも蒔いてみたい。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "デジタル大辞泉・世界大百科事典「蒔絵」",
+    "url": "https://kotobank.jp/word/%E8%92%94%E7%B5%B5-135695",
+    "encyclopedia": "日本大百科全書・世界大百科事典「蒔絵」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-washi",
+   "category": "着物・文様・工芸",
+   "title": "和紙",
+   "reading": "わし",
+   "fact": "和紙は楮・三椏・雁皮などの靭皮繊維を原料に手漉きで作る紙で、長い繊維を絡めるため植物性の粘液「ネリ」を混ぜて流し漉きする。",
+   "cat_line": "紙の繊維、ぼくの毛より長いんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書「和紙」",
+    "url": "https://kotobank.jp/word/%E5%92%8C%E7%B4%99-154040",
+    "encyclopedia": "日本大百科全書・世界大百科事典「和紙」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-kumihimo",
+   "category": "着物・文様・工芸",
+   "title": "組紐",
+   "reading": "くみひも",
+   "fact": "組紐は糸の束を3単位以上、斜めに交差させて組む紐で、帯締めや羽織紐、武具や調度など幅広く使われてきた。",
+   "cat_line": "糸を組むと丈夫な紐になるんだね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書・改訂新版 世界大百科事典「組紐」",
+    "url": "https://kotobank.jp/word/%E7%B5%84%E7%B4%90-56044",
+    "encyclopedia": "日本大百科全書・世界大百科事典「組紐」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-edo-komon",
+   "category": "着物・文様・工芸",
+   "title": "江戸小紋",
+   "reading": "えどこもん",
+   "fact": "江戸小紋は細かい文様を単色で染めた型染めで、江戸時代に武士の裃に用いられ、細かい柄が遠目にも見える緻密さが特色である。",
+   "cat_line": "遠くから無地、近くで模様。目が忙しいね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書・ブリタニカ「江戸小紋」",
+    "url": "https://kotobank.jp/word/%E6%B1%9F%E6%88%B8%E5%B0%8F%E7%B4%8B-36912",
+    "encyclopedia": "日本大百科全書・世界大百科事典「江戸小紋」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-takezaiku",
+   "category": "着物・文様・工芸",
+   "title": "竹細工",
+   "reading": "たけざいく",
+   "fact": "竹細工は竹を割って細いひごにし、編んだり組んだりして籠などの生活用具や工芸品を作るもので、編み方には数十種類がある。",
+   "cat_line": "竹かごに入ったら、ぼくも工芸品かな。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書・改訂新版 世界大百科事典「竹細工」",
+    "url": "https://kotobank.jp/word/%E7%AB%B9%E7%B4%B0%E5%B7%A5-560025",
+    "encyclopedia": "日本大百科全書・世界大百科事典「竹細工」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-himeji-shiroshikkui",
+   "category": "建築・橋・城",
+   "title": "姫路城の白漆喰",
+   "reading": "ひめじじょうのしろしっくい",
+   "fact": "姫路城の屋根の白さは瓦の継ぎ目を埋める白漆喰によるもので、その表面は天守の木部を湿気や火から守る役目も果たした。",
+   "cat_line": "白いのは、見た目だけじゃないんだ。",
+   "source": {
+    "name": "国土交通省 地域観光資源の多言語解説文データベース",
+    "locator": "「戦いへの知恵を秘めた美しい仕掛け　瓦」",
+    "url": "https://www.mlit.go.jp/tagengo-db/R1-00664.html",
+    "encyclopedia": "日本大百科全書・世界大百科事典「姫路城」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-meganebashi",
+   "category": "建築・橋・城",
+   "title": "長崎の眼鏡橋",
+   "reading": "ながさきのめがねばし",
+   "fact": "長崎の眼鏡橋は1634年に架けられたと伝わる二連の半円アーチ石橋で、日本最古の石造りアーチ橋とされる。",
+   "cat_line": "水に映ると、ほんとに眼鏡みたいだね。",
+   "source": {
+    "name": "長崎県文化財データベース",
+    "locator": "眼鏡橋",
+    "url": "https://www.pref.nagasaki.jp/bunkadb/index.php/view/10",
+    "encyclopedia": "日本大百科全書・世界大百科事典「眼鏡橋」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-kintaikyo",
+   "category": "建築・橋・城",
+   "title": "錦帯橋の五連アーチ",
+   "reading": "きんたいきょうのごれんあーち",
+   "fact": "錦帯橋は1673年に創建された全長約200メートルの木造橋で、中央の三つのアーチ橋と両端の桁橋を合わせた五連の姿が特徴である。",
+   "cat_line": "橋が五つ、波みたいに並んでる。",
+   "source": {
+    "name": "山口県観光/旅行サイト おいでませ山口へ（公式）",
+    "locator": "「岩国のシンボル・錦帯橋の歴史と、時代を超えて受け継がれる思い」",
+    "url": "https://yamaguchi-tourism.jp/feature/kintaikyo-history",
+    "encyclopedia": "日本大百科全書・世界大百科事典「錦帯橋」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-tokyo-skytree-634",
+   "category": "建築・橋・城",
+   "title": "東京スカイツリーの634メートル",
+   "reading": "とうきょうすかいつりーのろくさんよんめーとる",
+   "fact": "東京スカイツリーの高さ634メートルは、旧国名の武蔵国にちなむ「むさし」の響きから、覚えやすい数字として選ばれた。",
+   "cat_line": "634で、むさし。覚えやすいね。",
+   "source": {
+    "name": "東京スカイツリー公式サイト",
+    "locator": "「東京スカイツリーのスペック（高さ634m）」",
+    "url": "https://www.tokyo-skytree.jp/about/spec/",
+    "encyclopedia": "日本大百科全書・世界大百科事典「東京スカイツリー」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-kyo-machiya-unagi",
+   "category": "建築・橋・城",
+   "title": "京町家のうなぎの寝床",
+   "reading": "きょうまちやのうなぎのねどこ",
+   "fact": "京町家は奥行きの長い「うなぎの寝床」と呼ばれる細長い敷地に建ち、通り庭や坪庭、奥庭を取り入れる間取りが特徴である。",
+   "cat_line": "細長い家にも、庭の工夫があるんだ。",
+   "source": {
+    "name": "公益財団法人京都市景観・まちづくりセンター",
+    "locator": "「京町家について」",
+    "url": "https://www.kyoto-machisen.jp/machiya/",
+    "encyclopedia": "日本大百科全書・世界大百科事典「町家」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-matsumoto-tenshu-goju-rokkai",
+   "category": "建築・橋・城",
+   "title": "松本城天守の五重六階",
+   "reading": "まつもとじょうてんしゅのごじゅうろっかい",
+   "fact": "松本城天守は三階が二重屋根の小屋裏に収まっているため、内部は六階あるのに外部は五重に見える。",
+   "cat_line": "外と中で、数が合わないんだね。",
+   "source": {
+    "name": "松本市公式サイト",
+    "locator": "「松本城天守」",
+    "url": "https://www.city.matsumoto.nagano.jp/soshiki/134/3771.html",
+    "encyclopedia": "日本大百科全書・世界大百科事典「松本城」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-komainu-to-shishi",
+   "category": "建築・橋・城",
+   "title": "狛犬と獅子",
+   "reading": "こまいぬとしし",
+   "fact": "神社で一対に見える像は、神前に向かって右で口を開けた獅子と、左で一角を持ち口を結んだ狛犬を区別するのが本来の形である。",
+   "cat_line": "二匹とも、同じ名前じゃなかったんだ。",
+   "source": {
+    "name": "明治神宮公式サイト",
+    "locator": "Q&A「なぜ、明治神宮には狛犬がないのですか？」",
+    "url": "https://www.meijijingu.or.jp/faq/",
+    "encyclopedia": "日本大百科全書・世界大百科事典「狛犬」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-dozou-kabe",
+   "category": "建築・橋・城",
+   "title": "土蔵の厚い壁",
+   "reading": "どぞうのあついかべ",
+   "fact": "土蔵は木の骨組みの外側に壁土を何度も塗って20～30センチメートルの厚さにし、漆喰などで仕上げた耐火構造の倉である。",
+   "cat_line": "壁が厚いのは、火から守るためだよ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書（ニッポニカ）「土蔵」",
+    "url": "https://kotobank.jp/word/%E5%9C%9F%E8%94%B5-105247",
+    "encyclopedia": "日本大百科全書・世界大百科事典「土蔵」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-chashitsu-nijiriguchi",
+   "category": "建築・橋・城",
+   "title": "茶室のにじり口",
+   "reading": "ちゃしつのにじりぐち",
+   "fact": "草庵風茶室の客の入口であるにじり口は高さ約70センチメートル、幅約67センチメートルほどで、客はかがんで畳へにじり入る。",
+   "cat_line": "ぼくなら、すっと入れるけどね。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "日本大百科全書（ニッポニカ）「茶室」",
+    "url": "https://kotobank.jp/word/%E8%8C%B6%E5%AE%A4-96699",
+    "encyclopedia": "日本大百科全書・世界大百科事典「茶室」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-rail-gauge",
+   "category": "乗り物・地図",
+   "title": "鉄道の軌間",
+   "reading": "てつどうのきかん",
+   "fact": "日本ではJR在来線などの軌間が1,067ミリメートルの狭軌、新幹線が1,435ミリメートルの標準軌で、線路の幅がそろっていない。",
+   "cat_line": "線路の幅にも、種類があるんだ。",
+   "source": {
+    "name": "国土交通省鉄道局",
+    "locator": "「軌間可変電車（フリーゲージトレイン）の技術開発状況について」",
+    "url": "https://www.mlit.go.jp/common/000190585.pdf",
+    "encyclopedia": "日本大百科全書・世界大百科事典「軌間」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-railway-opening-1872",
+   "category": "乗り物・地図",
+   "title": "新橋―横浜間の鉄道開業",
+   "reading": "しんばしよこはまかんのてつどうかいぎょう",
+   "fact": "日本の鉄道は1872年に新橋と横浜の間で開業し、正式開業時には一日九往復、所要時間は53分で運行された。",
+   "cat_line": "最初の汽車は、53分で着いたんだ。",
+   "source": {
+    "name": "東京都公文書館",
+    "locator": "「火輪車がやってきた～公文書館所蔵資料でみる鉄道開業と東京～」",
+    "url": "https://www.soumu.metro.tokyo.lg.jp/documents/d/soumu/2177_0402lobby08list",
+    "encyclopedia": "日本大百科全書・世界大百科事典「鉄道」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-wright-flyer",
+   "category": "乗り物・地図",
+   "title": "ライト・フライヤーの初飛行",
+   "reading": "らいとふらいやーのはつひこう",
+   "fact": "ライト兄弟の飛行機は1903年12月17日に初めて動力飛行に成功し、最初の飛行は12秒で約36メートルを進んだ。",
+   "cat_line": "12秒の飛行から、空が近くなったね。",
+   "source": {
+    "name": "Smithsonian National Air and Space Museum",
+    "locator": "1903 Wright Flyer",
+    "url": "https://airandspace.si.edu/collection-objects/1903-wrightflyer/nasm_A19610048000",
+    "encyclopedia": "日本大百科全書・世界大百科事典「ライト兄弟」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-ship-rudder",
+   "category": "乗り物・地図",
+   "title": "船の舵",
+   "reading": "ふねのかじ",
+   "fact": "船の舵は多く船尾に取り付けられ、水の流れの中で生じる力を利用して船の向きを変えるが、止まっているときや低速では効きが小さい。",
+   "cat_line": "止まってると、舵も効きにくいんだ。",
+   "source": {
+    "name": "コトバンク",
+    "locator": "改訂新版 世界大百科事典「舵」",
+    "url": "https://kotobank.jp/word/%E8%88%B5-44234",
+    "encyclopedia": "日本大百科全書・世界大百科事典「舵」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-traffic-light-blue",
+   "category": "乗り物・地図",
+   "title": "青信号",
+   "reading": "あおしんごう",
+   "fact": "信号機が日本に導入された当初、法令では「緑色信号」と呼ばれていたが、「青信号」という呼び名が広まり、現在は法令でも青色と呼ぶ。",
+   "cat_line": "名前が先に広まったんだね。",
+   "source": {
+    "name": "大阪府警察本部",
+    "locator": "「Q6 青信号は緑色に見えるのに、なぜ『青』と言うのですか。」",
+    "url": "https://www.police.pref.osaka.lg.jp/sodan/faq/kotsu/hyoshiki/3196.html",
+    "encyclopedia": "日本大百科全書・世界大百科事典「信号機」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-mercator",
+   "category": "乗り物・地図",
+   "title": "メルカトル図法",
+   "reading": "めるかとるずほう",
+   "fact": "メルカトル図法では二地点を結ぶ直線と経線のなす角度が一定になるため航海に便利だが、極に近い地域ほど大きく描かれる。",
+   "cat_line": "便利な地図にも、ゆがみはあるんだ。",
+   "source": {
+    "name": "国土地理院",
+    "locator": "「なぜ、メルカトル図法は全世界に普及したのか？」",
+    "url": "https://www.gsi.go.jp/kaiseki/RegistratedinJan19.2021/20210119Oneofthereasons_whytheMercatorprojectiobecamepopular.pdf",
+    "encyclopedia": "日本大百科全書・世界大百科事典「メルカトル図法」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-ino-tadataka",
+   "category": "乗り物・地図",
+   "title": "伊能忠敬の測量",
+   "reading": "いのうただたかのそくりょう",
+   "fact": "伊能忠敬は50歳で江戸に出て天文学と測量学を学び、20年近く日本各地を歩いて測量し、その成果は1821年に日本全図として完成した。",
+   "cat_line": "50歳から歩いて、地図を作ったんだ。",
+   "source": {
+    "name": "国土地理院",
+    "locator": "「測量・地図ミニ人物伝：伊能忠敬」",
+    "url": "https://www.gsi.go.jp/KIDS/MEMORI/inou.htm",
+    "encyclopedia": "日本大百科全書・世界大百科事典「伊能忠敬」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-address-banchi-chiban",
+   "category": "乗り物・地図",
+   "title": "住所の番地と地番",
+   "reading": "じゅうしょのばんちとちばん",
+   "fact": "住居表示を実施した区域では建物に付けた住居番号を住所に使い、土地に付けた不動産地番は土地の表示に使うため、両者の番号は一致しないことがある。",
+   "cat_line": "家と土地で、番号がちがうこともあるんだ。",
+   "source": {
+    "name": "高崎市公式ホームページ",
+    "locator": "「住居表示」",
+    "url": "https://www.city.takasaki.gunma.jp/page/4255.html",
+    "encyclopedia": "日本大百科全書・世界大百科事典「住居表示」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  },
+  {
+   "id": "trivia-culture-map-symbol-post-office",
+   "category": "乗り物・地図",
+   "title": "郵便局の地図記号「〒」",
+   "reading": "ゆうびんきょくのちずきごう",
+   "fact": "地図で郵便局を表す「〒」の形は1909年の図式から現れ、当時は郵便と電信を兼ねる局を表す記号として使われていた。",
+   "cat_line": "〒にも、昔の役所の名残があるんだ。",
+   "source": {
+    "name": "国土地理院",
+    "locator": "「３ 地図（数値地図）の一般的事項に関するQ&A」Q3.4",
+    "url": "https://www.gsi.go.jp/kohokocho/FAQ3.html",
+    "encyclopedia": "日本大百科全書・世界大百科事典「地図記号」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "related": []
+  }
+ ]
+}

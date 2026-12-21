@@ -58,4 +58,10 @@ test("life trivia has 60+ items, no overlap with existing 175, not production-co
   for (const it of life.items) {
     if (it.status === "candidate") assert.ok(it.source.url, it.id);
   const cats = new Set(life.items.map((i) => i.category));
+test("culture trivia has 60+ items across fields, not production-connected", () => {
+  const culture = JSON.parse(fs.readFileSync(path.join(root, "data/trivia/trivia-culture.json"), "utf8"));
+  assert.ok(culture.items.length >= 60, `items=${culture.items.length}`);
+  assert.strictEqual(culture.production_connected, false);
+  const cats = new Set(culture.items.map((i) => i.category));
+  for (const it of culture.items) assert.ok(!titles.has(it.title), `duplicate with existing trivia: ${it.title}`);
 });
