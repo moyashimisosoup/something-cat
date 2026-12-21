@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const errors = [];
-const files = ["data/trivia/trivia.json", "data/trivia/trivia-broad.json"];
+const files = ["data/trivia/trivia.json", "data/trivia/trivia-broad.json", "data/trivia/trivia-nature.json", "data/trivia/trivia-life.json", "data/trivia/trivia-culture.json"];
 const data = { production_connected: false, items: [] };
 for (const f of files) {
   const d = JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));

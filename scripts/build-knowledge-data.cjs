@@ -18,6 +18,14 @@ for (const i of candidate(read("data/trivia/trivia.json").items)) {
     source: i.source ? i.source.name : null, reference: i.source ? i.source.url || null : null,
     relatedIds: i.related || [] });
 }
+for (const file of ["data/trivia/trivia-nature.json", "data/trivia/trivia-culture.json", "data/trivia/trivia-life.json"]) {
+  for (const i of candidate(read(file).items)) {
+    items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, reading: i.reading || null,
+      category: i.category, fact: i.fact, catLine: i.cat_line,
+      source: i.source ? i.source.name : null, reference: i.source ? i.source.url || null : null,
+      relatedIds: i.related || [] });
+  }
+}
 for (const i of candidate(read("data/trivia/trivia-broad.json").items)) {
   items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, reading: i.reading || null,
     category: i.category, fact: i.fact, catLine: i.cat_line,

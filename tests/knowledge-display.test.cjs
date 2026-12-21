@@ -16,11 +16,11 @@ test("knowledge data contains candidate items only, never hold", () => {
     for (const i of read(p).items) if (i.status === "hold") holds.add("knowledge:" + i.id);
   }
   assert.ok(holds.size > 0);
-  assert.equal(data.items.length, 284);
+  assert.equal(data.items.length, 510);
   for (const i of data.items) assert.ok(!holds.has(i.id), i.id);
   assert.deepEqual(
     ["trivia", "fish", "philosophy"].map((pool) => data.items.filter((i) => i.pool === pool).length),
-    [175, 61, 48]);
+    [401, 61, 48]);
 });
 
 test("knowledge lookup separates fact, cat line, related edge and source", () => {

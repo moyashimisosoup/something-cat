@@ -1,0 +1,1674 @@
+{
+ "checked_on": "2026-12-21",
+ "production_connected": false,
+ "items": [
+  {
+   "id": "trivia-nature-secondary-rainbow",
+   "category": "天気・季節",
+   "title": "副虹の色は逆",
+   "reading": "ふくこうのいろはぎゃく",
+   "fact": "二重の虹では内側の主虹は外側が赤く、外側の副虹は内側が赤く色の並びが逆になる。雨滴の中で光が回る向きが違うためだ。",
+   "cat_line": "虹が二本あったら、色の順番を見比べてみて。",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "虹を見つけよう",
+    "encyclopedia": "日本大百科全書「虹」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-alexanders-dark-band",
+   "category": "天気・季節",
+   "title": "アレキサンダーの暗帯",
+   "reading": "あれきさんだーのあんたい",
+   "fact": "主虹と副虹の間の空は、光が集まりにくいため周囲より暗く見え、アレキサンダーの暗帯と呼ばれる。",
+   "cat_line": "虹と虹のあいだ、少し暗いの気づいた？",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "虹を見つけよう",
+    "encyclopedia": "日本大百科全書「虹」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-blue-sky-rayleigh",
+   "category": "天気・季節",
+   "title": "青空とレイリー散乱",
+   "reading": "あおぞらとれいりーさんらん",
+   "fact": "空が青いのは、大気分子などが波長の短い青い光を強く散らすレイリー散乱による。散らされた青い光が目に届く。",
+   "cat_line": "空の青は、光が散らかった色なんだって。",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "空の色を楽しもう",
+    "encyclopedia": "日本大百科全書「空」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-sunset-red",
+   "category": "天気・季節",
+   "title": "夕焼けが赤い理由",
+   "reading": "ゆうやけがあかいりゆう",
+   "fact": "朝夕は太陽光が大気の中を長く進むため青い光が散らされ、波長の長い赤い光が残って空や雲を赤く染める。",
+   "cat_line": "夕方の赤は、長旅して残った光だよ。",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "空の色を楽しもう",
+    "encyclopedia": "日本大百科全書「夕焼け」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-white-cloud",
+   "category": "天気・季節",
+   "title": "雲が白い理由",
+   "reading": "くもがしろいりゆう",
+   "fact": "雲粒は光の波長より大きく、色によらず同じように光を散らすミー散乱を起こすため、雲は白く見える。",
+   "cat_line": "白い雲は、いろんな色が混ざった姿。",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "空の色を楽しもう",
+    "encyclopedia": "日本大百科全書「雲」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-twilight-three",
+   "category": "天気・季節",
+   "title": "薄明は三つに分かれる",
+   "reading": "はくめいはみっつにわかれる",
+   "fact": "日の出前や日の入り後の薄明は太陽高度で市民薄明、航海薄明、天文薄明の三つに分けられる。",
+   "cat_line": "夕方と夜のあいだにも名前があるんだ。",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "空の色を楽しもう・薄明",
+    "encyclopedia": "日本大百科全書「薄明」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-halo-ice-crystal",
+   "category": "天気・季節",
+   "title": "ハロは氷の結晶の光",
+   "reading": "はろはこおりのけっしょうのひかり",
+   "fact": "太陽や月の周りの光の輪ハロは、上空の氷の結晶で光が屈折・反射してできる。巻雲や巻層雲があるとき見えやすい。",
+   "cat_line": "太陽の輪っか、氷の粒が作ってるよ。",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "虹を見つけよう・ハロ",
+    "encyclopedia": "日本大百科全書「暈」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cloud-floating",
+   "category": "天気・季節",
+   "title": "雲粒が落ちない理由",
+   "reading": "うんりゅうがおちないりゆう",
+   "fact": "雲粒の落下速度は毎秒1センチほどと遅く、大気中の上昇流に支えられて雲は浮かんでいられる。粒が育つと雨になる。",
+   "cat_line": "雲は落ちないんじゃなく、支えられてる。",
+   "source": {
+    "name": "気象庁気象研究所 荒木健太郎 一般向け情報",
+    "url": "https://www.mri-jma.go.jp/Dep/typ/araki/public.html",
+    "locator": "雲の名前を調べよう",
+    "encyclopedia": "日本大百科全書「雲」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-ten-cloud-forms",
+   "category": "天気・季節",
+   "title": "十種雲形",
+   "reading": "じっしゅうんけい",
+   "fact": "雲は高さと姿で上層3種、中層3種、下層4種の十種雲形に分ける世界共通の基本分類がある。",
+   "cat_line": "雲にも十の基本の顔があるんだって。",
+   "source": {
+    "name": "ベネッセ教育情報 雲の種類はどうやって見分ける？",
+    "url": "https://benesse.jp/kyouiku/202109/20210910-1.html",
+    "locator": "雲の基本分類「十種雲形」とは？",
+    "encyclopedia": "日本大百科全書「雲形」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cloud-name-kanji",
+   "category": "天気・季節",
+   "title": "雲の名前の漢字",
+   "reading": "くものなまえのかんじ",
+   "fact": "十種雲形では「積」はもくもく伸びる雲、「層」は横に広がる雲、「乱」は雨や雪を降らせる雲、「巻」は上層の雲を表す。",
+   "cat_line": "雲の名前、漢字が姿を教えてくれる。",
+   "source": {
+    "name": "ベネッセ教育情報 雲の種類はどうやって見分ける？",
+    "url": "https://benesse.jp/kyouiku/202109/20210910-1.html",
+    "locator": "名前から分かる雲の特徴",
+    "encyclopedia": "日本大百科全書「雲形」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-iridescent-cloud",
+   "category": "天気・季節",
+   "title": "彩雲",
+   "reading": "さいうん",
+   "fact": "彩雲は雲の中の水滴で太陽光が回折し、雲の形に沿って虹色に見える現象で、いわし雲やうろこ雲のとき観察しやすい。",
+   "cat_line": "雲が虹色になったら彩雲かも。",
+   "source": {
+    "name": "ベネッセ教育情報 雲の種類はどうやって見分ける？",
+    "url": "https://benesse.jp/kyouiku/202109/20210910-1.html",
+    "locator": "美しい虹色の雲「彩雲」を見るコツ",
+    "encyclopedia": "日本大百科全書「彩雲」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-fog-ground-cloud",
+   "category": "天気・季節",
+   "title": "霧は地面の雲",
+   "reading": "きりはじめんのくも",
+   "fact": "霧は地表面に接した層雲で、空に浮かぶ雲と同じく小さな水滴の集まりである。",
+   "cat_line": "霧の中は、雲の中と同じなんだ。",
+   "source": {
+    "name": "ベネッセ教育情報 雲の種類はどうやって見分ける？",
+    "url": "https://benesse.jp/kyouiku/202109/20210910-1.html",
+    "locator": "地面の近くで雲ができる場所に行く",
+    "encyclopedia": "日本大百科全書「霧」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-fog-moya-1km",
+   "category": "天気・季節",
+   "title": "霧ともやの境は1キロ",
+   "reading": "きりともやのさかいは1きろ",
+   "fact": "気象庁の用語では、見通せる距離が1キロ未満なら霧、1キロ以上10キロ未満ならもやと区別する。",
+   "cat_line": "霧ともや、境目は1キロなんだって。",
+   "source": {
+    "name": "気象庁 天気予報等で用いる用語",
+    "url": "https://www.jma.go.jp/jma/kishou/know/yougo_hp/kori.html",
+    "locator": "霧や視程に関する用語",
+    "encyclopedia": "日本大百科全書「霧」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-frost-oriru",
+   "category": "天気・季節の言葉",
+   "title": "霜は「おりる」",
+   "reading": "しもはおりる",
+   "fact": "気象庁の予報用語では「霜が降る」ではなく「霜がおりる」と言う。秋冬に初めておりるものは初霜である。",
+   "cat_line": "霜は降るんじゃなく、おりるんだって。",
+   "source": {
+    "name": "気象庁 天気予報等で用いる用語",
+    "url": "https://www.jma.go.jp/jma/kishou/know/yougo_hp/kori.html",
+    "locator": "霜に関する用語",
+    "encyclopedia": "日本大百科全書「霜」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-early-late-frost",
+   "category": "天気・季節の言葉",
+   "title": "早霜と遅霜",
+   "reading": "はやしもとおそしも",
+   "fact": "秋に季節外れに早い霜を早霜、春から初夏に季節外れに遅い霜を遅霜や晩霜といい、どちらも農作物に被害が出ることがある。",
+   "cat_line": "霜にも早い遅いがあって困るんだね。",
+   "source": {
+    "name": "気象庁 天気予報等で用いる用語",
+    "url": "https://www.jma.go.jp/jma/kishou/know/yougo_hp/kori.html",
+    "locator": "霜に関する用語",
+    "encyclopedia": "日本大百科全書「霜害」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-yellow-sand",
+   "category": "天気・季節",
+   "title": "黄砂",
+   "reading": "こうさ",
+   "fact": "黄砂はアジア内陸部の砂漠などで舞い上がった砂じんが上空の風で運ばれ、徐々に降下する現象で春に多い。",
+   "cat_line": "春の空の砂は、遠くから旅してきた。",
+   "source": {
+    "name": "気象庁 天気予報等で用いる用語",
+    "url": "https://www.jma.go.jp/jma/kishou/know/yougo_hp/kori.html",
+    "locator": "黄砂",
+    "encyclopedia": "日本大百科全書「黄砂」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-typhoon-asian-name",
+   "category": "天気・季節",
+   "title": "台風のアジア名140個",
+   "reading": "たいふうのあじあめい140こ",
+   "fact": "台風のアジア名は台風委員会の加盟国などが提案した140個を発生順に使い、一巡すると最初に戻る。約5から6年で一巡する。",
+   "cat_line": "台風の名前は140個を順番に使うよ。",
+   "source": {
+    "name": "気象庁 台風の番号とアジア名の付け方",
+    "url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+    "locator": "台風のアジア名の付け方",
+    "encyclopedia": "日本大百科全書「台風」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-typhoon-yamaneko",
+   "category": "天気・季節",
+   "title": "台風名ヤマネコ",
+   "reading": "たいふうめいやまねこ",
+   "fact": "日本が提案した台風のアジア名10個はすべて星座名由来で、コイヌやクジラ、ヤマネコなどがある。",
+   "cat_line": "台風にヤマネコって名前、あるんだよ。",
+   "source": {
+    "name": "気象庁 台風の番号とアジア名の付け方",
+    "url": "https://www.jma.go.jp/jma/kishou/know/typhoon/1-5.html",
+    "locator": "日本提案10個",
+    "encyclopedia": "日本大百科全書「台風」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-meteor-shower-dust",
+   "category": "星・月",
+   "title": "流星群は彗星のちり",
+   "reading": "りゅうせいぐんはすいせいのちり",
+   "fact": "流星群は、彗星が軌道上に放出した直径1ミリから数センチのちりの集団に地球が入ることで、毎年ほぼ同じ時期に現れる。",
+   "cat_line": "流れ星の群れは、彗星の置き土産。",
+   "source": {
+    "name": "国立天文台 流星群",
+    "url": "https://www.nao.ac.jp/astro/basic/meteor-shower.html",
+    "locator": "流星群とは",
+    "encyclopedia": "日本大百科全書「流星群」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-meteor-radiant",
+   "category": "星・月",
+   "title": "流星群の放射点",
+   "reading": "りゅうせいぐんのほうしゃてん",
+   "fact": "流星群の流星は平行に飛び込んでくるが、地上からは星空の一点から放射状に飛び出すように見え、その中心を放射点という。",
+   "cat_line": "流れ星、一点から散るように見える。",
+   "source": {
+    "name": "国立天文台 流星群",
+    "url": "https://www.nao.ac.jp/astro/basic/meteor-shower.html",
+    "locator": "放射点",
+    "encyclopedia": "日本大百科全書「流星群」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-comet-two-tails",
+   "category": "星・月",
+   "title": "彗星の尾は二種類",
+   "reading": "すいせいのおはにしゅるい",
+   "fact": "彗星の尾には太陽風に流される細長いイオンの尾と、太陽光の圧力で広がるダストの尾があり、どちらも太陽と反対へ伸びる。",
+   "cat_line": "ほうき星の尾、実は二本あるんだ。",
+   "source": {
+    "name": "国立天文台 彗星",
+    "url": "https://www.nao.ac.jp/astro/basic/comet.html",
+    "locator": "彗星の姿",
+    "encyclopedia": "日本大百科全書「彗星」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-comet-dirty-snowball",
+   "category": "星・月",
+   "title": "彗星は汚れた雪だるま",
+   "reading": "すいせいはよごれたゆきだるま",
+   "fact": "彗星本体は数キロから数十キロで成分の約8割が氷のため、表面に砂がついた汚れた雪だるまにたとえられる。",
+   "cat_line": "彗星は大きな雪だるまみたいだね。",
+   "source": {
+    "name": "国立天文台 彗星",
+    "url": "https://www.nao.ac.jp/astro/basic/comet.html",
+    "locator": "彗星とはどのような天体か",
+    "encyclopedia": "日本大百科全書「彗星」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-venus-phases",
+   "category": "星・月",
+   "title": "金星も満ち欠けする",
+   "reading": "きんせいもみちかけする",
+   "fact": "地球より内側を回る金星は、太陽に照らされた面の見え方が変わるため満ち欠けし、約1年7か月周期で繰り返す。",
+   "cat_line": "金星も月みたいに欠けるんだよ。",
+   "source": {
+    "name": "国立天文台 ほしぞら情報 金星が最大光度",
+    "url": "https://www.nao.ac.jp/astro/sky/2026/09-topics02.html",
+    "locator": "満ち欠けし、明るさを変える金星",
+    "encyclopedia": "日本大百科全書「金星」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-venus-brightest-crescent",
+   "category": "星・月",
+   "title": "金星は欠けて一番明るい",
+   "reading": "きんせいはかけてちばんあかるい",
+   "fact": "金星が最も明るい最大光度のころは光る部分が約4分の1で細く欠けて見えるが、地球に近く大きく見えるため明るい。",
+   "cat_line": "一番明るい金星は、三日月みたい。",
+   "source": {
+    "name": "国立天文台 ほしぞら情報 金星が最大光度",
+    "url": "https://www.nao.ac.jp/astro/sky/2026/09-topics02.html",
+    "locator": "最大光度",
+    "encyclopedia": "日本大百科全書「金星」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-saturn-ring-particles",
+   "category": "星・月",
+   "title": "土星の環は氷の粒",
+   "reading": "どせいのわはこおりのつぶ",
+   "fact": "土星の環は一枚の円盤ではなく、数センチから数十メートルの水の氷などの粒子が無数に集まって土星を回っている。",
+   "cat_line": "土星の環は、氷の粒の群れだよ。",
+   "source": {
+    "name": "国立天文台 土星をめぐる輪舞",
+    "url": "https://www.nao.ac.jp/news/blog/2022/20220915-saturn.html",
+    "locator": "環の正体",
+    "encyclopedia": "日本大百科全書「土星」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-galileo-saturn-ears",
+   "category": "星・月",
+   "title": "ガリレイが見た土星の耳",
+   "reading": "がりれいがみたどせいのみみ",
+   "fact": "1610年にガリレイは土星の両側に天体が並んで三つに見えたと記録し、後には耳のような張り出しとして描かれた。",
+   "cat_line": "昔の人は土星に耳があると思った。",
+   "source": {
+    "name": "国立天文台 土星をめぐる輪舞",
+    "url": "https://www.nao.ac.jp/news/blog/2022/20220915-saturn.html",
+    "locator": "土星の環を発見した人々",
+    "encyclopedia": "日本大百科全書「土星」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-purr",
+   "category": "猫",
+   "title": "猫のゴロゴロ",
+   "reading": "ねこのごろごろ",
+   "fact": "猫の喉鳴らしはくつろいでいるときだけでなく、けがをしたときにも出ることがあり、気持ちを一つに決めつけられないともいわれてるんだ。",
+   "cat_line": "ゴロゴロは、うれしいだけじゃないんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "3.ゴロゴロ音の治癒力",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-sleep",
+   "category": "猫",
+   "title": "猫の睡眠時間",
+   "reading": "ねこのすいみんじかん",
+   "fact": "猫は一日に14時間以上眠ることがあり、子猫や老猫では20時間近くになることもある。短く激しく動く狩りに備えて力を温存する習性とされる。",
+   "cat_line": "寝るのも、ぼくの仕事なんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "1.人生の7割は寝ている",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-night-vision",
+   "category": "猫",
+   "title": "猫の夜の目",
+   "reading": "ねこのよるのめ",
+   "fact": "猫は人の約6分の1の光でも物を見ることができ、網膜の後ろの反射層タペタムが弱い光を反射して暗い場所での視覚を助ける。",
+   "cat_line": "暗くても、目はぴかっと働くよ。",
+   "source": {
+    "name": "Vetstreet「7 Surprising Facts About Cats」",
+    "url": "https://www.vetstreet.com/our-pet-experts/7-surprising-facts-about-cats",
+    "locator": "6. Cats have incredible eyes",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-ears",
+   "category": "猫",
+   "title": "猫の耳の筋肉",
+   "reading": "ねこのみみのきんにく",
+   "fact": "猫は左右の耳を別々に大きく動かすことができ、耳を動かす筋肉が約30あるため、音の来る方向を細かく探れる。",
+   "cat_line": "耳は左右、別々にアンテナなんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "13.耳の筋肉がスゴイ",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-tongue",
+   "category": "猫",
+   "title": "猫の舌の糸状乳頭",
+   "reading": "ねこのしたのしじょうにゅうとう",
+   "fact": "猫の舌がざらざらするのは、後ろ向きの小さな突起・糸状乳頭が並ぶためで、骨から肉をこそげたり毛づくろいで抜け毛を取ったりするのに役立つ。",
+   "cat_line": "舌は、くしみたいなんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "19.ザラザラ舌の役割",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-righting",
+   "category": "猫",
+   "title": "猫の空中立ち直り反射",
+   "reading": "ねこのくうちゅうたちなおりはんしゃ",
+   "fact": "猫は落下中に体の向きを直して足から着地しようとする空中立ち直り反射をもつが、低すぎても高すぎてもけがをしないわけではない。",
+   "cat_line": "くるっと回るけど、無敵じゃないよ。",
+   "source": {
+    "name": "Vetstreet「7 Surprising Facts About Cats」",
+    "url": "https://www.vetstreet.com/our-pet-experts/7-surprising-facts-about-cats",
+    "locator": "2. Cats can right themselves",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-tail",
+   "category": "猫",
+   "title": "猫のしっぽの言葉",
+   "reading": "ねこのしっぽのことば",
+   "fact": "猫がしっぽをピンと立てて近づくのは親しみの表れとされ、激しく振る場合はいらだちのこともあるともいわれてるんだ。",
+   "cat_line": "しっぽは、ぼくの看板なんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "25.しっぽは感情のバロメーター",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-nose-print",
+   "category": "猫",
+   "title": "猫の鼻紋",
+   "reading": "ねこのびもん",
+   "fact": "猫の鼻の表面にある細かい溝の模様・鼻紋は一匹ごとに異なるとされ、個体を見分ける手がかりとして使われることがあるともいわれてるんだ。",
+   "cat_line": "鼻にも、ぼくだけの模様があるよ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "4.鼻紋は指紋と同じ",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-grooming",
+   "category": "猫",
+   "title": "猫の毛づくろい",
+   "reading": "ねこのけづくろい",
+   "fact": "猫は起きている時間の約3分の1を毛づくろいに使うともいわれ、被毛を清潔に保つほか体温調節や自分のにおいを整える意味もあるとされる。",
+   "cat_line": "なめる時間も、大事な時間なんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "24.起きている時間の3割",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-fumifumi",
+   "category": "猫",
+   "title": "猫のふみふみ",
+   "reading": "ねこのふみふみ",
+   "fact": "成猫が毛布などを前足で交互に押すふみふみは、子猫が母猫の乳を飲むときの動きの名残で、安心して甘えているときに見られるともいわれてるんだ。",
+   "cat_line": "ふみふみは、子猫のころのくせなんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "12.ふみふみの正体",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-sweet",
+   "category": "猫",
+   "title": "猫は甘味を感じにくい",
+   "reading": "ねこはあまみをかんじにくい",
+   "fact": "猫は甘味を感じる仕組みが働かず、甘い食べ物に興味を示しにくい。肉食に適応する中で糖を識別する必要が薄れたためと考えられている。",
+   "cat_line": "甘いものは、ぼくの好物じゃないんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "6.甘味を感じない",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cat-jump",
+   "category": "猫",
+   "title": "猫の跳躍",
+   "reading": "ねこのちょうやく",
+   "fact": "猫は助走なしでも体高の約5倍ほど跳べるとされ、強い後ろ足と柔らかくしなる背骨がその跳躍を支えている。",
+   "cat_line": "ぴょん、と高く跳べるんだ。",
+   "source": {
+    "name": "雑学ならここ「猫の豆知識＆雑学30選」",
+    "url": "https://zatsugaku-koko.jp/cat/",
+    "locator": "5.驚異的なジャンプ力",
+    "encyclopedia": "日本大百科全書「ネコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-swallow-nest",
+   "category": "鳥",
+   "title": "ツバメの巣",
+   "reading": "つばめのす",
+   "fact": "ツバメは水田などから泥やわらをくちばしで運び、塗り重ねて巣を作る。前年の巣の跡を補修して使うことも多い。",
+   "cat_line": "泥のおうち、少しずつ作るんだね。",
+   "source": {
+    "name": "ウェザーニュース「ツバメの生態」日本野鳥の会解説",
+    "url": "https://weathernews.jp/news/202605/170231/",
+    "locator": "巣は何から作られているの？",
+    "encyclopedia": "日本大百科全書「ツバメ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-bee-dance",
+   "category": "虫",
+   "title": "ミツバチの8の字ダンス",
+   "reading": "みつばちのはちのじだんす",
+   "fact": "花を見つけたミツバチは巣板の上で8の字を描く尻振りダンスをし、直線部の向きで太陽に対する花の方向、回転の速さで距離を仲間に伝える。",
+   "cat_line": "踊って場所を教えるなんて、すごいね。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「ミツバチ」",
+    "url": "https://kotobank.jp/word/%E3%81%BF%E3%81%A4%E3%81%B0%E3%81%A1-3172224",
+    "locator": "感覚・ダンスによる情報伝達",
+    "encyclopedia": "日本大百科全書「ミツバチ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-bee-queen",
+   "category": "虫",
+   "title": "ミツバチの女王",
+   "reading": "みつばちのじょおう",
+   "fact": "女王バチと働きバチは同じ受精卵から生まれるが、幼虫期に多量の王乳（ローヤルゼリー）を与えられた個体が女王バチへ分化する。",
+   "cat_line": "ごはんで女王になるんだね。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「ミツバチ」",
+    "url": "https://kotobank.jp/word/%E3%81%BF%E3%81%A4%E3%81%B0%E3%81%A1-3172224",
+    "locator": "生理・生態／社会生活",
+    "encyclopedia": "日本大百科全書「ミツバチ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-cicada-life",
+   "category": "虫",
+   "title": "セミの寿命",
+   "reading": "せみのじゅみょう",
+   "fact": "セミの成虫期間は普通10～20日ほどだが、幼虫は数年から17年も地中で暮らす種があり、一生の大部分は土の中である。",
+   "cat_line": "夏の声の前に、長い土の暮らしがあるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「セミ」",
+    "url": "https://kotobank.jp/word/%E3%81%9B%E3%81%BF-2055392",
+    "locator": "生活史",
+    "encyclopedia": "日本大百科全書「セミ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-crow-brain",
+   "category": "鳥",
+   "title": "カラスの知能",
+   "reading": "からすのちのう",
+   "fact": "カラスは体重の割に脳が大きく、道具を作って使う種類もいるため、鳥の中でも知能が高いことで知られる。",
+   "cat_line": "カラスさん、道具まで作るんだ。",
+   "source": {
+    "name": "となりのカインズさん「カラスの生態」",
+    "url": "https://magazine.cainz.com/article/132058",
+    "locator": "カラスの生態1限目",
+    "encyclopedia": {
+     "name": "日本大百科全書「カラス（鳥）」／岩波生物学辞典「道具使用」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000053175",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": []
+  },
+  {
+   "id": "trivia-nature-penguin-flipper",
+   "category": "鳥",
+   "title": "ペンギンの翼",
+   "reading": "ぺんぎんのつばさ",
+   "fact": "ペンギンの翼はフリッパーと呼ばれるひれ状の形に変わり、空を飛ぶ代わりに水中で羽ばたいて泳ぐために使われる。",
+   "cat_line": "空じゃなく、海を飛ぶんだね。",
+   "source": {
+    "name": "ナゾロジー図鑑「ペンギンとは？」",
+    "url": "https://nazology.kusuguru.co.jp/zukan/ikimono/pengin",
+    "locator": "冒頭・ペンギンとは",
+    "encyclopedia": "日本大百科全書「ペンギン」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-firefly-light",
+   "category": "虫",
+   "title": "ホタルの光",
+   "reading": "ほたるのひかり",
+   "fact": "ホタルの光はルシフェリンが酵素ルシフェラーゼの働きで酸素と反応して生じ、熱をほとんど伴わない冷光である。",
+   "cat_line": "熱くない光、ふしぎだね。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「ホタル」",
+    "url": "https://kotobank.jp/word/%E3%81%BB%E3%81%9F%E3%82%8B-3169942",
+    "locator": "発光",
+    "encyclopedia": "日本大百科全書「ホタル」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-beetle-horn",
+   "category": "虫",
+   "title": "カブトムシの角",
+   "reading": "かぶとむしのつの",
+   "fact": "カブトムシの雄には頭に先が二またに分かれる長い角と前胸にも角があり、雌には角がない。大きい雄ほど角が発達する。",
+   "cat_line": "角は、男の子の印なんだね。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「カブトムシ」",
+    "url": "https://kotobank.jp/word/%E3%81%8B%E3%81%B6%E3%81%A8%E3%82%80%E3%81%97-3147632",
+    "locator": "冒頭",
+    "encyclopedia": "日本大百科全書「カブトムシ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-ant-trail",
+   "category": "虫",
+   "title": "アリの行列",
+   "reading": "ありのぎょうれつ",
+   "fact": "餌を見つけたアリは道しるべフェロモンを地面につけながら巣へ戻り、仲間がそれをたどるうちに濃くなって行列ができる。",
+   "cat_line": "においの道を、みんなで歩くんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「アリ」",
+    "url": "https://kotobank.jp/word/%E3%81%82%E3%82%8A-2003968",
+    "locator": "情報伝達",
+    "encyclopedia": "日本大百科全書「アリ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-spider-silk",
+   "category": "虫",
+   "title": "クモの糸",
+   "reading": "くものいと",
+   "fact": "クモの糸は体内ではどろどろした状態で、腹端の出糸突起の細い管を通って外に出ると固まって糸になる。歩くときにもしおり糸を引く。",
+   "cat_line": "命綱を、自分で作るんだね。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「クモ」",
+    "url": "https://kotobank.jp/word/%E3%82%AF%E3%82%82-3149858",
+    "locator": "クモの糸",
+    "encyclopedia": {
+     "name": "デジタル大辞泉「くものいと【蜘蛛の糸】」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001005198900",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": []
+  },
+  {
+   "id": "trivia-nature-bat-echolocation",
+   "category": "哺乳類",
+   "title": "コウモリの反響定位",
+   "reading": "こうもりのはんきょうていい",
+   "fact": "小型のコウモリは超音波を断続的に発し、その反響を発達した耳で聞いて障害物や餌の位置・動きを探知しながら飛ぶ。",
+   "cat_line": "音のこだまで、暗闇を見るんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「コウモリ」",
+    "url": "https://kotobank.jp/word/%E3%81%93%E3%81%86%E3%82%82%E3%82%8A-708731",
+    "locator": "生態",
+    "encyclopedia": "日本大百科全書「コウモリ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-dolphin-sleep",
+   "category": "哺乳類",
+   "title": "イルカの半球睡眠",
+   "reading": "いるかのはんきゅうすいみん",
+   "fact": "イルカは右脳と左脳を交互に休ませる半球睡眠をし、片方の目を開けたまま呼吸や周囲への警戒を続ける。",
+   "cat_line": "半分寝て、半分起きてるんだね。",
+   "source": {
+    "name": "雑学ならここ「水族館の雑学30選」",
+    "url": "https://zatsugaku-koko.jp/aquarium/",
+    "locator": "6.イルカは片目ずつ眠る",
+    "encyclopedia": "日本大百科全書「イルカ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-octopus-hearts",
+   "category": "海の生き物",
+   "title": "タコの心臓",
+   "reading": "たこのしんぞう",
+   "fact": "タコには全身へ血液を送る心臓のほかに、左右のえらへ血液を送るえら心臓が2つあり、合計3つの心臓がある。",
+   "cat_line": "心臓が3つもあるんだ。",
+   "source": {
+    "name": "雑学ならここ「水族館の雑学30選」",
+    "url": "https://zatsugaku-koko.jp/aquarium/",
+    "locator": "8.タコには心臓が3つある",
+    "encyclopedia": "日本大百科全書「タコ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-jellyfish-water",
+   "category": "海の生き物",
+   "title": "クラゲの体",
+   "reading": "くらげのからだ",
+   "fact": "クラゲの体は約95～98％が水分でできているとされ、脳や心臓をもたない。浜で乾くと跡形もなく消えたように見える。",
+   "cat_line": "ほとんど水でできてるんだね。",
+   "source": {
+    "name": "雑学ならここ「水族館の雑学30選」",
+    "url": "https://zatsugaku-koko.jp/aquarium/",
+    "locator": "10.クラゲの体はほぼ水",
+    "encyclopedia": "日本大百科全書「クラゲ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-elephant-trunk",
+   "category": "哺乳類",
+   "title": "ゾウの鼻",
+   "reading": "ぞうのはな",
+   "fact": "ゾウの鼻には非常に多くの筋肉があり、物をつかむだけでなく、砂や泥を吸って体に吹き付けるなど多様に使われる。",
+   "cat_line": "鼻が、手みたいに働くんだ。",
+   "source": {
+    "name": "Trivipedia「動物の意外な雑学まとめ20選」",
+    "url": "https://mittun-zakki.com/animal-trivia-20/",
+    "locator": "ゾウ｜鼻の筋肉",
+    "encyclopedia": "日本大百科全書「ゾウ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-giraffe-neck",
+   "category": "哺乳類",
+   "title": "キリンの首の骨",
+   "reading": "きりんのくびのほね",
+   "fact": "キリンの長い首を支える頸椎は人間と同じ7個で、一つ一つが大きく長いために首全体が長くなっている。",
+   "cat_line": "骨の数は、ぼくたちと一緒なんだ。",
+   "source": {
+    "name": "Trivipedia「動物の意外な雑学まとめ20選」",
+    "url": "https://mittun-zakki.com/animal-trivia-20/",
+    "locator": "キリン｜首の骨",
+    "encyclopedia": "日本大百科全書「キリン」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-himawari-muki",
+   "category": "植物",
+   "title": "ヒマワリの向き",
+   "reading": "ひまわり",
+   "fact": "ヒマワリの花は太陽を追って回るといわれるが、実際にはそれほど大きくは動かないともいわれてるんだ。",
+   "cat_line": "ずっと回ってるわけじゃないんだね。",
+   "source": {
+    "name": "コトバンク デジタル大辞泉「向日葵」",
+    "url": "https://kotobank.jp/word/%E5%90%91%E6%97%A5%E8%91%B5-612435",
+    "locator": "向日葵 第1項",
+    "encyclopedia": "日本大百科全書「ヒマワリ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-sakura-kyumin-daha",
+   "category": "植物",
+   "title": "桜の休眠打破",
+   "reading": "さくらのきゅうみんだは",
+   "fact": "桜の花芽は前年の夏にできて休眠に入り、冬に一定期間の低温にさらされると目覚め、その後の気温上昇で開花へ進む。",
+   "cat_line": "寒さを経験してから咲くんだ。",
+   "source": {
+    "name": "日本気象協会 桜開花予想",
+    "url": "https://www.jwa.or.jp/news/2026/01/32859/",
+    "locator": "休眠打破の注記",
+    "encyclopedia": "日本大百科全書「サクラ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-kouyou-shikumi",
+   "category": "植物",
+   "title": "紅葉の仕組み",
+   "reading": "こうよう",
+   "fact": "秋の紅葉は、葉の緑色が薄れる一方で、離層の形成により糖などが葉にたまり、アントシアンなどの赤い色素が作られて起こる。",
+   "cat_line": "赤い色は秋に作られるんだね。",
+   "source": {
+    "name": "コトバンク 世界大百科事典「紅葉」",
+    "url": "https://kotobank.jp/word/%E7%B4%85%E8%91%89-63295",
+    "locator": "紅葉化の説明段落",
+    "encyclopedia": "世界大百科事典「紅葉」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-nenrin",
+   "category": "植物",
+   "title": "年輪",
+   "reading": "ねんりん",
+   "fact": "温帯の木では、春から夏に大きく薄壁の早材、夏以降に小さく厚壁の晩材ができ、その一組が一年分の年輪になる。",
+   "cat_line": "木の中に一年がしまってあるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「年輪」",
+    "url": "https://kotobank.jp/word/%E5%B9%B4%E8%BC%AA-111740",
+    "locator": "早材・晩材の説明段落",
+    "encyclopedia": "日本大百科全書「年輪」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-take-seicho",
+   "category": "植物",
+   "title": "竹の成長速度",
+   "reading": "たけ",
+   "fact": "大型の竹は成長の最大記録として一日で約1.2メートル伸びたとされ、節ごとに伸びる部分があるため速く高くなる。",
+   "cat_line": "一日でぼくより伸びることもあるんだ。",
+   "source": {
+    "name": "ウェザーニュース 竹は木、草、どっち？",
+    "url": "https://weathernews.jp/news/202604/280131",
+    "locator": "竹の成長最大記録",
+    "encyclopedia": "日本大百科全書「タケ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-matsubokkuri",
+   "category": "植物",
+   "title": "松ぼっくりの開閉",
+   "reading": "まつぼっくり",
+   "fact": "松ぼっくりの鱗片は、水で伸びる層とあまり伸びない層が重なっており、湿ると閉じ、乾くと開いて種を飛ばしやすくする。",
+   "cat_line": "雨の日は閉じて待つんだね。",
+   "source": {
+    "name": "森の主の卵 松ぼっくりの種類と見分け方",
+    "url": "https://www.morinushi.jp/kizukan/matsubokkuri/",
+    "locator": "松ぼっくりはなぜ閉じる？",
+    "encyclopedia": "日本大百科全書「マツ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-donguri",
+   "category": "植物",
+   "title": "ドングリ",
+   "reading": "どんぐり",
+   "fact": "ドングリはコナラやカシなどブナ科の果実の総称で、下方は椀状の殻斗に包まれ、熟すとそこから離れて落ちる。",
+   "cat_line": "帽子みたいな部分があるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「どんぐり」",
+    "url": "https://kotobank.jp/word/%E3%81%A9%E3%82%93%E3%81%90%E3%82%8A-107091",
+    "locator": "冒頭段落",
+    "encyclopedia": "日本大百科全書「どんぐり」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-ume-hana",
+   "category": "植物",
+   "title": "梅の花",
+   "reading": "うめ",
+   "fact": "梅は早春に葉より先に香りの強い花を開き、白や淡紅、紅色などの花を咲かせるバラ科の落葉高木である。",
+   "cat_line": "葉より先に香りが来るんだ。",
+   "source": {
+    "name": "コトバンク デジタル大辞泉「梅」",
+    "url": "https://kotobank.jp/word/%E6%A2%85-441582",
+    "locator": "うめ 第1項",
+    "encyclopedia": "日本大百科全書「ウメ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-higanbana",
+   "category": "植物",
+   "title": "彼岸花",
+   "reading": "ひがんばな",
+   "fact": "彼岸花は秋の彼岸ごろ葉のない花茎に赤い花を開き、花の後に葉が出て越冬し、翌春に枯れる。",
+   "cat_line": "花と葉がすれ違うんだね。",
+   "source": {
+    "name": "コトバンク 世界大百科事典「ヒガンバナ」",
+    "url": "https://kotobank.jp/word/%E3%83%92%E3%82%AC%E3%83%B3%E3%83%90%E3%83%8A-863045",
+    "locator": "冒頭段落",
+    "encyclopedia": "世界大百科事典「ヒガンバナ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-sugi-kafun",
+   "category": "植物",
+   "title": "スギ花粉",
+   "reading": "すぎかふん",
+   "fact": "スギの雄花は米粒ほどの大きさで、一つの雄花には平均しておよそ40万個の花粉が入っている。",
+   "cat_line": "小さいのに中身がいっぱいだね。",
+   "source": {
+    "name": "環境省 花粉症環境保健マニュアル2022",
+    "url": "https://www.env.go.jp/content/900406385.pdf",
+    "locator": "スギ花粉について",
+    "encyclopedia": "日本大百科全書「スギ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-kougosei",
+   "category": "植物",
+   "title": "光合成",
+   "reading": "こうごうせい",
+   "fact": "光合成は、植物が光のエネルギーを使って二酸化炭素と水から有機化合物を作る過程である。",
+   "cat_line": "光でごはんを作るんだね。",
+   "source": {
+    "name": "コトバンク 世界大百科事典「光合成」",
+    "url": "https://kotobank.jp/word/%E5%85%89%E5%90%88%E6%88%90-62007",
+    "locator": "冒頭段落",
+    "encyclopedia": "世界大百科事典「光合成」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-konmou",
+   "category": "植物",
+   "title": "根毛",
+   "reading": "こんもう",
+   "fact": "根毛は根の先端近くで表皮細胞が細く突き出してできた毛で、表面積を増やして水や無機塩の吸収を助ける。",
+   "cat_line": "細い毛で飲んでいるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「根毛」",
+    "url": "https://kotobank.jp/word/%E6%A0%B9%E6%AF%9B-506773",
+    "locator": "冒頭段落",
+    "encyclopedia": "日本大百科全書「根毛」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-tori-sanpu",
+   "category": "植物",
+   "title": "鳥による種子散布",
+   "reading": "とりさんぷ",
+   "fact": "鳥散布では、植物が果実で鳥を引きつけ、鳥が種子を吐き出したり糞として出したり運んだりして分布を広げる。",
+   "cat_line": "鳥が種の配達員なんだね。",
+   "source": {
+    "name": "広島大学デジタル博物館 鳥散布",
+    "url": "https://www.digital-museum.hiroshima-u.ac.jp/~main/index.php/%E9%B3%A5%E6%95%A3%E5%B8%83",
+    "locator": "鳥散布の箇条書き",
+    "encyclopedia": "日本大百科全書「種子散布」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-shokuchu-shokubutsu",
+   "category": "植物",
+   "title": "食虫植物",
+   "reading": "しょくちゅうしょくぶつ",
+   "fact": "食虫植物は光合成も行いながら、粘液や袋状の葉など変形した捕虫葉で小動物を捕らえ、養分の一部を吸収する。",
+   "cat_line": "虫も食べるけど光も使うんだ。",
+   "source": {
+    "name": "コトバンク 世界大百科事典「食虫植物」",
+    "url": "https://kotobank.jp/word/%E9%A3%9F%E8%99%AB%E6%A4%8D%E7%89%A9-80162",
+    "locator": "冒頭段落",
+    "encyclopedia": "世界大百科事典「食虫植物」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-hone-no-kazu",
+   "category": "身体",
+   "title": "骨の数",
+   "reading": "ほね",
+   "fact": "ヒトの骨格は200個余りの骨から成り、関節や縫合、軟骨による結合などで組み合わさって体を支える。",
+   "cat_line": "二百をこえる部品でできてるんだ。",
+   "source": {
+    "name": "コトバンク デジタル大辞泉「骨格」",
+    "url": "https://kotobank.jp/word/%E9%AA%A8%E6%A0%BC-65196",
+    "locator": "骨格 第1項",
+    "encyclopedia": "日本大百科全書「骨格」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-ketsueki-ryo",
+   "category": "身体",
+   "title": "血液の量",
+   "reading": "けつえき",
+   "fact": "人間の血液の量は、体重の約13分の1と言われている。",
+   "cat_line": "体の中をぐるぐる回ってるんだね。",
+   "source": {
+    "name": "日本赤十字社 血液の基礎知識",
+    "url": "https://www.jrc.or.jp/donation/first/knowledge/",
+    "locator": "血液の量について",
+    "encyclopedia": "日本大百科全書「血液」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "high",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-shinzo-pacemaker",
+   "category": "身体",
+   "title": "心臓の歩調とり",
+   "reading": "どうぼうけっせつ",
+   "fact": "心臓の右心房にある洞房結節は、律動的な運動の起点となるため、心臓拍動の歩調とりやペースメーカーと呼ばれる。",
+   "cat_line": "心臓の中にリズム係がいるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「洞房結節」",
+    "url": "https://kotobank.jp/word/%E6%B4%9E%E6%88%BF%E7%B5%90%E7%AF%80-104159",
+    "locator": "冒頭段落",
+    "encyclopedia": "日本大百科全書「洞房結節」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-nou-omosa",
+   "category": "身体",
+   "title": "脳の重さ",
+   "reading": "のう",
+   "fact": "成人の脳の重さは約1400グラムほどで、木綿豆腐くらいの軟らかさだと説明されることがある。",
+   "cat_line": "豆腐みたいにやわらかいんだね。",
+   "source": {
+    "name": "NHOさいがた医療センター 脳の仕組み",
+    "url": "https://saigata.hosp.go.jp/medical_dept/clinical_research/brain.html",
+    "locator": "脳の大きさ",
+    "encyclopedia": "日本大百科全書「脳」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-mouten",
+   "category": "感覚",
+   "title": "目の盲点",
+   "reading": "もうてん",
+   "fact": "網膜の視神経乳頭には視細胞がないため、その部分に当たる視野は見えず、盲点と呼ばれる。",
+   "cat_line": "見えない場所が目の中にあるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「盲点」",
+    "url": "https://kotobank.jp/word/%E7%9B%B2%E7%82%B9-142119",
+    "locator": "冒頭段落",
+    "encyclopedia": "日本大百科全書「盲点」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-sanhankikan",
+   "category": "感覚",
+   "title": "三半規管",
+   "reading": "さんはんきかん",
+   "fact": "内耳の三つの半規管は互いに直交し、回転運動を感じ取ることで、体の回転の方向と程度を知る助けになる。",
+   "cat_line": "耳の中で回転を見張ってるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「平衡感覚」",
+    "url": "https://kotobank.jp/word/%E5%B9%B3%E8%A1%A1%E6%84%9F%E8%A6%9A-128883",
+    "locator": "受容器の段落",
+    "encyclopedia": "日本大百科全書「平衡感覚」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-kushami",
+   "category": "身体",
+   "title": "くしゃみ",
+   "reading": "くしゃみ",
+   "fact": "くしゃみは鼻粘膜の刺激で起こる激しい呼気運動で、鼻腔内の異物を追い出す防御反応と考えられている。",
+   "cat_line": "鼻が追い出し作戦をするんだね。",
+   "source": {
+    "name": "コトバンク 百科事典マイペディア「くしゃみ」",
+    "url": "https://kotobank.jp/word/%E3%81%8F%E3%81%97%E3%82%84%E3%81%BF-3149685",
+    "locator": "冒頭",
+    "encyclopedia": "日本大百科全書「くしゃみ」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-akubi-densen",
+   "category": "身体",
+   "title": "あくびの伝染",
+   "reading": "あくび",
+   "fact": "あくびがうつる理由には共感説など諸説があり、家族など親しい人ほど伝染しやすいという研究報告もあるともいわれてるんだ。",
+   "cat_line": "近い人ほど、うつりやすいんだね。",
+   "source": {
+    "name": "日経ビジネス あくびはなぜうつるのか？",
+    "url": "https://business.nikkei.com/atcl/skillup/15/111700008/052300063/",
+    "locator": "あくびがうつるのは",
+    "encyclopedia": "日本大百科全書「あくび」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-torihada",
+   "category": "身体",
+   "title": "鳥肌",
+   "reading": "とりはだ",
+   "fact": "鳥肌は寒さや恐怖などで皮膚の立毛筋が収縮し、毛が立って毛孔のまわりが高まることで起こる。",
+   "cat_line": "毛を立てる筋肉があるんだね。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「鳥肌」",
+    "url": "https://kotobank.jp/word/%E9%B3%A5%E8%82%8C-585992",
+    "locator": "冒頭段落",
+    "encyclopedia": "日本大百科全書「鳥肌」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-namida",
+   "category": "身体",
+   "title": "涙",
+   "reading": "なみだ",
+   "fact": "涙は涙腺から分泌され、眼球をうるおしたり異物を洗い流したりする働きがあり、刺激や感動で分泌が盛んになる。",
+   "cat_line": "泣くときだけの水じゃないんだ。",
+   "source": {
+    "name": "コトバンク デジタル大辞泉「涙」",
+    "url": "https://kotobank.jp/word/%E6%B6%99-108494",
+    "locator": "なみだ 第1項",
+    "encyclopedia": "日本大百科全書「涙」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-tsume-nobiru",
+   "category": "身体",
+   "title": "爪の伸びる速さ",
+   "reading": "つめ",
+   "fact": "手の爪が伸びる速さは、およそ一日あたり0.1ミリメートルとされる。",
+   "cat_line": "ゆっくり、でも止まってないんだね。",
+   "source": {
+    "name": "Harvard BioNumbers Fingernail growth rate",
+    "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109900&ver=3",
+    "locator": "Range ~0.1 mm/day",
+    "encyclopedia": "日本大百科全書「爪」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-kami-seicho-ki",
+   "category": "身体",
+   "title": "髪の毛の成長期",
+   "reading": "かみのけ",
+   "fact": "ヒトの頭髪は成長期が長く、2年ほども続くことがあり、その間毛は伸長し続ける。",
+   "cat_line": "長く伸び続ける毛なんだね。",
+   "source": {
+    "name": "コトバンク 世界大百科事典「毛」",
+    "url": "https://kotobank.jp/word/%E6%AF%9B-58506",
+    "locator": "成長期と休止期の段落",
+    "encyclopedia": "世界大百科事典「毛」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-rem-suimin",
+   "category": "睡眠・夢",
+   "title": "レム睡眠",
+   "reading": "れむすいみん",
+   "fact": "レム睡眠は急速眼球運動を伴う睡眠で、体は眠っていても脳は覚醒に近い状態にあり、夢の多くはこのときに起こる。",
+   "cat_line": "目は動くのに体は眠ってるんだ。",
+   "source": {
+    "name": "コトバンク 日本大百科全書「レム睡眠」",
+    "url": "https://kotobank.jp/word/%E3%82%8C%E3%82%80%E7%9D%A1%E7%9C%A0-3176080",
+    "locator": "冒頭段落",
+    "encyclopedia": "日本大百科全書「レム睡眠」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-seibutsu-dokei",
+   "category": "睡眠・夢",
+   "title": "体内時計と概日リズム",
+   "reading": "たいないどけい",
+   "fact": "生物時計は約一日周期のリズムを作り、昼夜変化のない条件でも続く一方、自然では光の周期に同調して調整される。",
+   "cat_line": "体の中にも時計があるんだね。",
+   "source": {
+    "name": "コトバンク 世界大百科事典「生物時計」",
+    "url": "https://kotobank.jp/word/%E7%94%9F%E7%89%A9%E6%99%82%E8%A8%88-86436",
+    "locator": "概日リズムの段落",
+    "encyclopedia": "世界大百科事典「生物時計」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  },
+  {
+   "id": "trivia-nature-yume-riyuu",
+   "category": "睡眠・夢",
+   "title": "夢を見る理由",
+   "reading": "ゆめ",
+   "fact": "夢を見る理由には記憶の整理や感情の処理など複数の仮説があり、決着はついていないともいわれてるんだ。",
+   "cat_line": "夢の役目は、まだ謎なんだね。",
+   "source": {
+    "name": "千里丘かがやきクリニック なぜ人は夢を見るのか？",
+    "url": "https://kagayaki-cl.jp/column/%e3%81%aa%e3%81%9c%e4%ba%ba%e3%81%af%e5%a4%a2%e3%82%92%e8%a6%8b%e3%82%8b%e3%81%ae%e3%81%8b%ef%bc%9f%e3%80%8c%e8%a6%8b%e3%81%aa%e3%81%84%e3%80%8d%e7%90%86%e7%94%b1%e3%81%a8%e8%84%b3%e3%81%ae%e4%bb%95/",
+    "locator": "夢を見る理由と4つの仮説",
+    "encyclopedia": "日本大百科全書「夢」",
+    "checked_on": "2026-12-21"
+   },
+   "checked_on": "2026-12-21",
+   "confidence": "medium",
+   "status": "candidate",
+   "related": [],
+   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）"
+  }
+ ]
+}
