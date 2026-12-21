@@ -853,15 +853,18 @@
     "name": "となりのカインズさん「カラスの生態」",
     "url": "https://magazine.cainz.com/article/132058",
     "locator": "カラスの生態1限目",
-    "encyclopedia": "日本大百科全書「カラス」",
+    "encyclopedia": {
+     "name": "日本大百科全書「カラス（鳥）」／岩波生物学辞典「道具使用」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000053175",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "checked_on": "2026-12-21"
    },
    "checked_on": "2026-12-21",
    "confidence": "medium",
-   "status": "hold",
-   "related": [],
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
-   "hold_reason": "出典ページは開けたが本文の道具使用の記述が取得できず未確認。別出典またはJKS百科事典照合でcandidate化可能"
+   "status": "candidate",
+   "related": []
   },
   {
    "id": "trivia-nature-penguin-flipper",
@@ -954,15 +957,18 @@
     "name": "コトバンク 日本大百科全書「クモ」",
     "url": "https://kotobank.jp/word/%E3%82%AF%E3%82%82-3149858",
     "locator": "クモの糸",
-    "encyclopedia": "日本大百科全書「クモ」",
+    "encyclopedia": {
+     "name": "デジタル大辞泉「くものいと【蜘蛛の糸】」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=2001005198900",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "checked_on": "2026-12-21"
    },
    "checked_on": "2026-12-21",
    "confidence": "medium",
-   "status": "hold",
-   "related": [],
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
-   "hold_reason": "出典ページ本文の直接確認が未了（取得失敗）のため、再確認またはJKS百科事典照合でcandidate化可能"
+   "status": "candidate",
+   "related": []
   },
   {
    "id": "trivia-nature-bat-echolocation",

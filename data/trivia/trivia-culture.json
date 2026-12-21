@@ -693,14 +693,17 @@
     "name": "京都先端科学大学 人文学会",
     "locator": "永峰一樹「桃太郎、瀬戸内海を渡る」第2章第1節",
     "url": "https://lab.kuas.ac.jp/~jinbungakkai/pdf/2022/h2022_02.pdf",
-    "encyclopedia": "日本大百科全書「桃太郎」、世界大百科事典「桃太郎」",
+    "encyclopedia": {
+     "name": "日本大百科全書「桃太郎」（JapanKnowledgeSchool）",
+     "url": "https://school.japanknowledge.com/jks/display/?cids=&lid=1001000230123",
+     "checked_on": "2026-12-21",
+     "status": "verified_jks"
+    },
     "checked_on": "2026-12-21"
    },
    "checked_on": "2026-12-21",
    "confidence": "medium",
-   "status": "hold",
-   "hold_reason": "成立時期は諸説あり、確認できた公開出典が大学ゼミ論文で百科事典級の裏付けが未確認のため。JapanKnowledgeSchoolで「桃太郎」項目を確認してからcandidate化する。",
-   "encyclopedia_check": "JapanKnowledgeSchool 日本大百科全書・世界大百科事典で項目確認すべき（未直接確認）",
+   "status": "candidate",
    "related": []
   },
   {
