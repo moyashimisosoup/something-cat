@@ -7,10 +7,12 @@ const store = () => { const m = new Map(); return { m, getItem: (k) => m.get(k) 
 const config = { projectId: "p", apiKey: "k", hosts: ["example.test"] };
 const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
 
-test("nothing is sent as shipped, and refusals are respected", () => {
+test("only the public site sends, an empty config sends nothing, and refusals are respected", () => {
   const box = {}; box.globalThis = box; vm.runInNewContext(read("usage-config.js"), box);
-  assert.equal(box.CAT_USAGE_CONFIG.projectId, ""); assert.equal(box.CAT_USAGE_CONFIG.apiKey, "");
-  assert.equal(U.allowed({ config: box.CAT_USAGE_CONFIG, hostname: "moyashimisosoup.github.io" }), false);
+  const shipped = box.CAT_USAGE_CONFIG;
+  assert.equal(U.allowed({ config: shipped, hostname: "moyashimisosoup.github.io" }), true);
+  assert.equal(U.allowed({ config: shipped, hostname: "127.0.0.1" }), false);
+  assert.equal(U.allowed({ config: { ...shipped, projectId: "" }, hostname: "moyashimisosoup.github.io" }), false);
   const base = { config, hostname: "example.test", navigator: {} };
   assert.equal(U.allowed(base), true);
   for (const x of [{ off: true }, { hostname: "localhost" }, { navigator: { doNotTrack: "1" } }, { navigator: { globalPrivacyControl: true } }, { navigator: { webdriver: true } }]) assert.equal(U.allowed({ ...base, ...x }), false);
