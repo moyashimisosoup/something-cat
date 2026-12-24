@@ -6,7 +6,9 @@ const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use
 const errors=[],checks=[];
 // Existing focused regressions start after today's greeting; a separate real
 // page below exercises the greeting and persistence without this fixture.
-async function regressionPage(options){const p=await browser.newPage(options);await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.daily-topic.v1",JSON.stringify({version:1,history:[{day,id:"skipped"}]}));});return p;}
+async function regressionPage(options){const p=await browser.newPage(options);await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.daily-topic.v1",JSON.stringify({version:1,history:[{day,id:"skipped"}]}));
+ // Any key ends the pre-touch invitation, so these checks start from a still cat.
+ addEventListener("load",()=>document.dispatchEvent(new KeyboardEvent("keydown",{key:"Shift"})));});return p;}
 try{
  const dailyPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
  dailyPage.on("pageerror",e=>errors.push(e.message));
@@ -35,7 +37,8 @@ try{
  const earlyPage=await browser.newPage({viewport:{width:390,height:844}});
  earlyPage.on("pageerror",e=>errors.push(e.message));await earlyPage.addInitScript(()=>{Math.random=()=>0;});
  await earlyPage.goto("http://127.0.0.1:8766/_site/");await earlyPage.locator("#cat-front").evaluate(i=>i.decode());
- await earlyPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="ear-left"&&!document.querySelector(".environment-object"),null,{timeout:25000});
+ // The invitation also moves an ear early on; wait past it for the notice itself.
+ await earlyPage.waitForFunction(()=>performance.now()>17000&&document.getElementById("cat").dataset.motion==="ear-left"&&!document.querySelector(".environment-object"),null,{timeout:25000});
  await earlyPage.waitForSelector(".environment-object[data-kind=mouse]",{timeout:3000});
  await earlyPage.close();checks.push("M33 early awake idle notice precedes an actually visible event");
  const relationPage=await regressionPage({viewport:{width:390,height:844},reducedMotion:"reduce"});
@@ -74,8 +77,11 @@ try{
  await page.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
  checks.push("lazy local Pixi independent-tail renderer and neutral return");
  // Fatigue is deliberately reached by rapid touches, as in the normal app.
- for(let i=0;i<16;i++)await click(.5,.45);
+ // The first rest of a day needs more touches, and always says when to come back.
+ for(let i=0;i<80&&await cat.getAttribute("data-resting")!=="true";i++)await click(.5,.45);
  await page.waitForFunction(()=>document.getElementById("cat").dataset.pose==="rear");
+ await page.waitForFunction(()=>/[0-9]+(秒|分)くらい/.test(document.getElementById("speech").textContent),{},{timeout:25000});
+ checks.push("rest says when to come back, after any line already on screen");
  assert.equal(await page.locator("#cat-front").isVisible(),false);await page.screenshot({path:new URL("app-rear.png",dir).pathname});
  await page.reload();await page.waitForFunction(()=>document.getElementById("cat").dataset.pose==="rear");
  checks.push("rest switches to mirrored rear and persists across reload");

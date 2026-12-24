@@ -9,7 +9,7 @@ test("M37 annual daily-topic balance across a common and leap year",()=>{
  }
 });
 test("M37 short visits retain a guaranteed first topic and bounded extra topics",()=>{
- const r=short();assert.equal(r.first,r.trials);assert.ok(r.hits>=250&&r.hits<=400);assert.ok(r.relationship>0);
+ const r=short();assert.equal(r.first,r.trials);assert.ok(r.hits>=600&&r.hits<=780); // 250-400 before 2026-12-24assert.ok(r.relationship>0);
 });
 test("M37 long visits, reload, high-frequency touches, rest and grounded recall",()=>{
  let after=0;

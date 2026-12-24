@@ -18,7 +18,7 @@
  // past dates keep their established selection.
  const CANDIDATE_FROM=Date.UTC(2026,11,21)/DAY;
  const CAND=LOOKUP_DATA?.candidates||{words:[],organisms:[],calendar:[]};
- const EXTRA_LIMIT=4,EXTRA_GAP=4,EXTRA_CHANCE=.20,FIRST_EXTRA_GAP=2,FIRST_EXTRA_CHANCE=.25;
+ const EXTRA_LIMIT=6,EXTRA_GAP=3,EXTRA_CHANCE=.40,FIRST_EXTRA_GAP=2,FIRST_EXTRA_CHANCE=.50;
  const DAILY_WORDS=Object.freeze(["余白","静寂","花鳥風月","木漏れ日","温故知新","知足","無常","小春日和","風雅","徒然","一期一会","月白","山紫水明","薄明","微睡み","逍遥","日和","余韻","閑寂","凪","朧","清風","風待ち","遠景","心地","水鏡","暁","風音","小夜","空蝉","灯火"]);
  const FISH=["鯵","鰯","鰹","鮭","鯛","鯖","鰤","鱈","鮎","鰈","平目","秋刀魚","鱒","鰆","鱸","鱧"];
  const ANIMALS=["カピバラ","ラッコ","ペンギン","ハリネズミ","カワセミ","カモノハシ","ツバメ","フクロウ","ヤマネ","モモンガ","ハクセキレイ","カワウソ"];
@@ -154,10 +154,12 @@
   const words=[...(!used.includes("daily-word")?[word]:[]),...candWords,...waka.filter(available)];
   const living=[...fish,...animals,...candOrgs].filter(available);
   const cats=cat.filter(available);
-  const knowledge=c.day<serial(2026,12,21)?[]:[...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="trivia"),4,31337),
+  // Unused items tie in leastRecent() and the first in the list wins, so the
+  // day's subset is itself rotated: 4:2:2 is then the real trivia:fish:philosophy ratio.
+  const knowledge=c.day<serial(2026,12,21)?[]:rotate([...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="trivia"),4,31337),
    ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="fish"),2,27183),
-   ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="philosophy"),2,16180)]
-   .map(x=>item(x.id,x.title+"の話。"+x.catLine,"knowledge",c)).filter(available);
+   ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="philosophy"),2,16180)],8,14142)
+   .map(x=>item(x.id,(x.topic||x.title)+"の話。"+x.catLine,"knowledge",c)).filter(available);
   const bands=[[30,words],[15,living],[20,calendars],[15,milestones.length?milestones:elapsed],[20,cats]].filter(([,a])=>a.length);
   let draw=hash(c.day+7919)%bands.reduce((n,[w])=>n+w,0);
   let primary=null;
@@ -185,10 +187,19 @@
  }
  function relatedLine(nodeId){
   const r=KNOWLEDGE_RELATED[nodeId];if(!r)return null;
-  const line=r.confidence==="medium"||r.type==="related"
+  // A technique is something in the poem, not another thing it is connected to.
+  const line=r.type==="uses_technique"?"猫：ここ、「"+r.other+"」なんだって。"
+   :r.confidence==="medium"||r.type==="related"
    ?"猫：「"+r.other+"」ともつながってるんだって。"
    :"猫：「"+r.other+"」ともつながってるんだ。";
   return {line,evidence:r.evidence};
+ }
+ // One relative, teacher or friend of the poet a day. The records are secondary
+ // sources, so the cat reports them as hearsay.
+ function poetLine(nodeId,day=0){
+  const list=KNOWLEDGE?.authors?.[nodeId];if(!list?.length)return null;
+  const p=list[((day%list.length)+list.length)%list.length];
+  return {line:"猫："+p.line.replace(/んだ。$/,"んだって。"),evidence:p.summary};
  }
  function withRelated(info,nodeId){
   const r=relatedLine(nodeId);if(!r)return info;
@@ -324,11 +335,13 @@
    if(primaryId)history.push(primaryId);
    const lastAt=pred=>{for(let i=history.length-1;i>=0;i--)if(pred(history[i]))return i;return -1;};
    const leastRecent=cands=>cands.map((x,i)=>[lastAt(id=>id===x.meta.dailyTopicId),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0]?.[2]||null;
-   // Knowledge slots are deliberately rare: never the day's first extra,
-   // at most one per day, and none within 7 days of the previous one.
+   // Knowledge slots are deliberately rare: at most one per day, and none
+   // within 7 days of the previous one. Normally never the day's first extra;
+   // after 14 days without any, the first extra may be knowledge so that
+   // people who only touch the cat a few times a day can meet it too.
    const todayIds=extras.find(x=>x.day===day)?.ids||[];
-   const knowledgeAllowed=todayIds.length>=1&&!todayIds.some(id=>id.startsWith("knowledge:"))
-    &&!extras.some(x=>x.day<day&&x.day>=day-7&&x.ids.some(id=>id.startsWith("knowledge:")));
+   const knowledgeWithin=n=>extras.some(x=>x.day<day&&x.day>=day-n&&x.ids.some(id=>id.startsWith("knowledge:")));
+   const knowledgeAllowed=(todayIds.length>=1||!knowledgeWithin(14))&&!todayIds.some(id=>id.startsWith("knowledge:"))&&!knowledgeWithin(7);
    const pool=knowledgeAllowed?eligible:eligible.filter(x=>x.meta.dailyForm!=="knowledge");
    const groups=["word","living","cat","waka","knowledge"]
     .filter(g=>pool.some(x=>extraGroup(x.meta.dailyForm)===g))
@@ -353,7 +366,8 @@
    try{storage?.setItem(KEY,JSON.stringify({version:1,history:seen}));}catch{}
    return topic;
   }
-  function extra({fresh=()=>true}={}){
+  // promised: the cat asked the person to come back, so the usual pause and draw are skipped.
+  function extra({fresh=()=>true,promised=false}={}){
    refresh();refreshExtras();
    const at=clock(),c=civil(at);
    if(!c||!seen.some(x=>x.day===c.day&&validId(x.id)))return null;
@@ -362,8 +376,8 @@
    if(today.length>=EXTRA_LIMIT)return null;
    const minGap=today.length?EXTRA_GAP:FIRST_EXTRA_GAP;
    gap=Math.min(minGap,gap+1);
-   if(gap<minGap)return null;
-   const draw=random();if(!Number.isFinite(draw)||draw<0||draw>=(today.length?EXTRA_CHANCE:FIRST_EXTRA_CHANCE)){if(!today.length)gap=0;return null;}
+   if(!promised&&gap<minGap)return null;
+   const draw=promised?0:random();if(!Number.isFinite(draw)||draw<0||draw>=(today.length?EXTRA_CHANCE:FIRST_EXTRA_CHANCE)){if(!today.length)gap=0;return null;}
    const primary=seen.find(x=>x.day===c.day).id;
    const recent=recentIds(c.day);
    const all=variedCandidates(at,[primary,...today],recent);
@@ -375,5 +389,5 @@
   }
   return {next,extra};
  }
- return Object.freeze({KEY,EXTRA_KEY,KNOWLEDGE_ITEMS,relatedLine,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
+ return Object.freeze({KEY,EXTRA_KEY,KNOWLEDGE_ITEMS,relatedLine,poetLine,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
 });

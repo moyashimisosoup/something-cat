@@ -2,6 +2,7 @@
  "checked_on": "2026-12-21",
  "items": [
   {
+   "display_skip": "「今日の言葉」（data/lookup-notes.json）と同じ語・同じ説明",
    "cat_line": "花も猫も、ずっと同じではいられないんだね。",
    "category": "仏教",
    "checked_on": "2026-12-20",
@@ -24,6 +25,7 @@
    "title": "無常"
   },
   {
+   "display_skip": "「今日の言葉」（data/lookup-notes.json）と同じ語・同じ説明",
    "cat_line": "足りてる分を知るって、むずかしいね。",
    "category": "仏教",
    "checked_on": "2026-12-20",
@@ -46,6 +48,7 @@
    "title": "知足"
   },
   {
+   "display_skip": "「今日の言葉」（data/lookup-notes.json）と同じ語・同じ説明",
    "cat_line": "今日の出会いも、一回きりなんだね。",
    "category": "茶道・仏教背景",
    "checked_on": "2026-12-20",
@@ -68,6 +71,7 @@
    "title": "一期一会"
   },
   {
+   "display_skip": "「今日の言葉」（data/lookup-notes.json）と同じ語・同じ説明",
    "cat_line": "抜け殻の名前が、この世の名前でもあるんだ。",
    "category": "言葉の多義",
    "checked_on": "2026-12-20",
@@ -90,6 +94,7 @@
    "title": "空蝉"
   },
   {
+   "display_skip": "「今日の言葉」（data/lookup-notes.json）と同じ語・同じ説明",
    "cat_line": "手持ちぶさたな日も、悪くないね。",
    "category": "古典語",
    "checked_on": "2026-12-20",
@@ -112,6 +117,7 @@
    "title": "徒然"
   },
   {
+   "display_skip": "「今日の言葉」（data/lookup-notes.json）と同じ語・同じ説明",
    "cat_line": "花と鳥と風と月。ぜんぶ、ここにあるね。",
    "category": "自然・風雅",
    "checked_on": "2026-12-20",
@@ -157,7 +163,7 @@
    "title": "諸行無常"
   },
   {
-   "cat_line": "おもちゃも、ずっとぼくのものとは限らないんだ。",
+   "cat_line": "おもちゃも、ずっと私のものとは限らないんだ。",
    "category": "四字熟語",
    "checked_on": "2026-12-21",
    "confidence": "high",
@@ -314,7 +320,7 @@
    "title": "無我夢中"
   },
   {
-   "cat_line": "ぼく、ぼく、を少し置いてみるんだ。",
+   "cat_line": "私、私、を少し置いてみるんだ。",
    "category": "仏教概念",
    "checked_on": "2026-12-21",
    "confidence": "high",
@@ -1269,7 +1275,7 @@
    "title": "盂蘭盆（お盆）"
   },
   {
-   "cat_line": "108回も数えたら、ぼくは途中で寝ちゃうよ。",
+   "cat_line": "108回も数えたら、私は途中で寝ちゃうよ。",
    "category": "年中行事",
    "checked_on": "2026-12-21",
    "confidence": "high",
@@ -1734,7 +1740,7 @@
    "title": "御朱印"
   },
   {
-   "cat_line": "88のお寺、ぼくの足だと何日かかるかな。",
+   "cat_line": "88のお寺、私の足だと何日かかるかな。",
    "category": "巡礼・文化",
    "checked_on": "2026-12-21",
    "confidence": "high",

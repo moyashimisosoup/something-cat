@@ -263,7 +263,7 @@
     {
      "paraphrase": "昼間に灯りを持って、正直な人間を探していると言ったと伝わる。",
      "original_term": "kynikos（犬儒派）",
-     "note": "既存逸話 diogenes-sun（日なた）とは別の話。"
+     "note": "後世の伝記による。"
     }
    ],
    "anecdote": {
@@ -733,7 +733,7 @@
     {
      "paraphrase": "我思う、ゆえに我あり、という趣旨で知られる。",
      "original_term": "cogito ergo sum",
-     "note": "定訳に近い短句のため原語を併記し、説明は言い換え。"
+     "note": "『方法序説』の一句。"
     },
     {
      "paraphrase": "感覚も夢も疑えるが、疑っている私がいることは疑えない、という道筋。",
@@ -1134,6 +1134,11 @@
    "intro": "実存と価値の転換を迫った哲学者。神の死の後にどう生きるかを問い続けた。",
    "quotes": [
     {
+     "paraphrase": "同じ人生が永遠に繰り返されても肯定できるか、という思考実験。",
+     "original_term": "ewige Wiederkunft（永劫回帰）",
+     "note": "宇宙論としてより生き方の試金石として読まれる。"
+    },
+    {
      "paraphrase": "神は死んだ、という言葉で近代の価値の崩壊を告げた。",
      "original_term": "Gott ist tot",
      "note": "『悦ばしき知識』の短句。説明は言い換え。"
@@ -1142,33 +1147,28 @@
      "paraphrase": "既存の価値を超えて、自らの価値を創造する人間像として「超人」を語った。",
      "original_term": "Übermensch（超人）",
      "note": "『ツァラトゥストラ』の趣旨。優生学的な意味ではない。"
-    },
-    {
-     "paraphrase": "同じ人生が永遠に繰り返されても肯定できるか、という思考実験。",
-     "original_term": "ewige Wiederkunft（永劫回帰）",
-     "note": "宇宙論としてより生き方の試金石として読まれる。"
     }
    ],
    "anecdote": {
-    "summary": "トリノで馬に抱きついて泣いたという崩壊の逸話は、確証が弱いとされる。",
-    "fact_class": "伝承"
+    "summary": "24歳でバーゼル大学の古典文献学の教授に招かれた。当時、その職に就いた人の中で最も若かった。",
+    "fact_class": "事実"
    },
-   "cat_line": "馬の話は、伝承としてそっと置いておこう。",
+   "cat_line": "同じ昼寝が永遠に続くなら、私は賛成だよ。",
    "source": {
     "name": "Stanford Encyclopedia of Philosophy",
     "url": "https://plato.stanford.edu/entries/nietzsche/",
-    "locator": "Nietzsche項目"
+    "locator": "Nietzsche項目「1. Life and Works」"
    },
-   "checked_on": "2026-12-21",
-   "confidence": "low",
-   "status": "hold",
+   "checked_on": "2026-12-24",
+   "confidence": "high",
+   "status": "candidate",
    "related": [
     "schopenhauer",
     "kierkegaard",
     "sartre",
     "derrida"
    ],
-   "encyclopedia_check": "JKS日本大百科全書・世界大百科事典「ニーチェ」とも馬の逸話に言及なし（2026-12-21確認）。保留継続。"
+   "encyclopedia_check": "馬の逸話は日本大百科全書・世界大百科事典とも言及がないため外した。教授就任はSEPで確認（2026-12-24）。"
   },
   {
    "id": "marx",
@@ -1416,7 +1416,7 @@
     "summary": "工場労働を自ら体験し、戦時中は食事を極端に制限して衰弱死した。",
     "fact_class": "事実"
    },
-   "cat_line": "見つめることにも、体力はいるんだね。",
+   "cat_line": "……今日は、静かに聞いておくね。",
    "source": {
     "name": "Stanford Encyclopedia of Philosophy",
     "url": "https://plato.stanford.edu/entries/simone-weil/",
@@ -1520,7 +1520,7 @@
     {
      "paraphrase": "意味は差異と先送りの中で生まれる、という趣旨を「差延」という造語で示した。",
      "original_term": "différance（差延）",
-     "note": "differenceとdeferralを重ねた造語。翻訳は定訳なし。"
+     "note": "「異なる」と「先送りする」の二つの意味をもつフランス語の動詞 différer から作った造語。"
     },
     {
      "paraphrase": "中心と周縁、話し言葉と書き言葉などの対立は、片方を優位に置く前提を含む、という読み。",
