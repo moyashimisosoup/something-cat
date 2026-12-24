@@ -18,7 +18,7 @@
  // past dates keep their established selection.
  const CANDIDATE_FROM=Date.UTC(2026,11,21)/DAY;
  const CAND=LOOKUP_DATA?.candidates||{words:[],organisms:[],calendar:[]};
- const EXTRA_LIMIT=4,EXTRA_GAP=4,EXTRA_CHANCE=.20,FIRST_EXTRA_GAP=2,FIRST_EXTRA_CHANCE=.25;
+ const EXTRA_LIMIT=6,EXTRA_GAP=3,EXTRA_CHANCE=.40,FIRST_EXTRA_GAP=2,FIRST_EXTRA_CHANCE=.50;
  const DAILY_WORDS=Object.freeze(["余白","静寂","花鳥風月","木漏れ日","温故知新","知足","無常","小春日和","風雅","徒然","一期一会","月白","山紫水明","薄明","微睡み","逍遥","日和","余韻","閑寂","凪","朧","清風","風待ち","遠景","心地","水鏡","暁","風音","小夜","空蝉","灯火"]);
  const FISH=["鯵","鰯","鰹","鮭","鯛","鯖","鰤","鱈","鮎","鰈","平目","秋刀魚","鱒","鰆","鱸","鱧"];
  const ANIMALS=["カピバラ","ラッコ","ペンギン","ハリネズミ","カワセミ","カモノハシ","ツバメ","フクロウ","ヤマネ","モモンガ","ハクセキレイ","カワウソ"];
@@ -366,7 +366,8 @@
    try{storage?.setItem(KEY,JSON.stringify({version:1,history:seen}));}catch{}
    return topic;
   }
-  function extra({fresh=()=>true}={}){
+  // promised: the cat asked the person to come back, so the usual pause and draw are skipped.
+  function extra({fresh=()=>true,promised=false}={}){
    refresh();refreshExtras();
    const at=clock(),c=civil(at);
    if(!c||!seen.some(x=>x.day===c.day&&validId(x.id)))return null;
@@ -375,8 +376,8 @@
    if(today.length>=EXTRA_LIMIT)return null;
    const minGap=today.length?EXTRA_GAP:FIRST_EXTRA_GAP;
    gap=Math.min(minGap,gap+1);
-   if(gap<minGap)return null;
-   const draw=random();if(!Number.isFinite(draw)||draw<0||draw>=(today.length?EXTRA_CHANCE:FIRST_EXTRA_CHANCE)){if(!today.length)gap=0;return null;}
+   if(!promised&&gap<minGap)return null;
+   const draw=promised?0:random();if(!Number.isFinite(draw)||draw<0||draw>=(today.length?EXTRA_CHANCE:FIRST_EXTRA_CHANCE)){if(!today.length)gap=0;return null;}
    const primary=seen.find(x=>x.day===c.day).id;
    const recent=recentIds(c.day);
    const all=variedCandidates(at,[primary,...today],recent);

@@ -77,7 +77,7 @@ function mixed(year,{legacy=false}={}){
    if(kind==="world_afterthought"){result.worldAfterthought++;if(!actual.has(e.meta.environmentAt))result.missingWorld++;}
    if(n===1||n===2)result.samples.push({day:n,text,kind});
   }
-  if(dayOrigins>5)result.overCap++;if(rel>1)result.duplicateRelationship++;
+  if(dayOrigins>1+D.EXTRA_LIMIT)result.overCap++;if(rel>1)result.duplicateRelationship++;
  }
  return result;
 }
