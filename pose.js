@@ -25,6 +25,15 @@ const CAT_POSE=(()=>{
   else{name=mood==="grumpy"?"flick":"soft";chance=mood==="cheerful"?.12:.045;}
   return random()<chance?name:null;
  }
+ // Continuous contact: react by the touched region and lean away from the hand.
+ // Never repeat the previous clip, so a run of touches does not look mechanical.
+ function chooseContactClip({region=null,x=null,count=1,burst=false,last=null}={},random=Math.random){
+  if(random()>=(burst?count>=3?.9:.7:.35))return null;
+  const left=Number.isFinite(x)?x<.45:random()<.5,ear=left?"ear-left":"ear-right",away=left?"lean-right":"lean-left";
+  const clips={ear:[ear,ear,away],face:[away,"ear-left","ear-right"],belly:["flick",away,"curious"],paw:[away,"twitch","curious"],tail:["flick","curious","twitch"]}[region]||["twitch",away,"ear-left","ear-right"];
+  const pool=(count>=7?[...clips,"flick"]:clips).filter(c=>c!==last);
+  return pool[Math.min(pool.length-1,Math.floor(random()*pool.length))]||null;
+ }
  function motionAt(name,p){
   const m=MOTIONS[name];if(!m||!Number.isFinite(p)||p<=0||p>=1)return 0;
   return m.amplitude*Math.sin(Math.PI*p)*Math.sin(2*Math.PI*m.cycles*p);
@@ -50,7 +59,7 @@ const CAT_POSE=(()=>{
   let ctx=null;try{ctx=canvas?.getContext("2d")||null;}catch{}
   const reduced=window.matchMedia?.("(prefers-reduced-motion: reduce)");
   const body=typeof CAT_BODY!=="undefined"?CAT_BODY:null,rig=body?.createRenderer(cat);
-  let resting=false,rear=false,raf=null,last=-Infinity,activeImage=null,finishCallback=null;
+  let resting=false,rear=false,raf=null,last=-Infinity,lastClip=null,activeImage=null,finishCallback=null;
   function cancel(completed=false){
    const callback=finishCallback;finishCallback=null;
    if(raf!==null)window.cancelAnimationFrame(raf);
@@ -70,26 +79,33 @@ const CAT_POSE=(()=>{
   back?.addEventListener("load",refresh);
   reduced?.addEventListener?.("change",()=>{if(reduced.matches)cancel();});
   function setResting(value){resting=!!value;refresh();}
-  function canPlay(continuation=false){return !!(ctx&&canvas&&!document.hidden&&!reduced?.matches&&raf===null&&(continuation||clock()-last>=4000)&&ready(rear?back:front));}
+  function canPlay(continuation=false,gap=4000){return !!(ctx&&canvas&&!document.hidden&&!reduced?.matches&&raf===null&&(continuation||clock()-last>=gap)&&ready(rear?back:front));}
   function trigger(input={}){
    if(!canPlay())return null;
    const name=body?.choosePart({...input,resting},random)||chooseMotion({...input,resting},random);
    return name?playClip(name):null;
+  }
+  // Contact has a shorter pause than idle movement, but never cuts a running clip.
+  function triggerContact(input={}){
+   const gap=input.burst?900:1800;
+   if(resting||!canPlay(false,gap))return null;
+   const name=chooseContactClip({...input,last:lastClip},random);
+   return name?playClip(name,{gap}):null;
   }
   function triggerSpeech(input={}){
   if(!canPlay())return null;
   const name=body?.chooseSpeechCue({...input,resting},random);
   return name?playClip(name):null;
  }
- function playClip(name,{continuation=false,onFinish=null}={}){
-   if(!canPlay(continuation))return null;
+ function playClip(name,{continuation=false,onFinish=null,gap=4000}={}){
+   if(!canPlay(continuation,gap))return null;
    const part=body?.PARTS[name]?name:null;
    if(!part&&!MOTIONS[name])return null;
    const now=clock(),source=rear?back:front;
    const duration=part?body.PARTS[name].duration:(typeof MotionLab!=="undefined"?MotionLab.CLIPS[name]?.duration:MOTIONS[name].duration)||MOTIONS[name].duration;
    const useRig=!part&&rig?.readyFor(source,rear);
    if(!part&&!useRig)rig?.prepare(source,rear);
-   last=now;activeImage=source;finishCallback=onFinish;cat.dataset.motion=name;
+   last=now;lastClip=name;activeImage=source;finishCallback=onFinish;cat.dataset.motion=name;
    function frame(time){
     if(document.hidden||reduced?.matches){cancel();return;}
     const p=Math.max(0,(time-now)/duration);
@@ -103,8 +119,8 @@ const CAT_POSE=(()=>{
    }
    raf=window.requestAnimationFrame(frame);return name;
   }
-  refresh();return {setResting,trigger,triggerSpeech,playClip,cancel,get rear(){return rear;}};
+  refresh();return {setResting,trigger,triggerContact,triggerSpeech,playClip,cancel,get rear(){return rear;}};
  }
- return {MOTIONS,chooseMotion,motionAt,tailBand,touchX,drawFrame,createPoseController};
+ return {MOTIONS,chooseMotion,chooseContactClip,motionAt,tailBand,touchX,drawFrame,createPoseController};
 })();
 if(typeof module!=="undefined")module.exports=CAT_POSE;

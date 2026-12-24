@@ -189,7 +189,14 @@ body { margin: 0; }
 .cat.contact-pulse[data-pulse="twitch"] {animation:cat-contact-twitch 260ms ease-out both!important;}
 @keyframes cat-contact-nudge {0%,100%{translate:0 0;rotate:0deg;}38%{translate:0 1.5px;rotate:-.45deg;}}
 @keyframes cat-contact-twitch {0%,100%{translate:0 0;rotate:0deg;}24%{translate:-1.4px 0;rotate:-.65deg;}52%{translate:1px 0;rotate:.45deg;}75%{translate:-.4px 0;}}
-@media (prefers-reduced-motion:reduce){.cat.contact-pulse[data-pulse]{animation:none!important;translate:none;rotate:none;}}
+/* A run of touches gets larger, still short, whole-body answers. */
+.cat.contact-pulse[data-pulse="press"] {animation:cat-contact-press 300ms ease-out both!important;}
+.cat.contact-pulse[data-pulse="sway"] {animation:cat-contact-sway 340ms ease-out both!important;}
+.cat.contact-pulse[data-pulse="hop"] {animation:cat-contact-hop 360ms ease-out both!important;}
+@keyframes cat-contact-press {0%,100%{scale:1 1;}35%{scale:1.024 .96;}70%{scale:.994 1.012;}}
+@keyframes cat-contact-sway {0%,100%{rotate:0deg;}32%{rotate:calc(var(--pulse-dir,1)*2.2deg);}66%{rotate:calc(var(--pulse-dir,1)*-1deg);}}
+@keyframes cat-contact-hop {0%,100%{translate:0 0;scale:1 1;}22%{translate:0 0;scale:1.018 .972;}52%{translate:0 -8px;scale:.99 1.014;}82%{translate:0 0;scale:1.012 .982;}}
+@media (prefers-reduced-motion:reduce){.cat.contact-pulse[data-pulse]{animation:none!important;translate:none;rotate:none;scale:none;}}
 
 /* Evolving world: tree at lower-left, behind the cat, never stealing
    touches. Lookup stays lower-right; speech stays above. */
