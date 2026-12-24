@@ -98,7 +98,7 @@
     "name": "青空書院",
     "url": "https://aozorashoin.com/title/59746"
    },
-   "status": "hold",
+   "status": "closed",
    "title": "漁師とそのおかみさん",
    "checked_on": "2026-12-21",
    "encyclopedia": {
@@ -107,7 +107,8 @@
     "status": "pending_jks_check",
     "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
    },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 平目"
+   "merged_into": "anecdote:grimm-fisher",
+   "closed_reason": "同じ昔話を既存の逸話 grimm-fisher がすでに話しているため、そちらに統合した（所有者決定 2026-12-24）。"
   },
   {
    "cat_line": "明日の大魚より、今日の小魚ってことだね。",
@@ -1557,7 +1558,7 @@
     "locator": "招き猫が持っているものの意味は？の節"
    },
    "confidence": "medium",
-   "status": "hold",
+   "status": "closed",
    "related": [
     "tai-medetai-shu",
     "lookup:fish-4"
@@ -1569,7 +1570,7 @@
     "status": "pending_jks_check",
     "note": "百科事典項目で生態・名前の由来・行事の記述を確認し、他資料と合わせてから確定する。直接確認できない間は保留として扱う対象を明示する。"
    },
-   "hold_reason": "現出典が商業・個人サイト等で弱いため、百科事典（日本大百科全書・世界大百科事典）項目で直接確認できるまで保留。確認すべき項目: 鯛"
+   "closed_reason": "trivia-maneki-neko と内容が重なり、出典も弱いため採用しない（所有者決定 2026-12-24）。"
   },
   {
    "id": "coelacanth-living-fossil",

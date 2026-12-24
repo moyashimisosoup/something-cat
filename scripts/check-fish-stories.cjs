@@ -8,7 +8,7 @@ const ROOT = path.join(__dirname, "..");
 const readJson = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
 const CATEGORIES = new Set(["古典・昔話", "漢字・ことわざ・名前", "季節・生態・猫"]);
 const CONFIDENCE = new Set(["high", "medium", "low"]);
-const STATUS = new Set(["candidate", "hold"]);
+const STATUS = new Set(["candidate", "hold", "closed"]);
 
 function validate(data) {
   const errors = [];
@@ -33,6 +33,7 @@ function validate(data) {
     if (!CONFIDENCE.has(it.confidence)) errors.push(`${it.id} confidence invalid`);
     if (!STATUS.has(it.status)) errors.push(`${it.id} status invalid`);
     if (it.status === "hold" && !it.hold_reason) errors.push(`${it.id} hold without hold_reason`);
+    if (it.status === "closed" && !it.closed_reason) errors.push(`${it.id} closed without closed_reason`);
     const enc = it.encyclopedia || {};
     if (!enc.work || !enc.entry || !["pending_jks_check", "confirmed_via_kotobank", "confirmed_jks"].includes(enc.status)) {
       errors.push(`${it.id} encyclopedia check entry missing/invalid`);

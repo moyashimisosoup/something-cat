@@ -328,11 +328,13 @@
    if(primaryId)history.push(primaryId);
    const lastAt=pred=>{for(let i=history.length-1;i>=0;i--)if(pred(history[i]))return i;return -1;};
    const leastRecent=cands=>cands.map((x,i)=>[lastAt(id=>id===x.meta.dailyTopicId),i,x]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0]?.[2]||null;
-   // Knowledge slots are deliberately rare: never the day's first extra,
-   // at most one per day, and none within 7 days of the previous one.
+   // Knowledge slots are deliberately rare: at most one per day, and none
+   // within 7 days of the previous one. Normally never the day's first extra;
+   // after 14 days without any, the first extra may be knowledge so that
+   // people who only touch the cat a few times a day can meet it too.
    const todayIds=extras.find(x=>x.day===day)?.ids||[];
-   const knowledgeAllowed=todayIds.length>=1&&!todayIds.some(id=>id.startsWith("knowledge:"))
-    &&!extras.some(x=>x.day<day&&x.day>=day-7&&x.ids.some(id=>id.startsWith("knowledge:")));
+   const knowledgeWithin=n=>extras.some(x=>x.day<day&&x.day>=day-n&&x.ids.some(id=>id.startsWith("knowledge:")));
+   const knowledgeAllowed=(todayIds.length>=1||!knowledgeWithin(14))&&!todayIds.some(id=>id.startsWith("knowledge:"))&&!knowledgeWithin(7);
    const pool=knowledgeAllowed?eligible:eligible.filter(x=>x.meta.dailyForm!=="knowledge");
    const groups=["word","living","cat","waka","knowledge"]
     .filter(g=>pool.some(x=>extraGroup(x.meta.dailyForm)===g))

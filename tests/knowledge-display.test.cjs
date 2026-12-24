@@ -13,14 +13,14 @@ test("knowledge data contains candidate items only, never hold", () => {
   const holds = new Set();
   for (const p of ["data/trivia/trivia.json", "data/trivia/trivia-broad.json",
                    "data/fish-stories.json", "data/philosophy/philosophers.json"]) {
-    for (const i of read(p).items) if (i.status === "hold") holds.add("knowledge:" + i.id);
+    for (const i of read(p).items) if (i.status !== "candidate") holds.add("knowledge:" + i.id);
   }
   assert.ok(holds.size > 0);
-  assert.equal(data.items.length, 502);
+  assert.equal(data.items.length, 503);
   for (const i of data.items) assert.ok(!holds.has(i.id), i.id);
   assert.deepEqual(
     ["trivia", "fish", "philosophy"].map((pool) => data.items.filter((i) => i.pool === pool).length),
-    [393, 61, 48]);
+    [393, 61, 49]);
 });
 
 test("knowledge lookup separates fact, cat line, related edge and source", () => {
@@ -42,7 +42,7 @@ test("related line is one edge with evidence kept in the source field", () => {
   assert.equal(daily.relatedLine("waka:p999"), null);
 });
 
-test("knowledge extra slot is rare: not first, once a day, 7-day spacing", () => {
+test("knowledge extra slot is rare: first only after 14 days without, once a day, 7-day spacing", () => {
   const store = new Map();
   const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
   let now = 0;
@@ -57,13 +57,33 @@ test("knowledge extra slot is rare: not first, once a day, 7-day spacing", () =>
       if (q) forms.push(q.meta.dailyForm);
     }
     assert.ok(forms.filter((f) => f === "knowledge").length <= 1);
-    if (forms[0] === "knowledge") assert.fail("knowledge must not be the first extra");
+    if (forms[0] === "knowledge") {
+      const lastDay = knowledgeDays.at(-1);
+      assert.ok(lastDay === undefined || d - lastDay > 14, "first extra too soon: day " + d);
+    }
     if (forms.includes("knowledge")) knowledgeDays.push(d);
   }
   assert.ok(knowledgeDays.length >= 3 && knowledgeDays.length <= 9, knowledgeDays.join(","));
   for (let i = 1; i < knowledgeDays.length; i++) {
     assert.ok(knowledgeDays[i] - knowledgeDays[i - 1] >= 8, "spacing " + knowledgeDays.join(","));
   }
+});
+
+test("a light visitor with one extra a day still meets knowledge, spaced by 14 days", () => {
+  const store = new Map();
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) };
+  let now = 0;
+  const topic = daily.create({ storage, clock: () => now, random: () => 0 });
+  const days = [];
+  for (let d = 0; d < 90; d++) {
+    now = new Date(2027, 0, 1 + d, 12).getTime();
+    topic.next();
+    let q = null;
+    for (let tap = 0; tap < 5 && !q; tap++) q = topic.extra({ fresh: () => true });
+    if (q?.meta.dailyForm === "knowledge") days.push(d);
+  }
+  assert.ok(days.length >= 4 && days.length <= 7, days.join(","));
+  for (let i = 1; i < days.length; i++) assert.ok(days[i] - days[i - 1] > 14, days.join(","));
 });
 
 test("knowledge ids validate in stored extra history without new keys", () => {
