@@ -194,6 +194,13 @@
    :"猫：「"+r.other+"」ともつながってるんだ。";
   return {line,evidence:r.evidence};
  }
+ // One relative, teacher or friend of the poet a day. The records are secondary
+ // sources, so the cat reports them as hearsay.
+ function poetLine(nodeId,day=0){
+  const list=KNOWLEDGE?.authors?.[nodeId];if(!list?.length)return null;
+  const p=list[((day%list.length)+list.length)%list.length];
+  return {line:"猫："+p.line.replace(/んだ。$/,"んだって。"),evidence:p.summary};
+ }
  function withRelated(info,nodeId){
   const r=relatedLine(nodeId);if(!r)return info;
   return {...info,note:info.note+"\n\n"+r.line,
@@ -381,5 +388,5 @@
   }
   return {next,extra};
  }
- return Object.freeze({KEY,EXTRA_KEY,KNOWLEDGE_ITEMS,relatedLine,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
+ return Object.freeze({KEY,EXTRA_KEY,KNOWLEDGE_ITEMS,relatedLine,poetLine,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
 });

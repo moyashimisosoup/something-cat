@@ -1,6 +1,6 @@
 {
  "version": 1,
- "production_connected": false,
+ "production_connected": true,
  "checked_on": "2026-12-21",
  "note": "作者関係は公開資料で確認できた範囲。系譜の細部に諸説あるものは confidence を下げ、保留は docs/WAKA_RELATIONS.md に記す。",
  "sources": [
@@ -33,7 +33,7 @@
    },
    "summary": "持統天皇は天智天皇の娘。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「持統天皇とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「天智天皇とは、親子でつながってるんだ。」"
   },
@@ -52,7 +52,7 @@
    },
    "summary": "素性法師は僧正遍昭の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「素性法師とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「僧正遍昭とは、親子でつながってるんだ。」"
   },
@@ -71,7 +71,7 @@
    },
    "summary": "元良親王は陽成院の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「元良親王とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「陽成院とは、親子でつながってるんだ。」"
   },
@@ -90,7 +90,7 @@
    },
    "summary": "在原行平と在原業平は異母兄弟。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「在原業平朝臣とは、兄弟でつながってるんだ。」",
    "cat_note_reverse": "「中納言行平とは、兄弟でつながってるんだ。」"
   },
@@ -109,7 +109,7 @@
    },
    "summary": "文屋朝康は文屋康秀の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「文屋朝康とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「文屋康秀とは、親子でつながってるんだ。」"
   },
@@ -128,7 +128,7 @@
    },
    "summary": "藤原朝忠は三条右大臣（藤原定方）の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「中納言朝忠とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「三条右大臣とは、親子でつながってるんだ。」"
   },
@@ -147,7 +147,7 @@
    },
    "summary": "藤原兼輔は紫式部の曾祖父とされる。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「紫式部とは、ご先祖と子孫でつながってるんだ。」",
    "cat_note_reverse": "「中納言兼輔とは、ご先祖と子孫でつながってるんだ。」"
   },
@@ -166,7 +166,7 @@
    },
    "summary": "壬生忠見は壬生忠岑の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「壬生忠見とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「壬生忠岑とは、親子でつながってるんだ。」"
   },
@@ -185,7 +185,7 @@
    },
    "summary": "紀友則と紀貫之はいとこ。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「紀貫之とは、いとこ同士でつながってるんだ。」",
    "cat_note_reverse": "「紀友則とは、いとこ同士でつながってるんだ。」"
   },
@@ -204,7 +204,7 @@
    },
    "summary": "清原深養父は清少納言の曽祖父。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「清少納言とは、ご先祖と子孫でつながってるんだ。」",
    "cat_note_reverse": "「清原深養父とは、ご先祖と子孫でつながってるんだ。」"
   },
@@ -223,7 +223,7 @@
    },
    "summary": "清原元輔は清原深養父の孫。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「清原元輔とは、ご先祖と子孫でつながってるんだ。」",
    "cat_note_reverse": "「清原深養父とは、ご先祖と子孫でつながってるんだ。」"
   },
@@ -242,7 +242,7 @@
    },
    "summary": "赤染衛門は赤染時用の娘として育ち、実父は平兼盛とする説がある。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「赤染衛門とは、親子かもしれない縁でつながってるんだ。」",
    "cat_note_reverse": "「平兼盛とは、親子かもしれない縁でつながってるんだ。」"
   },
@@ -261,7 +261,7 @@
    },
    "summary": "清少納言は清原元輔の娘。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「清少納言とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「清原元輔とは、親子でつながってるんだ。」"
   },
@@ -280,7 +280,7 @@
    },
    "summary": "藤原義孝は謙徳公（藤原伊尹）の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「藤原義孝とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「謙徳公とは、親子でつながってるんだ。」"
   },
@@ -299,7 +299,7 @@
    },
    "summary": "左京大夫道雅は儀同三司母の孫。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「左京大夫道雅とは、祖母と孫でつながってるんだ。」",
    "cat_note_reverse": "「儀同三司母とは、祖母と孫でつながってるんだ。」"
   },
@@ -318,7 +318,7 @@
    },
    "summary": "権中納言定頼は大納言公任の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「権中納言定頼とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「大納言公任とは、親子でつながってるんだ。」"
   },
@@ -337,7 +337,7 @@
    },
    "summary": "小式部内侍は和泉式部の娘。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「小式部内侍とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「和泉式部とは、親子でつながってるんだ。」"
   },
@@ -356,7 +356,7 @@
    },
    "summary": "大弐三位は紫式部の娘。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「大弐三位とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「紫式部とは、親子でつながってるんだ。」"
   },
@@ -375,7 +375,7 @@
    },
    "summary": "源俊頼は大納言経信の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「源俊頼朝臣とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「大納言経信とは、親子でつながってるんだ。」"
   },
@@ -394,7 +394,7 @@
    },
    "summary": "俊恵法師は源俊頼の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「俊恵法師とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「源俊頼朝臣とは、親子でつながってるんだ。」"
   },
@@ -413,7 +413,7 @@
    },
    "summary": "藤原清輔は左京大夫顕輔の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「藤原清輔朝臣とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「左京大夫顕輔とは、親子でつながってるんだ。」"
   },
@@ -432,7 +432,7 @@
    },
    "summary": "寂蓮法師は藤原俊成の養子（甥）。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「寂蓮法師とは、養子の縁でつながってるんだ。」",
    "cat_note_reverse": "「皇太后宮大夫俊成とは、養子の縁でつながってるんだ。」"
   },
@@ -451,7 +451,7 @@
    },
    "summary": "権中納言定家は藤原俊成の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「権中納言定家とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「皇太后宮大夫俊成とは、親子でつながってるんだ。」"
   },
@@ -470,7 +470,7 @@
    },
    "summary": "藤原家隆は藤原俊成の門下。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「従二位家隆とは、歌の師弟でつながってるんだ。」",
    "cat_note_reverse": "「皇太后宮大夫俊成とは、歌の師弟でつながってるんだ。」"
   },
@@ -489,7 +489,7 @@
    },
    "summary": "藤原俊成は藤原基俊に師事した。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「藤原基俊とは、歌の師弟でつながってるんだ。」",
    "cat_note_reverse": "「皇太后宮大夫俊成とは、歌の師弟でつながってるんだ。」"
   },
@@ -508,7 +508,7 @@
    },
    "summary": "式子内親王は藤原俊成の門下の歌人。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「式子内親王とは、歌の師弟でつながってるんだ。」",
    "cat_note_reverse": "「皇太后宮大夫俊成とは、歌の師弟でつながってるんだ。」"
   },
@@ -527,7 +527,7 @@
    },
    "summary": "後京極摂政前太政大臣（九条良経）は藤原俊成の門下。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「後京極摂政前太政大臣とは、歌の師弟でつながってるんだ。」",
    "cat_note_reverse": "「皇太后宮大夫俊成とは、歌の師弟でつながってるんだ。」"
   },
@@ -546,7 +546,7 @@
    },
    "summary": "後鳥羽院は晩年の藤原俊成を重んじた。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「後鳥羽院とは、同じ時代につながってるんだ。」",
    "cat_note_reverse": "「皇太后宮大夫俊成とは、同じ時代につながってるんだ。」"
   },
@@ -565,7 +565,7 @@
    },
    "summary": "前大僧正慈円は九条良経の叔父（九条兼実の弟）。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「前大僧正慈円とは、叔父と甥でつながってるんだ。」",
    "cat_note_reverse": "「後京極摂政前太政大臣とは、叔父と甥でつながってるんだ。」"
   },
@@ -584,7 +584,7 @@
    },
    "summary": "順徳院は後鳥羽院の子。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「順徳院とは、親子でつながってるんだ。」",
    "cat_note_reverse": "「後鳥羽院とは、親子でつながってるんだ。」"
   },
@@ -603,7 +603,7 @@
    },
    "summary": "小式部内侍の歌は、母の代作かと問うた藤原定頼への即興の返歌として知られる。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「権中納言定頼とは、歌のやりとりでつながってるんだ。」",
    "cat_note_reverse": "「小式部内侍とは、歌のやりとりでつながってるんだ。」"
   },
@@ -622,7 +622,7 @@
    },
    "summary": "清少納言と紫式部は同時代の女房歌人で、『紫式部日記』に清少納言への評がある。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「紫式部とは、同じ時代につながってるんだ。」",
    "cat_note_reverse": "「清少納言とは、同じ時代につながってるんだ。」"
   },
@@ -641,7 +641,7 @@
    },
    "summary": "小野小町と僧正遍昭の贈答歌が『後撰集』等に伝わる。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「僧正遍昭とは、歌のやりとりでつながってるんだ。」",
    "cat_note_reverse": "「小野小町とは、歌のやりとりでつながってるんだ。」"
   },
@@ -660,7 +660,7 @@
    },
    "summary": "紀貫之と凡河内躬恒は『古今和歌集』の撰者仲間。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「凡河内躬恒とは、歌集づくりの仲間でつながってるんだ。」",
    "cat_note_reverse": "「紀貫之とは、歌集づくりの仲間でつながってるんだ。」"
   },
@@ -679,7 +679,7 @@
    },
    "summary": "紀貫之と壬生忠岑は『古今和歌集』の撰者仲間。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「壬生忠岑とは、歌集づくりの仲間でつながってるんだ。」",
    "cat_note_reverse": "「紀貫之とは、歌集づくりの仲間でつながってるんだ。」"
   },
@@ -698,7 +698,7 @@
    },
    "summary": "大納言公任と紫式部は同じ宮廷文化圏の歌人。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「紫式部とは、同じ時代につながってるんだ。」",
    "cat_note_reverse": "「大納言公任とは、同じ時代につながってるんだ。」"
   },
@@ -717,7 +717,7 @@
    },
    "summary": "西行法師と藤原俊成は同時代の歌人で交流があった。",
    "confidence": "medium",
-   "reviewStatus": "unreviewed",
+   "reviewStatus": "reviewed",
    "cat_note": "「皇太后宮大夫俊成とは、同じ時代につながってるんだ。」",
    "cat_note_reverse": "「西行法師とは、同じ時代につながってるんだ。」"
   }

@@ -42,3 +42,22 @@ test("reviewed author links: Rokujo family and readable notes", () => {
     assert.ok(i.cat_note_reverse.includes(i.from.author), i.id);
   }
 });
+
+test("waka panel shows one link of the poet as hearsay, rotating by day", () => {
+  const daily = require("../daily-topic.js"), { lookupForSpeech, WAKA_CHAINS } = require("../cat.js");
+  const data = require("../knowledge-data.js");
+  assert.equal(Object.keys(data.authors).length, 50);
+  const shunzei = Array.from({ length: 9 }, (_, d) => daily.poetLine("waka:p083", d).line);
+  assert.equal(new Set(shunzei).size, data.authors["waka:p083"].length);
+  assert.equal(daily.poetLine("waka:p002").line, "猫：天智天皇とは、親子でつながってるんだって。");
+  assert.equal(daily.poetLine("waka:p003"), null);
+  for (const c of WAKA_CHAINS) for (let part = 0; part < c.lines.length; part++) {
+    const kind = part === 0 ? "waka_quote" : part === 3 ? "waka_comment" : "waka_detail";
+    const info = lookupForSpeech(c.lines[part], { kind, wakaNumber: c.wakaNumber, wakaPart: part });
+    if (!info) continue;
+    assert.ok((info.note.match(/つながってるんだ|なんだって/g) || []).length <= 1, c.wakaNumber + "/" + part);
+    const poet = data.authors["waka:p" + String(c.wakaNumber).padStart(3, "0")];
+    assert.equal(/とは、.+つながってるんだって。/.test(info.note), !!poet && part !== 2, c.wakaNumber + "/" + part);
+    if (poet && part !== 2) assert.ok(poet.some((p) => info.source.includes(p.summary)));
+  }
+});

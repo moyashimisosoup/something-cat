@@ -199,14 +199,14 @@ const AUTHOR_SOURCES = [
 function buildAuthorLinks(poems) {
   const byCard = new Map(poems.map(p => [p.cardNo, p]));
   return {
-    version: 1, production_connected: false, checked_on: "2026-12-21",
+    version: 1, production_connected: true, checked_on: "2026-12-21",
     note: "作者関係は公開資料で確認できた範囲。系譜の細部に諸説あるものは confidence を下げ、保留は docs/WAKA_RELATIONS.md に記す。",
     sources: AUTHOR_SOURCES,
     items: AUTHOR_LINKS.map(([a, b, type, summary], i) => ({
       id: `author-link-${i + 1}`, type,
       from: { poemId: byCard.get(a).poemId, cardNo: a, author: byCard.get(a).author },
       to: { poemId: byCard.get(b).poemId, cardNo: b, author: byCard.get(b).author },
-      summary, confidence: "medium", reviewStatus: "unreviewed",
+      summary, confidence: "medium", reviewStatus: "reviewed",
       cat_note: authorNote(byCard.get(b).author, type),
       cat_note_reverse: authorNote(byCard.get(a).author, type),
     })),
