@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// Rules for the cat's own Firebase project (docs/USAGE_STATS.md).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function count(value, limit) {
+      return value is int && value >= 0 && value <= limit;
+    }
+    function valid(d, docId) {
+      return d.keys().hasOnly(['v', 'day', 'build', 'visitDays', 'opens', 'touchedOpens', 'seconds', 'leftResting', 'leftSilent',
+          'touch', 'speech', 'quiet', 'rest', 'lookup', 'search', 'expiresAt'])
+        && d.keys().size() == 16
+        && d.v == 1
+        && d.day is string && d.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && docId.matches('^[a-z0-9]{20}_[0-9-]{10}$')
+        && docId.split('_')[1] == d.day
+        && d.build is string && d.build.size() <= 12
+        && count(d.visitDays, 1000) && count(d.opens, 100000) && count(d.touchedOpens, 100000)
+        && count(d.seconds, 21600) && count(d.leftResting, 1) && count(d.leftSilent, 1)
+        && count(d.touch, 100000) && count(d.speech, 100000) && count(d.quiet, 100000)
+        && count(d.rest, 100000) && count(d.lookup, 100000) && count(d.search, 100000)
+        && d.expiresAt is timestamp
+        && d.expiresAt > request.time
+        && d.expiresAt < request.time + duration.value(370, 'd');
+    }
+    // A record is named after a random 20-character id that only its browser knows.
+    // Anyone may leave a well-formed record; only an administrator may read them,
+    // or remove them once they have expired.
+    match /cat_stats_days/{docId} {
+      allow create: if valid(request.resource.data, docId);
+      allow update: if valid(request.resource.data, docId)
+        && request.resource.data.opens >= resource.data.opens;
+      allow get, list: if isAdmin();
+      allow delete: if isAdmin() && resource.data.expiresAt < request.time;
+    }
+    // Added by hand in the Firebase console: one document named after the uid.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+  }
+}

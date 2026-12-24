@@ -12,5 +12,6 @@ cp assets/fonts/DotGothic16-Regular.ttf assets/fonts/OFL.txt _site/assets/fonts/
 cp evaluation/motion-lab/motion-core.js evaluation/motion-lab/tail-layer.js _site/evaluation/motion-lab/
 cp evaluation/motion-lab/node_modules/pixi.js/dist/pixi.min.js _site/vendor/
 cp evaluation/motion-lab/node_modules/pixi.js/LICENSE _site/vendor/PIXI-LICENSE.txt
+cp usage-config.js usage.js about-usage.html stats.html stats.css stats.js _site/
 touch _site/.nojekyll
 printf '{"commit":"%s"}\n' "${GITHUB_SHA:-development}" > _site/version.json

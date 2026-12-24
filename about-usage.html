@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>記録について — 何か言う猫</title>
+<link rel="stylesheet" href="stats.css">
+<script src="usage-config.js" defer></script>
+<script src="usage.js" defer></script>
+</head>
+<body class="viz-root">
+<main>
+  <h1>記録について</h1>
+  <p id="state" role="status"></p>
+  <section>
+    <h2>数えていること</h2>
+    <p>猫がどのくらい触られているかを知るために、1日ごとに次の数を記録します。</p>
+    <ul>
+      <li>ページを開いた回数、猫に触った回数、開いていた時間</li>
+      <li>猫が何か言った回数、黙っていた回数、休んだ回数</li>
+      <li>「調べる」と検索を開いた回数</li>
+      <li>その日の最後に、猫が休んでいたか、黙っていたか</li>
+      <li>何日目の訪問か、日付、ページの版</li>
+    </ul>
+    <p>日をまたいで同じブラウザだと分かるように、ランダムな番号を1つ付けます。</p>
+  </section>
+  <section>
+    <h2>記録しないこと</h2>
+    <p>名前、メールアドレス、位置情報、猫が言った言葉、調べた言葉は記録しません。広告にも使いません。送り先は Google の Firebase です。通信のときに、IPアドレスなどが Google に伝わります。1年を過ぎた記録は、管理者が統計を開いたときに消します。</p>
+  </section>
+  <section>
+    <h2>記録を止める</h2>
+    <p>このブラウザからの記録を止められます。止めても、猫は今までどおり動きます。ブラウザの「追跡しない」設定が有効なときも記録しません。</p>
+    <button type="button" id="toggle"></button>
+  </section>
+  <p><a href="./">猫に戻る</a></p>
+</main>
+<script>
+addEventListener("DOMContentLoaded",()=>{
+ const state=document.getElementById("state"),toggle=document.getElementById("toggle"),on=!!CAT_USAGE_CONFIG.projectId;
+ function show(){
+  const off=CAT_USAGE.optedOut(localStorage);
+  state.textContent=!on?"今は何も記録していません。":off?"このブラウザからの記録は止まっています。":"";
+  toggle.textContent=off?"記録を再開する":"記録を止める";
+ }
+ toggle.addEventListener("click",()=>{try{if(CAT_USAGE.optedOut(localStorage))localStorage.removeItem(CAT_USAGE.OFF_KEY);else{localStorage.setItem(CAT_USAGE.OFF_KEY,"1");localStorage.removeItem(CAT_USAGE.KEY);}}catch{}show();});
+ try{show();}catch{toggle.hidden=true;state.textContent="このブラウザでは保存が使えないため、記録していません。";}
+});
+</script>
+</body>
+</html>
