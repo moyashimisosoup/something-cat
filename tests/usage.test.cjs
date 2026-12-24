@@ -1,0 +1,78 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
+const U = require("../usage.js"), S = require("../stats.js"), { createMetaMemory } = require("../cat.js");
+const store = () => { const m = new Map(); return { m, getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
+const config = { projectId: "p", apiKey: "k", hosts: ["example.test"] };
+const read = (f) => fs.readFileSync(path.join(__dirname, "..", f), "utf8");
+
+test("only the public site sends, an empty config sends nothing, and refusals are respected", () => {
+  const box = {}; box.globalThis = box; vm.runInNewContext(read("usage-config.js"), box);
+  const shipped = box.CAT_USAGE_CONFIG;
+  assert.equal(U.allowed({ config: shipped, hostname: "moyashimisosoup.github.io" }), true);
+  assert.equal(U.allowed({ config: shipped, hostname: "127.0.0.1" }), false);
+  assert.equal(U.allowed({ config: { ...shipped, projectId: "" }, hostname: "moyashimisosoup.github.io" }), false);
+  const base = { config, hostname: "example.test", navigator: {} };
+  assert.equal(U.allowed(base), true);
+  for (const x of [{ off: true }, { hostname: "localhost" }, { navigator: { doNotTrack: "1" } }, { navigator: { globalPrivacyControl: true } }, { navigator: { webdriver: true } }]) assert.equal(U.allowed({ ...base, ...x }), false);
+});
+
+test("a day's record uses the cat's own counts and carries no words", () => {
+  let now = new Date(2026, 11, 24, 23, 50).getTime(); const s = store();
+  const meta = createMetaMemory({ storage: s, clock: () => now });
+  const u = U.create({ storage: s, clock: () => now, build: "abcdef0" });
+  u.open(); assert.equal(u.row().touch, 0);
+  meta.touch(); u.touch(); meta.speech("秘密の言葉。", { kind: "ordinary" }); u.spoke(); u.seconds(12.4);
+  let r = u.row({ resting: true });
+  assert.deepEqual([r.day, r.visitDays, r.opens, r.touchedOpens, r.touch, r.speech, r.seconds, r.leftResting, r.leftSilent], ["2026-12-24", 1, 1, 1, 1, 1, 12, 1, 0]);
+  for (let i = 0; i < 3; i++) { meta.touch(); meta.silent(); u.touch(); }
+  r = u.row(); assert.equal(r.leftSilent, 1); assert.equal(r.quiet, 3);
+  assert.doesNotMatch(JSON.stringify(r), /秘密/);
+  now += 20 * 60000; r = u.row();
+  assert.deepEqual([r.day, r.visitDays, r.opens, r.touchedOpens, r.touch], ["2026-12-25", 2, 1, 1, 0]);
+  const again = U.create({ storage: s, clock: () => now }); again.open();
+  assert.equal(again.id, u.id); assert.equal(again.row().opens, 2); assert.equal(again.row().touchedOpens, 1);
+});
+
+test("someone who knew the cat before counting began is not new", () => {
+  const s = store(), at = new Date(2026, 11, 24, 12).getTime();
+  s.setItem("something-cat.meta.v1", JSON.stringify({ days: [{}, {}, {}] }));
+  const u = U.create({ storage: s, clock: () => at }); u.open(); assert.equal(u.row().visitDays, 4);
+});
+
+test("a sent record reads back as the same numbers", () => {
+  const u = U.create({ storage: store(), build: "abc1234" }); u.touch(); const row = u.row();
+  const [url, init] = U.request(config, u.id, row);
+  assert.match(url, /^https:\/\/firestore\.googleapis\.com\/v1\/projects\/p\//); assert.equal(init.headers["Content-Type"], "text/plain");
+  const back = S.parse(JSON.parse(init.body).writes[0].update);
+  assert.equal(back.id, u.id); for (const k of Object.keys(back)) if (k !== "id") assert.equal(back[k], row[k], k);
+  assert.equal(S.parse({ name: "x/bad", fields: {} }), null);
+  assert.match(U.newId(), /^[a-z0-9]{20}$/);
+});
+
+test("the report counts people, touches and days without inventing values", () => {
+  const row = (id, day, touch, extra = {}) => ({ id, day, build: "a", visitDays: 1, opens: 1, touchedOpens: 1, seconds: 30, leftResting: 0, leftSilent: 0, touch, speech: touch, quiet: 0, rest: 0, lookup: 0, search: 0, ...extra });
+  const r = S.report([row("a", "2026-12-23", 4), row("a", "2026-12-24", 6, { visitDays: 2, quiet: 6, leftSilent: 1 }), row("b", "2026-12-24", 0), row("c", "2026-11-01", 99)], "2026-12-24", 7);
+  assert.equal(r.total.people, 2); assert.equal(r.total.visits, 3); assert.equal(r.total.touches, 5); assert.equal(r.total.returned, 0.5);
+  assert.equal(r.total.answered, 10 / 16); assert.equal(r.total.leftSilent, 0.5); assert.equal(r.days.length, 7);
+  assert.deepEqual([r.days[6].touched, r.days[6].only], [1, 1]); assert.equal(r.bins.reduce((n, b) => n + b.people, 0), 3);
+  assert.equal(S.summary([]).touches, null);
+});
+
+test("the owner's visit reads recent records and removes only those over a year old", async (t) => {
+  const calls = [], name = "projects/p/databases/(default)/documents/cat_stats_days/abcdefghijklmnopqrst_2025-01-01";
+  t.mock.method(globalThis, "fetch", async (url, init) => { calls.push([url.split(":").at(-1), JSON.parse(init.body)]); return { ok: true, json: async () => [{ document: { name, fields: {} } }] }; });
+  assert.deepEqual(await S.fetchRows(config, "t", "2026-09-26"), { rows: [], full: false });
+  assert.equal(await S.removeExpired(config, "t", "2026-12-24"), 1);
+  const f = calls[1][1].structuredQuery.where.fieldFilter;
+  assert.deepEqual([f.op, f.value.stringValue], ["LESS_THAN", "2025-12-22"]); assert.deepEqual(calls[2], ["commit", { writes: [{ delete: name }] }]);
+});
+
+test("report and notice pages are published; the report is not linked or indexed", () => {
+  const stage = read("scripts/stage-site.sh");
+  for (const f of ["usage-config.js", "usage.js", "about-usage.html", "stats.html", "stats.css", "stats.js"]) assert.ok(stage.includes(f), f);
+  assert.doesNotMatch(read("index.html"), /stats\.html/); assert.match(read("stats.html"), /noindex/);
+  assert.match(read("index.html"), /id="usage-notice"[^>]* hidden/);
+  assert.doesNotMatch(read("stats.js"), /innerHTML/);
+});

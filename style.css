@@ -211,3 +211,5 @@ body { margin: 0; }
 .world-mouse-speech{position:absolute;left:70%;bottom:96%;width:max-content;max-width:46vw;padding:5px 10px;font-size:13px;line-height:1.45;color:#514d45;background:#fffefa;border:1px solid #e6e0d6;border-radius:14px;box-shadow:0 2px 0 #e4ddd1;pointer-events:none}
 @media (max-width:360px){.world-tree{width:72px}.world-mouse{left:56px;width:52px}.world-other-cat{width:42px;right:4vw}}
 @media (prefers-reduced-motion:reduce){.world-tree .world-leaf.moved{translate:none}}
+.usage-notice{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom));z-index:3;padding:12px 8px;font-size:11px;color:#8a8072;text-decoration:none}
+.usage-notice[hidden]{display:none}
