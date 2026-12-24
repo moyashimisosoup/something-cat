@@ -263,7 +263,7 @@
     {
      "paraphrase": "昼間に灯りを持って、正直な人間を探していると言ったと伝わる。",
      "original_term": "kynikos（犬儒派）",
-     "note": "既存逸話 diogenes-sun（日なた）とは別の話。"
+     "note": "後世の伝記による。"
     }
    ],
    "anecdote": {
@@ -733,7 +733,7 @@
     {
      "paraphrase": "我思う、ゆえに我あり、という趣旨で知られる。",
      "original_term": "cogito ergo sum",
-     "note": "定訳に近い短句のため原語を併記し、説明は言い換え。"
+     "note": "『方法序説』の一句。"
     },
     {
      "paraphrase": "感覚も夢も疑えるが、疑っている私がいることは疑えない、という道筋。",
@@ -1416,7 +1416,7 @@
     "summary": "工場労働を自ら体験し、戦時中は食事を極端に制限して衰弱死した。",
     "fact_class": "事実"
    },
-   "cat_line": "見つめることにも、体力はいるんだね。",
+   "cat_line": "……今日は、静かに聞いておくね。",
    "source": {
     "name": "Stanford Encyclopedia of Philosophy",
     "url": "https://plato.stanford.edu/entries/simone-weil/",
@@ -1520,7 +1520,7 @@
     {
      "paraphrase": "意味は差異と先送りの中で生まれる、という趣旨を「差延」という造語で示した。",
      "original_term": "différance（差延）",
-     "note": "differenceとdeferralを重ねた造語。翻訳は定訳なし。"
+     "note": "「異なる」と「先送りする」の二つの意味をもつフランス語の動詞 différer から作った造語。"
     },
     {
      "paraphrase": "中心と周縁、話し言葉と書き言葉などの対立は、片方を優位に置く前提を含む、という読み。",

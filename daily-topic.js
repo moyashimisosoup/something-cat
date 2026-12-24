@@ -154,10 +154,12 @@
   const words=[...(!used.includes("daily-word")?[word]:[]),...candWords,...waka.filter(available)];
   const living=[...fish,...animals,...candOrgs].filter(available);
   const cats=cat.filter(available);
-  const knowledge=c.day<serial(2026,12,21)?[]:[...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="trivia"),4,31337),
+  // Unused items tie in leastRecent() and the first in the list wins, so the
+  // day's subset is itself rotated: 4:2:2 is then the real trivia:fish:philosophy ratio.
+  const knowledge=c.day<serial(2026,12,21)?[]:rotate([...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="trivia"),4,31337),
    ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="fish"),2,27183),
-   ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="philosophy"),2,16180)]
-   .map(x=>item(x.id,x.title+"の話。"+x.catLine,"knowledge",c)).filter(available);
+   ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="philosophy"),2,16180)],8,14142)
+   .map(x=>item(x.id,(x.topic||x.title)+"の話。"+x.catLine,"knowledge",c)).filter(available);
   const bands=[[30,words],[15,living],[20,calendars],[15,milestones.length?milestones:elapsed],[20,cats]].filter(([,a])=>a.length);
   let draw=hash(c.day+7919)%bands.reduce((n,[w])=>n+w,0);
   let primary=null;
@@ -185,7 +187,9 @@
  }
  function relatedLine(nodeId){
   const r=KNOWLEDGE_RELATED[nodeId];if(!r)return null;
-  const line=r.confidence==="medium"||r.type==="related"
+  // A technique is something in the poem, not another thing it is connected to.
+  const line=r.type==="uses_technique"?"猫：ここ、「"+r.other+"」なんだって。"
+   :r.confidence==="medium"||r.type==="related"
    ?"猫：「"+r.other+"」ともつながってるんだって。"
    :"猫：「"+r.other+"」ともつながってるんだ。";
   return {line,evidence:r.evidence};

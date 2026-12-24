@@ -9,31 +9,35 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
-const candidate = (items) => items.filter((i) => i.status === "candidate");
+// display_skip: the material stays in data/, but the same content is already
+// spoken elsewhere (daily word or another item), so it is not displayed.
+const candidate = (items) => items.filter((i) => i.status === "candidate" && !i.display_skip);
+// topic: short spoken name. title may be a full statement and stays the panel heading.
+const spoken = (i) => (i.topic ? { topic: i.topic } : {});
 
 const items = [];
 for (const i of candidate(read("data/trivia/trivia.json").items)) {
-  items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, reading: i.reading || null,
+  items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, ...spoken(i), reading: i.reading || null,
     category: i.category, fact: i.fact, catLine: i.cat_line,
     source: i.source ? i.source.name : null, reference: i.source ? i.source.url || null : null,
     relatedIds: i.related || [] });
 }
 for (const file of ["data/trivia/trivia-nature.json", "data/trivia/trivia-culture.json", "data/trivia/trivia-life.json"]) {
   for (const i of candidate(read(file).items)) {
-    items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, reading: i.reading || null,
+    items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, ...spoken(i), reading: i.reading || null,
       category: i.category, fact: i.fact, catLine: i.cat_line,
       source: i.source ? i.source.name : null, reference: i.source ? i.source.url || null : null,
       relatedIds: i.related || [] });
   }
 }
 for (const i of candidate(read("data/trivia/trivia-broad.json").items)) {
-  items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, reading: i.reading || null,
+  items.push({ id: "knowledge:" + i.id, pool: "trivia", title: i.title, ...spoken(i), reading: i.reading || null,
     category: i.category, fact: i.fact, catLine: i.cat_line,
     source: i.source ? i.source.name : null, reference: i.source ? i.source.url || null : null,
     relatedIds: i.related || [] });
 }
 for (const i of candidate(read("data/fish-stories.json").items)) {
-  items.push({ id: "knowledge:" + i.id, pool: "fish", title: i.title, reading: null,
+  items.push({ id: "knowledge:" + i.id, pool: "fish", title: i.title, ...spoken(i), reading: null,
     category: "魚の話・" + i.category, fact: i.fact, catLine: i.cat_line,
     source: i.source ? i.source.name : null, reference: i.source ? i.source.url || null : null,
     relatedIds: i.related || [] });

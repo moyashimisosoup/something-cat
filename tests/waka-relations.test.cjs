@@ -24,10 +24,21 @@ test("poem 55 records dual-source variant", () => {
 test("author and technique links reference real poems and carry cat notes", () => {
   for (const rel of ["data/waka-author-links.json", "data/waka-technique-links.json"]) {
     const d = read(rel);
-    assert.ok(d.items.length >= 40, rel);
+    assert.ok(d.items.length >= 35, rel);
     for (const it of d.items) {
       assert.notEqual(it.from.cardNo, it.to.cardNo);
       assert.match(it.cat_note, /つながってるんだ/);
     }
+  }
+});
+
+test("reviewed author links: Rokujo family and readable notes", () => {
+  const items = read("data/waka-author-links.json").items;
+  const pair = (a, b) => items.filter((i) => [i.from.cardNo, i.to.cardNo].sort((x, y) => x - y).join() === [a, b].join());
+  assert.deepEqual(pair(79, 84).map((i) => i.type), ["parent-child"]);
+  assert.equal(pair(75, 79).length + pair(75, 84).length, 0);
+  for (const i of items) {
+    assert.ok(i.cat_note.includes(i.to.author) && !i.cat_note.includes(i.from.author), i.id);
+    assert.ok(i.cat_note_reverse.includes(i.from.author), i.id);
   }
 });

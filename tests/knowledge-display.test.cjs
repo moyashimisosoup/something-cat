@@ -16,11 +16,11 @@ test("knowledge data contains candidate items only, never hold", () => {
     for (const i of read(p).items) if (i.status === "hold") holds.add("knowledge:" + i.id);
   }
   assert.ok(holds.size > 0);
-  assert.equal(data.items.length, 510);
+  assert.equal(data.items.length, 502);
   for (const i of data.items) assert.ok(!holds.has(i.id), i.id);
   assert.deepEqual(
     ["trivia", "fish", "philosophy"].map((pool) => data.items.filter((i) => i.pool === pool).length),
-    [401, 61, 48]);
+    [393, 61, 48]);
 });
 
 test("knowledge lookup separates fact, cat line, related edge and source", () => {
@@ -75,4 +75,37 @@ test("knowledge ids validate in stored extra history without new keys", () => {
   for (let tap = 0; tap < 40; tap++) topic.extra({ fresh: () => true });
   assert.deepEqual([...store.keys()].sort(),
     ["something-cat.daily-extra.v1", "something-cat.daily-topic.v1"]);
+});
+
+test("fish stories and philosophers really get their turn, not only trivia", () => {
+  const pool = new Map(data.items.map((i) => [i.id, i.pool]));
+  const counts = { trivia: 0, fish: 0, philosophy: 0 };
+  for (let d = 0; d < 365; d++) {
+    const at = new Date(2027, 0, 1 + d, 12).getTime();
+    const first = daily.variedCandidates(at).find((q) => q.meta.dailyForm === "knowledge");
+    counts[pool.get(first.meta.dailyTopicId)]++;
+  }
+  assert.ok(counts.trivia > counts.fish && counts.trivia > counts.philosophy, JSON.stringify(counts));
+  assert.ok(counts.fish >= 50 && counts.philosophy >= 50, JSON.stringify(counts));
+});
+
+test("knowledge keeps one voice and never shows editorial memos", () => {
+  for (const i of data.items) {
+    assert.doesNotMatch(i.catLine, /ぼく|僕|俺/, i.id);
+    assert.doesNotMatch(i.fact, /別資料で裏付け|旧説明|既存逸話|原語を併記|もあるともいわれてるんだ/, i.id);
+    assert.ok((i.topic || i.title).length <= 16, i.id + " spoken topic: " + (i.topic || i.title));
+  }
+});
+
+test("duplicated content is kept in data but not displayed", () => {
+  const shown = new Set(data.items.map((i) => i.id));
+  const skipped = ["data/trivia/trivia.json", "data/trivia/trivia-culture.json"]
+    .flatMap((p) => read(p).items).filter((i) => i.display_skip);
+  assert.equal(skipped.length, 8);
+  for (const i of skipped) assert.ok(!shown.has("knowledge:" + i.id), i.id);
+});
+
+test("a technique is described as part of the poem, not as a connected thing", () => {
+  const node = Object.keys(data.related).find((k) => k.startsWith("waka:") && data.related[k].type === "uses_technique");
+  assert.match(daily.relatedLine(node).line, /^猫：ここ、「.+」なんだって。$/);
 });
