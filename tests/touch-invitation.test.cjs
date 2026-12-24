@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const INV = require("../invitation.js");
 const POSE = require("../pose.js");
-const { createSpeechGate, createContactPulse, createTouchTracker, createSpeaker, CAT_CALLS } = require("../cat.js");
+const { createSpeechGate, createContactPulse, createTouchTracker, createSpeaker, createRestController, restWait, speechReadable, speechHold, CAT_CALLS } = require("../cat.js");
 
 function fixture({ ever = false, today = false, allowed = () => true, random = () => 0 } = {}) {
   let now = 0; const timers = [], said = [], played = [];
@@ -70,13 +70,16 @@ test("continuous contact moves by region, leans away and never repeats a clip in
   }
 });
 
-test("a readable short cat reply can be followed at once, longer speech is never cut", () => {
+test("a touch moves on only after there was time to read the line", () => {
   let now = 0; const g = createSpeechGate({ clock: () => now, random: () => 0.1 });
   g.permit(); g.display("にゃ。", "cat");
   now += 600; assert.equal(g.permit({ burst: true }), false, "still being typed or read");
-  now += 200; assert.equal(g.permit(), false, "a single touch waits"); assert.equal(g.permit({ burst: true }), "cat");
-  g.display("今日の言葉は長い。", "other");
-  for (let i = 0; i < 50; i++) { now += 200; assert.equal(g.permit({ burst: true }), false); }
+  now += 200; assert.equal(g.permit({ burst: true }), "cat");
+  const line = "今日の言葉は長い。"; g.display(line, "other"); const at = now;
+  const ready = speechReadable(line); assert.ok(ready >= 1500 && ready < speechHold(line) + 1000);
+  for (; now + 100 < at + ready;) { now += 100; assert.equal(g.permit({ burst: true }), false); assert.equal(g.permit(), false); }
+  assert.equal(g.permit({ resting: true }), false); now = at + ready; assert.equal(g.permit(), true);
+  assert.ok(speechReadable("あ".repeat(120)) >= 9000, "long stories keep their reading time");
 });
 
 test("pulses grow only during a run of touches", () => {
@@ -96,4 +99,13 @@ test("plain cat calls lead short replies without repeating within recent speech"
   const said = Array.from({ length: 20 }, () => s.catReply("tap", null));
   assert.equal(new Set(said).size, 20);
   assert.ok(said.filter((t) => CAT_CALLS.includes(t)).length >= 9, said.join(" "));
+});
+
+test("the first rest of a day comes much later and says when to come back", () => {
+  const run = (rested) => { let now = 1e6, n = 0; const r = createRestController({ clock: () => now, random: () => 0.5, restedToday: () => rested });
+    for (;;) { now += 250; n++; const x = r.touch(); if (x.kind === "rest_start") return { n, x, left: x.until - now }; } };
+  const first = run(false), later = run(true);
+  assert.ok(first.n >= later.n * 3, first.n + " " + later.n);
+  assert.ok(first.x.text.includes(restWait(first.left) + "くらい"));
+  assert.equal(restWait(20000), "20秒"); assert.equal(restWait(41000), "50秒"); assert.equal(restWait(51000), "1分"); assert.equal(restWait(61000), "2分");
 });

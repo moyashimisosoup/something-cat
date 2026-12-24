@@ -77,8 +77,11 @@ try{
  await page.waitForFunction(()=>!document.getElementById("cat").dataset.motion);
  checks.push("lazy local Pixi independent-tail renderer and neutral return");
  // Fatigue is deliberately reached by rapid touches, as in the normal app.
- for(let i=0;i<16;i++)await click(.5,.45);
+ // The first rest of a day needs more touches, and always says when to come back.
+ for(let i=0;i<80&&await cat.getAttribute("data-resting")!=="true";i++)await click(.5,.45);
  await page.waitForFunction(()=>document.getElementById("cat").dataset.pose==="rear");
+ await page.waitForFunction(()=>/[0-9]+(秒|分)くらい/.test(document.getElementById("speech").textContent),{},{timeout:25000});
+ checks.push("rest says when to come back, after any line already on screen");
  assert.equal(await page.locator("#cat-front").isVisible(),false);await page.screenshot({path:new URL("app-rear.png",dir).pathname});
  await page.reload();await page.waitForFunction(()=>document.getElementById("cat").dataset.pose==="rear");
  checks.push("rest switches to mirrored rear and persists across reload");

@@ -503,7 +503,7 @@ test("rapid taps warn then start rest; gentle spaced taps do not",()=>{
  for(let i=0;i<6;i++){now+=200;assert.equal(r.touch().normal,true);}
  now+=200;assert.equal(r.touch().kind,"rest_warning");
  for(let i=0;i<4;i++){now+=200;r.touch();}
- now+=200;const start=r.touch();assert.equal(start.kind,"rest_start");assert.equal(start.text,"やめてやめて。しばらく放っておいて。");assert.equal(start.resting,true);
+ now+=200;const start=r.touch();assert.equal(start.kind,"rest_start");assert.equal(start.text,"やめてやめて。20秒くらいしたら、また来て。");assert.equal(start.resting,true);
  r=createRestController({clock:()=>now,random:()=>0});for(let i=0;i<100;i++){now+=12000;assert.equal(r.touch().normal,true);}
 });
 test("rest survives reload and reports elapsed and remaining minutes accurately",()=>{
@@ -938,16 +938,16 @@ const {createSpeechGate}=require("../cat.js");
 test("M19 speech gate preserves visible text, permits short burst reply before ordinary cooldown",()=>{
  let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.1});
  assert.equal(g.permit(),true);g.display("長い話。","other");
- for(let i=0;i<100;i++){now+=100;assert.equal(g.permit({burst:true}),false);}
+ for(let i=0;i<12;i++){now+=100;assert.equal(g.permit({burst:true}),false);}
  g.display("");assert.equal(g.permit(),false);now+=500;
- assert.equal(g.permit({burst:true}),"cat");g.display("にゃ。","cat");now+=10000;assert.equal(g.permit({special:true}),false);
+ assert.equal(g.permit({burst:true}),"cat");g.display("にゃ。","cat");now+=600;assert.equal(g.permit({special:true}),false);
  g.display("");now+=600;assert.ok(g.permit({burst:true}));
 });
 test("M19 variable pauses and bounded misses recover even with unlucky random draws",()=>{
  let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.99});
  assert.equal(g.permit(),true);g.display("猫。");g.display("");
- now+=1000;assert.equal(g.permit(),false);
- now+=3000;assert.equal(g.permit(),false);now+=3000;assert.equal(g.permit(),false);now+=3000;assert.equal(g.permit(),true);
+ now+=600;assert.equal(g.permit(),false);
+ now+=3000;assert.equal(g.permit(),false);now+=3000;assert.equal(g.permit(),true);
 });
 const {speechHold,createContactPulse}=require("../cat.js");
 test("M19 cat murmurs are shorter and pulse is throttled even during rest",()=>{
@@ -1324,8 +1324,8 @@ test("M24 command replays an actual poem before revision; no false composition o
 
 test("M25 shorter pauses do not interrupt visible text or cut long reading time",()=>{
  let now=0;const g=createSpeechGate({clock:()=>now,random:()=>.5});
- assert.equal(g.permit(),true);g.display("長い話。","other");now+=10000;assert.equal(g.permit(),false);
- g.display("");now+=1124;assert.equal(g.permit(),false);now++;assert.equal(g.permit(),true);
+ assert.equal(g.permit(),true);g.display("長い話。","other");now+=1200;assert.equal(g.permit(),false);
+ g.display("");now+=574;assert.equal(g.permit(),false);now++;assert.equal(g.permit(),true);
  assert.equal(speechHold("にゃ。","cat"),1000);assert.equal(speechHold("猫です。"),2400);assert.equal(speechHold("あ".repeat(200)),10000);
 });
 test("M25 seeded contact speech samples retain literature and avoid touch dominance",()=>{
@@ -1556,7 +1556,7 @@ test("M28 short visit daily extra frequency under fixed seeds",()=>{
   for(let j=0;j<5;j++)speaker.next();
   if(memory.snapshot().events.filter(e=>e.meta.kind==="daily_topic"||e.meta.dailyOrigin).length>1)hits++;
  }
- console.log("M28 extra frequency",hits);assert.ok(hits>=250&&hits<=400,hits);
+ console.log("M28 extra frequency",hits);assert.ok(hits>=600&&hits<=780,hits);
 });
 
 

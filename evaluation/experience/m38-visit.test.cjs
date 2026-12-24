@@ -13,11 +13,12 @@ test("M38 presenter types, then holds, then clears at typing+hold",()=>{
 test("M38 legacy timing stays near the M37 baseline; corrected timing differs",()=>{
  const legacy=mixed(2026,{legacy:true}),corrected=mixed(2026);
  // M37 baseline was 302/688. The shared speech gate now also allows a short cat
- // reply soon after speech (docs/TOUCH_INVITATION.md), giving 297/693.
- assert.equal(legacy.spoken,297);assert.equal(legacy.silent,693);
+ // reply soon after speech and pauses less (docs/TOUCH_INVITATION.md): 335/655.
+ assert.equal(legacy.spoken,335);assert.equal(legacy.silent,655);
  // 431/559 before dispersion adoption; the adopted extra choice changes
- // the sequence (more varied daily topics), giving 438/552.
- assert.equal(corrected.spoken,438);assert.equal(corrected.silent,552);
+ // the sequence (more varied daily topics), giving 438/552; 550/440 after the
+ // 2026-12-24 request for a more talkative cat.
+ assert.equal(corrected.spoken,550);assert.equal(corrected.silent,440);
  assert.equal(corrected.spoken+corrected.silent,corrected.taps);
  assert.equal(corrected.overCap,0);assert.equal(corrected.duplicateDaily,0);
  assert.equal(corrected.missingWorld,0);
@@ -32,7 +33,7 @@ test("M38 visit scenarios keep daily ids unique and capped",()=>{
   const r=scenario("test",visits);
   assert.equal(r.summary.spoken+r.summary.silent,r.summary.taps);
   assert.equal(r.summary.visitsWithDuplicateDailyId,0);
-  assert.ok(r.summary.dailyPerVisitMax<=5);
+  assert.ok(r.summary.dailyPerVisitMax<=7);
   for(const x of r.log)assert.ok(x.spoken?x.text&&x.displayEndsAt:x.silentReason);
  }
 });
@@ -42,5 +43,5 @@ test("M38 adopted dispersion in production reduces word share without breaking c
  assert.ok(cur.extraTotal>0&&dis.extraTotal>0);
  assert.ok(dis.wordShareOfExtras<cur.wordShareOfExtras);
  assert.equal(dis.visitsWithDuplicateDailyId,0);
- assert.ok(dis.dailyPerVisitMax<=5);
+ assert.ok(dis.dailyPerVisitMax<=7);
 });
