@@ -14089,10 +14089,20 @@ function knowledgeRelated(nodeId){
  const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
  return daily?.relatedLine?daily.relatedLine(nodeId):null;
 }
-function withKnowledgeRelated(info,nodeId){
- const r=knowledgeRelated(nodeId);if(!r)return info;
+function poetRelated(nodeId){
+ const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
+ return daily?.poetLine?.(nodeId,localDay(Date.now()))||null;
+}
+// preferred: a line to show instead of the general one; never two lines at once.
+function withKnowledgeRelated(info,nodeId,preferred=null){
+ const r=preferred||knowledgeRelated(nodeId);if(!r)return info;
  return {...info,note:info.note+"\n\n"+r.line,
   source:[info.source,r.evidence?"関連の根拠："+r.evidence:null].filter(Boolean).join("／")||null};
+}
+// The meaning of the poem keeps its own link; the other parts lead to the poet.
+function wakaRelation(number,part){
+ const id="waka:p"+String(number).padStart(3,"0");
+ return [id,part===2?null:poetRelated(id)];
 }
 function lookupForSpeech(text,meta={}){
  if(!text)return null;
@@ -14115,7 +14125,7 @@ function lookupForSpeech(text,meta={}){
    note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n猫："+glossData.catNote:"")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
    source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":"")+(glossData?.source?"／"+glossData.source:""),
    credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
-   search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")},"waka:p"+String(c.wakaNumber).padStart(3,"0"));
+   search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")},...wakaRelation(c.wakaNumber,part));
  }
  if(a&&["anecdote","anecdote_immediate","anecdote_followup","anecdote_detail"].includes(meta.kind)){
   const label=ANECDOTE_REACTIONS[a.id]?.label||a.source;

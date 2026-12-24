@@ -27,7 +27,10 @@ for (const [name, n] of Object.entries(sources.anthology_counts)) {
 
 for (const rel of ["data/waka-author-links.json", "data/waka-technique-links.json"]) {
   const data = read(rel);
-  if (data.production_connected !== false) errors.push(`${rel} must stay unconnected`);
+  // Author links are shown in the waka panel (owner decision 2026-12-24); technique links are not.
+  const shown = rel.includes("author");
+  if (data.production_connected !== shown) errors.push(`${rel} production_connected must be ${shown}`);
+  if (shown && data.items.some(i => i.reviewStatus !== "reviewed")) errors.push(`${rel} shown links must be reviewed`);
   const seen = new Set();
   for (const it of data.items) {
     if (seen.has(it.id)) errors.push(`${rel} duplicate id ${it.id}`);

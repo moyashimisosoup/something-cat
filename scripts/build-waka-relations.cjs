@@ -156,7 +156,7 @@ const AUTHOR_LINKS = [
 [33,35,"cousins","紀友則と紀貫之はいとこ。"],
 [36,62,"ancestor","清原深養父は清少納言の曽祖父。"],
 [36,42,"ancestor","清原元輔は清原深養父の孫。"],
-[40,59,"adoptive-parent-child","赤染衛門は平兼盛の養女とされる。"],
+[40,59,"said-parent-child","赤染衛門は赤染時用の娘として育ち、実父は平兼盛とする説がある。"],
 [42,62,"parent-child","清少納言は清原元輔の娘。"],
 [45,50,"parent-child","藤原義孝は謙徳公（藤原伊尹）の子。"],
 [54,63,"grandparent-grandchild","左京大夫道雅は儀同三司母の孫。"],
@@ -165,27 +165,30 @@ const AUTHOR_LINKS = [
 [57,58,"parent-child","大弐三位は紫式部の娘。"],
 [71,74,"parent-child","源俊頼は大納言経信の子。"],
 [74,85,"parent-child","俊恵法師は源俊頼の子。"],
-[75,79,"parent-child","左京大夫顕輔は藤原基俊の子。"],
-[75,84,"parent-child","藤原清輔は藤原基俊の子。"],
-[79,84,"siblings","藤原顕輔と藤原清輔は兄弟。"],
+[79,84,"parent-child","藤原清輔は左京大夫顕輔の子。"],
 [83,87,"adoptive-parent-child","寂蓮法師は藤原俊成の養子（甥）。"],
 [83,97,"parent-child","権中納言定家は藤原俊成の子。"],
 [83,98,"mentor","藤原家隆は藤原俊成の門下。"],
 [83,75,"mentor","藤原俊成は藤原基俊に師事した。"],
 [83,89,"mentor","式子内親王は藤原俊成の門下の歌人。"],
 [83,91,"mentor","後京極摂政前太政大臣（九条良経）は藤原俊成の門下。"],
-[83,99,"mentor","後鳥羽院は藤原俊成の門下の歌人。"],
+[83,99,"contemporaries","後鳥羽院は晩年の藤原俊成を重んじた。"],
 [91,95,"uncle-nephew","前大僧正慈円は九条良経の叔父（九条兼実の弟）。"],
 [99,100,"parent-child","順徳院は後鳥羽院の子。"],
 [60,64,"exchange","小式部内侍の歌は、母の代作かと問うた藤原定頼への即興の返歌として知られる。"],
-[62,57,"contemporaries","清少納言と紫式部は同時代の女房歌人で、互いを意識した記録が残る。"],
+[62,57,"contemporaries","清少納言と紫式部は同時代の女房歌人で、『紫式部日記』に清少納言への評がある。"],
 [9,12,"exchange","小野小町と僧正遍昭の贈答歌が『後撰集』等に伝わる。"],
 [35,29,"colleagues","紀貫之と凡河内躬恒は『古今和歌集』の撰者仲間。"],
 [35,30,"colleagues","紀貫之と壬生忠岑は『古今和歌集』の撰者仲間。"],
-[42,36,"colleagues","清原元輔は『後撰和歌集』の撰者の一人。"],
 [55,57,"contemporaries","大納言公任と紫式部は同じ宮廷文化圏の歌人。"],
 [86,83,"contemporaries","西行法師と藤原俊成は同時代の歌人で交流があった。"],
 ];
+
+// Spoken from the panel of `self`, so the other poet is named once.
+const RELATION_LABEL = { "parent-child": "親子で", "said-parent-child": "親子かもしれない縁で", siblings: "兄弟で", ancestor: "ご先祖と子孫で",
+  cousins: "いとこ同士で", "adoptive-parent-child": "養子の縁で", "grandparent-grandchild": "祖母と孫で", mentor: "歌の師弟で",
+  "uncle-nephew": "叔父と甥で", exchange: "歌のやりとりで", contemporaries: "同じ時代に", colleagues: "歌集づくりの仲間で" };
+const authorNote = (other, type) => `「${other}とは、${RELATION_LABEL[type]}つながってるんだ。」`;
 
 const AUTHOR_SOURCES = [
   { name: "時雨の百人一首「人物図鑑」", url: "https://hyakuninisshu.com/kajin-zukan.html" },
@@ -196,15 +199,16 @@ const AUTHOR_SOURCES = [
 function buildAuthorLinks(poems) {
   const byCard = new Map(poems.map(p => [p.cardNo, p]));
   return {
-    version: 1, production_connected: false, checked_on: "2026-12-21",
+    version: 1, production_connected: true, checked_on: "2026-12-21",
     note: "作者関係は公開資料で確認できた範囲。系譜の細部に諸説あるものは confidence を下げ、保留は docs/WAKA_RELATIONS.md に記す。",
     sources: AUTHOR_SOURCES,
     items: AUTHOR_LINKS.map(([a, b, type, summary], i) => ({
       id: `author-link-${i + 1}`, type,
       from: { poemId: byCard.get(a).poemId, cardNo: a, author: byCard.get(a).author },
       to: { poemId: byCard.get(b).poemId, cardNo: b, author: byCard.get(b).author },
-      summary, confidence: "medium", reviewStatus: "unreviewed",
-      cat_note: `「${byCard.get(a).author}と${byCard.get(b).author}は、${summary.replace(/。$/, "")}ともつながってるんだ。」`,
+      summary, confidence: "medium", reviewStatus: "reviewed",
+      cat_note: authorNote(byCard.get(b).author, type),
+      cat_note_reverse: authorNote(byCard.get(a).author, type),
     })),
   };
 }
@@ -212,20 +216,20 @@ function buildAuthorLinks(poems) {
 // Technique / motif groups curated from existing notes & key_points.
 const MOTIFS = [
   ["掛詞", "うぢ（宇治／憂し）", [8]], ["掛詞", "ふる・ながめ", [9]], ["掛詞", "逢坂／逢ふ", [10, 25, 62]],
-  ["掛詞", "いなば・まつ", [16, 97]], ["掛詞", "みをつくし", [20, 88]], ["掛詞", "かれ", [28]],
-  ["掛詞", "しのぶ", [14, 39, 40, 100]], ["掛詞", "ふり（降る／古る）", [96]], ["掛詞", "なら（楢／奈良）", [98]],
+  ["掛詞", "いなば（因幡／往なば）", [16]], ["掛詞", "まつ（松／待つ）", [16, 97]], ["掛詞", "みをつくし", [20, 88]], ["掛詞", "かれ", [28]],
+  ["掛詞", "しのぶ（忍ぶ草／偲ぶ）", [100]], ["掛詞", "ふり（降る／古る）", [96]], ["掛詞", "なら（楢／奈良）", [98]],
   ["掛詞", "かひなく（甲斐なく／腕）", [67]], ["掛詞", "かりね・ひとよ", [88]], ["掛詞", "たかし・あだ波", [72]],
   ["枕詞", "あしびきの", [3]], ["枕詞", "ちはやぶる", [17]], ["枕詞", "ひさかたの", [33, 76]],
   ["枕詞", "浅茅生の", [39]], ["枕詞", "ももしき", [100]],
   ["序詞", "山鳥の尾→長々し", [3]], ["序詞", "筑波嶺→恋の淵", [13]], ["序詞", "しのぶもぢずり→乱れ", [14]],
   ["序詞", "住の江の波→よる", [18]], ["序詞", "さねかづら→くる", [25]], ["序詞", "泉川→いつ見", [27]],
   ["序詞", "篠原→しのぶ", [39]], ["序詞", "由良の舟→行方", [46]], ["序詞", "笹原→そよ", [58]],
-  ["縁語", "露・玉・糸", [37]], ["縁語", "滝・流れて・聞こえ", [55]], ["縁語", "袖・涙・色", [42, 65, 90, 92]],
+  ["縁語", "露・玉・糸", [37]], ["縁語", "滝・流れて・聞こえ", [55]], 
   ["縁語", "波・砕けて・心", [48]], ["縁語", "藻塩・焼く・焦がれる", [97]],
   ["題材", "有り明けの月", [21, 30, 31, 81]], ["題材", "竜田川の紅葉", [17, 69]], ["題材", "もみぢ", [5, 17, 26, 32, 69]],
   ["題材", "鹿の声", [5, 83]], ["題材", "袖の涙", [42, 65, 90, 92]], ["題材", "秋の夕暮れ", [70, 87]],
-  ["題材", "逢坂の関", [10, 25, 62]], ["題材", "末の松山・波", [42]], ["題材", "夜半の月", [57, 68]],
-  ["題材", "衣手・袖と雪／露", [1, 15]], ["題材", "山桜", [61, 66, 73]], ["題材", "ほととぎす", [81]],
+  ["題材", "忍ぶ恋", [39, 40, 89]], ["題材", "末の松山・波", [42]], ["題材", "夜半の月", [57, 68]],
+  ["題材", "衣手の露・雪", [1, 15]], ["題材", "桜", [61, 66, 73]], ["題材", "ほととぎす", [81]],
 ];
 
 function buildTechniqueLinks(poems) {
@@ -237,7 +241,7 @@ function buildTechniqueLinks(poems) {
         id: `technique-link-${items.length + 1}`, type, label,
         from: { poemId: byCard.get(cards[i]).poemId, cardNo: cards[i] },
         to: { poemId: byCard.get(cards[j]).poemId, cardNo: cards[j] },
-        summary: `両首とも「${label}」の${type}／題材を共有する。`,
+        summary: `両首とも「${label}」の${type}を共有する。`,
         confidence: "medium", reviewStatus: "unreviewed",
         cat_note: `「${label}で、${cards[j]}番の歌ともつながってるんだ。」`,
       });
