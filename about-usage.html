@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>記録について — 何か言う猫</title>
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="stylesheet" href="stats.css">
 <script src="usage-config.js" defer></script>
 <script src="usage.js" defer></script>
@@ -32,6 +33,10 @@
     <p>Google の Firebase に置いています。通信のとき、IPアドレスなどは Google に伝わります。1年を過ぎた記録は、管理者が統計を開いたときに消します。</p>
   </section>
   <section>
+    <h2>ホーム画面への引っ越し</h2>
+    <p>iPhone では、猫の記憶の一部をページのアドレスに入れています。ホーム画面に追加したとき、新しい猫に渡すためです。サーバーには送りません。アドレスをそのまま人に送ると、触った回数や最近のせりふなども一緒に伝わります。</p>
+  </section>
+  <section>
     <h2>止めたいとき</h2>
     <p>下のボタンで、このブラウザの記録を止められます。猫は今までどおりです。「追跡しない」設定のブラウザでは、はじめから数えていません。</p>
     <button type="button" id="toggle"></button>
@@ -46,7 +51,7 @@ addEventListener("DOMContentLoaded",()=>{
   state.textContent=!on?"今は何も記録していません。":off?"このブラウザからの記録は止まっています。":"";
   toggle.textContent=off?"記録を再開する":"記録を止める";
  }
- toggle.addEventListener("click",()=>{try{if(CAT_USAGE.optedOut(localStorage))localStorage.removeItem(CAT_USAGE.OFF_KEY);else{localStorage.setItem(CAT_USAGE.OFF_KEY,"1");localStorage.removeItem(CAT_USAGE.KEY);}}catch{}show();});
+ toggle.addEventListener("click",()=>{CAT_USAGE.setOff(localStorage,!CAT_USAGE.optedOut(localStorage));show();});
  try{show();}catch{toggle.hidden=true;state.textContent="このブラウザでは保存が使えないため、記録していません。";}
 });
 </script>

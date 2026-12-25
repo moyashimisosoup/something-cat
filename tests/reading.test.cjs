@@ -91,6 +91,9 @@ test("the page offers every mode and publishes both files",()=>{
  const root=path.join(__dirname,"..");
  assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/<script src="reading\.js" defer><\/script>\s*<script src="cat\.js"/);
  assert.match(fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),/reading\.js reading-data\.js/);
+ const stage=fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),app=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8")),page=fs.readFileSync(path.join(root,"index.html"),"utf8");
+ for(const f of [...app.icons.map(x=>x.src),"assets/icon-32.png","assets/icon-180.png"]){assert.ok(stage.includes(f),f);const b=fs.readFileSync(path.join(root,f)),size=Number(f.match(/(\d+)\.png$/)[1]);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[size,size]);}
+ for(const f of ["assets/icon-32.png","assets/icon-180.png"])assert.ok(page.includes(f),f);
  assert.deepEqual(R.MODES.map(m=>m.id),["off","kana","g1","g2","g3","g4","g5","g6","joyo"]);
 });
 test("a hundred-poets line breaks between its five phrases, in every mode",()=>{
@@ -103,10 +106,20 @@ test("a hundred-poets line breaks between its five phrases, in every mode",()=>{
  }
  const {speech,presenter}=present({mode:"g1"});presenter.show("宇宙だ");assert.ok(speech.children.every(n=>n.className!=="phrase"));
 });
+test("the cat's own tanka also breaks after its third phrase; a haiku stays as it was",()=>{
+ const poem="白い壁　小さな影が　ここにいる　空の向こうへ　ただ忘れない";
+ for(const mode of ["off","kana","g1"])for(const reduced of [false,true]){
+  const {speech,presenter}=present({mode,reduced});presenter.show(poem);
+  const kids=speech.children;assert.equal(kids.filter(n=>n.className==="phrase").length,5,mode);
+  assert.deepEqual(kids.map((n,i)=>n.classList.contains("verse-break")?i:-1).filter(i=>i>=0),[5]);
+  assert.equal(presenter.current,poem);if(mode!=="kana")assert.equal(speech.textContent,poem);
+ }
+ const {speech,presenter}=present({mode:"g1"});presenter.show("白い壁　小さな影が　ここにいる");assert.ok(speech.children.every(n=>n.className!=="phrase"));
+});
 test("primary-school furigana keeps lines five times as long; other modes do not",()=>{
  const pace=id=>R.create({storage:{getItem:()=>id,setItem(){},removeItem(){}},load:()=>Promise.resolve({grades:[],words:""})}).pace;
- for(const id of ["g1","g2","g3","g4","g5","g6"])assert.equal(pace(id),5);
- for(const id of ["off","kana","joyo"])assert.equal(pace(id),1);
+ for(const id of ["kana","g1","g2","g3","g4","g5","g6"])assert.equal(pace(id),5);
+ for(const id of ["off","joyo"])assert.equal(pace(id),1);
  const last=pace=>{const speech=dom(),jobs=[];const p=cat.createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{jobs.push(ms);return jobs.length;},cancel(){},reduced:()=>true,pace:()=>pace});p.show("にゃあ、と言う。");return jobs.at(-1);};
  assert.equal(last(5),last(1)*5);
 });

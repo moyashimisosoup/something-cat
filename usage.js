@@ -73,6 +73,7 @@ const CAT_USAGE=(()=>{
   let storage={getItem:()=>null,setItem(){}};try{storage=window.localStorage;}catch{}
   return box=createReports({config,storage,build:()=>version});
  }
+ function setOff(storage,off){try{if(off){storage.setItem(OFF_KEY,"1");storage.removeItem(KEY);}else storage.removeItem(OFF_KEY);}catch{}}
  function optedOut(storage){try{return storage.getItem(OFF_KEY)==="1";}catch{return true;}}
  // Browser glue. The cat itself never waits for, or learns about, this.
  async function start(){
@@ -104,6 +105,6 @@ const CAT_USAGE=(()=>{
   setTimeout(()=>{if(!document.hidden)send();},8000);
   setInterval(()=>{if(!document.hidden)send();},60000);
  }
- return Object.freeze({KEY,OFF_KEY,COLLECTION,REPORTS,REPORTED_KEY,reportRow,createReports,reports,write,COUNTS,KEEP_DAYS,localDate,newId,allowed,request,create,optedOut,start});
+ return Object.freeze({KEY,OFF_KEY,COLLECTION,REPORTS,REPORTED_KEY,reportRow,createReports,reports,write,COUNTS,KEEP_DAYS,localDate,newId,allowed,request,create,optedOut,setOff,start});
 })();
 if(typeof module!=="undefined")module.exports=CAT_USAGE;else if(document.getElementById("cat"))CAT_USAGE.start();

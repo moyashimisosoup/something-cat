@@ -131,8 +131,8 @@ const CAT_READING=(()=>{
    set(next){id=mode(next).id;try{if(id==="off")storage?.removeItem(KEY);else storage?.setItem(KEY,id);}catch{}
     return ready().then(ok=>{onChange(id,ok);return ok;});},
    layout:(text,options)=>layout(text,id,data,options),
-   // Primary-school furigana is read slowly: its lines stay five times as long.
-   get pace(){return mode(id).level<=6?5:1;},
+   // Hiragana and primary-school furigana are read slowly: their lines stay five times as long.
+   get pace(){return id==="kana"||mode(id).level<=6?5:1;},
    // Which explanations suit the reader; null outside the settings for children.
    get band(){const {level}=mode(id);return id==="kana"||level<=2?"low":level<=4?"mid":level<=6?"high":null;},
    // 調 is taught in the third year.

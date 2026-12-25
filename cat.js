@@ -14097,6 +14097,10 @@ function knowledgeRelated(nodeId){
  const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
  return daily?.relatedLine?daily.relatedLine(nodeId):null;
 }
+function plainNote(text){
+ const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
+ return daily?.plainNote?.(text)||text;
+}
 function poetRelated(nodeId){
  const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
  return daily?.poetLine?.(nodeId,localDay(Date.now()))||null;
@@ -14130,8 +14134,8 @@ function lookupForSpeech(text,meta={}){
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
   const glossData=(typeof module!=="undefined"&&module.exports?require("./lookup-data.js"):globalThis.CAT_LOOKUP_DATA)?.waka?.[c.wakaNumber];
   const meaning=c.lines[2]||glossData?.meaning;
-  return withKnowledgeRelated({label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介")+(glossData?.catNote?"・猫の注記":""),
-   note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n猫："+glossData.catNote:"")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
+  return withKnowledgeRelated({label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介"),
+   note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n"+plainNote(glossData.catNote):""),
    source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":"")+(glossData?.source?"／"+glossData.source:""),
    credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
    search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")},...wakaRelation(c.wakaNumber,part));
@@ -14152,10 +14156,31 @@ function lookupForSpeech(text,meta={}){
  if(fish)return {label:fish.name,category:"魚",voice:"魚の名前",note:"魚の特徴や名前の由来を検索できます。",source:null,reference:null,search:google(fish.name+" 魚")};
  return null;
 }
-function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false,reports=()=>null}={}){
+function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false,reports=()=>null,relabel=()=>{},onGuide=()=>{}}={}){
  if(!root)return {update(){},keep(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
- const credit=root.querySelector("#lookup-credit");
+ const credit=root.querySelector("#lookup-credit"),steps=root.querySelector("#lookup-guide");
+ // A picture with the place to press circled. Touching it opens a larger one.
+ let viewer=null;
+ function picture(shot){
+  const doc=root.ownerDocument,img=doc.createElement("img");img.src=shot.src;img.width=shot.width;img.height=shot.height;img.alt=shot.alt;
+  if(!shot.large){img.className="shot-icon";return img;}
+  const button=doc.createElement("button"),hint=doc.createElement("span");button.type="button";button.className="shot";hint.textContent="押すと大きくなるよ";button.append(img,hint);
+  button.addEventListener("click",()=>{
+   if(!viewer){viewer=doc.createElement("dialog");viewer.className="shot-viewer";const out=doc.createElement("button"),big=doc.createElement("img");out.type="button";out.setAttribute("aria-label","大きい画像を閉じる");out.append(big);viewer.append(out);viewer.addEventListener("click",()=>viewer.close());doc.body.append(viewer);}
+   const big=viewer.querySelector("img");big.src=shot.large;big.alt=shot.alt;viewer.showModal();
+  });
+  return button;
+ }
+ // How to put the cat on the home screen: numbered steps instead of a note and links.
+ function writeGuide(guide){
+  if(!steps)return;steps.hidden=!guide;steps.replaceChildren();if(!guide)return;
+  const doc=root.ownerDocument,list=doc.createElement("ol"),note=doc.createElement("p");
+  guide.steps.forEach((text,i)=>{const li=doc.createElement("li");li.textContent=text;
+   const shot=guide.shots?.[i];if(shot)li.append(picture(shot));
+   list.append(li);});
+  note.textContent=guide.note;steps.append(note,list);
+ }
  const report=root.querySelector("#lookup-report");
  // A small corner button: this one may be wrong. Which story it was goes to the owner, nothing else.
  function offerReport(data){
@@ -14172,7 +14197,9 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   note.replaceChildren(...nodes,data.note.slice(at));
  }
  function render(data){
-  current=data;root.hidden=!data;offerReport(data);
+  current=data;root.hidden=!data;offerReport(data);relabel(data);
+  if(data?.home){root.dataset.guide="home";label.textContent=data.label;writeGuide(data.guide);panel.scrollTop=0;return;}
+  if(root.dataset?.guide){delete root.dataset.guide;writeGuide(null);}
   reference.removeAttribute("href");search.removeAttribute("href");
   if(credit){credit.hidden=true;credit.removeAttribute("href");}
   if(!data)return;
@@ -14184,6 +14211,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   panel.scrollTop=0;
  }
  function hide(restore=false){
+  if(current?.home&&!panel.hidden)onGuide(false);
   panel.hidden=true;toggle.setAttribute("aria-expanded","false");
   render(latest);if(restore){if(latest)toggle.focus();else focusCat();}
  }
@@ -14195,7 +14223,9 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   const hadFocus=root.contains(root.ownerDocument.activeElement);
   render(data);if(hadFocus){if(data)toggle.focus();else focusCat();}
  }
- toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;const first=asked!==current;asked=current;if(introduce(first))return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
+ toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;
+  if(current.home){panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onGuide(true);return;}
+  const first=asked!==current;asked=current;if(introduce(first))return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
  close.addEventListener("click",()=>hide(true));
  report?.addEventListener("click",async()=>{
   const data=current,box=reports();if(!data||!box||report.disabled)return;
@@ -14205,8 +14235,10 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  });
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
- root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden){e.preventDefault();hide(true);}});
- return {update,keep(){kept=true;}};
+ root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden&&!viewer?.open){e.preventDefault();hide(true);}});
+ // Opened from elsewhere on the page; closing it brings the current topic back.
+ function open(data){if(!data)return;if(!panel.hidden)hide();render(data);panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus({preventScroll:true});if(data.home)onGuide(true);}
+ return {update,open,keep(){kept=true;},relabel(){relabel(current);}};
 }
 
  // M14: local observations only, never a shared-user estimate.
@@ -14833,9 +14865,10 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
    if(at>=end){const rt=make("rt");rt.dataset.ruby=parts[index].ruby;if(hidden&&i>0)rt.classList.add("speech-unrevealed");holder.appendChild(rt);step.push(rt);}
   });
   if(!phrases){speech.replaceChildren(...top);return steps;}
-  const lines=[];let phrase=null;
+  const lines=[];let phrase=null,gaps=0;
   for(const node of top){
-   if(node.textContent===" "){lines.push(node);phrase=null;continue;}
+   // The first three phrases and the last two each start their own line.
+   if(node.textContent===" "||node.textContent==="　"){if(++gaps===3)node.classList.add("verse-break");lines.push(node);phrase=null;continue;}
    if(!phrase){phrase=make("span");phrase.className="phrase";lines.push(phrase);}
    phrase.appendChild(node);
   }
@@ -14859,7 +14892,7 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   speech.classList.remove("is-pop");
   // current is always the original line; only the drawing carries a reading aid.
   current=next;
-  const phrases=WAKA_TEXTS.has(next),parts=next?layout(next,{phrases}):[],shown=parts.map(p=>p.text).join(""),ruby=parts.some(p=>p.ruby),aided=ruby||shown!==next;
+  const phrases=WAKA_TEXTS.has(next)||/^[^　]+(?:　[^　]+){4}$/u.test(next),parts=next?layout(next,{phrases}):[],shown=parts.map(p=>p.text).join(""),ruby=parts.some(p=>p.ruby),aided=ruby||shown!==next;
   speech.textContent=shown;
   speech.dataset.voice=speechStyle(next);
   speech.dataset.ruby=String(ruby);
@@ -14910,8 +14943,10 @@ if (typeof module !== "undefined") Object.assign(module.exports,{rubyFit,restWai
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
+ let guideOpen=false,laterSaid=false;
+ let homeUntil=-Infinity; // the way to the home screen stays within reach for a minute
  let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false,overflowDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);const found=lookupForSpeech(text,meta);lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onGuide:open=>{guideOpen=open;if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);if(!open&&!laterSaid){laterSaid=true;setTimeout(()=>{if(canRemark()&&!speech.textContent)remark(CAT_HOME.LATER,"home_later");},500);}},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}const found=lookupForSpeech(text,meta);if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
@@ -14954,7 +14989,7 @@ if (typeof document !== "undefined") {
  if(world&&environmentLayer){world.addEventListener("click",e=>{if(!isBlank(e.target)||performance.now()-pulledAt<350)return;if(distance.touch({direct:false}))return;blankTap();});setTimeout(idleAttempt,20000);setInterval(idleAttempt,45000);document.addEventListener("pointerdown",worldActivity,{capture:true});document.addEventListener("keydown",worldActivity,{capture:true});}
 
  // Optional furigana. The dictionary is a separate file, loaded only when it is wanted.
- const readingSelect=document.getElementById("reading-select"),readingLabel=document.getElementById("reading-label");
+ const readingPanel=document.getElementById("reading-panel"),readingToggle=document.getElementById("reading-toggle"),readingLabel=document.getElementById("reading-label");
  const reading=CAT_READING.create({storage,load:()=>new Promise((resolve,reject)=>{
   const script=document.createElement("script");script.src="reading-data.js";
   script.onload=()=>globalThis.CAT_READING_DATA?resolve(globalThis.CAT_READING_DATA):reject(new Error("reading data"));
@@ -14964,10 +14999,43 @@ if (typeof document !== "undefined") {
   if(rest.status().resting||document.hidden)return;
   presenter.show(speaker.interject(id==="off"?"いつもの字に戻した。":ok?"この字なら、読める？":"ふりがなが、見つからない。",{kind:"reading_setting"}),lastSpeechKind);
  }});
- function showReading(){if(readingSelect)readingSelect.value=reading.mode;const word=document.getElementById("lookup-word");if(word)word.textContent=reading.plainLabels?"しらべる":"調べる";if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
- if(readingSelect){
-  for(const m of CAT_READING.MODES)readingSelect.add(new Option(m.label,m.id));
-  showReading();readingSelect.addEventListener("change",()=>{reading.set(readingSelect.value);showReading();});
+ function labelLookup(data){
+  const word=document.getElementById("lookup-word");if(!word)return;
+  word.textContent=data?.home?(reading.plainLabels?CAT_HOME.KANA_LABEL:CAT_HOME.LABEL):reading.plainLabels?"しらべる":"調べる";
+ }
+ function showReading(){for(const x of readingPanel?.querySelectorAll("input")||[])x.checked=x.value===reading.mode;lookupPanel.relabel?.();if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
+ // The small print opens little cards; one closes when anything else is touched.
+ function footCard(panel,button,shut,first,before=()=>{}){
+  const open=on=>{
+   const inside=panel.contains(document.activeElement);if(on)before();
+   panel.hidden=!on;button.setAttribute("aria-expanded",String(on));
+   if(on)first()?.focus({preventScroll:true});else if(inside)button.focus({preventScroll:true});
+  };
+  button.addEventListener("click",e=>{e.preventDefault();open(panel.hidden);});
+  shut.addEventListener("click",()=>open(false));
+  document.addEventListener("pointerdown",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))open(false);},{capture:true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();open(false);}});
+  return open;
+ }
+ if(readingPanel){
+  const choices=document.getElementById("reading-choices");let closing=null;
+  for(const m of CAT_READING.MODES){
+   const label=document.createElement("label"),input=document.createElement("input"),name=document.createElement("span");
+   input.type="radio";input.name="reading";input.value=m.id;name.textContent=m.label;label.append(input,name);choices.append(label);
+  }
+  const openReading=footCard(readingPanel,readingToggle,document.getElementById("reading-close"),()=>choices.querySelector("input:checked"));
+  showReading();
+  choices.addEventListener("change",e=>{reading.set(e.target.value);showReading();});
+  // A finger chooses once and is done; arrow keys may keep moving through the list.
+  choices.addEventListener("click",e=>{if(e.detail>0){clearTimeout(closing);closing=setTimeout(()=>openReading(false),420);}});
+ }
+ const recordPanel=document.getElementById("record-panel"),recordLink=document.getElementById("usage-notice");
+ if(recordPanel&&recordLink){ // the link itself appears only once usage.js has started
+  const stop=document.getElementById("record-stop"),state=document.getElementById("record-state"),move=document.getElementById("record-home"),shut=document.getElementById("record-close");
+  const show=()=>{const off=CAT_USAGE.optedOut(storage);state.hidden=!off;stop.textContent=off?"記録を再開する":"記録を止める";move.hidden=!home?.card()||CAT_HOME_PAGE.standalone;};
+  const openRecord=footCard(recordPanel,recordLink,shut,()=>shut,show);
+  stop.hidden=!storage;stop.addEventListener("click",()=>{CAT_USAGE.setOff(storage,!CAT_USAGE.optedOut(storage));show();});
+  move.addEventListener("click",()=>{openRecord(false);lookupPanel.open(home.card());});
  }
  reading.ready();
  const liveSpeech=document.getElementById("speech-live"),speechGate=createSpeechGate({clock:()=>performance.now()});
@@ -14999,12 +15067,23 @@ if (typeof document !== "undefined") {
  const commandUses=()=>Object.fromEntries(Object.entries(metaMemory.snapshot().commands||{}).map(([id,row])=>[id,row.used||0]));
  const requests=CAT_REQUESTS.createCounter({clock:()=>performance.now()}),offers=CAT_REQUESTS.createOffers({used:commandUses,opening,
   secrets:()=>{const uses=commandUses();return ALL_TOUCH_COMMANDS.filter(q=>!q.cards&&!uses[q.id]&&speaker.fresh(q.hint));}});
+ // Living on the home screen: asked of people who came back, never on a first day.
+ const home=typeof CAT_HOME==="undefined"?null:CAT_HOME.create({storage,fresh:speaker.fresh,device:CAT_HOME_PAGE.device,standalone:CAT_HOME_PAGE.standalone});
+ window.addEventListener("appinstalled",()=>home?.installed());
+ const askHome=text=>{homeUntil=performance.now()+60000;holdAfter=true;presenter.show(speaker.interject(text,{kind:"home_invite"}),lastSpeechKind);holdAfter=false;afterLine=home.together();};
+ // Touched before it could speak, the cat tells of the move at the next pause.
+ if(home?.news()){const wait=setInterval(()=>{
+  if(speech.textContent||!canRemark())return;
+  clearInterval(wait);presenter.show(speaker.interject(home.news(),{kind:"home_arrived"}),lastSpeechKind);home.told();
+ },1200);}
+ if(globalThis.CAT_HOME_PAGE){const carry=()=>{if(!document.hidden)CAT_HOME_PAGE.carry(guideOpen);};carry();setInterval(carry,15000);window.addEventListener("blur",carry);}
  const offerMeta=o=>({kind:"request_offer",sequenceHint:o.id});
  let offerTimer=null;
  function waitToOffer(){
   clearTimeout(offerTimer);
   offerTimer=setTimeout(()=>{
-   if(performance.now()-lastActivityAt<8000||speech.textContent||!worldIsQuiet()||!canRemark()||environment.current())return;
+   if(performance.now()-lastActivityAt<8000||performance.now()<homeUntil||speech.textContent||!worldIsQuiet()||!canRemark()||environment.current())return;
+   const wish=home?.ask();if(wish){askHome(wish);return;}
    const o=offers.idle();if(o)presenter.show(speaker.interject(o.text,offerMeta(o)),lastSpeechKind);
   },9000);
  }
@@ -15173,6 +15252,8 @@ if (typeof document !== "undefined") {
   if(left<=full-2){cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
  }
  if(permit===true&&reaction.kind==="normal"&&reaction.normal&&!answerBack&&!speaker.waiting&&!context.near){
+  const wish=home?.turn();
+  if(wish){askHome(wish);cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
   const o=offers.turn();
   if(o){presenter.show(speaker.interject(o.text,offerMeta(o)),lastSpeechKind);cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
  }

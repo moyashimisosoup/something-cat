@@ -23,16 +23,16 @@ test("knowledge data contains candidate items only, never hold", () => {
     [393, 61, 49]);
 });
 
-test("knowledge lookup separates fact, cat line, related edge and source", () => {
+test("knowledge lookup explains the fact, one related edge and source, without the cat's line", () => {
   const item = data.items.find((i) => data.related[i.id]);
   const info = daily.lookup({ kind: "daily_topic", dailyForm: "knowledge", dailyTopicId: item.id });
   assert.equal(info.label, item.title);
   assert.ok(info.note.includes(item.fact));
-  assert.ok(info.note.includes("猫：" + item.catLine));
-  assert.match(info.note, /ともつながってるんだ/);
+  assert.ok(!info.note.includes(item.catLine));
+  assert.match(info.note, /関連：「/);
   assert.match(info.search, /^https:\/\/www\.google\.com\/search\?q=/);
   // Exactly one related line.
-  assert.equal(info.note.split("ともつながってるんだ").length - 1, 1);
+  assert.equal(info.note.split("関連：").length - 1, 1);
 });
 
 test("related line is one edge with evidence kept in the source field", () => {
@@ -127,5 +127,5 @@ test("duplicated content is kept in data but not displayed", () => {
 
 test("a technique is described as part of the poem, not as a connected thing", () => {
   const node = Object.keys(data.related).find((k) => k.startsWith("waka:") && data.related[k].type === "uses_technique");
-  assert.match(daily.relatedLine(node).line, /^猫：ここ、「.+」なんだって。$/);
+  assert.match(daily.relatedLine(node).line, /^歌の技法：「.+」$/);
 });

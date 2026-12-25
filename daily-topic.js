@@ -176,30 +176,33 @@
   if(exact&&["birthday","anniversary"].includes(exact.meta.dailyForm))return exact;
   return variedCandidates(at,[],recent)[0]||null;
  }
+ // The note explains; the cat keeps its own words for the bubble. What a remark
+ // says about the matter itself (another reading, a relative) is stated plainly.
+ function plainNote(text){
+  return text.replace(/」ともいわれてるんだ。$/,"」ともいいます。").replace(/(?:んだ|(だ))ともいわれてるんだ。$/,(all,da)=>(da||"")+"とする説もあります。").replace(/てる(?=[とのを、]|$)/g,"ている");
+ }
  function noteLookup(entry,label,category,voice,search){
   const lines=[];
   if(entry.reading)lines.push("読み："+entry.reading);
   if(entry.summary)lines.push(entry.summary);
   if(entry.example)lines.push("例："+entry.example);
-  if(entry.catNote)lines.push("猫："+entry.catNote);
-  return {label,category,voice:entry.catNote?voice+"・猫の注記":voice,note:lines.join("\n\n"),
+  if(entry.catNote)lines.push(plainNote(entry.catNote));
+  return {label,category,voice,note:lines.join("\n\n"),
    source:entry.source||null,reference:entry.reference||null,search};
  }
  function relatedLine(nodeId){
   const r=KNOWLEDGE_RELATED[nodeId];if(!r)return null;
   // A technique is something in the poem, not another thing it is connected to.
-  const line=r.type==="uses_technique"?"猫：ここ、「"+r.other+"」なんだって。"
-   :r.confidence==="medium"||r.type==="related"
-   ?"猫：「"+r.other+"」ともつながってるんだって。"
-   :"猫：「"+r.other+"」ともつながってるんだ。";
+  const line=r.type==="uses_technique"?"歌の技法：「"+r.other+"」"
+   :"関連：「"+r.other+"」";
   return {line,evidence:r.evidence};
  }
  // One relative, teacher or friend of the poet a day. The records are secondary
- // sources, so the cat reports them as hearsay.
+ // sources, named in the source field.
  function poetLine(nodeId,day=0){
   const list=KNOWLEDGE?.authors?.[nodeId];if(!list?.length)return null;
   const p=list[((day%list.length)+list.length)%list.length];
-  return {line:"猫："+p.line.replace(/んだ。$/,"んだって。"),evidence:p.summary};
+  return {line:p.line.replace(/^(.+?)とは、(.+?)[でに]つながってるんだ。$/,"関連：$1（$2）"),evidence:p.summary};
  }
  function withRelated(info,nodeId){
   const r=relatedLine(nodeId);if(!r)return info;
@@ -210,7 +213,7 @@
   if(meta?.kind==="daily_topic"&&meta.dailyForm==="knowledge"||["trivia","trivia_comment"].includes(meta?.kind)){
    const id=meta.kind==="daily_topic"?meta.dailyTopicId:meta.knowledgeId,x=KNOWLEDGE_ITEMS.find(y=>y.id===id);
    if(x)return withRelated({label:x.title,category:x.category,voice:"猫の豆知識",
-    note:(x.reading?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,
+    note:(x.reading?"読み："+x.reading+"\n\n":"")+x.fact,
     source:x.source,reference:x.reference,
     search:"https://www.google.com/search?q="+encodeURIComponent(x.title)},x.id);
   }
@@ -389,5 +392,5 @@
   }
   return {next,extra};
  }
- return Object.freeze({KEY,EXTRA_KEY,KNOWLEDGE_ITEMS,relatedLine,poetLine,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
+ return Object.freeze({KEY,EXTRA_KEY,KNOWLEDGE_ITEMS,plainNote,relatedLine,poetLine,EXTRA_LIMIT,EXTRA_GAP,EXTRA_CHANCE,FIRST_EXTRA_GAP,FIRST_EXTRA_CHANCE,TOPICS,civil,choose,select,wordFor,lookup,reaction,dream,echoLookup,bonusCandidates,variedCandidates,create});
 });
