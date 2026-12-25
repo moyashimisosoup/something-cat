@@ -256,10 +256,15 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
  const byKind=Object.freeze({wonder:Object.freeze(WONDERS),culture:Object.freeze(CULTURE),creature:Object.freeze(CREATURES)}),NOTES=new Map([...WONDERS,...CULTURE,...CREATURES].map(x=>[x.id,x])),PUZZLES=new Map(RIDDLES.map(x=>[x.id,x]));
  const pick=(a,random)=>a[Math.min(a.length-1,Math.floor(random()*a.length))];
  // quiz: how often it asks "do you want to know?" first and waits for a touch. doubts: what it may add.
+ const measures=()=>typeof module!=="undefined"&&module.exports?require("./measures.js"):globalThis.CAT_MEASURES;
+ // Four tellings in five of a story with a size go on to compare it with something.
+ const COMPARE_RATE=.8;
  function utterance(kind,{random=Math.random,fresh=()=>true,quiz=0,doubts=()=>[]}={}){
   const list=(byKind[kind]||[]).filter(x=>fresh(x.text));if(!list.length)return null;
   const x=pick(list,random),meta={kind:"trivia",trivia:kind,knowledgeId:x.id};
   const aside=random()<.6&&fresh(x.catLine)?[{text:x.catLine,meta:{...meta,kind:"trivia_comment"}}]:[];
+  const amount=measures()?.AMOUNTS.has(x.id)&&random()<COMPARE_RATE?measures().compare(x.id,{random,fresh}):null;
+  if(amount)aside.unshift({text:amount.text,meta:{...meta,kind:"trivia_comment",measure:amount.measure}});
   if(x.ask&&quiz>0&&fresh(x.ask)&&random()<quiz){const step=(text,step)=>({text,meta:{...meta,step}});
    return {next:x.ask,meta:step("","ask").meta,follow:[...doubts().map(line=>step(line,"ask")),step(x.text,"answer"),...aside]};}
   return {next:x.text,meta,follow:aside};
@@ -277,8 +282,10 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
    return {label:"なぞなぞ",category:"なぞなぞ",voice:"猫のなぞなぞ",note:x.question+"\n\n"+(asked?"答えは、猫をさわると言います。":"答え："+x.answer),source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent("なぞなぞ")};
   }
   const x=["trivia","trivia_comment"].includes(meta?.kind)?NOTES.get(meta.knowledgeId):null;if(!x)return null;
+  const sum=meta.measure?measures()?.explain(x.id,meta.measure):null;
+  if(sum)return {factId:x.id+"/"+meta.measure,label:sum.label,category:sum.category,voice:x.title,note:sum.note,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(sum.search)};
   if(meta.step==="ask")return {label:x.ask,category:x.category,voice:"猫の問いかけ",note:"答えは、猫をさわると言います。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(x.ask.replace(/、?[知聞]りたい？$|、聞きたい？$/,""))};
-  return {label:x.title,category:x.category,voice:"猫の豆知識",note:(x.reading&&x.reading!==x.title?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(x.title)};
+  return {factId:x.id,label:x.title,category:x.category,voice:"猫の豆知識",note:(x.reading&&x.reading!==x.title?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(x.title)};
  }
  const NAMED=Object.freeze(CREATURES.filter(x=>/(filefish|angler|hagoromo|otohime|nise-furai|false-cleaner|ojisan|ukkari-kasago|lumpsucker|barreleye|goblin-shark)$/.test(x.id))),NAMES=new Set(NAMED.map(x=>x.title));
  // Its name in an enormous voice, and then the reason to care.

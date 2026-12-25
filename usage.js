@@ -1,7 +1,7 @@
 /* Anonymous daily counts, one record per browser and day. No words, no positions,
    no times of day. Nothing runs unless usage-config.js names a project. */
 const CAT_USAGE=(()=>{
- const KEY="something-cat.usage.v1",OFF_KEY=KEY+".off",META_KEY="something-cat.meta.v1",COLLECTION="cat_stats_days";
+ const KEY="something-cat.usage.v1",OFF_KEY=KEY+".off",META_KEY="something-cat.meta.v1",COLLECTION="cat_stats_days",REPORTS="cat_reports",REPORTED_KEY="something-cat.reported.v1";
  const COUNTS=Object.freeze(["touch","speech","quiet","rest","lookup","search"]),KEEP_DAYS=365,MAX_SECONDS=6*3600,SILENT_RUN=3;
  const int=(n,max=100000)=>Number.isSafeInteger(n)&&n>0?Math.min(n,max):0;
  const localDate=at=>{const d=new Date(at);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
@@ -14,8 +14,9 @@ const CAT_USAGE=(()=>{
  function fieldsOf(row){
   return Object.fromEntries(Object.entries(row).map(([k,v])=>[k,k==="expiresAt"?{timestampValue:v}:typeof v==="number"?{integerValue:String(v)}:{stringValue:v}]));
  }
- function request(config,id,row){
-  const root="projects/"+config.projectId+"/databases/(default)/documents",name=root+"/"+COLLECTION+"/"+id+"_"+row.day;
+ function request(config,id,row){return write(config,COLLECTION+"/"+id+"_"+row.day,row);}
+ function write(config,path,row){
+  const root="projects/"+config.projectId+"/databases/(default)/documents",name=root+"/"+path;
   // text/plain keeps this a simple request, so it can still leave while the page closes.
   return ["https://firestore.googleapis.com/v1/"+root+":commit?key="+encodeURIComponent(config.apiKey),
    {method:"POST",keepalive:true,credentials:"omit",headers:{"Content-Type":"text/plain"},body:JSON.stringify({writes:[{update:{name,fields:fieldsOf(row)}}]})}];
@@ -49,11 +50,35 @@ const CAT_USAGE=(()=>{
   }
   return {open,touch,spoke,seconds,row,get id(){return state?.id;}};
  }
+ // "This may be wrong": one story and the line the cat said. It carries no visitor id,
+ // and leaves only when the button is pressed, whatever was chosen about counting.
+ const itemOf=data=>String(data.factId||data.category+"："+data.label).slice(0,120);
+ function reportRow(data,{clock=Date.now,build="unknown"}={}){
+  return {v:1,day:localDate(clock()),build:String(build).slice(0,12),item:itemOf(data),line:String(data.spoken||"").slice(0,200),state:"new",expiresAt:new Date(clock()+KEEP_DAYS*86400000).toISOString()};
+ }
+ function createReports({config,storage,build=()=>"unknown",clock=Date.now,makeId=newId,post=(...a)=>fetch(...a)}){
+  let sent;try{sent=JSON.parse(storage.getItem(REPORTED_KEY)||"[]");}catch{}
+  if(!Array.isArray(sent))sent=[];
+  return {has:data=>sent.includes(itemOf(data)),
+   async send(data){
+    try{const res=await post(...write(config,REPORTS+"/"+makeId(),reportRow(data,{clock,build:build()})));if(!res.ok)return false;}catch{return false;}
+    sent=[...sent.filter(x=>x!==itemOf(data)),itemOf(data)].slice(-200);try{storage.setItem(REPORTED_KEY,JSON.stringify(sent));}catch{}
+    return true;
+   }};
+ }
+ let box=null,version="unknown";
+ function reports(){
+  if(box)return box;const config=globalThis.CAT_USAGE_CONFIG;
+  if(!config?.projectId||!config.apiKey||!config.hosts.includes(location.hostname)||navigator.webdriver)return null;
+  let storage={getItem:()=>null,setItem(){}};try{storage=window.localStorage;}catch{}
+  return box=createReports({config,storage,build:()=>version});
+ }
  function optedOut(storage){try{return storage.getItem(OFF_KEY)==="1";}catch{return true;}}
  // Browser glue. The cat itself never waits for, or learns about, this.
  async function start(){
   const config=globalThis.CAT_USAGE_CONFIG;if(!config?.projectId)return;
   const notice=document.getElementById("usage-notice");if(notice)notice.hidden=false;
+  fetch("version.json").then(r=>r.json()).then(v=>{version=String(v.commit).slice(0,7);}).catch(()=>{});
   let storage;try{storage=window.localStorage;}catch{return;}
   const may=()=>allowed({config,hostname:location.hostname,navigator,off:optedOut(storage)});
   if(!may())return;
@@ -79,6 +104,6 @@ const CAT_USAGE=(()=>{
   setTimeout(()=>{if(!document.hidden)send();},8000);
   setInterval(()=>{if(!document.hidden)send();},60000);
  }
- return Object.freeze({KEY,OFF_KEY,COLLECTION,COUNTS,KEEP_DAYS,localDate,newId,allowed,request,create,optedOut,start});
+ return Object.freeze({KEY,OFF_KEY,COLLECTION,REPORTS,REPORTED_KEY,reportRow,createReports,reports,write,COUNTS,KEEP_DAYS,localDate,newId,allowed,request,create,optedOut,start});
 })();
 if(typeof module!=="undefined")module.exports=CAT_USAGE;else if(document.getElementById("cat"))CAT_USAGE.start();

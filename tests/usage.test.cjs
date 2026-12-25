@@ -62,11 +62,16 @@ test("the report counts people, touches and days without inventing values", () =
 
 test("the owner's visit reads recent records and removes only those over a year old", async (t) => {
   const calls = [], name = "projects/p/databases/(default)/documents/cat_stats_days/abcdefghijklmnopqrst_2025-01-01";
-  t.mock.method(globalThis, "fetch", async (url, init) => { calls.push([url.split(":").at(-1), JSON.parse(init.body)]); return { ok: true, json: async () => [{ document: { name, fields: {} } }] }; });
+  const report = "projects/p/databases/(default)/documents/cat_reports/abcdefghijklmnopqrst";
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    const body = JSON.parse(init.body); calls.push([url.split(":").at(-1), body]);
+    const from = body.structuredQuery?.from[0].collectionId; return { ok: true, json: async () => [{ document: { name: from === "cat_reports" ? report : name, fields: {} } }] };
+  });
   assert.deepEqual(await S.fetchRows(config, "t", "2026-09-26"), { rows: [], full: false });
-  assert.equal(await S.removeExpired(config, "t", "2026-12-24"), 1);
+  assert.equal(await S.removeExpired(config, "t", "2026-12-24"), 2);
   const f = calls[1][1].structuredQuery.where.fieldFilter;
-  assert.deepEqual([f.op, f.value.stringValue], ["LESS_THAN", "2025-12-22"]); assert.deepEqual(calls[2], ["commit", { writes: [{ delete: name }] }]);
+  assert.deepEqual([f.op, f.value.stringValue], ["LESS_THAN", "2025-12-22"]); assert.deepEqual(calls[2][1].structuredQuery.where, calls[1][1].structuredQuery.where);
+  assert.deepEqual(calls[3], ["commit", { writes: [{ delete: name }, { delete: report }] }]);
 });
 
 test("report and notice pages are published; the report is not linked or indexed", () => {
@@ -75,4 +80,24 @@ test("report and notice pages are published; the report is not linked or indexed
   assert.doesNotMatch(read("index.html"), /stats\.html/); assert.match(read("stats.html"), /noindex/);
   assert.match(read("index.html"), /id="usage-notice"[^>]* hidden/);
   assert.doesNotMatch(read("stats.js"), /innerHTML/);
+});
+
+test("a report names one story and the line, never the visitor, and is sent once", async () => {
+  const s = store(), calls = [], data = { factId: "wonder:baikal/whisker", category: "x", label: "y", spoken: "猫のヒゲでいうと、2.8万本ぶんの深さだよ。" };
+  let ok = false; const r = U.createReports({ config, storage: s, build: () => "abc1234", post: async (...a) => { calls.push(a); return { ok }; } });
+  assert.equal(await r.send(data), false); assert.equal(r.has(data), false);
+  ok = true; assert.equal(await r.send(data), true); assert.equal(r.has(data), true);
+  assert.equal(U.createReports({ config, storage: s }).has(data), true);
+  const doc = JSON.parse(calls[1][1].body).writes[0].update, back = S.parseReport(doc);
+  assert.deepEqual(Object.keys(doc.fields).sort(), ["build", "day", "expiresAt", "item", "line", "state", "v"]);
+  assert.deepEqual([back.item, back.line, back.build, back.state], [data.factId, data.spoken, "abc1234", "new"]);
+  const broken = U.createReports({ config, storage: store(), post: async () => { throw new Error("offline"); } });
+  assert.equal(await broken.send(data), false);
+});
+
+test("reports about the same story are read together, unchecked ones first", () => {
+  const r = (item, state, day) => ({ name: item + day, item, line: item + "の話", state, day, build: "a" });
+  const g = S.groupReports([r("a", "right", "2026-12-25"), r("b", "new", "2026-12-26"), r("b", "fixed", "2026-12-27")]);
+  assert.deepEqual(g.map((x) => [x.item, x.count, x.state, x.names.length]), [["b", 2, "new", 1], ["a", 1, "right", 0]]);
+  assert.match(S.reportText(g), /^- b（2件/); assert.equal(S.parseReport({ name: "x", fields: {} }), null);
 });

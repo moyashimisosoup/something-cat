@@ -192,6 +192,9 @@ body { margin: 0; }
 #lookup-note{white-space:pre-line}
 .lookup-panel a{display:flex;align-items:center;min-height:44px;color:#514d45;text-decoration:underline;text-underline-offset:3px}
 .lookup-panel small{display:block}
+.lookup-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lookup-report{font:inherit;font-size:11px;color:#72685c;background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer;text-align:right;white-space:nowrap;touch-action:manipulation}
+#lookup-report:disabled{cursor:default}
 .lookup button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
 
 /* Local, licensed retro Japanese face: only the cat's normal speech. */
