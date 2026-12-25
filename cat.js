@@ -14830,7 +14830,7 @@ if (typeof document !== "undefined") {
  const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
- function worldIsQuiet(){return !document.hidden&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
+ function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
  window.CAT_WORLD_CONTEXT=()=>({panelOpen:document.getElementById("lookup-panel")?.hidden===false,catSpeaking:!!speech.textContent,commandPending:!!commandPending,chainPending:dialogue.phase==="wait",resting:rest.status().resting,environmentActive:!!environment.current(),environmentMouseActive:environment.current()?.kind==="mouse",msSinceInteraction:performance.now()-lastActivityAt});
  function cancelPendingEnvironment(){if(!environmentPending)return;const p=environmentPending;environmentPending=null;clearTimeout(p.timer);environment.discard(p.id);pose.cancel();}
  function worldActivity(){lastActivityAt=performance.now();cancelPendingEnvironment();}
@@ -14866,7 +14866,8 @@ if (typeof document !== "undefined") {
   environmentTimer=setTimeout(remove,Math.max(0,v.until-Date.now()));
  }
  function blankTap(){if(!environmentLayer||!worldIsQuiet())return;const reaction=environment.spawn({resting:rest.status().resting});if(reaction&&window.CAT_EVOLVING_WORLD_PROD?.shouldSuppressEnvironmentMouse(reaction.event.kind)){environment.discard(reaction.event.id);return;}showEnvironment(reaction);}
- if(world&&environmentLayer){world.addEventListener("click",e=>{if(e.target===world||e.target===environmentLayer||e.target.classList?.contains("cat-place"))blankTap();});setTimeout(idleAttempt,20000);setInterval(idleAttempt,45000);document.addEventListener("pointerdown",worldActivity,{capture:true});document.addEventListener("keydown",worldActivity,{capture:true});}
+ const isBlank=target=>target===world||target===environmentLayer||target===stage||!!target?.classList?.contains("cat-place");
+ if(world&&environmentLayer){world.addEventListener("click",e=>{if(!isBlank(e.target)||performance.now()-pulledAt<350)return;if(distance.touch({direct:false}))return;blankTap();});setTimeout(idleAttempt,20000);setInterval(idleAttempt,45000);document.addEventListener("pointerdown",worldActivity,{capture:true});document.addEventListener("keydown",worldActivity,{capture:true});}
 
  // Optional furigana. The dictionary is a separate file, loaded only when it is wanted.
  const readingSelect=document.getElementById("reading-select"),readingLabel=document.getElementById("reading-label");
@@ -14890,6 +14891,47 @@ if (typeof document !== "undefined") {
  const director=CAT_DIRECTOR.create({play:pose.playClip,stop:()=>pose.cancel(),allowed:input=>!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rest.status().resting&&environment.current()?.id===input.id});
  // The rest may begin while a long line is on screen; say when to come back after it.
  function sayRestLine(){const s=rest.status();if(!restLineDue||speech.textContent)return;restLineDue=false;if(!s.resting||document.hidden)return;presenter.show(speaker.interject(restStartLine(s.until-Date.now()),{kind:"rest_start"}),lastSpeechKind);}
+ // Pulling the empty space, and the rare times the cat is far away or very near.
+ const place=cat.closest(".cat-place"),stage=document.getElementById("cat-stage"),calm=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const pull=CAT_PRESENCE.createPull({fresh:speaker.fresh});let pulling=null,pulledAt=-Infinity,wheelTimer=null;
+ const distance=CAT_PRESENCE.createDistance({fresh:speaker.fresh,
+  allowed:()=>!document.hidden&&!calm()&&!rest.status().resting&&!commandPending&&!pulling&&dialogue.phase!=="wait"&&dialogue.phase!=="prompt"&&!environment.current()&&document.getElementById("lookup-panel")?.hidden!==false,
+  move:(to,{quiet})=>{director.cancel();
+   if(to==="home"){presenter.show("");delete place.dataset.distance;if(quiet)delete stage.dataset.distance;else stage.dataset.distance="home";}
+   else{presenter.show("");place.dataset.distance=to;stage.dataset.distance=to;}},
+  say:(text,meta)=>{if(!document.hidden&&!rest.status().resting)presenter.show(speaker.interject(text,meta),lastSpeechKind);}
+ });
+ function setPull(dy){
+  const s=calm()?null:pull.shape(dy,{resting:rest.status().resting});
+  if(!s){delete stage.dataset.pull;return;}
+  delete stage.dataset.distance;stage.dataset.pull=s.side;stage.style.setProperty("--pull-x",s.x.toFixed(3));stage.style.setProperty("--pull-y",s.y.toFixed(3));
+ }
+ function endPull(dy,speak=true){
+  delete stage.dataset.pull;
+  if(Math.abs(dy)>=CAT_PRESENCE.START)pulledAt=performance.now();
+  if(!speak||commandPending||dialogue.phase==="wait")return;
+  const resting=rest.status().resting,line=pull.release(dy,{resting});
+  if(line&&speechGate.permit({special:true,resting}))presenter.show(speaker.interject(line.text,{kind:line.kind,...(line.tone?{tone:line.tone}:{})}),lastSpeechKind);
+ }
+ const zoomed=()=>(window.visualViewport?.scale||1)>1.01;
+ window.visualViewport?.addEventListener("resize",()=>{if(zoomed())world.dataset.zoomed="true";else delete world.dataset.zoomed;});
+ world.addEventListener("pointerdown",e=>{
+  if(pulling&&e.pointerId!==pulling.id){pulling=null;endPull(0,false);return;}
+  if(e.isPrimary===false||e.button!==0||!isBlank(e.target)||distance.where!=="home"||zoomed())return;
+  pulling={id:e.pointerId,y:e.clientY,dy:0};
+ });
+ window.addEventListener("pointermove",e=>{if(pulling?.id!==e.pointerId)return;pulling.dy=e.clientY-pulling.y;setPull(pulling.dy);});
+ window.addEventListener("pointerup",e=>{if(pulling?.id!==e.pointerId)return;const {dy}=pulling;pulling=null;endPull(dy);});
+ window.addEventListener("pointercancel",e=>{if(pulling?.id!==e.pointerId)return;pulling=null;endPull(0,false);});
+ // Safari may still bounce the page; one finger already pulling the cat keeps it still.
+ world.addEventListener("touchmove",e=>{if(pulling&&e.touches.length===1&&e.cancelable)e.preventDefault();},{passive:false});
+ // A wheel or trackpad has no release, so a short pause counts as letting go.
+ let wheelY=0;
+ world.addEventListener("wheel",e=>{
+  if(e.ctrlKey||pulling||distance.where!=="home"||zoomed()||e.target.closest?.(".lookup"))return;
+  wheelY=Math.max(-260,Math.min(260,wheelY-e.deltaY*(e.deltaMode===1?16:1)*.5));setPull(wheelY);
+  clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{const dy=wheelY;wheelY=0;endPull(dy);},160);
+ },{passive:true});
  const nextVisit=CAT_NEXT_VISIT.create({events:memory.snapshot().events,fresh:speaker.fresh});
  function clearCommand(){if(commandTimer!==null)clearTimeout(commandTimer);commandTimer=null;commandPending=null;}
  function resetDialogue(){if(quietTimer!==null)clearTimeout(quietTimer);quietTimer=null;quietMiss=null;dialogue.reset();}
@@ -14901,9 +14943,9 @@ if (typeof document !== "undefined") {
  }
  function startQuiet(){const delay=dialogue.begin("quiet_wait");quietTimer=setTimeout(()=>{quietTimer=null;if(document.hidden||rest.status().resting){resetDialogue();return;}const id=dialogue.poll();if(id)queueCommand(id);},delay+15);}
  function scheduleCommand(){if(commandPending&&commandTimer===null&&!speech.textContent)commandTimer=setTimeout(deliverCommand,650);}
- function syncPose(){const s=rest.status();if(s.resting){director.cancel();touchSequence.reset();clearCommand();resetDialogue();}cat.dataset.resting=String(s.resting);pose.setResting(s.resting);if(restTimer!==null)clearTimeout(restTimer);restTimer=s.resting?setTimeout(syncPose,Math.max(50,Math.min(2147483647,s.until-Date.now()+50))):null;}
- syncPose();window.addEventListener("storage",e=>{if(e.key===REST_KEY)syncPose();});document.addEventListener("visibilitychange",()=>{if(document.hidden){cancelPendingEnvironment();touchSequence.reset();clearCommand();resetDialogue();director.cancel();pose.cancel();presenter.finishTyping();}else syncPose();});
- setInterval(()=>{if(!document.hidden){syncPose();if(!director.active)pose.trigger({trigger:"idle",mood:memory.mood()});}},30000);
+ function syncPose(){const s=rest.status();if(s.resting){distance.home({quiet:true});director.cancel();touchSequence.reset();clearCommand();resetDialogue();}cat.dataset.resting=String(s.resting);pose.setResting(s.resting);if(restTimer!==null)clearTimeout(restTimer);restTimer=s.resting?setTimeout(syncPose,Math.max(50,Math.min(2147483647,s.until-Date.now()+50))):null;}
+ syncPose();window.addEventListener("storage",e=>{if(e.key===REST_KEY)syncPose();});document.addEventListener("visibilitychange",()=>{if(document.hidden){distance.home({quiet:true});cancelPendingEnvironment();touchSequence.reset();clearCommand();resetDialogue();director.cancel();pose.cancel();presenter.finishTyping();}else syncPose();});
+ setInterval(()=>{if(!document.hidden){syncPose();if(worldIsQuiet()&&distance.idle())return;if(!director.active)pose.trigger({trigger:"idle",mood:memory.mood()});}},30000);
  // Before the first touch only: a small movement and a mumble, then ordinary silence.
  const invitation=CAT_INVITATION.create({
   play:clip=>pose.playClip(clip),fresh:speaker.fresh,
@@ -14924,7 +14966,9 @@ if (typeof document !== "undefined") {
  cat.addEventListener("contextmenu",e=>e.preventDefault());
  cat.addEventListener("pointerdown",e=>{if(e.isPrimary!==false&&e.button===0)press={id:e.pointerId,at:performance.now()};});
  cat.addEventListener("pointercancel",()=>{press=null;});
- cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const x=CAT_POSE.touchX(pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,pose.rear),y=pointer&&rect.height?(e.clientY-rect.top)/rect.height:null;const gesture=tracker.classify({x,y,duration}),region=bodyContactRegion(x,y,pose.rear);director.cancel();metaMemory.touch({region:metaTouchRegion(x,y),resting:rest.status().resting,long:duration>=950});const reaction=rest.touch(gesture,memory.mood());if(reaction.kind==="rest_start")metaMemory.rest();syncPose();const answer=dialogue.touch(region);
+ cat.addEventListener("click",e=>{const rect=cat.getBoundingClientRect(),pointer=e.detail!==0;const duration=pointer&&press?Math.max(0,performance.now()-press.at):0;press=null;const x=CAT_POSE.touchX(pointer&&rect.width?(e.clientX-rect.left)/rect.width:null,pose.rear),y=pointer&&rect.height?(e.clientY-rect.top)/rect.height:null;const gesture=tracker.classify({x,y,duration}),region=bodyContactRegion(x,y,pose.rear);director.cancel();
+ if(distance.where!=="home"){metaMemory.touch();distance.touch();return;}
+ metaMemory.touch({region:metaTouchRegion(x,y),resting:rest.status().resting,long:duration>=950});const reaction=rest.touch(gesture,memory.mood());if(reaction.kind==="rest_start")metaMemory.rest();syncPose();const answer=dialogue.touch(region);
  const context=touchSequence.record(region,{rear:pose.rear,resting:reaction.resting,duration,side:region==="paw"&&Number.isFinite(x)?(x<.42?"left":"right"):null,environment:environment.current()?.kind||null});
  if(answer.near)context.near=answer.near;else if(quietMiss&&performance.now()<=quietMiss.until)context.near=quietMiss.id;
  if(answer.command){touchSequence.reset();queueCommand(answer.command);}
@@ -14939,6 +14983,8 @@ if (typeof document !== "undefined") {
  const permit=quietNow?false:answerBack?true:speechGate.permit({special:!reaction.normal&&!!reaction.text,burst:tracker.burst,resting:reaction.resting});
  if(permit){
   const offer=!answerBack&&permit===true&&reaction.kind==="normal"&&!opening()?nextVisit.offer({mood:memory.mood(),burst:tracker.burst}):null,visit=answerBack||offer;
+  // Once in a long while, a turn to speak becomes going far away or coming very near.
+  if(permit===true&&!visit&&reaction.kind==="normal"&&reaction.normal&&!context.near&&distance.counted())return;
   if(visit?.meta.kind==="next_visit_kept")speaker.promiseTopic();
   const text=visit?speaker.interject(visit.text,visit.meta):reaction.normal?(permit==="cat"?speaker.catReply(gesture,region,context):speaker.next(gesture,region,context)):speaker.interject(reaction.text,{kind:reaction.kind});
   presenter.show(text,lastSpeechKind);if(context.near&&text.includes("惜しかった")){touchSequence.clearNear();quietMiss=null;}if(!text)metaMemory.silent();

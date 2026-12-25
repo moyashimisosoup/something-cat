@@ -30,7 +30,7 @@ const CAT_POSE=(()=>{
  function chooseContactClip({region=null,x=null,count=1,burst=false,last=null}={},random=Math.random){
   if(random()>=(burst?count>=3?.9:.7:.35))return null;
   const left=Number.isFinite(x)?x<.45:random()<.5,ear=left?"ear-left":"ear-right",away=left?"lean-right":"lean-left";
-  const clips={ear:[ear,ear,away],face:[away,"ear-left","ear-right"],belly:["flick",away,"curious"],paw:[away,"twitch","curious"],tail:["flick","curious","twitch"]}[region]||["twitch",away,"ear-left","ear-right"];
+  const clips={ear:[ear,ear,away,"shake"],face:[away,"ear-left","ear-right",left?"tilt-right":"tilt-left","shake"],belly:["flick",away,"curious","sway"],paw:[away,"twitch","curious"],tail:["flick","curious","twitch"]}[region]||["twitch",away,"ear-left","ear-right"];
   const pool=(count>=7?[...clips,"flick"]:clips).filter(c=>c!==last);
   return pool[Math.min(pool.length-1,Math.floor(random()*pool.length))]||null;
  }
