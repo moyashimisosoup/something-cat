@@ -52,28 +52,43 @@ const CAT_PRESENCE=(()=>{
   };
  }
  const AWAY_LINES=Object.freeze({
-  far:["……ぉ……","……ゃ………","……ぁ……ぃ……","…………ぅ","………ん……ぉ……","……ぃ…………ょ"],
   farBack:["ただいま。","遠かった。","呼んだ？","あっちには、何もなかった。","声、聞こえてた？"],
   near:["近い。","近いね。","……見えすぎる。","ひげ、当たってない？","鼻息、かかった？"],
   nearBack:["もどる。","このくらいが、ちょうどいい。","……近すぎた。"]
  });
+ // What it really says out there. From here, only a few vowels arrive.
+ const FAR_TALK=Object.freeze(["おなかすいた","ここ、なにもない","みんな、ちいさいね","ごはん、まだかな","かえりみち、どっち","だれか、いる？","いま、いいこといった","ねこだよ","ひとりごとだよ","ちょっと、さむい","もうすぐ、かえるね","おーい","そっちは、なにしてる？"]);
+ const VOWELS=[["ぁ","あかさたなはまやらわがざだばぱゃ"],["ぃ","いきしちにひみりぎじぢびぴ"],["ぅ","うくすつぬふむゆるぐずづぶぷゅっ"],["ぇ","えけせてねへめれげぜでべぺ"],["ぉ","おこそとのほもよろをごぞどぼぽょー"],["ん","ん"]];
+ function faint(line){
+  const heard=[...line].map(c=>VOWELS.find(v=>v[1].includes(c))?.[0]).filter(Boolean).filter((_,i)=>i%2===0).slice(0,4);
+  return "……"+heard.join("…")+"……";
+ }
+ const FAR_ASK=Object.freeze(["今言ってたの、聞こえた？","さっきの、聞こえた？","あっちで言ってたこと、わかった？"]);
  // Rare on purpose: some touches first, then a small chance, and a long pause between two.
- const RULES=Object.freeze({minTouches:12,touchChance:.015,idleChance:.05,pauseMs:8*60000,far:[22000,38000],near:[7000,11000]});
- function createDistance({clock=Date.now,random=Math.random,fresh=()=>true,schedule=setTimeout,unschedule=clearTimeout,allowed=()=>true,move=()=>{},say=()=>{}}={}){
+ const RULES=Object.freeze({minTouches:8,touchChance:.03,idleChance:.05,pauseMs:5*60000,far:[27000,40000],echo:.75,near:[7000,11000]});
+ function createDistance({clock=Date.now,random=Math.random,fresh=()=>true,schedule=setTimeout,unschedule=clearTimeout,allowed=()=>true,move=()=>{},say=()=>{},pace=()=>1}={}){
+  let spoken=[];
   let where="home",touches=0,last=-Infinity,knocks=0,timers=[];
   const later=(f,ms)=>timers.push(schedule(f,ms));
   const clear=()=>{timers.forEach(unschedule);timers=[];};
-  const line=name=>{const all=AWAY_LINES[name],list=name==="far"?all:all.filter(fresh);return pick(list.length?list:all,random);};
+  const line=name=>{const all=AWAY_LINES[name],list=all.filter(fresh);return pick(list.length?list:all,random);};
+  function call(){const rest=FAR_TALK.filter(x=>!spoken.includes(x)),text=pick(rest.length?rest:FAR_TALK,random);spoken.push(text);say(faint(text),{kind:"distance",place:"far"});}
   function home({quiet=false}={}){
    if(where==="home")return;
    const from=where;clear();where="home";last=clock();move("home",{quiet});
-   if(!quiet)later(()=>{if(where==="home")say(line(from+"Back"),{kind:"distance",place:"home"});},1300);
+   if(quiet)return;
+   const last_=spoken.at(-1);
+   if(from==="far"&&last_&&random()<RULES.echo){
+    const ask=pick(FAR_ASK,random);
+    later(()=>say(ask,{kind:"distance",place:"home"}),1300);
+    later(()=>say("「"+last_+"」って、言ったんだよ。",{kind:"distance",place:"home",after:ask}),1300+3800*Math.min(3,pace()));
+   }else later(()=>say(line(from+"Back"),{kind:"distance",place:"home"}),1300);
   }
   function go(place){
    if(where!=="home"||!["far","near"].includes(place)||!allowed())return false;
-   clear();where=place;knocks=0;move(place,{});
-   later(()=>say(line(place),{kind:"distance",place}),place==="far"?3200:900);
-   if(place==="far")later(()=>say(line("far"),{kind:"distance",place}),12000);
+   clear();where=place;knocks=0;spoken=[];move(place,{});
+   if(place==="far")for(const at of [3200,11000,19000])later(call,at);
+   else later(()=>say(line("near"),{kind:"distance",place}),900);
    const [a,b]=RULES[place];later(home,a+Math.floor(random()*(b-a)));
    return true;
   }
@@ -82,14 +97,14 @@ const CAT_PRESENCE=(()=>{
    go,home,get where(){return where;},
    counted(){touches++;return touches>=RULES.minTouches&&maybe(RULES.touchChance);},
    idle(){return touches>=RULES.minTouches&&maybe(RULES.idleChance);},
-   // A hand on the cat brings it back. Calling from the empty space takes two tries.
-   touch({direct=true}={}){
+   // From far away it answers the first call without moving, and comes back on the second.
+   touch(){
     if(where==="home")return false;
-    if(!direct&&where==="far"&&++knocks<2){say(line("far"),{kind:"distance",place:"far"});return true;}
+    if(where==="far"&&++knocks<2){call();return true;}
     home();return true;
    }
   };
  }
- return Object.freeze({PULL_LINES,PINCH_LINES,PINCH_SPEAK,pinchShape,createPinch,AWAY_LINES,RULES,START,SPEAK,shape,createPull,createDistance});
+ return Object.freeze({PULL_LINES,FAR_TALK,FAR_ASK,faint,PINCH_LINES,PINCH_SPEAK,pinchShape,createPinch,AWAY_LINES,RULES,START,SPEAK,shape,createPull,createDistance});
 })();
 if(typeof module!=="undefined")module.exports=CAT_PRESENCE;

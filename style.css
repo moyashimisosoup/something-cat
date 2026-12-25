@@ -43,7 +43,7 @@ body { margin: 0; }
  max-width: 100%;
  margin: 0 0 13px;
  padding: 13px 21px;
- text-align: center;
+ text-align: left;
  font-size: clamp(14px, 3.6vw, 18px);
  line-height: 1.62;
  overflow-wrap: anywhere;
@@ -91,6 +91,7 @@ body { margin: 0; }
 
 /* Fish keeps its own enormous, unboxed typographic voice. */
 .speech[data-voice="fish"] {
+ text-align: center;
  position: absolute;
  top: 0;
  bottom: auto;
@@ -246,6 +247,15 @@ body { margin: 0; }
 @media(prefers-reduced-motion:reduce){.speech[data-voice="fish"] rt{transition:none}}
 /* A poem breaks between its five phrases, never inside one. */
 .phrase{white-space:nowrap}
+/* Something it dislikes: the word shrinks after being said, and so does the cat. */
+.speech[data-voice="small"]{scale:.34;transform-origin:50% 100%}
+.world:has(#speech[data-voice="small"]:not(:empty)) .cat-stage:not([data-pull],[data-distance="far"],[data-distance="near"]){scale:.66;transform-origin:50% 88%}
+@media(prefers-reduced-motion:no-preference){
+ .speech[data-voice="small"]{animation:speech-pop 300ms cubic-bezier(.22,.8,.3,1) both,word-shrinks 900ms ease-in 1300ms both}
+ .speech[data-voice="small"].is-leaving{animation:speech-out 160ms ease-in both}
+ .world:has(#speech[data-voice="small"]:not(:empty)) .cat-stage:not([data-pull],[data-distance="far"],[data-distance="near"]){transition:scale 1100ms ease-in 1300ms}
+}
+@keyframes word-shrinks{from{scale:1}to{scale:.34}}
 /* A voice from far away: a tiny bubble beside a tiny cat. */
 .cat-place[data-distance="far"] .speech-stack{bottom:calc(50% + var(--cat-size)*.06)}
 .cat-place[data-distance="far"] .speech{font-size:10px!important;line-height:1.3;padding:3px 8px;border-radius:10px;margin-bottom:6px;color:#8a8072}

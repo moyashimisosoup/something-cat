@@ -207,8 +207,8 @@
    source:[info.source,r.evidence?"関連の根拠："+r.evidence:null].filter(Boolean).join("／")||null};
  }
  function lookup(meta){
-  if(meta?.kind==="daily_topic"&&meta.dailyForm==="knowledge"){
-   const x=KNOWLEDGE_ITEMS.find(y=>y.id===meta.dailyTopicId);
+  if(meta?.kind==="daily_topic"&&meta.dailyForm==="knowledge"||["trivia","trivia_comment"].includes(meta?.kind)){
+   const id=meta.kind==="daily_topic"?meta.dailyTopicId:meta.knowledgeId,x=KNOWLEDGE_ITEMS.find(y=>y.id===id);
    if(x)return withRelated({label:x.title,category:x.category,voice:"猫の豆知識",
     note:(x.reading?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,
     source:x.source,reference:x.reference,
