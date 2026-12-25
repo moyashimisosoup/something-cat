@@ -14847,9 +14847,10 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
    if(at>=end){const rt=make("rt");rt.dataset.ruby=parts[index].ruby;if(hidden&&i>0)rt.classList.add("speech-unrevealed");holder.appendChild(rt);step.push(rt);}
   });
   if(!phrases){speech.replaceChildren(...top);return steps;}
-  const lines=[];let phrase=null;
+  const lines=[];let phrase=null,gaps=0;
   for(const node of top){
-   if(node.textContent===" "){lines.push(node);phrase=null;continue;}
+   // The first three phrases and the last two each start their own line.
+   if(node.textContent===" "||node.textContent==="　"){if(++gaps===3)node.classList.add("verse-break");lines.push(node);phrase=null;continue;}
    if(!phrase){phrase=make("span");phrase.className="phrase";lines.push(phrase);}
    phrase.appendChild(node);
   }
@@ -14873,7 +14874,7 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   speech.classList.remove("is-pop");
   // current is always the original line; only the drawing carries a reading aid.
   current=next;
-  const phrases=WAKA_TEXTS.has(next),parts=next?layout(next,{phrases}):[],shown=parts.map(p=>p.text).join(""),ruby=parts.some(p=>p.ruby),aided=ruby||shown!==next;
+  const phrases=WAKA_TEXTS.has(next)||/^[^　]+(?:　[^　]+){4}$/u.test(next),parts=next?layout(next,{phrases}):[],shown=parts.map(p=>p.text).join(""),ruby=parts.some(p=>p.ruby),aided=ruby||shown!==next;
   speech.textContent=shown;
   speech.dataset.voice=speechStyle(next);
   speech.dataset.ruby=String(ruby);

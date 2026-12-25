@@ -9,12 +9,14 @@ const CAT_HOME=(()=>{
  const RULES=Object.freeze({visitDays:2,turns:2,asks:3,ignoredDays:14,openedDays:60});
  const LINES=Object.freeze(["おうちの画面に、すみたいな。","いつもの画面に、いてもいい？","すぐ会えるところに、いたいな。"]);
  const ARRIVED="ひっこし、できた。前のことも、覚えてるよ。";
+ const IOS_NOTE="この説明を開いたまま追加すると、木や思い出もいっしょに引っ越します。",IOS_LIST="出てきた一覧を下へ動かして、「ホーム画面に追加」を押します。見つからないときは、「∨」を押すと続きが出ます。",IOS_ADD="「追加」を押します。「Webアプリとして開く」が出ているときは、オンのままにします。";
  const GUIDES=Object.freeze({
+  "ios-chrome":Object.freeze({steps:Object.freeze(["Chromeのアドレスの横にある共有ボタン（四角から上向きの矢印）を押します。",IOS_LIST,IOS_ADD]),image:"assets/home-ios.webp",imageAfter:1,note:IOS_NOTE}),
   ios:Object.freeze({steps:Object.freeze([
     "Safariの共有ボタン（四角から上向きの矢印）を押します。見えないときは、「…」を押すと「共有」があります。",
-    "出てきた一覧を下へ動かして、「ホーム画面に追加」を押します。見つからないときは、「∨」を押すと続きが出ます。",
-    "「Webアプリとして開く」はオンのまま、「追加」を押します。"]),
-   image:"assets/home-ios.webp",imageAfter:1,note:"この説明を開いたまま追加すると、木や思い出もいっしょに引っ越します。"}),
+    IOS_LIST,
+    IOS_ADD]),
+   image:"assets/home-ios.webp",imageAfter:1,note:IOS_NOTE}),
   android:Object.freeze({steps:Object.freeze([
     "Chromeの右上の「︙」を押します。",
     "「ホーム画面に追加」を押します。",
@@ -25,7 +27,7 @@ const CAT_HOME=(()=>{
  // Only browsers whose menus match the instructions; pages opened inside other apps cannot be added.
  function platform(n={}){
   const ua=n.userAgent||"";
-  if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&n.maxTouchPoints>1))return /Version\/[\d.]+.*Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Line\/|FBAN|FBAV|Instagram/.test(ua)?"ios":"ios-other";
+  if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&n.maxTouchPoints>1))return /CriOS\//.test(ua)?"ios-chrome":/Version\/[\d.]+.*Safari\//.test(ua)&&!/FxiOS|EdgiOS|OPiOS|GSA|Line\/|FBAN|FBAV|Instagram/.test(ua)?"ios":"ios-other";
   if(/Android/.test(ua))return /Chrome\//.test(ua)&&!/; wv\)|Version\/|SamsungBrowser|EdgA|OPR|Firefox|Line\/|FBAN|FBAV|Instagram/.test(ua)?"android":"android-other";
   return "other";
  }
@@ -130,5 +132,5 @@ else{
  // A manifest would replace the address with a fixed one, and the memories would be left behind.
  if(!device.startsWith("ios")){const link=document.createElement("link");link.rel="manifest";link.href="manifest.webmanifest";document.head.append(link);}
  globalThis.CAT_HOME_PAGE={device,standalone,moved,
-  carry(open){bare();if(open&&device==="ios"&&!standalone&&storage){const packed=CAT_HOME.pack(storage);if(packed)history.replaceState(history.state,"",packed);}}};
+  carry(open){bare();if(open&&(device==="ios"||device==="ios-chrome")&&!standalone&&storage){const packed=CAT_HOME.pack(storage);if(packed)history.replaceState(history.state,"",packed);}}};
 }

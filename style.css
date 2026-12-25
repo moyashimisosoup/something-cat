@@ -258,6 +258,7 @@ body { margin: 0; }
 @media(prefers-reduced-motion:reduce){.speech[data-voice="fish"] rt{transition:none}}
 /* A poem breaks between its five phrases, never inside one. */
 .phrase{white-space:nowrap}
+.verse-break{display:block;height:0;overflow:hidden}
 /* Something it dislikes: the word shrinks after being said, and so does the cat. */
 .speech[data-voice="small"]{scale:.34;transform-origin:50% 100%}
 .world:has(#speech[data-voice="small"]:not(:empty)) .cat-stage:not([data-pull],[data-distance="far"],[data-distance="near"]){scale:.66;transform-origin:50% 88%}

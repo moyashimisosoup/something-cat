@@ -106,6 +106,16 @@ test("a hundred-poets line breaks between its five phrases, in every mode",()=>{
  }
  const {speech,presenter}=present({mode:"g1"});presenter.show("宇宙だ");assert.ok(speech.children.every(n=>n.className!=="phrase"));
 });
+test("the cat's own tanka also breaks after its third phrase; a haiku stays as it was",()=>{
+ const poem="白い壁　小さな影が　ここにいる　空の向こうへ　ただ忘れない";
+ for(const mode of ["off","kana","g1"])for(const reduced of [false,true]){
+  const {speech,presenter}=present({mode,reduced});presenter.show(poem);
+  const kids=speech.children;assert.equal(kids.filter(n=>n.className==="phrase").length,5,mode);
+  assert.deepEqual(kids.map((n,i)=>n.classList.contains("verse-break")?i:-1).filter(i=>i>=0),[5]);
+  assert.equal(presenter.current,poem);if(mode!=="kana")assert.equal(speech.textContent,poem);
+ }
+ const {speech,presenter}=present({mode:"g1"});presenter.show("白い壁　小さな影が　ここにいる");assert.ok(speech.children.every(n=>n.className!=="phrase"));
+});
 test("primary-school furigana keeps lines five times as long; other modes do not",()=>{
  const pace=id=>R.create({storage:{getItem:()=>id,setItem(){},removeItem(){}},load:()=>Promise.resolve({grades:[],words:""})}).pace;
  for(const id of ["kana","g1","g2","g3","g4","g5","g6"])assert.equal(pace(id),5);

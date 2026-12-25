@@ -60,8 +60,10 @@ test("instructions are offered only where the menus match them",()=>{
  assert.equal(at(ios+"Version/26.1 Mobile/15E148 Safari/604.1"),"ios");
  assert.equal(at("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15"),"ios");
  assert.equal(at("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15",0),"other");
- assert.equal(at(ios+"CriOS/143.0 Mobile/15E148 Safari/604.1"),"ios-other");
+ assert.equal(at(ios+"CriOS/143.0 Mobile/15E148 Safari/604.1"),"ios-chrome");
  assert.equal(at(ios+"Mobile/15E148 Safari Line/15.0"),"ios-other");
+ assert.equal(at(ios+"FxiOS/140.0 Mobile/15E148 Safari/605.1.15"),"ios-other");
+ for(const device of ["ios","ios-chrome","android"])assert.ok(H.GUIDES[device].steps.length===3&&H.create({device}).card().home);
  assert.equal(at(android+"Chrome/143.0.0.0 Mobile Safari/537.36"),"android");
  assert.equal(at(android+"Version/4.0 Chrome/143.0 Mobile Safari/537.36 Line/15.0"),"android-other");
  assert.equal(at(android+"SamsungBrowser/28.0 Chrome/130.0 Mobile Safari/537.36"),"android-other");
