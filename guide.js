@@ -32,6 +32,7 @@ const CAT_GUIDE=(()=>{
   old:{say:["昔の言葉、言うよ。"],easy:["昔の人が使っていた言葉を言うね。"]},
   trivia:{say:["ねえ、知ってる？","これ、知ってた？","ひとつ、教えてあげる。"],easy:["びっくりする話、するね。","ねえねえ、知ってる？"]},
   wonder:{say:["世界の話、するね。","遠いところの話、するよ。","これ、知ってた？"],easy:["世界の、すごいところの話をするね。","遠い国の話だよ。行ったことは、ないんだけど。"],mid:["世界遺産っていうのはね、世界のみんなで守ろうって決めた場所だよ。"]},
+  culture:{say:["遠い国の、くらしの話をするね。","大事に受けつがれてきたことの話、するね。"],easy:["いろいろな国の、くらしやお祭りの話をするね。"],mid:["昔から受けついできた習わしを、伝統っていうんだよ。"]},
   creature:{say:["変わった生き物の話、するね。","こんな生き物、知ってる？"],easy:["ふしぎな生き物の話をするね。ほんとうにいるんだよ。"]},
   riddle:{say:["なぞなぞ、いくよ。","問題です。"],easy:["なぞなぞだよ。わかるかな。","なぞなぞ、出すよ。もう一回さわると、答えを言うね。"]},
   season:{say:[],easy:["季節の言葉、言うよ。"],mid:["季語っていうのはね、季節をあらわす言葉のことだよ。"]}
@@ -42,7 +43,9 @@ const CAT_GUIDE=(()=>{
   if(!meta)return null;
   if(meta.kind==="poem_created")return Object.hasOwn(TOPICS,meta.poemKind)?meta.poemKind:null;
   if(meta.kind==="waka_quote")return "waka";
-  if(meta.kind==="trivia")return ({thinker:"philosopher",wonder:"wonder",creature:"creature"})[meta.trivia]||"trivia";
+  // A question is its own introduction, and so is the answer that follows it.
+  if(meta.kind==="trivia"&&meta.step)return null;
+  if(meta.kind==="trivia")return ({thinker:"philosopher",wonder:"wonder",culture:"culture",creature:"creature"})[meta.trivia]||"trivia";
   if(meta.kind==="riddle")return meta.riddle==="question"?"riddle":null;
   if(meta.kind==="anecdote")return "story";
   if(/^world_proverb_(original|explained)$/.test(meta.kind))return "world";
@@ -96,8 +99,15 @@ const CAT_GUIDE=(()=>{
   while(lines.length<TEASE.most&&random()<TEASE.again){const line=lines.length===1?rest[0]:pick(rest,random);rest.splice(rest.indexOf(line),1);lines.push(line);}
   return lines;
  }
+ // The same doubts after a question that has already been put.
+ const DOUBTS=Object.freeze({chance:.35,again:.35,most:2,lines:Object.freeze(["本当に知りたい？","……いいの？","どうしても？"])});
+ function doubts({random=Math.random}={}){
+  const lines=[],rest=[...DOUBTS.lines];let chance=DOUBTS.chance;
+  while(lines.length<DOUBTS.most&&random()<chance){const line=pick(rest,random);rest.splice(rest.indexOf(line),1);lines.push(line);chance=DOUBTS.again;}
+  return lines;
+ }
  const HINTS=Object.freeze({all:["虫眼鏡を押すと、調べられるよ。"],child:["虫眼鏡を押すと、もっとくわしく調べられるよ。"]});
- return Object.freeze({TOPICS,FISH_AFTER,TASTE,TEASE,tease,HINTS,RATES,topicOf,explanations,create,style:text=>styles.get(text)||null,taste(random=Math.random){const taste=random()<.5?"like":"dislike";return {next:pick(TASTE[taste].words,random),meta:{kind:"taste",taste},follow:[]};}});
+ return Object.freeze({TOPICS,FISH_AFTER,TASTE,TEASE,tease,DOUBTS,doubts,HINTS,RATES,topicOf,explanations,create,style:text=>styles.get(text)||null,taste(random=Math.random){const taste=random()<.5?"like":"dislike";return {next:pick(TASTE[taste].words,random),meta:{kind:"taste",taste},follow:[]};}});
 })();
 if(typeof module!=="undefined")module.exports=CAT_GUIDE;
 if(typeof globalThis!=="undefined")globalThis.CAT_GUIDE=CAT_GUIDE;

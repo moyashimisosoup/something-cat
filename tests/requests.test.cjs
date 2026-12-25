@@ -36,7 +36,7 @@ test("an offer is forgotten after a while; the harder recipes come later",()=>{
 });
 test("each request brings its own kind of talk and is counted",()=>{
  const store=new Map(),storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
- const meta=cat.createMetaMemory({storage}),kinds={ask_trivia:["trivia"],ask_thinker:["trivia"],ask_waka:["waka_quote"],ask_saying:["world_proverb_original","world_proverb_explained"],ask_story:["anecdote"],ask_poem:["poem_created"],ask_word:["word"],ask_fish:["fish_shout"],ask_wonder:["trivia"],ask_creature:["trivia"],ask_riddle:["riddle"]};
+ const meta=cat.createMetaMemory({storage}),kinds={ask_trivia:["trivia"],ask_thinker:["trivia"],ask_waka:["waka_quote"],ask_saying:["world_proverb_original","world_proverb_explained"],ask_story:["anecdote"],ask_poem:["poem_created"],ask_word:["word"],ask_fish:["fish_shout"],ask_wonder:["trivia"],ask_culture:["trivia"],ask_creature:["trivia"],ask_riddle:["riddle"]};
  const events=[],s=cat.createSpeaker(Math.random,cat.createMemory({storage}),{treats:true,onEmit:(t,m)=>{events.push(m);meta.speech(t,m);}});
  for(const q of Q.COMMANDS){
   s.interject(q.asks[0]+"　"+q.how,{kind:"request_offer",sequenceHint:q.id});assert.equal(meta.snapshot().commands[q.id].taught,1,q.id);

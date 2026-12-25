@@ -14387,7 +14387,9 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
  return {next,cancel};
 }
 
-const TREAT_RATES=Object.freeze([["fish",.045],["taste",.025],["trivia",.055],["wonder",.07],["creature",.035],["riddle",.025],["thinker",.04]]);
+const TREAT_RATES=Object.freeze([["fish",.045],["taste",.025],["trivia",.055],["wonder",.07],["culture",.04],["creature",.035],["riddle",.025],["thinker",.04]]);
+// Of the wonders and traditions that have a question, how many begin with it. Never when asked for.
+const QUIZ_RATE=.45;
 function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null,opening=()=>false,treats=false}={}){
  let pending=[],deck=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null,lastWasDaily=false;
  let contactRun=memory?.recentContactRun?.()||0,promised=false;
@@ -14415,7 +14417,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
  // The first visits hear a little of everything, whatever today's mood is: a shuffled
  // hand is dealt out one kind at a time, and only then shuffled again.
  // Asked for outright, a story may be told again once every new one is used up.
- let insisting=false;const unheard=text=>insisting||fresh(text);
+ let insisting=false,requested=false;const unheard=text=>insisting||fresh(text);
  const triviaSpeech=kind=>catTrivia().utterance(kind==="trivia"?"fact":kind,{random,fresh:unheard,comment:knowledgeAside});
  const OPENING_CARDS={
   haiku:()=>getPoem("haiku"),senryu:()=>getPoem("senryu"),tanka:()=>getPoem("tanka"),
@@ -14432,19 +14434,19 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   variety:()=>({next:composeVariety("ordinary",random),meta:{kind:"generated"},follow:[]}),
   taste:()=>catGuide().taste(random),
   trivia:()=>triviaSpeech("trivia"),thinker:()=>triviaSpeech("thinker"),
-  wonder:()=>catWonders().utterance("wonder",{random,fresh:unheard}),creature:()=>catWonders().utterance("creature",{random,fresh:unheard}),riddle:()=>catWonders().riddle({random,fresh:unheard,asks:catGuide()?.tease({random,chance:.5})}),
+  wonder:()=>catWonders().utterance("wonder",{random,fresh:unheard,quiz:requested?0:QUIZ_RATE,doubts:()=>catGuide()?.doubts({random})||[]}),culture:()=>catWonders().utterance("culture",{random,fresh:unheard,quiz:requested?0:QUIZ_RATE}),creature:()=>catWonders().utterance("creature",{random,fresh:unheard}),riddle:()=>catWonders().riddle({random,fresh:unheard,asks:catGuide()?.tease({random,chance:.5})}),
   murmur:()=>({next:freshPick(CAT_MURMURS),meta:{kind:"ordinary"},follow:[]})
  };
- const EXTRAS=["taste","trivia","thinker","wonder","creature","riddle"];
+ const EXTRAS=["taste","trivia","thinker","wonder","culture","creature","riddle"];
  // With treats, about three cards in four are something to read; the rest is the cat being a cat.
- const OPENING_HAND=treats?["wonder","wonder","wonder","wonder","wonder","trivia","trivia","creature","creature","riddle","thinker","thinker","haiku","senryu","tanka","waka","saying","thought","world","story","lesson","chain","fish","taste","made","murmur","murmur"]
+ const OPENING_HAND=treats?["wonder","wonder","wonder","wonder","wonder","culture","culture","trivia","trivia","creature","creature","riddle","thinker","thinker","haiku","senryu","tanka","waka","saying","thought","world","story","lesson","chain","fish","taste","murmur"]
   :[...Object.keys(OPENING_CARDS).filter(x=>!EXTRAS.includes(x)),"made","murmur","murmur"];
  let firstHand=true;
  function openingSpeech(){
   for(let tries=0;tries<OPENING_HAND.length;tries++){
    if(!deck.length){deck=[...OPENING_HAND];for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
     // The very first card is always something surprising.
-    if(firstHand&&treats){const first=pick(["wonder","wonder","creature","trivia"],random);deck.splice(deck.indexOf(first),1);deck.push(first);}firstHand=false;}
+    if(firstHand&&treats){const first=pick(["wonder","wonder","culture","creature","trivia"],random);deck.splice(deck.indexOf(first),1);deck.push(first);}firstHand=false;}
    const p=OPENING_CARDS[deck.pop()]();
    if(!p?.next||!fresh(p.next)||p.follow.some(e=>!fresh(e.text)))continue;
    // A promised fish or saying keeps its turn; it simply waits for a chain to finish.
@@ -14473,7 +14475,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   immediate=null;
   for(let i=0;i<12;i++){
    if(card==="fish")fishRecall=null;
-   insisting=i>=8;const p=OPENING_CARDS[card]?.();insisting=false;if(!p?.next||i<8&&(!fresh(p.next)||p.follow.some(e=>!fresh(e.text))))continue;
+   insisting=i>=8;requested=true;const p=OPENING_CARDS[card]?.();insisting=requested=false;if(!p?.next||i<8&&(!fresh(p.next)||p.follow.some(e=>!fresh(e.text))))continue;
    pending=p.follow;if(p.fish){const delay=1+Math.floor(random()*10);fishRecall={fish:p.fish,delay,due:turn+delay};}
    return emit(p.next,{...p.meta,...extra});
   }

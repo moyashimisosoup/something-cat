@@ -1,11 +1,65 @@
-/* The wide world in one breath: heritage sites, landscapes, record holders and odd
-   creatures, plus riddles. Every wonder carries its own note and source, checked on
+/* The wide world in one breath: heritage sites, landscapes, record holders, the oldest
+   and greatest of many countries, living traditions (told with respect, never as a joke)
+   and odd creatures, plus riddles. Every wonder and tradition carries its own note and source, checked on
    2026-12-25, so the magnifying glass can open it. Creatures and half
    of the riddles are shortened from the owner's own app, so they carry no credit line.
    No DOM, storage or network. */
 const CAT_WONDERS=(()=>{
  const rows=text=>text.trim().split("\n").map(row=>row.split("|").map(s=>s.trim()));
- const UN="https://whc.unesco.org/en/list/",UNESCO="UNESCO World Heritage Centre";
+ const UN="https://whc.unesco.org/en/list/",UNESCO="UNESCO World Heritage Centre",IC="https://ich.unesco.org/en/",ICH="UNESCO Intangible Cultural Heritage";
+ // Asked before the telling, now and then: is it wanted? id | question
+ const ASKS=new Map(rows(`
+baikal|世界で一番深い湖、知りたい？
+chimborazo|宇宙に一番近い山、知りたい？
+challenger-deep|海の一番深いところ、知りたい？
+humongous-fungus|世界で一番大きい生き物、知りたい？
+angel-falls|世界で一番高い滝、知りたい？
+blue-whale|世界で一番大きい動物、知りたい？
+keiunkan|世界で一番古い宿、知りたい？
+vatican|世界で一番小さい国、知りたい？
+bumblebee-bat|世界で一番小さいコウモリ、知りたい？
+longest-cat|世界で一番長いネコ、知りたい？
+oldest-cat|世界で一番長生きしたネコ、知りたい？
+sulawesi-hand|世界で一番古い手形、知りたい？
+ea-nasir|世界で一番古い苦情、知りたい？
+oldest-university|世界で一番古い大学、知りたい？
+botin|世界で一番古いレストラン、知りたい？
+schonbrunn-zoo|世界で一番古い動物園、知りたい？
+bakken|世界で一番古い遊園地、知りたい？
+salisbury-clock|世界で一番古い時計、知りたい？
+dannebrog|世界で一番古い国旗、知りたい？
+sri-maha-bodhi|人が植えた、世界で一番古い木、知りたい？
+shortest-flight|世界で一番短い空の旅、知りたい？
+baldwin-street|世界で一番急な坂道、知りたい？
+png-languages|世界で一番、言葉の種類が多い国、知りたい？
+france-time|時刻が一番たくさんある国、知りたい？
+grand-canal|世界で一番長い運河、知りたい？
+saqqara|エジプトで一番古いピラミッド、知りたい？
+caral|アメリカ大陸で一番古い町、知りたい？
+mawsynram|世界で一番、雨がふる村、知りたい？
+bhimbetka|インドで一番古いころの絵、知りたい？
+statue-of-unity|世界で一番背の高い銅像、知りたい？
+chenab|世界で一番高い鉄道の橋、知りたい？
+odai-yamamoto|日本で一番古いころの土器、知りたい？
+fuhonsen|日本で一番古いお金、知りたい？
+hyakumanto|日本で一番古い印刷物、知りたい？
+ujigami|日本で一番古い神社の建物、知りたい？
+kojiki|日本で一番古い歴史の本、知りたい？
+kongo-gumi|世界で一番古い会社、知りたい？
+hiyoriyama|日本で一番低い山、知りたい？
+butsubutsu|日本で一番短い川、知りたい？
+silbo|口笛で話す島のこと、知りたい？
+qeswachaka|草でできたつり橋のこと、知りたい？
+root-bridge|生きてる橋のこと、知りたい？
+camel-coaxing|ラクダに歌をうたう話、聞きたい？
+khoomei|一人で二つの声を出す歌、知りたい？
+wayfinding|地図なしで海をわたる人の話、聞きたい？
+songkran|タイのお正月のこと、知りたい？
+ethiopian-calendar|13か月ある国のこと、知りたい？
+finnish-sauna|サウナが330万ある国、知りたい？
+book-flood|本を贈りあう夜のこと、知りたい？
+`));
+ const told=prefix=>([id,title,reading,category,text,catLine,fact,source,reference])=>Object.freeze({id:prefix+":"+id,title,reading,category,text,catLine,fact,source,reference,ask:ASKS.get(id)||null});
  // id | title | reading | category | what the cat says | the cat's aside | note | source | reference
  const WONDERS=rows(`
 baikal|バイカル湖|ばいかるこ|世界遺産|世界で一番深い湖はね、深さが1700メートルもあるんだって。|2500万年も、水たまりをやってるんだよ。|シベリア南東部の湖。約2500万年前にできた世界で最も古い湖で、深さは約1700メートルと世界一。凍っていない淡水の約20パーセントがここにある。|${UNESCO}「Lake Baikal」|${UN}754/
@@ -64,7 +118,80 @@ lut-desert|ルート砂漠|るーとさばく|世界遺産|地面が80度にも�
 hercules-liger|ライガーのヘラクレス|らいがーのへらくれす|猫の世界一|世界で一番大きいネコ科はね、418キロもあるんだよ。お父さんはライオン、お母さんはトラ。|……けんかは、しないことにする。|ギネス世界記録で「生きている最大のネコ科」とされた、オスのライオンとメスのトラの子「ライガー」のヘラクレス。体長3.33メートル、体重418.2キロ。|Guinness World Records「Largest living cat」|https://www.guinnessworldrecords.com/world-records/largest-living-cat
 longest-cat|一番長い家ネコ|いちばんながいいえねこ|猫の世界一|世界で一番長い家ネコは、123センチだったんだって。小学生くらいあるね。|わたしも、のびれば、けっこうあるよ。|ギネス世界記録で最も長い家ネコとされる、メインクーンのスチューイ。2010年に測ったとき、123センチあった。|Guinness World Records「Longest domestic cat ever」|https://www.guinnessworldrecords.com/world-records/108492-longest-domestic-cat-ever
 loudest-purr|一番大きなゴロゴロ|いちばんおおきなごろごろ|猫の世界一|ゴロゴロが、そうじきくらい大きいネコがいたんだって。世界記録なの。|テレビは、聞こえなかっただろうね。|イギリスのネコ、マーリンが記録した、家ネコの最も大きなゴロゴロ音は67.8デシベル。2015年にギネス世界記録で紹介された。|Guinness World Records「National Cat Day」|https://www.guinnessworldrecords.com/news/2015/10/national-cat-day-ten-purr-fect-record-setting-felines-404307
-`).map(([id,title,reading,category,text,catLine,fact,source,reference])=>Object.freeze({id:"wonder:"+id,title,reading,category,text,catLine,fact,source,reference}));
+oldest-cat|世界一長生きした猫|せかいいちながいきしたねこ|猫の世界一|世界で一番長生きしたネコはね、38歳だったんだよ。クリーム・パフっていう名前。|わたしのあこがれ。|アメリカのテキサス州で暮らした猫クリーム・パフは、1967年8月3日に生まれ、2005年8月6日まで生きた。38歳と3日で、ギネス世界記録の最も長生きした猫。|Guinness World Records「Oldest cat ever」|https://guinnessworldrecords.com/world-records/oldest-cat-ever
+cyprus-cat|人のとなりで眠る猫|ひとのとなりでねむるねこ|世界最古|人とネコがいっしょにいた、とても古いしるしはね、9500年前のお墓なんだよ。|そのころから、となりがよかったんだね。|地中海のキプロス島にあるシルロカンボス遺跡で、人の骨のそばから猫の骨が見つかった。約9500年前のもので、一緒に葬られたと考えられている。猫は今の家猫より大きい、ヤマネコの仲間だった。|Guinness World Records「First domesticated cat」|https://www.guinnessworldrecords.com/world-records/first-domesticated-cat
+sulawesi-hand|スラウェシ島の手形|すらうぇしとうのてがた|世界最古|6万7800年より前の人の手の形が、インドネシアの洞くつに残ってるんだよ。|ここにいたよって、言ってるみたい。|インドネシアのスラウェシ島の近く、ムナ島の洞窟にある手形。壁に手を当てて色をつけたもので、少なくとも6万7800年前のものと2026年に発表された。年代が分かっている洞窟の絵としては最も古いとされる。|Nature Asia（Nature誌の発表の紹介）|https://www.natureasia.com/en/info/press-releases/detail/9213
+bone-flute|ハゲワシの骨の笛|はげわしのほねのふえ|世界最古級|3万5000年くらい前の笛が、ドイツで見つかってるんだよ。鳥の骨でできてるの。|どんな曲だったのかな。|ドイツ南部のホーレ・フェルス洞窟で見つかった笛。ハゲワシの翼の骨に5つの指穴があけてあり、約3万5000年前のものとされる。知られている楽器の中でも特に古いものの1つ。|National Geographic「Bone Flute Is Oldest Instrument, Study Says」|https://www.nationalgeographic.com/culture/article/bone-flute-is-oldest-instrument--study-says
+ea-nasir|世界最古の苦情の手紙|せかいさいこのくじょうのてがみ|世界最古|世界で一番古い、お客さんの苦情はね、3700年以上前の、ねん土の板に書いてあるの。|銅の質が、よくなかったんだって。|今のイラクにあった都市ウルの粘土板。ナンニという客が、銅の商人エア・ナーシルに、質の違う銅が届いたと訴えている。紀元前1750年ごろのもので、大英博物館にある。|Guinness World Records「Oldest written customer complaint」|https://www.guinnessworldrecords.com/world-records/537889-oldest-written-customer-complaint
+oldest-university|カラウィーイーン大学|からうぃーいーんだいがく|世界最古|世界で一番古い、今も続く大学は、モロッコにあるんだよ。859年に、女の人がはじめたの。|1100年以上、ずっと勉強してるんだね。|モロッコのフェズにあるカラウィーイーン大学。859年にファティマ・アル＝フィフリという女性が建てたモスクから始まった。ギネス世界記録では、今も続く最も古い高等教育機関とされる。|Guinness World Records「Oldest higher-learning institution」|https://guinnessworldrecords.com/world-records/oldest-university
+botin|ボティン|ぼてぃん|世界最古|世界で一番古いレストランはね、スペインのマドリードにあるんだよ。1725年から。|300年ぶんの、いいにおい。|マドリードの「ソブリーノ・デ・ボティン」。1725年の開店から営業を続け、ギネス世界記録で世界最古のレストランとされる。もっと古いと名乗る店もある。|Guinness World Records「Oldest restaurant」|https://www.guinnessworldrecords.com/world-records/76907-oldest-restaurant
+schonbrunn-zoo|シェーンブルン動物園|しぇーんぶるんどうぶつえん|世界最古|世界で一番古い動物園は、オーストリアのウィーンにあるんだよ。1752年にできたの。|宮殿の、お庭なんだって。|ウィーンのシェーンブルン宮殿の庭にある動物園。1752年に皇帝の動物園として作られた。ギネス世界記録で、続いている動物園として最も古いとされる。|Guinness World Records「Oldest continuously operating zoo」|https://www.guinnessworldrecords.com/world-records/93373-oldest-continuously-operating-zoo
+bakken|バッケン|ばっけん|世界最古|世界で一番古い遊園地は、デンマークの森の中にあるんだよ。はじまりは、1583年。|はじめは、わき水に、人が集まったんだって。|コペンハーゲンの北にある遊園地バッケン。1583年に見つかった湧き水に人が集まったのが始まりとされる。途中で閉じていた時期もあるが、ギネス世界記録では今ある最も古い遊園地。|Guinness World Records「Oldest amusement park in operation」|https://www.guinnessworldrecords.com/world-records/oldest-amusement-park-in-operation
+salisbury-clock|ソールズベリー大聖堂の時計|そーるずべりーだいせいどうのとけい|世界最古|世界で一番古い、今も動く時計にはね、文字ばんも針もないんだよ。鐘を鳴らすだけなの。|時間は、耳で聞くものだったんだね。|イギリスのソールズベリー大聖堂にある機械の時計。1386年か、それより前に作られた。1時間ごとに鐘を打つための時計で、文字盤がない。|Guinness World Records「Oldest clock」|https://www.guinnessworldrecords.com/world-records/oldest-clock
+dannebrog|デンマークの国旗|でんまーくのこっき|世界最古|世界で一番長く使われてる国旗は、デンマークの旗なんだよ。赤に、白い十字。|空からふってきたっていう、伝説もあるの。|デンマークの国旗ダンネブロ。ギネス世界記録では1625年に今の形になったとされ、続けて使われている国旗として最も古い。1219年の戦いで空から降ってきたという伝説がある。|Guinness World Records「Oldest continuously used national flag」|https://www.guinnessworldrecords.com/world-records/oldest-continuously-used-national-flag
+sri-maha-bodhi|スリー・マハー菩提樹|すりーまはーぼだいじゅ|スリランカの世界最古|人が植えた木で一番古いのは、スリランカにあるんだよ。もう2300歳くらい。|ずっと、だれかがお世話してきたんだね。|スリランカの古都アヌラーダプラにある菩提樹。約2300年前に植えられたと伝わり、ギネス世界記録で、人が植えたと分かっている最も古い木とされる。今も大切に守られている。|Guinness World Records「Oldest-known human-planted tree」|https://www.guinnessworldrecords.com/world-records/oldest-known-human-planted-tree
+jikji|直指|ちょくし|韓国の世界最古|金属の活字で印刷した、一番古い本は、韓国で作られたんだよ。1377年なの。|一文字ずつ、ならべたんだね。|高麗時代の1377年に、清州の興徳寺で印刷された仏教の本。韓国語では「チクチ」と読む。金属活字で印刷された本として残っている中では最も古く、今はフランス国立図書館にある。|Guinness World Records「Oldest book printed using movable metal type」|https://guinnessworldrecords.com/world-records/689333-oldest-book-printed-using-movable-metal-type
+shortest-flight|世界一短い定期便|せかいいちみじかいていきびん|世界一|世界で一番短い飛行機の旅はね、2分くらいで着いちゃうの。イギリスの、島から島へ。|すわったら、もう着いてる。|スコットランドのオークニー諸島にある、ウェストレー島とパパ・ウェストレー島を結ぶ定期便。距離は2.74キロで、滑走路を走る時間を入れても約2分。1967年から飛んでいる。|Guinness World Records「Shortest domestic scheduled flight」|https://guinnessworldrecords.com/world-records/63191-shortest-domestic-scheduled-flight
+baldwin-street|ボールドウィン通り|ぼーるどうぃんどおり|世界一|世界で一番急な坂道は、ニュージーランドにあるんだよ。家が、かたむいて見えるの。|のぼるのはいいけど、おりるのは、どうかな。|ニュージーランドのダニーデンにある住宅地の道。最も急なところの傾きは34.8パーセント。一度イギリスの道に記録を譲ったが、測り方が見直され、2020年に世界一へ戻った。|Guinness World Records「Baldwin Street in New Zealand reinstated as the world's steepest street」|https://guinnessworldrecords.com/news/2020/4/baldwin-street-in-new-zealand-reinstated-as-the-worlds-steepest-street-614287
+png-languages|パプアニューギニアの言葉|ぱぷあにゅーぎにあのことば|世界一|世界で一番、言葉の種類が多い国は、パプアニューギニアなんだよ。840もあるの。|おはようも、840通りあるのかな。|太平洋にある国パプアニューギニアでは840の言葉が使われているとされ、国別で世界一多い。2019年の調査による。|Guinness World Records「Country with most languages」|https://www.guinnessworldrecords.com/world-records/67315-country-with-most-languages
+france-time|フランスの時刻|ふらんすのじこく|世界一|時刻が一番たくさんある国は、フランスなんだよ。12種類もあるの。|遠い海の島まで、フランスなんだって。|フランスは、太平洋やカリブ海などにも領土があるため、使う時刻が12種類ある。時期によっては13種類になる。ヨーロッパの本土で使う時刻は1つだけ。|Guinness World Records「Country with the most time zones」|https://www.guinnessworldrecords.com/world-records/584626-country-with-the-most-time-zones
+grand-canal|京杭大運河|けいこうだいうんが|中国の世界一|世界で一番長くて古い運河は、中国にあるんだよ。人がほった、水の道なの。|作りはじめたのは、2400年より前なんだって。|北京から南の浙江省まで続く運河。紀元前5世紀に作り始められ、13世紀には2000キロを超える水路になった。今も船が通る。ユネスコは世界で最も長く、最も古い運河としている。|${UNESCO}「The Grand Canal」|${UN}1443/
+saqqara|ジェセル王の階段ピラミッド|じぇせるおうのかいだんぴらみっど|エジプト最古|エジプトで一番古いピラミッドはね、階段みたいな形をしてるんだよ。|つるつるのより、のぼりやすそう。|サッカラにあるジェセル王のピラミッド。紀元前27世紀に、平らな墓を何度も大きくして階段の形になった。エジプトで最初のピラミッドで、最も古い大きな石の建物の1つ。|${UNESCO}「Memphis and its Necropolis」|${UN}86/
+caral|カラル|からる|アメリカ大陸最古|アメリカ大陸で一番古い文明の町は、ペルーにあるんだよ。5000年くらい前なの。|ひもの結び目で、記録してたんだって。|ペルーの砂漠にある都市の遺跡カラル＝スーペ。約5000年前のもので、大きなピラミッド形の建物が6つある。ひもの結び目で記録を残す「キープ」も見つかっている。|${UNESCO}「Sacred City of Caral-Supe」|${UN}1269/
+thingvellir|シンクヴェトリル|しんくゔぇとりる|アイスランドの昔|アイスランドではね、1000年以上前から、野原に集まって話し合いで決めてたんだよ。|天気がいい日だと、いいね。|アイスランドの国立公園。930年に、国じゅうの代表が集まる野外の議会「アルシング」がここで始まり、1798年まで続いた。年に2週間、法律を決め、争いを裁いた。|${UNESCO}「Þingvellir National Park」|${UN}1152/
+san-marino|サンマリノ|さんまりの|世界最古級|山の上に、とても古くて小さい共和国があるんだよ。サンマリノっていうの。まわりは全部、イタリア。|小さくても、ずっと自分で決めてきたんだね。|イタリアに囲まれた小さな国。世界で最も古い共和国の1つで、13世紀から続く都市国家の首都がティターノ山の上に残っている。|${UNESCO}「San Marino Historic Centre and Mount Titano」|${UN}1245/
+budj-bim|バッジ・ビム|ばっじびむ|オーストラリアの昔|オーストラリアの先住民はね、6600年も前から、水の道を作って、ウナギを育ててたんだよ。|石のならべ方まで、受けついできたんだって。|オーストラリア南東部で、グンディッチマラの人々が溶岩の石を使って水路やせきを作り、ウナギをためて育ててきた場所。少なくとも6600年の歴史があり、世界で最も古い養殖の仕組みの1つ。|${UNESCO}「Budj Bim Cultural Landscape」|${UN}1577/
+qanat|ペルシアのカナート|ぺるしあのかなーと|イランの昔|イランにはね、砂漠の下をずっと通る、水のトンネルがあるんだよ。2000年以上前のもあるの。|地面の下に、川をかくしてるんだね。|地下水を、ゆるい坂のトンネルで町や畑まで運ぶ仕組み。ポンプを使わず、水が自然に流れる。ゴナーバードのカナートは紀元前4〜3世紀ごろのもので、長さは13キロを超える。|${UNESCO}「The Persian Qanat」|${UN}1506/
+mawsynram|マウシンラム|まうしんらむ|インドの世界一|世界で一番雨がふるといわれる村は、インドにあるんだよ。東京の、7倍くらい。|おひるねが、はかどりそう。|インド北東部メガラヤ州の村。1年に平均で約1万1870ミリの雨が降り、世界で最も雨が多い場所とされる。南米のコロンビアにも、もっと多いといわれる場所がある。|NASA/JPL「Mawsynram, India」|https://www.jpl.nasa.gov/images/pia20437-mawsynram-india/
+bhimbetka|ビンベットカの岩絵|びんべっとかのいわえ|インド最古級|インドで一番古いころの絵はね、岩のかげにかいてあるんだよ。動物が、いっぱい。|1万年くらい前の人も、動物を見てたんだね。|インド中部にある岩陰の遺跡。自然の岩のくぼみに、中石器時代から歴史の時代まで、長い間に描かれた絵が残る。インドで知られている中でも特に古い岩絵とされる。|${UNESCO}「Rock Shelters of Bhimbetka」|${UN}925/
+thimmamma|ティンマンマ・マッリマヌ|てぃんまんままっりまぬ|インドの世界一|インドにはね、一本だけで森みたいな木があるんだよ。サッカー場、二つ半くらい。|おひるねの場所が、選びほうだい。|インド南部アーンドラ・プラデーシュ州にあるベンガルボダイジュ。枝から下りた根が柱のように育ち、葉の広がりは約1万9000平方メートル。ギネス世界記録で最も広く茂った木とされる。|Smithsonian Magazine「The Biggest Tree Canopy on the Planet Stretches Across Nearly Five Acres」|https://www.smithsonianmag.com/travel/biggest-tree-canopy-planet-stretches-across-five-acres-180962470/
+statue-of-unity|統一の像|とういつのぞう|インドの世界一|世界で一番背の高い銅像は、インドにあるんだよ。182メートル。奈良の大仏さまの、10倍より高いの。|頭の上から、なにが見えるかな。|インド西部グジャラート州の川の島に立つ、サルダール・パテルの像。インドの独立に力をつくした政治家で、2018年に完成した。高さは182メートル。|Guinness World Records「Tallest statue」|https://www.guinnessworldrecords.com/world-records/70181-tallest-statue
+rani-ki-vav|ラーニー・キ・ヴァーヴ|らーにーきゔぁーゔ|インドの世界遺産|インドにはね、地面の下へおりていく、お寺みたいな井戸があるんだよ。王妃さまの井戸なの。|水のところまで、階段と彫刻が続くんだって。|インド西部のパタンにある11世紀の階段井戸。水を神聖なものと考え、さかさまの寺院のように地下へ7段に作られている。壁には500を超える大きな彫刻がある。|${UNESCO}「Rani-ki-Vav (the Queen's Stepwell) at Patan, Gujarat」|${UN}922
+chenab|チェナブ橋|ちぇなぶばし|インドの世界一|世界で一番高いところにかかる鉄道のアーチ橋は、インドにあるんだよ。川から359メートル。|エッフェルとうより、高いんだって。|インド北部のチェナブ川にかかる鉄道の橋。川からの高さは359メートルで、エッフェル塔より約35メートル高い。長さは1315メートルあり、2025年6月に開通した。|Business Standard「PM Modi inaugurates Chenab, Anji rail bridges」|https://www.business-standard.com/india-news/pm-modi-inaugurates-chenab-anji-rail-bridges-usbrl-project-kashmir-125060600485_1.html
+odai-yamamoto|大平山元遺跡|おおだいやまもといせき|日本最古級|日本で一番古いころの土器はね、青森で見つかったんだよ。1万5000年より前なの。|そのころから、おなべがあったんだ。|青森県外ヶ浜町にある縄文時代の遺跡。約1万5000年前か、それより古いとされる土器のかけらが見つかった。世界遺産「北海道・北東北の縄文遺跡群」の1つ。|内閣府「Charm of Prehistoric Jomon Period」|https://www.japan.go.jp/kizuna/2021/08/charm_of_prehistoric_jomon_period.html
+fuhonsen|富本銭|ふほんせん|日本最古|日本で一番古い、型で作ったお金はね、飛鳥時代のなんだよ。富本銭っていうの。|まんなかに、四角いあながあるよ。|奈良県明日香村の飛鳥池遺跡で、作りかけの富本銭が見つかった。7世紀後半の工房のあとで、和同開珎より古い、日本で最も古い鋳造貨幣だと分かった。|文化遺産オンライン「奈良県飛鳥池遺跡出土品」|https://online.bunka.go.jp/heritages/detail/570311
+hyakumanto|百万塔陀羅尼|ひゃくまんとうだらに|日本最古|日本で一番古い印刷物はね、奈良時代に、百万個の小さな塔に入れたお経なんだよ。|百万個。……数えた人、えらいね。|称徳天皇の願いで作られ、770年に完成した。木の小さな塔を百万基作り、印刷したお経を1つずつ納めて寺に分けた。作られた年が分かる印刷物としては、世界でも最も古いものの1つ。|文化遺産オンライン「百万塔 附無垢浄光経陀羅尼」|https://online.bunka.go.jp/index.php/heritages/detail/200082
+ujigami|宇治上神社|うじがみじんじゃ|日本最古|日本で一番古い神社の建物は、京都の宇治にあるんだよ。平安時代の木が、まだ立ってるの。|1000年近く、雨やどりができるね。|京都府宇治市の神社。本殿は11世紀後半から12世紀前半ごろに建てられ、残っている神社の建物として最も古い。木の年輪の調査では1060年ごろとされる。|文化遺産オンライン「宇治上神社本殿」|https://online.bunka.go.jp/heritages/detail/156485
+kojiki|古事記|こじき|日本最古|今も残ってる、日本で一番古い歴史の本は、古事記っていうんだよ。712年にできたの。|神さまの話から、はじまるんだよ。|712年に太安万侶がまとめ、元明天皇に差し出した本。神話の時代から推古天皇までのことが書かれている。もとの本は残っておらず、書き写したものが伝わっている。|nippon.com「日本の神話(1)」|https://www.nippon.com/ja/japan-topics/g00709/
+kongo-gumi|金剛組|こんごうぐみ|日本の世界最古|世界で一番古い会社は、大阪にあるんだよ。お寺を建てる会社で、はじまりは578年なの。|1400年以上、とんかちの音がしてるんだ。|聖徳太子の四天王寺を建てるために、百済から来た宮大工が始めたと伝わる。寺が焼けるたびに建て直してきた。今ある会社として世界で最も古いとされる。|現代ビジネス「「千年企業」はなぜ簡単には潰れないのか」|https://gendai.media/articles/-/53364
+hiyoriyama|日和山|ひよりやま|日本で一番|日本で一番低いといわれる山は、仙台にあるんだよ。高さは3メートル。|それなら、わたしも登れる。|仙台市宮城野区の海の近くにある山。もとは6メートルほどあったが、2011年の東日本大震災の津波で削られ、2014年の測量で3メートルとされた。今も毎年、山開きの登山がある。|仙台市「蒲生干潟・日和山・なかの伝承の丘」|https://www.city.sendai.jp/ryokuchihozen/reiwa100sen/ichiran/053.html
+butsubutsu|ぶつぶつ川|ぶつぶつがわ|日本で一番|日本で一番短い川は、13メートル半なんだよ。名前は、ぶつぶつ川。|文句を言ってるんじゃなくて、水がわく様子なんだって。|和歌山県那智勝浦町を流れる2級河川。長さは13.5メートルで、法律で決められた1級・2級の川として日本一短い。底からぶつぶつと水が湧く様子から名前がついたといわれる。|るるぶ&more.「ぶつぶつ川」|https://rurubu.jp/andmore/spot/80032531
+`).map(told("wonder"));
+ // Customs, crafts and festivals people keep today. The same columns as above.
+ const CULTURE=rows(`
+silbo|シルボ・ゴメーロ|しるぼごめーろ|スペインの文化|スペインのある島ではね、口笛で話ができるんだよ。谷のむこうまで、とどくの。|学校で習うんだって。声より、遠くへ行くんだね。|カナリア諸島のラ・ゴメラ島に伝わる口笛の言葉。スペイン語の音を口笛に置きかえて、どんな内容でも伝えられる。島の人のほとんどが分かり、学校でも教えている。|${ICH}「Whistled language of the island of La Gomera」|${IC}RL/whistled-language-of-the-island-of-la-gomera-canary-islands-the-silbo-gomero-00172
+qeswachaka|ケスワチャカのつり橋|けすわちゃかのつりばし|ペルーの文化|ペルーにはね、草であんだつり橋があるんだよ。毎年、村のみんなで、かけ直すの。|インカの時代から、手から手へ、続いてるんだって。|アンデスの深い谷にかかる橋。インカ時代から伝わるやり方で、わらを細いひもにし、太い綱に編んで3日ほどでかけ直す。4つの村の人々にとって、つながりを確かめる神聖な行事でもある。|${ICH}「Annual renewal of the Q'eswachaka bridge」|${IC}RL/knowledge-skills-and-rituals-related-to-the-annual-renewal-of-the-q-eswachaka-bridge-00594
+root-bridge|生きている根の橋|いきているねのはし|インドの文化|インドにはね、木の根を育てて作る、生きてる橋があるんだよ。|自分がわたるより、あとの人のために育てるんだね。|インド北東部メガラヤ州で、カシとジャインティアの人々が受け継ぐ橋。ゴムの木の根を川の向こうへ少しずつ導き、長い年月をかけて育てる。70あまりの村に約100の橋がある。|${UNESCO}「Jingkieng jri: Living Root Bridge Cultural Landscapes」（暫定リスト）|https://whc.unesco.org/en/tentativelists/6606/
+oostduinkerke|馬で行うエビ漁|うまでおこなうえびりょう|ベルギーの文化|ベルギーの海ではね、馬といっしょに、エビをとるんだよ。馬は胸まで、海に入るの。|馬と人が、おたがいを信じてるんだね。|オーストダインケルケの海辺の漁。力の強い馬が胸まで水につかり、網を引いて岸と平行に歩く。今は12ほどの家が受け継ぎ、潮や砂や馬のことを次の人に教えている。|${ICH}「Shrimp fishing on horseback in Oostduinkerke」|${IC}RL/shrimp-fishing-on-horseback-in-oostduinkerke-00673
+castells|人間の塔|にんげんのとう|スペインの文化|スペインのカタルーニャでは、人が人の肩に立って、高い塔を作るんだよ。10段になることもあるの。|下で支える人が、いっぱいいるから、できるんだって。|カタルーニャ地方のお祭りで作られる人の塔「カステイ」。6段から10段で、一番上の3段は子どもが登る。根元は大勢で支え、笛の曲に合わせて組み上げていく。|${ICH}「Human towers」|${IC}RL/human-towers-00364
+qvevri|クヴェヴリ|くゔぇゔり|ジョージアの文化|ジョージアではね、大きなつぼを土にうめて、ワインを作るんだよ。たまごみたいな形のつぼ。|土の中で、半年くらい、ゆっくりねむるの。|ぶどうの汁を、皮や種といっしょに素焼きのつぼに入れ、土の中で5〜6か月おく作り方。この国では約8000年前のワインのあとも見つかっている。家族や近所の人どうしで教え合ってきた。|${ICH}「Ancient Georgian traditional Qvevri wine-making method」|${IC}RL/ancient-georgian-traditional-qvevri-wine-making-method-00870
+sand-drawing|バヌアツの砂絵|ばぬあつのすなえ|バヌアツの文化|南の島のバヌアツではね、砂に指で、一筆書きみたいな絵をかいて、話を伝えるんだよ。|言葉がちがう人にも、とどくんだって。|80ほどの違う言葉を話す人々が暮らす島々で、気持ちや知識を伝えるために育った砂の絵。1本の指で、とぎれずに線を描いていく。昔話や暮らしの知恵を覚えておく役目もある。|${ICH}「Vanuatu sand drawings」|${IC}RL/vanuatu-sand-drawings-00073
+haenyeo|済州島の海女|ちぇじゅとうのあま|韓国の文化|韓国の済州島にはね、80歳をすぎても、海にもぐる海女さんがいるんだよ。10メートルの深さまで。|海の女神さまに、無事をお祈りするんだって。|空気のボンベを使わず、息を止めて貝やウニをとる女性たち。1回に1分ほどもぐり、水から出ると独特の息の音を立てる。海の恵みを守る知恵を、年上の海女から習う。|${ICH}「Culture of Jeju Haenyeo (women divers)」|${IC}RL/culture-of-jeju-haenyeo-women-divers-01068
+martenitsa|マルテニツァ|まるてにつぁ|ブルガリアの文化|ブルガリアではね、3月1日に、赤と白のひもを贈りあうんだよ。元気でいてねって。|花がさいた木か、ツバメを見つけたら、はずすの。|3月1日に赤と白の糸の飾りを身につけ、春の最初の花やツバメ、コウノトリを見ると外して枝に結ぶ。ルーマニア、モルドバ、北マケドニアにも同じような習わしがある。|${ICH}「Cultural practices associated to the 1st of March」|${IC}RL/cultural-practices-associated-to-the-1st-of-march-01287
+day-of-the-dead|死者の日|ししゃのひ|メキシコの文化|メキシコには、なくなった家族が帰ってくる日があるんだよ。花びらで、家までの道を作るの。|会いたい人がいるのは、いいことだね。|10月の終わりから11月の初めに、亡くなった家族を迎える行事。墓から家まで花びらやろうそくを並べ、好きだった料理を供える。昔からの信仰とカトリックの行事が合わさって生まれた。|${ICH}「Indigenous festivity dedicated to the dead」|${IC}RL/indigenous-festivity-dedicated-to-the-dead-00054
+finnish-sauna|フィンランドのサウナ|ふぃんらんどのさうな|フィンランドの文化|フィンランドにはね、550万人に、サウナが330万もあるんだよ。家にも、あるの。|体だけじゃなくて、心も洗うところなんだって。|フィンランドの人にとって、サウナは体を洗うだけでなく、心を落ち着ける大切な場所。家族や友だちと入り、昔は神聖な場所とも考えられていた。|${ICH}「Sauna culture in Finland」|${IC}RL/sauna-culture-in-finland-01596
+camel-coaxing|ラクダに歌う儀式|らくだにうたうぎしき|モンゴルの文化|モンゴルではね、赤ちゃんにお乳をあげないお母さんラクダに、歌をうたってあげるんだよ。|そのうち、赤ちゃんを受け入れるんだって。やさしい歌。|親をなくした子や、母に受け入れられない子のために行う。母ラクダのそばで馬頭琴や笛に合わせて歌い、様子を見ながら調子を変えて、少しずつ気持ちをほぐす。|${ICH}「Coaxing ritual for camels」|${IC}USL/coaxing-ritual-for-camels-01061
+khoomei|ホーミー|ほーみー|モンゴルの文化|モンゴルにはね、一人で、二つの声を同時に出す歌があるんだよ。ホーミーっていうの。|風や川や、鳥の声から、生まれたんだって。|のどで低い音を出し続けながら、口の形や舌を動かして、笛のような高い音を重ねる歌い方。モンゴル西部のアルタイの山々で生まれた。|${ICH}「Mongolian traditional art of Khöömei」|${IC}RL/mongolian-traditional-art-of-khoomei-00396
+nowruz|ノウルーズ|のうるーず|イランや中央アジアの文化|春のはじまりの日が、お正月の国もあるんだよ。3月21日ごろ。ノウルーズっていうの。|昼と夜が、同じ長さになるころだね。|イランや中央アジア、トルコなど広い地域で祝う新年。家族や近所の人が集まり、特別な料理を囲み、およそ2週間、いろいろな行事をする。12の国が一緒に無形文化遺産に登録している。|${ICH}「Nawrouz, Novruz, Nowrouz…」|${IC}RL/nawrouz-novruz-nowrouz-nowrouz-nawrouz-nauryz-nooruz-nowruz-navruz-nevruz-nowruz-navruz-02097
+songkran|ソンクラーン|そんくらーん|タイの文化|タイのお正月は、4月なんだよ。年上の人の手に、そっと水をかけて、敬う気持ちを伝えるの。|水で、悪いことを流すんだって。|4月の中ごろに祝うタイの新年ソンクラーン。家族が集まり、仏像や年上の人の手に水を注いで敬い、幸せを願う。友だちどうしで水をかけ合う楽しみもある。|${ICH}「Songkran in Thailand, traditional Thai New Year festival」|${IC}RL/songkran-in-thailand-traditional-thai-new-year-festival-01719
+kumbh-mela|クンブ・メーラ|くんぶめーら|インドの文化|インドにはね、世界で一番たくさんの人が、おだやかに集まるお祈りがあるんだよ。川で体を清めるの。|それぞれの願いを持って、遠くから来るんだね。|ヒンドゥー教の巡礼の集まり。4つの町を順にめぐって開かれ、人々は聖なる川に入って罪を洗い流す。ユネスコは、地上で最も大きな、平和な巡礼者の集まりと紹介している。|${ICH}「Kumbh Mela」|${IC}RL/kumbh-mela-01258
+durga-puja|ドゥルガー・プージャー|どぅるがーぷーじゃー|インドの文化|インドのコルカタではね、川の土で女神さまの像を作って、お祭りのあと、川へ帰すんだよ。|最後に目をかくと、命がやどるんだって。|秋に10日間行われる、女神ドゥルガーの祭り。ガンジス川の粘土で作った像に目を描いて迎え、最後の日に川へ送る。女神が実家に帰ってくる時期ともいわれ、町じゅうの人が集まる。|${ICH}「Durga Puja in Kolkata」|${IC}RL/durga-puja-in-kolkata-00703
+lavash|ラヴァシュ|らゔぁしゅ|アルメニアの文化|アルメニアではね、結婚する二人の肩に、うすいパンをかけてお祝いするんだよ。|しあわせで、ゆたかな家になりますようにって。|土のかまどの内側にはりつけて焼く、うすいパン。女性たちが数人で力を合わせて焼く。結婚式では、豊かさを願って新郎新婦の肩にかける。|${ICH}「Lavash, the preparation, meaning and appearance of traditional bread as an expression of culture in Armenia」|${IC}RL/lavash-the-preparation-meaning-and-appearance-of-traditional-bread-as-an-expression-of-culture-in-armenia-00985
+tugging|綱引きの儀式|つなひきのぎしき|アジアの文化|つな引きって、もとは、お米がたくさんとれますようにっていう、お祈りでもあるんだよ。|勝ち負けより、みんなで引くのが大事なんだって。|カンボジア、フィリピン、韓国、ベトナムの米作りの地域に伝わる綱引き。農作業の始まりに、豊作を願って行うことが多い。勝ち負けを争うためではなく、村の人の結びつきを強める。|${ICH}「Tugging rituals and games」|${IC}decisions/10.COM/10.b.12
+manden-charter|マンデン憲章|まんでんけんしょう|マリの文化|アフリカのマリではね、800年くらい前の約束ごとを、今も声で伝えてるんだよ。命を大切にって。|書いてなくても、ちゃんと残るんだね。|13世紀の初め、マリ帝国の始まりのころに宣言されたと伝わる憲章。命の尊さ、平和、教育、食べ物の安心などを定めている。世界で最も古い憲法の1つとされ、口伝えで受け継がれてきた。|${ICH}「Manden Charter, proclaimed in Kurukan Fuga」|${IC}RL/manden-charter-proclaimed-in-kurukan-fuga-00290
+yurt|キルギスのユルタ|きるぎすのゆるた|中央アジアの文化|中央アジアには、たたんで運べる家があるんだよ。木の骨組みに、羊の毛の布をかけるの。|家ごと、お引っこし。帰る場所が、いっしょに来るんだね。|キルギス、カザフ、カラカルパクの人々が作る、丸い移動式の家。すばやく組み立てて、またたためる。骨組みは主に男性が、布や飾りは主に女性が、力を合わせて作る。|${ICH}「Making Kyrgyz, Kazakh and Karakalpak yurts」|${IC}RL/traditional-knowledge-and-skills-in-making-kyrgyz-kazakh-and-karakalpak-yurts-turkic-nomadic-dwellings-02284
+taquile|タキーレ島の織物|たきーれとうのおりもの|ペルーの文化|ペルーのタキーレ島には、一年のくらしを織りこんだ帯があるんだよ。身につける、カレンダーなの。|種まきも、お祭りも、おなかにまいてあるんだね。|チチカカ湖の島に伝わる布作り。耳当てのついた帽子や、農作業と行事の一年を模様にした幅の広い帯が知られる。男性も女性も、毎日の暮らしの中で編んだり織ったりする。|${ICH}「Taquile and its textile art」|${IC}RL/taquile-and-its-textile-art-00166
+baltic-song|バルトの歌の祭典|ばるとのうたのさいてん|バルト三国の文化|エストニアやラトビアにはね、何万人もが、いっしょに歌うお祭りがあるんだよ。5年に一度。|ひとりの声も、ちゃんと入ってるんだよ。|バルト三国の歌と踊りの祭典。多いときは4万人が参加する。エストニアでは1869年、ラトビアでは1873年に始まった。両国では5年ごと、リトアニアでは4年ごとに開かれる。|${ICH}「Baltic song and dance celebrations」|${IC}RL/baltic-song-and-dance-celebrations-00087
+turkish-coffee|トルココーヒー|とるここーひー|トルコの文化|トルコではね、コーヒーを飲んだあと、カップに残った粉の形で、うらないをするんだよ。|おしゃべりするための、いい理由なんだって。|細かくひいた豆を、水といっしょにゆっくり煮て、上ずみを飲む。お客をもてなし、友だちと語り合う時間を大切にする文化で、婚約の席などでも出される。|${ICH}「Turkish coffee culture and tradition」|${IC}RL/turkish-coffee-culture-and-tradition-00645
+kimjang|キムジャン|きむじゃん|韓国の文化|韓国ではね、冬の前に、みんなでたくさんキムチをつけるんだよ。となりの家にも、わけるの。|春から、材料をそろえはじめるんだって。|冬を越すためのキムチを、秋の終わりに家族や近所の人が集まって作り、分け合う行事。春に魚介、夏に塩、夏の終わりに唐辛子と、一年かけて準備する。自分で作れない家にも届ける。|${ICH}「Kimjang, making and sharing kimchi in the Republic of Korea」|${IC}decisions/8.COM/8.23
+dutch-miller|オランダの風車|おらんだのふうしゃ|オランダの文化|オランダの風車はね、羽根を止める向きで、お祝いや、お悔やみを伝えることがあるんだよ。|遠くからでも、気持ちが見えるんだね。|風車を動かして守る粉屋の技。羽根の止め方で、誕生や結婚、死などの知らせを村に伝えることもあった。その技は、今も習う人たちへ受け継がれている。|${ICH}「Craft of the miller operating windmills and watermills」|${IC}Decisions/12.COM/11.b.23
+barkcloth|ウガンダの樹皮布|うがんだのじゅひふ|ウガンダの文化|ウガンダではね、木の皮をたたいて、布を作るんだよ。はたおりより、古い技なんだって。|雨の季節に、皮をとるんだって。|ムトゥバという木の内側の皮を、木づちで長い時間たたき、やわらかい赤茶色の布にする。王の即位や儀式などで身につける。織物が生まれるより古くからある技術とされる。|${ICH}「Barkcloth making in Uganda」|${IC}RL/barkcloth-making-in-uganda-00139
+aka-singing|アカの人々の歌|あかのひとびとのうた|中央アフリカの文化|アフリカの森にくらすアカの人たちは、みんなが歌えるんだよ。四つの声を、その場で重ねるの。|楽ふがなくても、ちゃんと合うんだって。|中央アフリカ共和国の南西部に暮らすアカの人々の合唱。4つの声が絡み合い、歌いながら自由に変えていく。狩りや新しい住まいを作るとき、葬儀などで歌い、暮らしの知恵も伝える。|${ICH}「Polyphonic singing of the Aka Pygmies of Central Africa」|${IC}RL/polyphonic-singing-of-the-aka-pygmies-of-central-africa-00082
+wayfinding|カロリンの航海術|かろりんのこうかいじゅつ|ミクロネシアの文化|ミクロネシアにはね、地図も機械も使わないで、広い海をわたる人がいるんだよ。|空や海を見れば、わかるんだって。よく見る人なんだね。|ヤップ州の島々に伝わる、木のカヌー作りと航海の技。地図や計器を使わず、自然の手がかりを読んで進む。村じゅうで舟を作り、師匠から弟子へ教える。今は受け継ぐ人が少なくなっている。|${ICH}「Carolinian wayfinding and canoe making」|${IC}USL/carolinian-wayfinding-and-canoe-making-01735
+namahage|来訪神|らいほうしん|日本の文化|秋田のなまはげはね、こわい顔だけど、新しい年の幸せを運んでくる神さまなんだよ。|なまけてないか、見に来るの。……今日は、ねてないよ。|年の初めや季節の変わり目に、仮面や衣装をつけた神が家々を訪れる行事。怠けをいましめ、子どもによい行いを教え、幸せをもたらす。各地の行事が「来訪神」として無形文化遺産になっている。|${ICH}「Thirty-one new elements inscribed on the Representative List」|${IC}news/thirty-one-new-elements-inscribed-on-the-representative-list-00327
+book-flood|アイスランドの本の洪水|あいすらんどのほんのこうずい|アイスランドの文化|アイスランドではね、クリスマスイブに、本を贈りあうんだよ。その夜は、みんなで読むの。|ひざの上は、本とわたしで、いっぱいだね。|クリスマス前に新しい本がたくさん出ることから「本の洪水」と呼ばれる。物が少なかった第二次世界大戦のころ、紙は手に入りやすく、本が贈り物に選ばれて広まったといわれる。|NPR「Literary Iceland Revels In Its Annual 'Christmas Book Flood'」|https://www.npr.org/2012/12/25/167537939/literary-iceland-revels-in-its-annual-christmas-book-flood
+ethiopian-calendar|エチオピアの暦|えちおぴあのこよみ|エチオピアの文化|エチオピアの一年にはね、13か月目があるんだよ。5日か6日だけの、短い月。|お正月は、9月なんだって。雨の季節が、終わるころ。|エチオピアの暦は、30日の月が12と、5日か6日の月が1つある。新年は9月11日か12日ごろで、年の数え方も世界の多くの国と7〜8年違う。|timeanddate.com|https://www.timeanddate.com/calendar/ethiopia-calendar.html
+`).map(told("culture"));
  // id | title | what the cat says | the cat's aside | note
  const CREATURES=rows(`
 naked-mole-rat|ハダカデバネズミ|女王さまがいるネズミがいるんだよ。ハダカデバネズミ。名前は、見たまんま。|もうちょっと、いい名前をつけてあげたかった。|アフリカの土の中にすむネズミ。毛がほとんどなく、前歯が飛び出ている。アリのように女王が1匹だけいて、みんなで子育てをする。
@@ -126,12 +253,16 @@ puddle|ふまれると、おこったみたいにとびちるものは？|水た
 breath|鳥の羽より軽いのに、長くは持っていられないものは？|息。|今、止めてみたでしょ。
 future|いつも目の前にあるのに、見えないものは？|明日。|見えないから、ねて待つ。
 `).map(([id,question,answer,catLine])=>Object.freeze({id:"riddle:"+id,question,answer,catLine,source:null,reference:null}));
- const byKind=Object.freeze({wonder:Object.freeze(WONDERS),creature:Object.freeze(CREATURES)}),NOTES=new Map([...WONDERS,...CREATURES].map(x=>[x.id,x])),PUZZLES=new Map(RIDDLES.map(x=>[x.id,x]));
+ const byKind=Object.freeze({wonder:Object.freeze(WONDERS),culture:Object.freeze(CULTURE),creature:Object.freeze(CREATURES)}),NOTES=new Map([...WONDERS,...CULTURE,...CREATURES].map(x=>[x.id,x])),PUZZLES=new Map(RIDDLES.map(x=>[x.id,x]));
  const pick=(a,random)=>a[Math.min(a.length-1,Math.floor(random()*a.length))];
- function utterance(kind,{random=Math.random,fresh=()=>true}={}){
+ // quiz: how often it asks "do you want to know?" first and waits for a touch. doubts: what it may add.
+ function utterance(kind,{random=Math.random,fresh=()=>true,quiz=0,doubts=()=>[]}={}){
   const list=(byKind[kind]||[]).filter(x=>fresh(x.text));if(!list.length)return null;
   const x=pick(list,random),meta={kind:"trivia",trivia:kind,knowledgeId:x.id};
-  return {next:x.text,meta,follow:random()<.6&&fresh(x.catLine)?[{text:x.catLine,meta:{...meta,kind:"trivia_comment"}}]:[]};
+  const aside=random()<.6&&fresh(x.catLine)?[{text:x.catLine,meta:{...meta,kind:"trivia_comment"}}]:[];
+  if(x.ask&&quiz>0&&fresh(x.ask)&&random()<quiz){const step=(text,step)=>({text,meta:{...meta,step}});
+   return {next:x.ask,meta:step("","ask").meta,follow:[...doubts().map(line=>step(line,"ask")),step(x.text,"answer"),...aside]};}
+  return {next:x.text,meta,follow:aside};
  }
  // asks: what the cat says before giving the answer away, one line for each touch.
  function riddle({random=Math.random,fresh=()=>true,asks=[]}={}){
@@ -146,6 +277,7 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
    return {label:"なぞなぞ",category:"なぞなぞ",voice:"猫のなぞなぞ",note:x.question+"\n\n"+(asked?"答えは、猫をさわると言います。":"答え："+x.answer),source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent("なぞなぞ")};
   }
   const x=["trivia","trivia_comment"].includes(meta?.kind)?NOTES.get(meta.knowledgeId):null;if(!x)return null;
+  if(meta.step==="ask")return {label:x.ask,category:x.category,voice:"猫の問いかけ",note:"答えは、猫をさわると言います。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(x.ask.replace(/、?[知聞]りたい？$|、聞きたい？$/,""))};
   return {label:x.title,category:x.category,voice:"猫の豆知識",note:(x.reading&&x.reading!==x.title?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(x.title)};
  }
  const NAMED=Object.freeze(CREATURES.filter(x=>/(filefish|angler|hagoromo|otohime|nise-furai|false-cleaner|ojisan|ukkari-kasago|lumpsucker|barreleye|goblin-shark)$/.test(x.id))),NAMES=new Set(NAMED.map(x=>x.title));
@@ -156,7 +288,7 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
   return {next:x.title,meta:{kind:"fish_shout",fishName:x.title},follow:[{text:x.text,meta},{text:x.catLine,meta:{...meta,kind:"trivia_comment"}}]};
  }
  const creature=name=>{const x=CREATURES.find(x=>x.title===name);return x?lookup({kind:"trivia",knowledgeId:x.id}):null;};
- return Object.freeze({creature,fish,isFish:name=>NAMES.has(name),NAMED,WONDERS:byKind.wonder,CREATURES:byKind.creature,RIDDLES:Object.freeze(RIDDLES),utterance,riddle,lookup});
+ return Object.freeze({creature,fish,isFish:name=>NAMES.has(name),NAMED,WONDERS:byKind.wonder,CULTURE:byKind.culture,CREATURES:byKind.creature,RIDDLES:Object.freeze(RIDDLES),utterance,riddle,lookup});
 })();
 if(typeof module!=="undefined")module.exports=CAT_WONDERS;
 if(typeof globalThis!=="undefined")globalThis.CAT_WONDERS=CAT_WONDERS;
