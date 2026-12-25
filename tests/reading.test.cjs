@@ -91,6 +91,9 @@ test("the page offers every mode and publishes both files",()=>{
  const root=path.join(__dirname,"..");
  assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/<script src="reading\.js" defer><\/script>\s*<script src="cat\.js"/);
  assert.match(fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),/reading\.js reading-data\.js/);
+ const stage=fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),app=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8")),page=fs.readFileSync(path.join(root,"index.html"),"utf8");
+ for(const f of [...app.icons.map(x=>x.src),"assets/icon-32.png","assets/icon-180.png"]){assert.ok(stage.includes(f),f);const b=fs.readFileSync(path.join(root,f)),size=Number(f.match(/(\d+)\.png$/)[1]);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[size,size]);}
+ for(const f of ["manifest.webmanifest","assets/icon-32.png","assets/icon-180.png"])assert.ok(page.includes(f),f);
  assert.deepEqual(R.MODES.map(m=>m.id),["off","kana","g1","g2","g3","g4","g5","g6","joyo"]);
 });
 test("a hundred-poets line breaks between its five phrases, in every mode",()=>{
@@ -105,8 +108,8 @@ test("a hundred-poets line breaks between its five phrases, in every mode",()=>{
 });
 test("primary-school furigana keeps lines five times as long; other modes do not",()=>{
  const pace=id=>R.create({storage:{getItem:()=>id,setItem(){},removeItem(){}},load:()=>Promise.resolve({grades:[],words:""})}).pace;
- for(const id of ["g1","g2","g3","g4","g5","g6"])assert.equal(pace(id),5);
- for(const id of ["off","kana","joyo"])assert.equal(pace(id),1);
+ for(const id of ["kana","g1","g2","g3","g4","g5","g6"])assert.equal(pace(id),5);
+ for(const id of ["off","joyo"])assert.equal(pace(id),1);
  const last=pace=>{const speech=dom(),jobs=[];const p=cat.createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{jobs.push(ms);return jobs.length;},cancel(){},reduced:()=>true,pace:()=>pace});p.show("にゃあ、と言う。");return jobs.at(-1);};
  assert.equal(last(5),last(1)*5);
 });

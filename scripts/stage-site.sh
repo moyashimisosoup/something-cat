@@ -7,6 +7,9 @@ cp data/lookup-notes.json _site/data/
 cp data/candidates/words.json data/candidates/organisms.json data/candidates/calendar.json _site/data/candidates/
 cp evaluation/lookup/waka-gloss-drafts.json evaluation/lookup/waka-existing-review.json _site/data/
 cp assets/cat.webp assets/cat-rear.webp _site/assets/
+# App icon, drawn from assets/cat.webp (owner picked plan A on 2026-12-26).
+cp assets/icon-32.png assets/icon-180.png assets/icon-192.png assets/icon-512.png assets/icon-maskable-512.png _site/assets/
+cp manifest.webmanifest _site/
 mkdir -p _site/assets/fonts
 cp assets/fonts/DotGothic16-Regular.ttf assets/fonts/OFL.txt _site/assets/fonts/
 cp evaluation/motion-lab/motion-core.js evaluation/motion-lab/tail-layer.js _site/evaluation/motion-lab/
