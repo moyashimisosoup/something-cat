@@ -2,7 +2,7 @@
    Static front/rear artwork is always the fallback. No external network. */
 const CAT_BODY=(()=>{
  const SIZE=440;
- const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400},"lean-left":{duration:1050},"lean-right":{duration:1050},"drowse-left":{duration:3400},"drowse-right":{duration:3400},stretch:{duration:1850}});
+ const PARTS=Object.freeze({"ear-left":{duration:520},"ear-right":{duration:520},breath:{duration:3400},"lean-left":{duration:1050},"lean-right":{duration:1050},"drowse-left":{duration:3400},"drowse-right":{duration:3400},stretch:{duration:1850},"tilt-left":{duration:2300},"tilt-right":{duration:2300},sway:{duration:2800},shake:{duration:760},nobi:{duration:2700}});
  function choosePart({trigger="idle",resting=false,gesture="tap",kind="",side="",reaction="",mood="normal"}={},random=Math.random){
   if(reaction==="rest_start"||reaction==="rest_warning"||gesture==="tail"||gesture==="rapid"||gesture==="belly")return null;
   if(trigger==="idle"&&resting){const roll=random();return roll<.18?"breath":roll<.24?(random()<.5?"drowse-left":"drowse-right"):null;}
@@ -12,7 +12,7 @@ const CAT_BODY=(()=>{
    return side==="right"?"ear-right":"ear-left";
   }
   if(!resting&&gesture==="head"&&random()<.42)return random()<.5?"ear-left":"ear-right";
-  if(trigger==="idle"&&!resting){const roll=random();if(roll<.045)return random()<.5?"ear-left":"ear-right";if(roll<.075)return "stretch";if(roll<.15)return "breath";}
+  if(trigger==="idle"&&!resting){const roll=random();if(roll<.045)return random()<.5?"ear-left":"ear-right";if(roll<.075)return "stretch";if(roll<.15)return "breath";if(roll<.19)return "nobi";if(roll<.23)return "sway";if(roll<.27)return random()<.5?"tilt-left":"tilt-right";}
   return null;
  }
  // M32: speech cues are optional, small and based on the actual utterance.
@@ -32,12 +32,21 @@ const CAT_BODY=(()=>{
   else if(kind==="daily_echo"){clip="tail";chance=.22;}
   else if(kind==="daily_topic"&&["word","fish","animal","cat"].includes(meta.dailyForm)){clip="ear";chance=.15;}
   else if(/^(?:ふふ|いいね|面白い|楽しみ)/.test(text)){clip="tail";chance=.15;}
+  else if(/(?:なんだっけ|忘れた|分からない|わからない|不思議|まだ考え中)/.test(text)){clip="tilt";chance=.35;}
+  else if(/(?:寒い|冷たい|濡れ|くしゃみ|びっくり)/.test(text)){clip="shake";chance=.4;}
+  else if(/(?:踊|歌|音楽|波|風)/.test(text)){clip="sway";chance=.2;}
+  else if(/(?:よく寝た|起きた|のび)/.test(text)){clip="nobi";chance=.4;}
   if(!clip||random()>=chance*(quiet?.6:1))return null;
-  if(clip==="ear"||clip==="lean")return clip+(random()<.5?"-left":"-right");
+  if(clip==="ear"||clip==="lean"||clip==="tilt")return clip+(random()<.5?"-left":"-right");
   return clip==="tail"?"twitch":clip;
  }
  function partAt(name,p){
   if(!PARTS[name]||!Number.isFinite(p)||p<=0||p>=1)return 0;
+  const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+  if(name.startsWith("tilt-"))return ease(p/.24)*ease((1-p)/.24); // tilts, thinks, returns
+  if(name==="sway")return Math.sin(Math.PI*p)*Math.sin(4*Math.PI*p);
+  if(name==="shake")return Math.sin(Math.PI*p)*Math.sin(10*Math.PI*p);
+  if(name==="nobi")return p<.3?-.6*Math.sin(Math.PI*p/.3):Math.sin(Math.PI*(p-.3)/.7)**2; // crouch, then up
   return name==="breath"||name==="stretch"||name.startsWith("lean-")?Math.sin(Math.PI*p)**2:Math.sin(Math.PI*p)**2*Math.sin(2*Math.PI*p);
  }
  function bands(name,rear=false){
@@ -53,8 +62,14 @@ const CAT_BODY=(()=>{
  // Rigid horizontal shift of the central raster, with fixed canvas borders and grounded base.
  // All of the face/ear pixels travel together; only the empty side margins are rescaled.
  function leanOffset(name,p,y){
-  if(!["lean-left","lean-right"].includes(name)||!Number.isFinite(y)||y<0||y>SIZE)return 0;
+  if(!["lean-left","lean-right","tilt-left","tilt-right","sway","shake"].includes(name)||!Number.isFinite(y)||y<0||y>SIZE)return 0;
   const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+  // A tilt grows toward the ears, a shake moves the head only, a sway the whole upper body.
+  if(name!=="lean-left"&&name!=="lean-right"){
+   const reach=name==="sway"?7*smooth((372-y)/300):name==="shake"?4*smooth((268-y)/40):13*Math.max(0,(262-y)/246);
+   const v=reach*smooth((y-4)/10)*partAt(name,p);
+   return v===0?0:name==="tilt-left"?-v:v;
+  }
   const weight=smooth((y-8)/20)*smooth((378-y)/105);
   const magnitude=3*partAt(name,p)*weight;
   return magnitude===0?0:(name==="lean-left"?-magnitude:magnitude);
@@ -90,8 +105,8 @@ const CAT_BODY=(()=>{
  }
  // Bounded vertical stretch: translate the whole face without changing its proportions.
  // Keep all x coordinates and the bottom raster fixed. No new silhouette or pose.
- function stretchBands(p){
-  const lift=6*partAt("stretch",p);
+ function stretchBands(p,name="stretch"){
+  const lift=(name==="nobi"?13:6)*partAt(name,p);
   if(lift===0)return [];
   return [{sy:0,sh:24,dy:0,dh:24-lift},{sy:24,sh:226,dy:24-lift,dh:226},{sy:250,sh:135,dy:250-lift,dh:135+lift}];
  }
@@ -102,8 +117,8 @@ const CAT_BODY=(()=>{
    return;
   }
   if(!partAt(name,p))return;
-  if(name.startsWith("lean-")){drawLean(ctx,img,name,p);return;}
-  if(name==="stretch"){for(const {sy,sh,dy,dh} of stretchBands(p))ctx.drawImage(img,0,sy,SIZE,sh,0,dy,SIZE,dh);return;}
+  if(name.startsWith("lean-")||name.startsWith("tilt-")||name==="sway"||name==="shake"){drawLean(ctx,img,name,p);return;}
+  if(name==="stretch"||name==="nobi"){for(const {sy,sh,dy,dh} of stretchBands(p,name))ctx.drawImage(img,0,sy,SIZE,sh,0,dy,SIZE,dh);return;}
   drawBands(ctx,img,name,p,rear);
  }
  let libraryPromise;

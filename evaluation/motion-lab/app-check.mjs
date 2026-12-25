@@ -52,6 +52,19 @@ try{
  await relationPage.reload();await relationPage.locator("#cat").press("Enter");
  assert.equal(await relationPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.filter(e=>e.meta.kind==="relationship").length),1);
  await relationPage.close();checks.push("M34 real return greeting on an eight-day gap, no duplication after reload");
+ // Pulling the empty space with a real pointer stretches the cat and gets an answer on release.
+ const pullPage=await regressionPage({viewport:{width:390,height:844}});pullPage.on("pageerror",e=>errors.push(e.message));
+ await pullPage.goto("http://127.0.0.1:8766/_site/");await pullPage.locator("#cat-front").evaluate(i=>i.decode());
+ await pullPage.mouse.move(20,120);await pullPage.mouse.down();await pullPage.mouse.move(20,420,{steps:6});
+ assert.equal(await pullPage.locator("#cat-stage").getAttribute("data-pull"),"down");
+ await pullPage.mouse.up();assert.equal(await pullPage.locator("#cat-stage").getAttribute("data-pull"),null);
+ assert.equal(await pullPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.at(-1).meta.kind),"pull");
+ // Starting on the cat stays a touch, and the page itself never scrolls.
+ await pullPage.waitForTimeout(1200);const pullBox=await pullPage.locator("#cat").boundingBox();
+ await pullPage.mouse.move(pullBox.x+160,pullBox.y+160);await pullPage.mouse.down();await pullPage.mouse.move(pullBox.x+160,pullBox.y+300,{steps:4});
+ assert.equal(await pullPage.locator("#cat-stage").getAttribute("data-pull"),null);await pullPage.mouse.up();
+ assert.equal(await pullPage.evaluate(()=>scrollY),0);
+ await pullPage.close();checks.push("pulling empty space stretches the cat, answers once and leaves touches alone");
  const page=await regressionPage({viewport:{width:390,height:844},deviceScaleFactor:1});
  page.on("pageerror",e=>errors.push(e.message));await page.addInitScript(()=>{Math.random=()=>0;});
  await page.goto("http://127.0.0.1:8766/_site/");

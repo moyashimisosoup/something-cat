@@ -15,6 +15,7 @@
 <script src="motion-director.js" defer></script>
 <script src="invitation.js" defer></script>
 <script src="next-visit.js" defer></script>
+<script src="presence.js" defer></script>
 <script src="lookup-data.js" defer></script>
 <script src="knowledge-data.js" defer></script>
 <script src="daily-topic.js" defer></script>
@@ -33,11 +34,13 @@
       <p class="speech" id="speech" aria-hidden="true"></p>
     </div>
     <p class="speech-live" id="speech-live" role="status" aria-live="polite" aria-atomic="true"></p>
+    <div class="cat-stage" id="cat-stage">
     <button class="cat" id="cat" type="button" aria-label="猫に触る">
       <img id="cat-front" src="assets/cat.webp" width="440" height="440" alt="" draggable="false">
       <img id="cat-rear" src="assets/cat-rear.webp" width="440" height="440" alt="" draggable="false" hidden>
       <canvas id="cat-motion" width="440" height="440" aria-hidden="true" hidden></canvas>
     </button>
+    </div>
   </div>
   <aside class="lookup" id="lookup" aria-label="発言の調べもの" hidden>
     <section class="lookup-panel" id="lookup-panel" aria-labelledby="lookup-label" hidden>
