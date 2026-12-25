@@ -14152,10 +14152,17 @@ function lookupForSpeech(text,meta={}){
  if(fish)return {label:fish.name,category:"魚",voice:"魚の名前",note:"魚の特徴や名前の由来を検索できます。",source:null,reference:null,search:google(fish.name+" 魚")};
  return null;
 }
-function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false}={}){
+function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false,reports=()=>null}={}){
  if(!root)return {update(){},keep(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
  const credit=root.querySelector("#lookup-credit");
+ const report=root.querySelector("#lookup-report");
+ // A small corner button: this one may be wrong. Which story it was goes to the owner, nothing else.
+ function offerReport(data){
+  if(!report)return;const box=reports();
+  report.hidden=!box||!data||data.reportable===false;if(report.hidden)return;
+  const done=box.has(data);report.disabled=done;report.textContent=done?"しらせてあるよ":"まちがいかも？";
+ }
  let current=null,latest=null,kept=false,asked=null;
  // The poem on the first line of a note breaks between its phrases only.
  function writeNote(data){
@@ -14165,7 +14172,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   note.replaceChildren(...nodes,data.note.slice(at));
  }
  function render(data){
-  current=data;root.hidden=!data;
+  current=data;root.hidden=!data;offerReport(data);
   reference.removeAttribute("href");search.removeAttribute("href");
   if(credit){credit.hidden=true;credit.removeAttribute("href");}
   if(!data)return;
@@ -14190,6 +14197,12 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  }
  toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;const first=asked!==current;asked=current;if(introduce(first))return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
  close.addEventListener("click",()=>hide(true));
+ report?.addEventListener("click",async()=>{
+  const data=current,box=reports();if(!data||!box||report.disabled)return;
+  report.disabled=true;report.textContent="しらせてるよ…";const sent=await box.send(data);
+  if(current!==data)return;
+  report.disabled=sent;report.textContent=sent?"ありがとう。しらべるね":"とどかなかった。もう一回";
+ });
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
  root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden){e.preventDefault();hide(true);}});
@@ -14898,7 +14911,7 @@ if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false,overflowDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);const found=lookupForSpeech(text,meta);lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}

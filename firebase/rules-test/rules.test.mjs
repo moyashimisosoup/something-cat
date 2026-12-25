@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { doc, setDoc, getDoc, getDocs, collection, deleteDoc, Timestamp, setLogLevel } from "firebase/firestore";
+import { doc, setDoc, getDoc, getDocs, collection, deleteDoc, updateDoc, Timestamp, setLogLevel } from "firebase/firestore";
 
 const U = createRequire(import.meta.url)("../../usage.js");
 setLogLevel("silent");
@@ -50,4 +50,16 @@ test("malformed records are refused", async () => {
   await assertFails(put(good, "short_" + good.day)); await assertFails(put(good, id + "_2020-01-01"));
   await assertFails(setDoc(doc(anyone(), "elsewhere/x"), good));
   await assertSucceeds(put(good)); await assertFails(put({ ...good, opens: 0 }));
+});
+test("anyone may report a story; only an administrator reads it and notes the result", async () => {
+  const r = U.reportRow({ factId: "wonder:baikal", spoken: "深いよ。" }, { build: "abc1234" }), good = { ...r, expiresAt: Timestamp.fromDate(new Date(r.expiresAt)) };
+  const [url, init] = U.write({ projectId: project, apiKey: "x" }, U.REPORTS + "/" + id, r);
+  const res = await fetch(url.replace("https://firestore.googleapis.com", "http://127.0.0.1:8088"), init); assert.equal(res.status, 200, await res.text());
+  const at = (db, n = id) => doc(db, U.REPORTS, n), next = "b".repeat(20);
+  await assertFails(getDoc(at(anyone()))); await assertFails(getDocs(collection(anyone(), U.REPORTS)));
+  await assertFails(setDoc(at(anyone()), { ...good, state: "fixed" })); await assertFails(setDoc(at(anyone()), good)); await assertFails(deleteDoc(at(anyone())));
+  for (const d of [{ ...good, state: "right" }, { ...good, item: "" }, { ...good, line: "x".repeat(201) }, { ...good, extra: 1 }]) await assertFails(setDoc(at(anyone(), next), d));
+  await assertSucceeds(getDocs(collection(admin(), U.REPORTS)));
+  await assertSucceeds(updateDoc(at(admin()), { state: "right" })); await assertFails(updateDoc(at(admin()), { line: "changed" })); await assertFails(updateDoc(at(admin()), { state: "other" }));
+  await assertFails(deleteDoc(at(admin())));
 });

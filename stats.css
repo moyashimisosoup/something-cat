@@ -30,5 +30,8 @@ th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--grid);whit
 th:first-child,td:first-child{text-align:left}
 th{color:var(--text-secondary);font-weight:500}
 summary{cursor:pointer;min-height:32px}
+#reports td{text-align:left;white-space:normal;min-width:5em}
+#reports th{text-align:left}
+#reports button{margin:2px 4px 2px 0;white-space:nowrap}
 .note{color:var(--text-secondary);font-size:13px}
 #tip{position:fixed;z-index:2;pointer-events:none;background:var(--text-primary);color:var(--surface-1);border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.5;white-space:pre-line}

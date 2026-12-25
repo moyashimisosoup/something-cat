@@ -14,6 +14,21 @@ const CAT_STATS=(()=>{
   for(const k of FIELDS){const n=Number(f[k]?.integerValue);if(!Number.isSafeInteger(n)||n<0)return null;row[k]=n;}
   return row;
  }
+ const STATES={new:"まだ",right:"合っていた",fixed:"直した"};
+ function parseReport(document){
+  const f=document?.fields||{},m=/\/cat_reports\/([a-z0-9]{20})$/.exec(document?.name||""),text=(k,n)=>String(f[k]?.stringValue||"").slice(0,n);
+  if(!m||!text("item",120)||!/^\d{4}-\d{2}-\d{2}$/.test(text("day",20)))return null;
+  return {name:document.name,item:text("item",120),line:text("line",200),day:text("day",10),build:text("build",12),state:Object.hasOwn(STATES,text("state",10))?text("state",10):"new"};
+ }
+ // One row per story: how often it was doubted, and what the check found. New ones first.
+ function groupReports(list){
+  const groups=new Map();
+  for(const r of list){const g=groups.get(r.item)||{item:r.item,lines:[],names:[],count:0,first:r.day,last:r.day,state:null};groups.set(r.item,g);
+   g.count++;if(r.line&&!g.lines.includes(r.line))g.lines.push(r.line);if(r.day<g.first)g.first=r.day;if(r.day>g.last)g.last=r.day;
+   if(r.state==="new")g.names.push(r.name);if(g.state===null||r.state==="new")g.state=r.state;}
+  return [...groups.values()].sort((a,b)=>(a.state!=="new")-(b.state!=="new")||b.count-a.count||(a.last<b.last?1:-1));
+ }
+ const reportText=groups=>groups.filter(g=>g.state==="new").map(g=>"- "+g.item+"（"+g.count+"件、"+g.first+"〜"+g.last+"）\n  "+g.lines.join("\n  ")).join("\n");
  function summary(rows){
   const touched=rows.filter(r=>r.touch>0),ids=new Map();
   for(const r of rows)ids.set(r.id,Math.max(ids.get(r.id)||0,r.visitDays));
@@ -41,18 +56,23 @@ const CAT_STATS=(()=>{
     leftResting:touch>25&&random()<.3?1:0,leftSilent:touch&&random()<(newer?.1:.3)?1:0,touch,speech,quiet:touch-speech,rest:touch>25?1:0,lookup:random()<.1?1:0,search:0});}});
   return rows.filter((r,i)=>rows.findIndex(x=>x.id===r.id&&x.day===r.day)===i);
  }
+ const sampleReports=today=>[["wonder:baikal/whisker","猫のヒゲでいうと、2.8万本ぶんの深さだよ。","new"],["wonder:baikal/whisker","猫のヒゲでいうと、2.8万本ぶんの深さだよ。","new"],["wonder:vostok","世界で一番寒かった日はね、南極で、マイナス89.2度だったんだよ。","right"]]
+  .map(([item,line,state],i)=>({name:"sample/cat_reports/"+i,item,line,state,day:today,build:"見本"}));
  async function call(config,token,method,body){
   const res=await fetch("https://firestore.googleapis.com/v1/projects/"+config.projectId+"/databases/(default)/documents:"+method,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!res.ok){const e=new Error("HTTP "+res.status);e.status=res.status;throw e;}
   return res.json();
  }
- const query=(op,day,limit)=>({structuredQuery:{from:[{collectionId:"cat_stats_days"}],where:{fieldFilter:{field:{fieldPath:"day"},op,value:{stringValue:day}}},orderBy:[{field:{fieldPath:"day"},direction:"DESCENDING"}],limit}});
+ const query=(op,day,limit,collectionId="cat_stats_days")=>({structuredQuery:{from:[{collectionId}],where:{fieldFilter:{field:{fieldPath:"day"},op,value:{stringValue:day}}},orderBy:[{field:{fieldPath:"day"},direction:"DESCENDING"}],limit}});
  // Firestore's own expiry needs a paid plan, so a visit by the owner clears what is over a year old.
  async function removeExpired(config,token,today){
-  const old=(await call(config,token,"runQuery",query("LESS_THAN",dates(today,368)[0],200))).filter(x=>x.document);
+  const past=dates(today,368)[0],old=[];
+  for(const name of ["cat_stats_days","cat_reports"])old.push(...(await call(config,token,"runQuery",query("LESS_THAN",past,200,name))).filter(x=>x.document));
   if(old.length)await call(config,token,"commit",{writes:old.map(x=>({delete:x.document.name}))});
   return old.length;
  }
+ const fetchReports=async(config,token)=>(await call(config,token,"runQuery",query("GREATER_THAN_OR_EQUAL","2026-01-01",2000,"cat_reports"))).filter(x=>x.document).map(x=>parseReport(x.document)).filter(Boolean);
+ const markReports=(config,token,names,state)=>call(config,token,"commit",{writes:names.slice(0,400).map(name=>({update:{name,fields:{state:{stringValue:state}}},updateMask:{fieldPaths:["state"]},currentDocument:{exists:true}}))});
  async function fetchRows(config,token,from){
   const docs=(await call(config,token,"runQuery",query("GREATER_THAN_OR_EQUAL",from,LIMIT))).filter(x=>x.document);
   return {rows:docs.map(x=>parse(x.document)).filter(Boolean),full:docs.length>=LIMIT};
@@ -63,7 +83,7 @@ const CAT_STATS=(()=>{
   const $=id=>document.getElementById(id),SVG="http://www.w3.org/2000/svg",config=globalThis.CAT_USAGE_CONFIG,today=CAT_USAGE.localDate(Date.now());
   const el=(tag,text,parent)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent?.append(n);return n;};
   const svg=(tag,attrs,parent)=>{const n=document.createElementNS(SVG,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent?.append(n);return n;};
-  let rows=[],days=30,user=null,auth=null;
+  let doubted=[],rows=[],days=30,user=null,auth=null;
   const tip=$("tip");
   function hover(node,text){
    const show=()=>{const r=node.getBoundingClientRect();tip.textContent=text;tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+"px";tip.style.top=Math.max(8,r.top-tip.offsetHeight-6)+"px";};
@@ -96,15 +116,30 @@ const CAT_STATS=(()=>{
    table($("builds"),["版",'最初の日',...HEAD],r.builds.map(b=>[b.build,short(b.from),...cells(b.summary)]));
    table($("days"),["日",...HEAD],[...r.days].reverse().filter(d=>d.people).map(d=>[short(d.day),...cells(d.summary)]));
   }
+  function drawReports(mark){
+   const host=$("reports"),groups=groupReports(doubted),waiting=groups.filter(g=>g.state==="new");
+   $("reports-note").textContent=!groups.length?"報告はまだありません。":"まだ確かめていない話が"+waiting.length+"件あります。";
+   $("reports-copy").hidden=!waiting.length;host.replaceChildren();if(!groups.length)return;
+   table(host,["話","猫が言ったこと","報告","最後の日","確認"],groups.map(g=>[g.item,g.lines.join(" ／ "),g.count+"件",g.last,g.state==="new"?"":STATES[g.state]]));
+   groups.forEach((g,i)=>{if(g.state!=="new")return;const cell=host.querySelectorAll("tbody tr")[i].lastChild;
+    for(const state of ["right","fixed"]){const b=el("button",STATES[state],cell);b.type="button";b.addEventListener("click",()=>mark(g,state));}});
+  }
+  async function mark(g,state){
+   try{if(user)await markReports(config,await user.getIdToken(),g.names,state);}catch{$("reports-note").textContent="確認の結果を書き込めませんでした。";return;}
+   for(const r of doubted)if(g.names.includes(r.name))r.state=state;drawReports(mark);
+  }
+  $("reports-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(reportText(groupReports(doubted)));$("reports-note").textContent="コピーしました。";}catch{$("reports-note").textContent="コピーできませんでした。";}});
   const say=text=>{$("message").textContent=text;};
   async function refresh(){
    if(!user)return;say("読み込んでいます。");
-   try{const from=dates(today,90)[0],token=await user.getIdToken(),got=await fetchRows(config,token,from);rows=got.rows;say(got.full?"件数が上限に達したため、新しい"+LIMIT+"件だけで計算しています。":rows.length?"":"まだ記録がありません。");draw();removeExpired(config,token,today).catch(()=>{});}
+   try{const from=dates(today,90)[0],token=await user.getIdToken(),got=await fetchRows(config,token,from);rows=got.rows;say(got.full?"件数が上限に達したため、新しい"+LIMIT+"件だけで計算しています。":rows.length?"":"まだ記録がありません。");draw();
+    try{doubted=await fetchReports(config,token);drawReports(mark);}catch{$("reports-note").textContent="報告を読み込めませんでした。Firebase のルールが古いかもしれません。";}
+    removeExpired(config,token,today).catch(()=>{});}
    catch(e){$("report").hidden=true;say(e.status===403?"このアカウントには見る権限がありません。Firebase の admins に、次の名前のドキュメントを作ってください："+user.uid:"読み込めませんでした。しばらくしてから、もう一度開いてください。");}
   }
   document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>{days=Number(b.dataset.days);document.querySelectorAll("[data-days]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));if(!$("report").hidden)draw();}));
   let resize=null;addEventListener("resize",()=>{clearTimeout(resize);resize=setTimeout(()=>{if(!$("report").hidden)draw();},150);});
-  if(new URLSearchParams(location.search).has("demo")){$("mode").hidden=false;rows=sample(today);draw();return;}
+  if(new URLSearchParams(location.search).has("demo")){$("mode").hidden=false;rows=sample(today);doubted=sampleReports(today);draw();drawReports(mark);return;}
   if(!config?.projectId){say("統計の送信先がまだ設定されていません。何も記録していません。");return;}
   const at="https://www.gstatic.com/firebasejs/12.7.0/";
   Promise.all([import(at+"firebase-app.js"),import(at+"firebase-auth.js")]).then(([A,B])=>{
@@ -114,6 +149,6 @@ const CAT_STATS=(()=>{
    B.onAuthStateChanged(auth,u=>{user=u;$("login").hidden=!!u;$("logout").hidden=!u;if(u)refresh();else{rows=[];$("report").hidden=true;say("ログインすると表示します。");}});
   }).catch(()=>say("ログインの部品を読み込めませんでした。"));
  }
- return Object.freeze({parse,summary,report,dates,sample,fetchRows,removeExpired,start});
+ return Object.freeze({parse,summary,parseReport,groupReports,reportText,report,dates,sample,fetchRows,removeExpired,start});
 })();
 if(typeof module!=="undefined")module.exports=CAT_STATS;else CAT_STATS.start();
