@@ -75,7 +75,7 @@ try{
  await pinchPage.locator("#cat-front").evaluate(i=>i.decode());
  await pinchPage.evaluate(()=>{window.pinchSeen=0;new MutationObserver(()=>{if(document.getElementById("cat-stage").dataset.pull==="pinch")window.pinchSeen++;}).observe(document.getElementById("cat-stage"),{attributes:true});});
  const touchInput=await pinchPage.context().newCDPSession(pinchPage);
- await touchInput.send("Input.synthesizePinchGesture",{x:195,y:680,scaleFactor:.4,gestureSourceType:"touch"});
+ await touchInput.send("Input.synthesizePinchGesture",{x:195,y:640,scaleFactor:.4,gestureSourceType:"touch"});
  await pinchPage.waitForFunction(()=>CAT_PRESENCE.PINCH_LINES.smaller.includes(document.getElementById("speech").textContent),{},{timeout:8000});
  assert.ok(await pinchPage.evaluate(()=>window.pinchSeen)>0);assert.equal(await pinchPage.locator("#cat-stage").getAttribute("data-pull"),null);
  await pinchPage.close();checks.push("closing two fingers shrinks the cat for a moment and gets an answer");

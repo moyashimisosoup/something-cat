@@ -14994,9 +14994,10 @@ if (typeof document !== "undefined") {
   const r=(stack||speech).getBoundingClientRect(),x=(r.left+r.right)/2;
   return r.bottom-70>=v.offsetTop&&r.bottom<=v.offsetTop+v.height&&x-60>=v.offsetLeft&&x+60<=v.offsetLeft+v.width;
  }
- world.addEventListener("touchstart",e=>{if(e.touches.length===2&&!e.target.closest?.(".lookup"))startPinch(fingers(e.touches));},{passive:true});
- world.addEventListener("touchmove",e=>{if(pinch?.size&&e.touches.length===2)movePinch(fingers(e.touches)/pinch.size);},{passive:true});
- for(const name of ["touchend","touchcancel"])world.addEventListener(name,e=>{if(pinch?.size&&e.touches.length<2)endPinch();},{passive:true});
+ // Either finger may land on the small print, so the whole page listens.
+ document.addEventListener("touchstart",e=>{if(e.touches.length===2&&![...e.touches].some(t=>t.target.closest?.(".lookup")))startPinch(fingers(e.touches));},{passive:true});
+ document.addEventListener("touchmove",e=>{if(pinch?.size&&e.touches.length===2)movePinch(fingers(e.touches)/pinch.size);},{passive:true});
+ for(const name of ["touchend","touchcancel"])document.addEventListener(name,e=>{if(pinch?.size&&e.touches.length<2)endPinch();},{passive:true});
  // Trackpads report a pinch as a wheel with ctrl held.
  let pinchWheel=null;
  world.addEventListener("wheel",e=>{
