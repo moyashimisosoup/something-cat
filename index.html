@@ -66,8 +66,12 @@
   </aside>
 </main>
 <footer class="page-foot">
-  <label class="reading-setting"><span id="reading-label" aria-hidden="true">ふりがな</span><select id="reading-select" aria-label="ふりがな"></select></label>
+  <button class="reading-setting" id="reading-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="reading-panel"><span id="reading-label">ふりがな</span></button>
   <a class="usage-notice" id="usage-notice" href="about-usage.html" hidden>記録について</a>
 </footer>
+<section class="reading-panel" id="reading-panel" role="dialog" aria-labelledby="reading-title" hidden>
+  <div class="lookup-head"><strong id="reading-title">ふりがな</strong><button id="reading-close" type="button" aria-label="閉じる">×</button></div>
+  <div class="reading-choices" id="reading-choices" role="radiogroup" aria-labelledby="reading-title"></div>
+</section>
 </body>
 </html>

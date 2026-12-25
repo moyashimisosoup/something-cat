@@ -73,7 +73,8 @@ test("the page unpacks before anything reads storage, and publishes its files",(
  const page=fs.readFileSync(path.join(root,"index.html"),"utf8"),stage=fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8");
  assert.equal(page.match(/<script src="([^"]+)"/)[1],"home.js");
  assert.ok(!page.includes("manifest.webmanifest"),"a manifest would replace the address on an iPhone");
- for(const f of ["home.js","manifest.webmanifest",H.GUIDES.ios.image])assert.ok(stage.includes(f),f);
- assert.ok(fs.existsSync(path.join(root,H.GUIDES.ios.image)));
+ const shots=[...new Set(Object.values(H.GUIDES).flatMap(g=>g.shots.flatMap(s=>[s.src,s.large])).filter(Boolean))];assert.equal(shots.length,5);
+ for(const f of ["home.js","manifest.webmanifest",...shots])assert.ok(stage.includes(f),f);
+ for(const f of shots)assert.ok(fs.existsSync(path.join(root,f)),f);
  assert.equal(JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8")).display,"standalone");
 });

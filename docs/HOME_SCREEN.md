@@ -26,4 +26,8 @@ iPhone には manifest を渡しません。manifest があると、開くアド
 
 ## 画像
 
-`assets/home-ios.webp` は、オーナーが用意した iPhone の共有メニューの画面から、「ホーム画面に追加」の周りだけを切り出したものです。
+オーナーが用意した iPhone の Chrome の画面から切り出し、押す場所に丸と「ここを押す」を描き足しました。元の画面にあったアドレスと、連絡先やほかのアプリの絵は入れていません。
+
+- `assets/home-share.webp`：共有ボタンの周り。押すと `home-share-large.webp` を大きく出します。
+- `assets/home-ios.webp`：共有メニューの「ホーム画面に追加」の周り。押すと `home-ios-large.webp` を大きく出します。
+- `assets/home-share-icon.webp`：Safari の手順に使う共有ボタンの絵です。

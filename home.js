@@ -9,19 +9,22 @@ const CAT_HOME=(()=>{
  const RULES=Object.freeze({visitDays:2,turns:2,asks:3,ignoredDays:14,openedDays:60});
  const LINES=Object.freeze(["おうちの画面に、すみたいな。","いつもの画面に、いてもいい？","すぐ会えるところに、いたいな。"]);
  const ARRIVED="ひっこし、できた。前のことも、覚えてるよ。";
- const IOS_NOTE="この説明を開いたまま追加すると、木や思い出もいっしょに引っ越します。",IOS_LIST="出てきた一覧を下へ動かして、「ホーム画面に追加」を押します。見つからないときは、「∨」を押すと続きが出ます。",IOS_ADD="「追加」を押します。「Webアプリとして開く」が出ているときは、オンのままにします。";
+ const IOS_NOTE="この説明を開いたまま追加すると、木や思い出もいっしょに引っ越します。",IOS_LIST="出てきた一覧を下へ動かして、丸をつけた「ホーム画面に追加」を押します。見つからないときは、「∨」を押すと続きが出ます。",IOS_ADD="「追加」を押します。「Webアプリとして開く」が出ているときは、オンのままにします。";
+ const SHARE_BAR=Object.freeze({src:"assets/home-share.webp",width:780,height:115,large:"assets/home-share-large.webp",alt:"画面の左上、アドレスの左にある共有ボタンに丸がついた画像"});
+ const SHARE_ICON=Object.freeze({src:"assets/home-share-icon.webp",width:128,height:128,alt:"共有ボタンの絵。四角から上向きの矢印が出ている"});
+ const SHARE_LIST=Object.freeze({src:"assets/home-ios.webp",width:780,height:272,large:"assets/home-ios-large.webp",alt:"一覧の下のほうにある「ホーム画面に追加」に丸がついた画像"});
  const GUIDES=Object.freeze({
-  "ios-chrome":Object.freeze({steps:Object.freeze(["Chromeのアドレスの横にある共有ボタン（四角から上向きの矢印）を押します。",IOS_LIST,IOS_ADD]),image:"assets/home-ios.webp",imageAfter:1,note:IOS_NOTE}),
+  "ios-chrome":Object.freeze({steps:Object.freeze(["左上の、丸をつけたボタンを押します。",IOS_LIST,IOS_ADD]),shots:Object.freeze([SHARE_BAR,SHARE_LIST]),note:IOS_NOTE}),
   ios:Object.freeze({steps:Object.freeze([
-    "Safariの共有ボタン（四角から上向きの矢印）を押します。見えないときは、「…」を押すと「共有」があります。",
+    "このボタンを押します。見えないときは、「…」を押すと「共有」があります。",
     IOS_LIST,
     IOS_ADD]),
-   image:"assets/home-ios.webp",imageAfter:1,note:IOS_NOTE}),
+   shots:Object.freeze([SHARE_ICON,SHARE_LIST]),note:IOS_NOTE}),
   android:Object.freeze({steps:Object.freeze([
     "Chromeの右上の「︙」を押します。",
     "「ホーム画面に追加」を押します。",
     "「インストール」か「追加」を押します。"]),
-   image:null,note:"木や思い出は、そのまま続きます。"})
+   shots:Object.freeze([]),note:"木や思い出は、そのまま続きます。"})
  });
  const LABEL="ホーム画面に追加する\n方法はこちら",KANA_LABEL="ホームがめんに ついかする\nほうほうは こちら";
  // Only browsers whose menus match the instructions; pages opened inside other apps cannot be added.

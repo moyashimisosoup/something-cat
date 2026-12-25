@@ -14097,6 +14097,10 @@ function knowledgeRelated(nodeId){
  const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
  return daily?.relatedLine?daily.relatedLine(nodeId):null;
 }
+function plainNote(text){
+ const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
+ return daily?.plainNote?.(text)||text;
+}
 function poetRelated(nodeId){
  const daily=typeof module!=="undefined"&&module.exports?require("./daily-topic.js"):globalThis.CAT_DAILY;
  return daily?.poetLine?.(nodeId,localDay(Date.now()))||null;
@@ -14130,8 +14134,8 @@ function lookupForSpeech(text,meta={}){
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
   const glossData=(typeof module!=="undefined"&&module.exports?require("./lookup-data.js"):globalThis.CAT_LOOKUP_DATA)?.waka?.[c.wakaNumber];
   const meaning=c.lines[2]||glossData?.meaning;
-  return withKnowledgeRelated({label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介")+(glossData?.catNote?"・猫の注記":""),
-   note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n猫："+glossData.catNote:"")+(part===3?"\n\n猫の感想："+c.lines[3]:""),
+  return withKnowledgeRelated({label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介"),
+   note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n"+plainNote(glossData.catNote):""),
    source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":"")+(glossData?.source?"／"+glossData.source:""),
    credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
    search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")},...wakaRelation(c.wakaNumber,part));
@@ -14156,12 +14160,24 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  if(!root)return {update(){},keep(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
  const credit=root.querySelector("#lookup-credit"),steps=root.querySelector("#lookup-guide");
+ // A picture with the place to press circled. Touching it opens a larger one.
+ let viewer=null;
+ function picture(shot){
+  const doc=root.ownerDocument,img=doc.createElement("img");img.src=shot.src;img.width=shot.width;img.height=shot.height;img.alt=shot.alt;
+  if(!shot.large){img.className="shot-icon";return img;}
+  const button=doc.createElement("button"),hint=doc.createElement("span");button.type="button";button.className="shot";hint.textContent="押すと大きくなるよ";button.append(img,hint);
+  button.addEventListener("click",()=>{
+   if(!viewer){viewer=doc.createElement("dialog");viewer.className="shot-viewer";const out=doc.createElement("button"),big=doc.createElement("img");out.type="button";out.setAttribute("aria-label","大きい画像を閉じる");out.append(big);viewer.append(out);viewer.addEventListener("click",()=>viewer.close());doc.body.append(viewer);}
+   const big=viewer.querySelector("img");big.src=shot.large;big.alt=shot.alt;viewer.showModal();
+  });
+  return button;
+ }
  // How to put the cat on the home screen: numbered steps instead of a note and links.
  function writeGuide(guide){
   if(!steps)return;steps.hidden=!guide;steps.replaceChildren();if(!guide)return;
   const doc=root.ownerDocument,list=doc.createElement("ol"),note=doc.createElement("p");
   guide.steps.forEach((text,i)=>{const li=doc.createElement("li");li.textContent=text;
-   if(guide.image&&i===guide.imageAfter){const img=doc.createElement("img");img.src=guide.image;img.width=654;img.height=228;img.alt="一覧の中の「ホーム画面に追加」";li.append(img);}
+   const shot=guide.shots?.[i];if(shot)li.append(picture(shot));
    list.append(li);});
   note.textContent=guide.note;steps.append(list,note);
  }
@@ -14219,7 +14235,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  });
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
- root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden){e.preventDefault();hide(true);}});
+ root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden&&!viewer?.open){e.preventDefault();hide(true);}});
  return {update,keep(){kept=true;},relabel(){relabel(current);}};
 }
 
@@ -14970,7 +14986,7 @@ if (typeof document !== "undefined") {
  if(world&&environmentLayer){world.addEventListener("click",e=>{if(!isBlank(e.target)||performance.now()-pulledAt<350)return;if(distance.touch({direct:false}))return;blankTap();});setTimeout(idleAttempt,20000);setInterval(idleAttempt,45000);document.addEventListener("pointerdown",worldActivity,{capture:true});document.addEventListener("keydown",worldActivity,{capture:true});}
 
  // Optional furigana. The dictionary is a separate file, loaded only when it is wanted.
- const readingSelect=document.getElementById("reading-select"),readingLabel=document.getElementById("reading-label");
+ const readingPanel=document.getElementById("reading-panel"),readingToggle=document.getElementById("reading-toggle"),readingLabel=document.getElementById("reading-label");
  const reading=CAT_READING.create({storage,load:()=>new Promise((resolve,reject)=>{
   const script=document.createElement("script");script.src="reading-data.js";
   script.onload=()=>globalThis.CAT_READING_DATA?resolve(globalThis.CAT_READING_DATA):reject(new Error("reading data"));
@@ -14984,10 +15000,26 @@ if (typeof document !== "undefined") {
   const word=document.getElementById("lookup-word");if(!word)return;
   word.textContent=data?.home?(reading.plainLabels?CAT_HOME.KANA_LABEL:CAT_HOME.LABEL):reading.plainLabels?"しらべる":"調べる";
  }
- function showReading(){if(readingSelect)readingSelect.value=reading.mode;lookupPanel.relabel?.();if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
- if(readingSelect){
-  for(const m of CAT_READING.MODES)readingSelect.add(new Option(m.label,m.id));
-  showReading();readingSelect.addEventListener("change",()=>{reading.set(readingSelect.value);showReading();});
+ function showReading(){for(const x of readingPanel?.querySelectorAll("input")||[])x.checked=x.value===reading.mode;lookupPanel.relabel?.();if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
+ if(readingPanel){
+  const choices=document.getElementById("reading-choices");let closing=null;
+  for(const m of CAT_READING.MODES){
+   const label=document.createElement("label"),input=document.createElement("input"),name=document.createElement("span");
+   input.type="radio";input.name="reading";input.value=m.id;name.textContent=m.label;label.append(input,name);choices.append(label);
+  }
+  const openReading=open=>{
+   clearTimeout(closing);const inside=readingPanel.contains(document.activeElement);
+   readingPanel.hidden=!open;readingToggle.setAttribute("aria-expanded",String(open));
+   if(open)choices.querySelector("input:checked")?.focus({preventScroll:true});else if(inside)readingToggle.focus({preventScroll:true});
+  };
+  showReading();
+  readingToggle.addEventListener("click",()=>openReading(readingPanel.hidden));
+  document.getElementById("reading-close").addEventListener("click",()=>openReading(false));
+  choices.addEventListener("change",e=>{reading.set(e.target.value);showReading();});
+  // A finger chooses once and is done; arrow keys may keep moving through the list.
+  choices.addEventListener("click",e=>{if(e.detail>0){clearTimeout(closing);closing=setTimeout(()=>openReading(false),420);}});
+  document.addEventListener("pointerdown",e=>{if(!readingPanel.hidden&&!readingPanel.contains(e.target)&&!readingToggle.contains(e.target))openReading(false);},{capture:true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!readingPanel.hidden){e.preventDefault();openReading(false);}});
  }
  reading.ready();
  const liveSpeech=document.getElementById("speech-live"),speechGate=createSpeechGate({clock:()=>performance.now()});

@@ -177,7 +177,7 @@ body { margin: 0; }
 /* Optional reference slip, separate from the cat and never a permanent menu. */
 .lookup[hidden],.lookup-panel[hidden],.lookup-panel [hidden]{display:none!important}
 .lookup{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 24px)}
-.lookup-toggle,.lookup-head button{font:inherit;color:#655c50;border:1px solid #d8d0c3;border-radius:22px;background:#fffdf8;cursor:pointer;min-height:44px;padding:8px 14px;touch-action:manipulation}
+.lookup-toggle,.lookup-head button{-webkit-tap-highlight-color:transparent;font:inherit;color:#655c50;border:1px solid #d8d0c3;border-radius:22px;background:#fffdf8;cursor:pointer;min-height:44px;padding:8px 14px;touch-action:manipulation}
 .lookup-toggle{font-size:15px;box-shadow:0 2px 0 #e2d9cd;display:inline-flex;align-items:center;gap:7px;padding:5px 16px 5px 11px}
 .lookup-icon{width:32px;height:32px;flex:none}
 .lookup-lens{fill:#fff;stroke:#7a6d5e;stroke-width:1.7}
@@ -202,8 +202,37 @@ body { margin: 0; }
 .lookup[data-guide] :is(.lookup-kind,#lookup-note,#lookup-source,#lookup-reference,#lookup-credit,#lookup-search,.lookup-foot){display:none!important}
 #lookup-guide ol{margin:6px 0;padding-left:1.5em}
 #lookup-guide li{margin:0 0 8px}
-#lookup-guide img{display:block;width:100%;height:auto;margin-top:6px;border-radius:12px}
-.lookup button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
+#lookup-guide .shot{display:block;width:100%;margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:11px;color:#72685c;text-align:right;cursor:zoom-in;touch-action:manipulation}
+#lookup-guide .shot img{display:block;width:100%;height:auto;border-radius:12px}
+#lookup-guide .shot-icon{display:block;width:44px;height:44px;margin-top:6px;border-radius:12px}
+.shot-viewer{padding:0;border:0;background:none;max-width:min(94vw,560px);max-height:92svh}
+.shot-viewer button{display:block;padding:0;border:0;background:none;cursor:zoom-out}
+.shot-viewer img{display:block;max-width:100%;max-height:92svh;width:auto;height:auto;border-radius:22px}
+.shot-viewer::backdrop{background:#514d4599}
+/* The furigana chooser: its own little card above the small print. */
+.reading-panel[hidden]{display:none}
+.reading-panel{position:fixed;left:0;right:0;margin:auto;bottom:max(70px,calc(env(safe-area-inset-bottom) + 70px));z-index:5;width:min(290px,calc(100vw - 24px));background:#fffefa;border:1px solid #e1d9cd;border-radius:22px;box-shadow:0 4px 16px #685c441a;padding:10px 14px 14px;font-size:14px;transform-origin:50% calc(100% + 34px)}
+.reading-panel .lookup-head{margin-bottom:8px}
+.reading-choices{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.reading-choices label{grid-column:span 2;position:relative;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.reading-choices label:is(:nth-child(1),:nth-child(2)){grid-column:span 3}
+.reading-choices label:last-child{grid-column:1/-1}
+.reading-choices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.reading-choices span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;border:1px solid #d8d0c3;border-radius:22px;background:#fffdf8;color:#655c50;transition:background-color 160ms ease,border-color 160ms ease}
+.reading-choices input:checked+span{background:#f6dfe1;border-color:#e2919a;color:#514d45}
+.reading-choices input:focus-visible+span{outline:2px solid #8e8172;outline-offset:2px}
+/* Cards spring out of the button that was pressed. */
+.lookup-panel{transform-origin:calc(100% - 44px) calc(100% + 30px)}
+.lookup-toggle,.lookup-head button,.reading-setting{transition:scale 160ms ease-out}
+@media(prefers-reduced-motion:no-preference){
+ .lookup-panel:not([hidden]),.reading-panel:not([hidden]),.shot-viewer[open]{animation:card-pop 460ms ease-out both}
+ .shot-viewer[open]{transform-origin:50% 70%}
+ :is(.lookup-toggle,.lookup-head button,.reading-setting):active{scale:.93}
+ .reading-choices input:checked+span{animation:choice-pop 300ms ease-out}
+}
+@keyframes card-pop{0%{opacity:0;scale:.3}22%{opacity:1}48%{scale:1.06 1.04}70%{scale:.975 .985}86%{scale:1.012 1.008}100%{opacity:1;scale:1}}
+@keyframes choice-pop{0%{scale:.92}50%{scale:1.07}100%{scale:1}}
+.lookup button:focus-visible,.reading-panel button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
 
 /* Local, licensed retro Japanese face: only the cat's normal speech. */
 @font-face{font-family:"DotGothic16";src:url("assets/fonts/DotGothic16-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
@@ -244,9 +273,8 @@ body { margin: 0; }
 .usage-notice,.reading-setting{display:flex;align-items:center;min-height:40px;padding:0 7px;color:inherit;text-decoration:none}
 .usage-notice[hidden]{display:none}
 .reading-setting{position:relative}
-/* The native list lies unseen over its label; 16px keeps iOS from zooming the page. */
-.reading-setting select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:16px;cursor:pointer}
-.usage-notice:focus-visible,.reading-setting:focus-within:has(:focus-visible){outline:2px solid #8e8172;outline-offset:-4px;border-radius:8px}
+.reading-setting{font:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.usage-notice:focus-visible,.reading-setting:focus-visible{outline:2px solid #8e8172;outline-offset:-4px;border-radius:8px}
 @media(max-width:560px){.page-foot{flex-direction:column;align-items:center}.usage-notice,.reading-setting{min-height:30px}}
 /* Furigana: the reading is an attribute, so the bubble's text stays the original line. */
 .speech rt{font-size:max(9px,.52em);line-height:1.15;letter-spacing:0;user-select:none;-webkit-user-select:none}
