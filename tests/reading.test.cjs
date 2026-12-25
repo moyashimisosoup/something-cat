@@ -25,6 +25,7 @@ test("numbers read with their counters",()=>{
  assert.equal(kana("12月1日"),"12がつついたち");
  assert.equal(kana("1日"),"1にち");
  assert.equal(kana("3匹と10匹"),"3びきと10ぴき");
+ assert.equal(kana("またたびの実は、30センチ四方"),"またたびのみは、30せんち しほう");assert.equal(kana("669平方キロ"),"669へいほうきろ");
  assert.equal(kana("2.1万本、150万匹、3億匹"),"2.1まんぼん、150まんびき、3おくひき");
  assert.equal(kana("2割5分"),"2わり5ぶ");
  assert.match(kana("5分後に、また来てね。"),/^5ふんごに、また ?きてね。$/);

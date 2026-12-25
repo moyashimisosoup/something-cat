@@ -15,10 +15,10 @@ test("there are fifty ways and more for a cat to measure",()=>{
 });
 test("counts are divided, not written down",()=>{
  const at=(id,unit)=>M.phrase(M.AMOUNTS.get(id),M.UNITS.find(u=>u.id===unit),()=>0);
- assert.equal(at("wonder:baikal","katsuobushi"),"かつおぶしでいうと、8500本ぶんの深さだよ。");
- assert.equal(at("wonder:mauna-kea","fuji"),"富士山と比べると、2.7倍くらいの高さだよ。");
- assert.equal(at("wonder:blue-whale","elephant"),"アフリカゾウでいうと、25頭ぶんの重さだよ。");
- assert.equal(at("wonder:pando","dome"),"東京ドームでいうと、9.2個ぶんの広さだよ。");
+ assert.equal(at("wonder:baikal","katsuobushi"),"かつおぶしは20センチくらいだから、8500本ぶんの深さだよ。");
+ assert.equal(at("wonder:mauna-kea","fuji"),"富士山は3776メートルだから、2.7倍くらいの高さだよ。");
+ assert.equal(at("wonder:blue-whale","elephant"),"アフリカゾウは6トンだから、25頭ぶんの重さだよ。");
+ assert.equal(at("wonder:pando","dome"),"東京ドームは4.7万平方メートルだから、9.2個ぶんの広さだよ。");
  assert.deepEqual([1.54,10.4,849,9960,12345,349000000].map(M.number),["1.5","10","850","1万","1.2万","3.5億"]);
 });
 test("a cat's things come up twice as often as people's",()=>{
@@ -28,13 +28,12 @@ test("a cat's things come up twice as often as people's",()=>{
 });
 test("the lines are short, readable and never repeat what the story just said",()=>{
  const data={grades:D.grades,words:R.parse(D.words)};
- for(const {a,u,text} of every){assert.ok([...text].length<=45,text);assert.doesNotMatch(text,/NaN|undefined|Infinity|^0|、0/);assert.ok(!a.skip.includes(u.id));
+ for(const {a,u,text} of every){assert.ok([...text].length<=55,text);assert.doesNotMatch(text,/NaN|undefined|Infinity|^0(?!\.)|、0/);assert.ok(!a.skip.includes(u.id));
   assert.doesNotMatch(R.layout(text,"kana",data).map(p=>p.text).join(""),/[一-龠]/,text);}
 });
-test("the glass shows the sum behind the comparison",()=>{
+test("the line explains itself, and the glass keeps to the story",()=>{
  const told=W.utterance("wonder",{random:()=>0,fresh:t=>t===W.WONDERS[0].text||!W.WONDERS.some(x=>x.text===t||x.ask===t)});
- const line=told.follow.find(e=>e.meta.measure);assert.ok(line);
- const note=cat.lookupForSpeech(line.text,line.meta);assert.match(note.note,/1,700メートル[^]*割り算/);assert.equal(note.factId,"wonder:baikal/"+line.meta.measure);
+ const line=told.follow.find(e=>e.meta.measure);assert.match(line.text,/は.+だから、/);
+ const note=cat.lookupForSpeech(line.text,line.meta);assert.equal(note.label,W.WONDERS[0].title);assert.ok(note.note.includes(W.WONDERS[0].fact));assert.doesNotMatch(note.note,/割り算/);
  assert.equal(guide.topicOf(line.meta),null);
- for(const {a,u} of every)assert.ok(M.explain(a.id,u.id).note.includes(u.name));
 });

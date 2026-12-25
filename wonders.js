@@ -282,8 +282,6 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
    return {label:"なぞなぞ",category:"なぞなぞ",voice:"猫のなぞなぞ",note:x.question+"\n\n"+(asked?"答えは、猫をさわると言います。":"答え："+x.answer),source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent("なぞなぞ")};
   }
   const x=["trivia","trivia_comment"].includes(meta?.kind)?NOTES.get(meta.knowledgeId):null;if(!x)return null;
-  const sum=meta.measure?measures()?.explain(x.id,meta.measure):null;
-  if(sum)return {factId:x.id+"/"+meta.measure,label:sum.label,category:sum.category,voice:x.title,note:sum.note,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(sum.search)};
   if(meta.step==="ask")return {label:x.ask,category:x.category,voice:"猫の問いかけ",note:"答えは、猫をさわると言います。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(x.ask.replace(/、?[知聞]りたい？$|、聞きたい？$/,""))};
   return {factId:x.id,label:x.title,category:x.category,voice:"猫の豆知識",note:(x.reading&&x.reading!==x.title?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(x.title)};
  }
