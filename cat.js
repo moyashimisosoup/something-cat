@@ -14488,17 +14488,18 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   // pending recall, near-command hint, rapid/long gesture or resting response.
   if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emitDaily(q);}
   if(!fishRecall&&!teachingRecall){const seq=sequenceReply(context,gesture,region,false);if(seq)return emit(seq.text,seq.meta);}
-  if(memory&&opening()&&!teachingRecall&&!context?.near&&(gesture==="tap"||random()<.5)){const p=openingSpeech();if(p)return emit(p.next,p.meta);}
+  // While the opening lasts, a greeting and the touched place come first, then the cards.
+  const early=!!memory&&opening();
   // Extra daily facts are opt-in via the production daily provider, only in mixed
   // moods and ordinary speech; special replies and pending literary chains win.
-  if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
+  if(!early&&dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
    const asked=promised;promised=false;
    const q=dailyTopic.extra?.({promised:asked,fresh:(text,meta)=>!lastWasDaily&&(meta?.dailyForm==="waka"?!!WAKA_CHAINS.find(c=>"waka-"+c.wakaNumber===meta.dailyTopicId&&c.lines.every(fresh)):fresh(text))});if(q)return emitDaily(q);
   }
-  if(dailyTopic&&memory?.dailyEcho&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
+  if(!early&&dailyTopic&&memory?.dailyEcho&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
    const q=memory.dailyEcho(random,fresh);if(q)return emit(q.text,q.meta);
   }
-  if(relationship&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture==="tap"){
+  if(relationship&&!fishRecall&&!teachingRecall&&!context?.near&&(early||!STRICT_MOODS.has(mood))&&gesture==="tap"){
    const q=relationship.next({fresh});if(q)return emit(q.text,q.meta);
   }
   if(environmentThought&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture==="tap"){
@@ -14509,6 +14510,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    const specific=BODY_CONTACT_LINES[region].filter(fresh);
    if(specific.length)return emit(freshPick(specific),{kind:"contact_murmur",gesture,region});
   }
+  if(early&&!teachingRecall&&!context?.near&&(gesture==="tap"||random()<.5)){const p=openingSpeech();if(p)return emit(p.next,p.meta);}
   if(metaSpeaker&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
    const metaLine=metaSpeaker.next({fresh});if(metaLine)return emit(metaLine.text,metaLine.meta);
   }

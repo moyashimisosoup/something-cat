@@ -22,6 +22,18 @@ test("thirty first touches meet many kinds of speech, whatever the mood",()=>{
  assert.ok(total/40>=14,"average "+total/40);
  for(const k of ["poem_created:haiku","poem_created:senryu","poem_created:tanka","waka_quote","anecdote","lesson","fish_shout"])assert.ok(seen.has(k),k);
 });
+test("someone back after a week is greeted before any card",()=>{
+ let t=Date.UTC(2026,11,10,3);const m=new Map(),storage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)},clock=()=>t;
+ const memory=cat.createMemory({storage,clock}),meta=cat.createMetaMemory({storage,clock});meta.touch();t+=8*86400000;meta.touch();
+ assert.equal(cat.isOpening(meta.snapshot()),true);
+ const speaker=cat.createSpeaker(()=>0,memory,{clock,opening:()=>true,relationship:cat.createRelationshipSpeaker(meta,{random:()=>0})});
+ assert.equal(speaker.next("tap",null,{}),"……おかえり。");
+});
+test("the touched place can still answer during the opening",()=>{
+ const memory=cat.createMemory({clock:()=>0}),kinds=[];
+ const speaker=cat.createSpeaker(()=>.1,memory,{clock:()=>0,opening:()=>true,onEmit:(x,meta)=>kinds.push(meta.kind)});
+ assert.ok(cat.BODY_CONTACT_LINES.ear.includes(speaker.next("tap","ear",{})));assert.deepEqual(kinds,["contact_murmur"]);
+});
 test("a chain is finished before the next card is dealt",()=>{
  const p=visitor(3);const lines=[];for(let i=0;i<120;i++)lines.push(p.touch());
  const at=lines.findIndex(l=>cat.WAKA_CHAINS.some(c=>c.lines[0]===l));assert.ok(at>=0);
