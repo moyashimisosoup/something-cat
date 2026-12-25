@@ -14152,10 +14152,19 @@ function lookupForSpeech(text,meta={}){
  if(fish)return {label:fish.name,category:"魚",voice:"魚の名前",note:"魚の特徴や名前の由来を検索できます。",source:null,reference:null,search:google(fish.name+" 魚")};
  return null;
 }
-function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false,reports=()=>null}={}){
+function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false,reports=()=>null,relabel=()=>{},onGuide=()=>{}}={}){
  if(!root)return {update(){},keep(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
- const credit=root.querySelector("#lookup-credit");
+ const credit=root.querySelector("#lookup-credit"),steps=root.querySelector("#lookup-guide");
+ // How to put the cat on the home screen: numbered steps instead of a note and links.
+ function writeGuide(guide){
+  if(!steps)return;steps.hidden=!guide;steps.replaceChildren();if(!guide)return;
+  const doc=root.ownerDocument,list=doc.createElement("ol"),note=doc.createElement("p");
+  guide.steps.forEach((text,i)=>{const li=doc.createElement("li");li.textContent=text;
+   if(guide.image&&i===guide.imageAfter){const img=doc.createElement("img");img.src=guide.image;img.width=654;img.height=228;img.alt="一覧の中の「ホーム画面に追加」";li.append(img);}
+   list.append(li);});
+  note.textContent=guide.note;steps.append(list,note);
+ }
  const report=root.querySelector("#lookup-report");
  // A small corner button: this one may be wrong. Which story it was goes to the owner, nothing else.
  function offerReport(data){
@@ -14172,7 +14181,9 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   note.replaceChildren(...nodes,data.note.slice(at));
  }
  function render(data){
-  current=data;root.hidden=!data;offerReport(data);
+  current=data;root.hidden=!data;offerReport(data);relabel(data);
+  if(data?.home){root.dataset.guide="home";label.textContent=data.label;writeGuide(data.guide);panel.scrollTop=0;return;}
+  if(root.dataset?.guide){delete root.dataset.guide;writeGuide(null);}
   reference.removeAttribute("href");search.removeAttribute("href");
   if(credit){credit.hidden=true;credit.removeAttribute("href");}
   if(!data)return;
@@ -14184,6 +14195,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   panel.scrollTop=0;
  }
  function hide(restore=false){
+  if(current?.home&&!panel.hidden)onGuide(false);
   panel.hidden=true;toggle.setAttribute("aria-expanded","false");
   render(latest);if(restore){if(latest)toggle.focus();else focusCat();}
  }
@@ -14195,7 +14207,9 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   const hadFocus=root.contains(root.ownerDocument.activeElement);
   render(data);if(hadFocus){if(data)toggle.focus();else focusCat();}
  }
- toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;const first=asked!==current;asked=current;if(introduce(first))return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
+ toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;
+  if(current.home){panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onGuide(true);return;}
+  const first=asked!==current;asked=current;if(introduce(first))return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
  close.addEventListener("click",()=>hide(true));
  report?.addEventListener("click",async()=>{
   const data=current,box=reports();if(!data||!box||report.disabled)return;
@@ -14206,7 +14220,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
  root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden){e.preventDefault();hide(true);}});
- return {update,keep(){kept=true;}};
+ return {update,keep(){kept=true;},relabel(){relabel(current);}};
 }
 
  // M14: local observations only, never a shared-user estimate.
@@ -14910,8 +14924,9 @@ if (typeof module !== "undefined") Object.assign(module.exports,{rubyFit,restWai
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
+ let homeUntil=-Infinity; // the way to the home screen stays within reach for a minute
  let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false,overflowDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);const found=lookupForSpeech(text,meta);lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onGuide:open=>{if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}const found=lookupForSpeech(text,meta);if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
@@ -14964,7 +14979,11 @@ if (typeof document !== "undefined") {
   if(rest.status().resting||document.hidden)return;
   presenter.show(speaker.interject(id==="off"?"いつもの字に戻した。":ok?"この字なら、読める？":"ふりがなが、見つからない。",{kind:"reading_setting"}),lastSpeechKind);
  }});
- function showReading(){if(readingSelect)readingSelect.value=reading.mode;const word=document.getElementById("lookup-word");if(word)word.textContent=reading.plainLabels?"しらべる":"調べる";if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
+ function labelLookup(data){
+  const word=document.getElementById("lookup-word");if(!word)return;
+  word.textContent=data?.home?(reading.plainLabels?CAT_HOME.KANA_LABEL:CAT_HOME.LABEL):reading.plainLabels?"しらべる":"調べる";
+ }
+ function showReading(){if(readingSelect)readingSelect.value=reading.mode;lookupPanel.relabel?.();if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
  if(readingSelect){
   for(const m of CAT_READING.MODES)readingSelect.add(new Option(m.label,m.id));
   showReading();readingSelect.addEventListener("change",()=>{reading.set(readingSelect.value);showReading();});
@@ -14999,12 +15018,18 @@ if (typeof document !== "undefined") {
  const commandUses=()=>Object.fromEntries(Object.entries(metaMemory.snapshot().commands||{}).map(([id,row])=>[id,row.used||0]));
  const requests=CAT_REQUESTS.createCounter({clock:()=>performance.now()}),offers=CAT_REQUESTS.createOffers({used:commandUses,opening,
   secrets:()=>{const uses=commandUses();return ALL_TOUCH_COMMANDS.filter(q=>!q.cards&&!uses[q.id]&&speaker.fresh(q.hint));}});
+ // Living on the home screen: asked of people who came back, never on a first day.
+ const home=typeof CAT_HOME==="undefined"?null:CAT_HOME.create({storage,fresh:speaker.fresh,device:CAT_HOME_PAGE.device,standalone:CAT_HOME_PAGE.standalone});
+ window.addEventListener("appinstalled",()=>home?.installed());
+ const askHome=text=>{homeUntil=performance.now()+60000;presenter.show(speaker.interject(text,{kind:"home_invite"}),lastSpeechKind);};
+ if(globalThis.CAT_HOME_PAGE?.moved)setTimeout(()=>{if(canRemark()&&!speech.textContent)presenter.show(speaker.interject(CAT_HOME.ARRIVED,{kind:"home_arrived"}),lastSpeechKind);},1600);
  const offerMeta=o=>({kind:"request_offer",sequenceHint:o.id});
  let offerTimer=null;
  function waitToOffer(){
   clearTimeout(offerTimer);
   offerTimer=setTimeout(()=>{
-   if(performance.now()-lastActivityAt<8000||speech.textContent||!worldIsQuiet()||!canRemark()||environment.current())return;
+   if(performance.now()-lastActivityAt<8000||performance.now()<homeUntil||speech.textContent||!worldIsQuiet()||!canRemark()||environment.current())return;
+   const wish=home?.ask();if(wish){askHome(wish);return;}
    const o=offers.idle();if(o)presenter.show(speaker.interject(o.text,offerMeta(o)),lastSpeechKind);
   },9000);
  }
@@ -15173,6 +15198,8 @@ if (typeof document !== "undefined") {
   if(left<=full-2){cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
  }
  if(permit===true&&reaction.kind==="normal"&&reaction.normal&&!answerBack&&!speaker.waiting&&!context.near){
+  const wish=home?.turn();
+  if(wish){askHome(wish);cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
   const o=offers.turn();
   if(o){presenter.show(speaker.interject(o.text,offerMeta(o)),lastSpeechKind);cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
  }

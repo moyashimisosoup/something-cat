@@ -93,7 +93,7 @@ test("the page offers every mode and publishes both files",()=>{
  assert.match(fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),/reading\.js reading-data\.js/);
  const stage=fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),app=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8")),page=fs.readFileSync(path.join(root,"index.html"),"utf8");
  for(const f of [...app.icons.map(x=>x.src),"assets/icon-32.png","assets/icon-180.png"]){assert.ok(stage.includes(f),f);const b=fs.readFileSync(path.join(root,f)),size=Number(f.match(/(\d+)\.png$/)[1]);assert.deepEqual([b.readUInt32BE(16),b.readUInt32BE(20)],[size,size]);}
- for(const f of ["manifest.webmanifest","assets/icon-32.png","assets/icon-180.png"])assert.ok(page.includes(f),f);
+ for(const f of ["assets/icon-32.png","assets/icon-180.png"])assert.ok(page.includes(f),f);
  assert.deepEqual(R.MODES.map(m=>m.id),["off","kana","g1","g2","g3","g4","g5","g6","joyo"]);
 });
 test("a hundred-poets line breaks between its five phrases, in every mode",()=>{

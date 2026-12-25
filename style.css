@@ -195,6 +195,14 @@ body { margin: 0; }
 .lookup-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #lookup-report{font:inherit;font-size:11px;color:#72685c;background:none;border:0;padding:0 2px;min-height:44px;cursor:pointer;text-align:right;white-space:nowrap;touch-action:manipulation}
 #lookup-report:disabled{cursor:default}
+/* The way to the home screen: a longer label, so it stands above the small print. */
+.lookup[data-guide]{bottom:max(72px,calc(env(safe-area-inset-bottom) + 72px))}
+.lookup[data-guide] .lookup-toggle{white-space:pre-line;text-align:left;line-height:1.35}
+.lookup[data-guide] .lookup-panel{max-height:min(64svh,520px)}
+.lookup[data-guide] :is(.lookup-kind,#lookup-note,#lookup-source,#lookup-reference,#lookup-credit,#lookup-search,.lookup-foot){display:none!important}
+#lookup-guide ol{margin:6px 0;padding-left:1.5em}
+#lookup-guide li{margin:0 0 8px}
+#lookup-guide img{display:block;width:100%;height:auto;margin-top:6px;border-radius:12px}
 .lookup button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
 
 /* Local, licensed retro Japanese face: only the cat's normal speech. */

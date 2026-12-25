@@ -7,9 +7,10 @@
 <title>何か言う猫</title>
 <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="何か言う猫">
 <link rel="preload" href="assets/fonts/DotGothic16-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="home.js" defer></script>
 <script src="environment.js" defer></script>
 <script src="evaluation/motion-lab/motion-core.js" defer></script>
 <script src="evaluation/motion-lab/tail-layer.js" defer></script>
@@ -54,6 +55,7 @@
     <section class="lookup-panel" id="lookup-panel" aria-labelledby="lookup-label" hidden>
       <div class="lookup-head"><strong id="lookup-label"></strong><button id="lookup-close" type="button" aria-label="閉じる">×</button></div>
       <p class="lookup-kind"><span id="lookup-category"></span> · <span id="lookup-voice"></span></p>
+      <div id="lookup-guide" hidden></div>
       <p id="lookup-note"></p><p id="lookup-source"></p>
       <a id="lookup-reference" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" hidden>参照候補を見る ↗</a>
       <a id="lookup-credit" target="_blank" rel="noopener noreferrer" hidden>本文データの出典・ライセンス ↗</a>
