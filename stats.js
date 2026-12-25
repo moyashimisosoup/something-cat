@@ -56,7 +56,7 @@ const CAT_STATS=(()=>{
     leftResting:touch>25&&random()<.3?1:0,leftSilent:touch&&random()<(newer?.1:.3)?1:0,touch,speech,quiet:touch-speech,rest:touch>25?1:0,lookup:random()<.1?1:0,search:0});}});
   return rows.filter((r,i)=>rows.findIndex(x=>x.id===r.id&&x.day===r.day)===i);
  }
- const sampleReports=today=>[["wonder:baikal/whisker","猫のヒゲでいうと、2.8万本ぶんの深さだよ。","new"],["wonder:baikal/whisker","猫のヒゲでいうと、2.8万本ぶんの深さだよ。","new"],["wonder:vostok","世界で一番寒かった日はね、南極で、マイナス89.2度だったんだよ。","right"]]
+ const sampleReports=today=>[["wonder:baikal","猫のヒゲは6センチくらいだから、2.8万本ぶんの深さだよ。","new"],["wonder:baikal","世界で一番深い湖はね、深さが1700メートルもあるんだって。","new"],["wonder:vostok","世界で一番寒かった日はね、南極で、マイナス89.2度だったんだよ。","right"]]
   .map(([item,line,state],i)=>({name:"sample/cat_reports/"+i,item,line,state,day:today,build:"見本"}));
  async function call(config,token,method,body){
   const res=await fetch("https://firestore.googleapis.com/v1/projects/"+config.projectId+"/databases/(default)/documents:"+method,{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify(body)});

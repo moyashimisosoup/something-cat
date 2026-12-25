@@ -1,6 +1,6 @@
 /* How big is that, in dried bonito? Turns the measured size of a story into a count of
    things a cat knows (two times in three) or of things people know. Every count is
-   computed here from one table of rough sizes, and the glass shows the sum. */
+   computed here from one table of rough sizes, and the line says the size it used. */
 const CAT_MEASURES=(()=>{
  const rows=text=>text.trim().split("\n").map(line=>line.trim().split("|"));
  const pick=(list,random)=>list[Math.floor(random()*list.length)];
@@ -133,12 +133,25 @@ culture:manden-charter|長さ|y|800||
   const amount=AMOUNTS.get(id);if(!amount)return [];
   return UNITS.filter(u=>{if(u.plain!==plain||amount.skip.includes(u.id)||amount.way&&!u.way.includes(amount.way))return false;const n=countOf(amount,u);return n>=LEAST&&n<MOST;});
  }
+ // How big one of them is, in words short enough to say.
+ function size(u,dimension){
+  const n=(v,name)=>(v>=10000?number(v):String(Math.round(v*10)/10))+name;
+  if(dimension==="y")return u.years+"年";
+  if(dimension==="m"){const m=u.length/100;return m<1?n(u.length,"センチ"):m>=10000?n(m/1000,"キロ"):n(m,"メートル");}
+  if(dimension==="kg")return u.weight<1000?n(u.weight,"グラム"):u.weight<1e6?n(u.weight/1000,"キロ"):n(u.weight/1e6,"トン");
+  if(!u.plain)return Math.round(Math.sqrt(u.area))+"センチ四方";
+  const m2=u.area/10000;return m2>=1e6?Math.round(m2/1e6)+"平方キロ":n(m2,"平方メートル");
+ }
+ // The line explains itself: how big one is, then how many of them.
  function phrase(amount,u,random=Math.random){
-  const n=number(countOf(amount,u)),count=n+u.counter;
-  if(amount.dimension==="y")return pick([u.name+"を、"+n+"回くり返したくらい、昔だよ。",u.name+"でいうと、"+n+"回ぶんだよ。"],amount.id==="wonder:oldest-cat"?()=>.9:random);
-  if(u.counter==="倍")return u.name+"と比べると、"+count+"くらいの"+amount.label+"だよ。";
+  const count=number(countOf(amount,u))+u.counter,one=size(u,amount.dimension),because=u.name+"は"+one+(u.plain&&u.id!=="human"?"":"くらい")+"だから、";
+  if(amount.dimension==="y")return because+(amount.id==="wonder:oldest-cat"?count+"ぶんだよ。":pick([count+"くり返したくらい、昔だよ。",count+"ぶんだよ。"],random));
+  if(u.counter==="倍")return because+count+"くらいの"+amount.label+"だよ。";
+  const end=count+"ぶんの"+amount.label+"だよ。";
+  if(/^\d/.test(u.name)&&u.name.startsWith(one))return u.name+"でいうと、"+end;
+  if(u.plain)return because+end;
   const tall=u.counter==="匹"?"をたてにならべると、":"をたてにつなぐと、",joined={u:tall,d:tall,a:"をまっすぐならべると、"}[amount.way]||(amount.dimension==="m2"?"をしきつめると、":"を集めると、");
-  return u.name+(u.plain?"でいうと、":pick(["でいうと、",joined],random))+count+"ぶんの"+amount.label+"だよ。";
+  return pick([because,one+"の"+u.name+joined],random)+end;
  }
  function compare(id,{random=Math.random,fresh=()=>true}={}){
   if(!AMOUNTS.has(id))return null;
@@ -146,20 +159,6 @@ culture:manden-charter|長さ|y|800||
   const u=pick(list,random),text=phrase(AMOUNTS.get(id),u,random);
   return fresh(text)?{text,measure:u.id}:null;
  }
- const plainNumber=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:2});
- function size(value,dimension){
-  if(dimension==="m")return value>=10000?plainNumber(value/1000)+"キロメートル":value<1?plainNumber(value*100)+"センチ":plainNumber(value)+"メートル";
-  if(dimension==="kg")return value>=1000?plainNumber(value/1000)+"トン":value<1?plainNumber(value*1000)+"グラム":plainNumber(value)+"キロ";
-  if(dimension==="m2")return value>=1e6?plainNumber(value/1e6)+"平方キロメートル":value<.5?plainNumber(value*1e4)+"平方センチ":plainNumber(value)+"平方メートル";
-  return plainNumber(value)+"年";
- }
- // The sum behind the line, for the magnifying glass.
- function explain(id,measure){
-  const amount=AMOUNTS.get(id),u=UNITS.find(x=>x.id===measure);if(!amount||!u)return null;
-  const [field,scale]=DIMENSIONS[amount.dimension],each=size(u[field]/scale,amount.dimension),count=number(countOf(amount,u));
-  return {label:u.name+"で比べる",category:u.plain?"大きさ比べ":"猫のものさし",
-   note:"比べたもの："+size(amount.value,amount.dimension)+"\n"+u.name+"："+each+"\n割り算すると、約"+count+u.counter+"。\n\n"+(u.plain?"":"大きさは、ふつうのものを思いうかべた、おおよその値です。"),search:u.name+(amount.dimension==="kg"?" 重さ":amount.dimension==="y"?" 年数":" 大きさ")};
- }
- return Object.freeze({UNITS,AMOUNTS,CAT_SHARE,number,countOf,candidates,phrase,compare,explain});
+ return Object.freeze({UNITS,AMOUNTS,CAT_SHARE,number,countOf,candidates,size,phrase,compare});
 })();
 if(typeof module!=="undefined"&&module.exports)module.exports=CAT_MEASURES;else globalThis.CAT_MEASURES=CAT_MEASURES;

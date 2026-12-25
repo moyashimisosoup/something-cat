@@ -14161,7 +14161,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  function offerReport(data){
   if(!report)return;const box=reports();
   report.hidden=!box||!data||data.reportable===false;if(report.hidden)return;
-  const done=box.has(data);report.disabled=done;report.textContent=done?"しらせてあるよ":"まちがいかも？";
+  const done=box.has(data);report.disabled=done;report.textContent=done?"しらせてあるよ":"誤情報かも？";
  }
  let current=null,latest=null,kept=false,asked=null;
  // The poem on the first line of a note breaks between its phrases only.
