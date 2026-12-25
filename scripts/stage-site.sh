@@ -10,7 +10,7 @@ cp assets/cat.webp assets/cat-rear.webp _site/assets/
 # App icon, drawn from assets/cat.webp (owner picked plan A on 2026-12-26).
 cp assets/icon-32.png assets/icon-180.png assets/icon-192.png assets/icon-512.png assets/icon-maskable-512.png _site/assets/
 # Part of the owner's own iPhone screen, for the home screen instructions (2026-12-26).
-cp assets/home-ios.webp assets/home-ios-large.webp assets/home-share.webp assets/home-share-large.webp assets/home-share-icon.webp _site/assets/
+cp assets/home-ios.webp assets/home-ios-large.webp assets/home-share.webp assets/home-share-large.webp assets/home-share-icon.webp assets/home-more.webp _site/assets/
 cp manifest.webmanifest _site/
 mkdir -p _site/assets/fonts
 cp assets/fonts/DotGothic16-Regular.ttf assets/fonts/OFL.txt _site/assets/fonts/

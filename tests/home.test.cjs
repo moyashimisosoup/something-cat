@@ -63,7 +63,7 @@ test("instructions are offered only where the menus match them",()=>{
  assert.equal(at(ios+"CriOS/143.0 Mobile/15E148 Safari/604.1"),"ios-chrome");
  assert.equal(at(ios+"Mobile/15E148 Safari Line/15.0"),"ios-other");
  assert.equal(at(ios+"FxiOS/140.0 Mobile/15E148 Safari/605.1.15"),"ios-other");
- for(const device of ["ios","ios-chrome","android"])assert.ok(H.GUIDES[device].steps.length===3&&H.create({device}).card().home);
+ for(const device of ["ios","ios-chrome","android"])assert.ok(H.GUIDES[device].steps.length===(device==="android"?3:4)&&H.create({device}).card().home);
  assert.equal(at(android+"Chrome/143.0.0.0 Mobile Safari/537.36"),"android");
  assert.equal(at(android+"Version/4.0 Chrome/143.0 Mobile Safari/537.36 Line/15.0"),"android-other");
  assert.equal(at(android+"SamsungBrowser/28.0 Chrome/130.0 Mobile Safari/537.36"),"android-other");
@@ -73,8 +73,20 @@ test("the page unpacks before anything reads storage, and publishes its files",(
  const page=fs.readFileSync(path.join(root,"index.html"),"utf8"),stage=fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8");
  assert.equal(page.match(/<script src="([^"]+)"/)[1],"home.js");
  assert.ok(!page.includes("manifest.webmanifest"),"a manifest would replace the address on an iPhone");
- const shots=[...new Set(Object.values(H.GUIDES).flatMap(g=>g.shots.flatMap(s=>[s.src,s.large])).filter(Boolean))];assert.equal(shots.length,5);
+ const shots=[...new Set(Object.values(H.GUIDES).flatMap(g=>g.shots.flatMap(s=>[s.src,s.large])).filter(Boolean))];assert.equal(shots.length,6);
  for(const f of ["home.js","manifest.webmanifest",...shots])assert.ok(stage.includes(f),f);
  for(const f of shots)assert.ok(fs.existsSync(path.join(root,f)),f);
  assert.equal(JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8")).display,"standalone");
+});
+test("the everyday address is shorter, still moves the cat, and the news waits to be told",()=>{
+ for(const old of [lived(2,3),lived(),lived(400,8)]){
+  const packed=H.pack(old,H.EVERYDAY_BYTES);assert.ok(packed&&packed.length<=H.EVERYDAY_BYTES*4/3+10,String(packed?.length));
+  const storage=box();assert.equal(H.arrive({storage,hash:packed,standalone:true}),true);
+  assert.equal(W.createWorld({storage,clock:()=>NOW+DAY}).snapshot().visitDays,W.createWorld({storage:old,clock:()=>NOW+DAY}).snapshot().visitDays);
+  assert.equal(H.create({storage,device:"ios",standalone:true}).news(),H.ARRIVED);
+  const again=H.create({storage,device:"ios",standalone:true});assert.equal(again.news(),H.ARRIVED,"kept over a reload until said");
+  again.told();assert.equal(H.create({storage,device:"ios",standalone:true}).news(),null);
+ }
+ assert.equal(H.create({storage:box(),device:"ios",standalone:true}).news(),null);
+ for(const device of ["ios","ios-chrome","android"])assert.match(H.create({device}).together(),/思い出/);
 });

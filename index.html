@@ -67,11 +67,17 @@
 </main>
 <footer class="page-foot">
   <button class="reading-setting" id="reading-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="reading-panel"><span id="reading-label">ふりがな</span></button>
-  <a class="usage-notice" id="usage-notice" href="about-usage.html" hidden>記録について</a>
+  <a class="usage-notice" id="usage-notice" href="about-usage.html" aria-haspopup="dialog" aria-expanded="false" aria-controls="record-panel" hidden>記録について</a>
 </footer>
 <section class="reading-panel" id="reading-panel" role="dialog" aria-labelledby="reading-title" hidden>
   <div class="lookup-head"><strong id="reading-title">ふりがな</strong><button id="reading-close" type="button" aria-label="閉じる">×</button></div>
   <div class="reading-choices" id="reading-choices" role="radiogroup" aria-labelledby="reading-title"></div>
+</section>
+<section class="reading-panel record-panel" id="record-panel" role="dialog" aria-labelledby="record-title" hidden>
+  <div class="lookup-head"><strong id="record-title">記録について</strong><button id="record-close" type="button" aria-label="閉じる">×</button></div>
+  <p id="record-state" role="status" hidden>このブラウザからの記録は止まっています。</p>
+  <p>開いた回数や触った回数などを数えています。名前や調べた言葉は記録していません。</p>
+  <div class="record-actions"><button id="record-home" type="button" hidden>ホーム画面に追加する方法</button><button id="record-stop" type="button">記録を止める</button><a href="about-usage.html">くわしく読む</a></div>
 </section>
 </body>
 </html>

@@ -14179,7 +14179,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   guide.steps.forEach((text,i)=>{const li=doc.createElement("li");li.textContent=text;
    const shot=guide.shots?.[i];if(shot)li.append(picture(shot));
    list.append(li);});
-  note.textContent=guide.note;steps.append(list,note);
+  note.textContent=guide.note;steps.append(note,list);
  }
  const report=root.querySelector("#lookup-report");
  // A small corner button: this one may be wrong. Which story it was goes to the owner, nothing else.
@@ -14236,7 +14236,9 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
  root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden&&!viewer?.open){e.preventDefault();hide(true);}});
- return {update,keep(){kept=true;},relabel(){relabel(current);}};
+ // Opened from elsewhere on the page; closing it brings the current topic back.
+ function open(data){if(!data)return;if(!panel.hidden)hide();render(data);panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus({preventScroll:true});if(data.home)onGuide(true);}
+ return {update,open,keep(){kept=true;},relabel(){relabel(current);}};
 }
 
  // M14: local observations only, never a shared-user estimate.
@@ -14941,9 +14943,10 @@ if (typeof module !== "undefined") Object.assign(module.exports,{rubyFit,restWai
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
+ let guideOpen=false,laterSaid=false;
  let homeUntil=-Infinity; // the way to the home screen stays within reach for a minute
  let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false,overflowDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onGuide:open=>{if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}const found=lookupForSpeech(text,meta);if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onGuide:open=>{guideOpen=open;if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);if(!open&&!laterSaid){laterSaid=true;setTimeout(()=>{if(canRemark()&&!speech.textContent)remark(CAT_HOME.LATER,"home_later");},500);}},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}const found=lookupForSpeech(text,meta);if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
@@ -15001,25 +15004,38 @@ if (typeof document !== "undefined") {
   word.textContent=data?.home?(reading.plainLabels?CAT_HOME.KANA_LABEL:CAT_HOME.LABEL):reading.plainLabels?"しらべる":"調べる";
  }
  function showReading(){for(const x of readingPanel?.querySelectorAll("input")||[])x.checked=x.value===reading.mode;lookupPanel.relabel?.();if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
+ // The small print opens little cards; one closes when anything else is touched.
+ function footCard(panel,button,shut,first,before=()=>{}){
+  const open=on=>{
+   const inside=panel.contains(document.activeElement);if(on)before();
+   panel.hidden=!on;button.setAttribute("aria-expanded",String(on));
+   if(on)first()?.focus({preventScroll:true});else if(inside)button.focus({preventScroll:true});
+  };
+  button.addEventListener("click",e=>{e.preventDefault();open(panel.hidden);});
+  shut.addEventListener("click",()=>open(false));
+  document.addEventListener("pointerdown",e=>{if(!panel.hidden&&!panel.contains(e.target)&&!button.contains(e.target))open(false);},{capture:true});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){e.preventDefault();open(false);}});
+  return open;
+ }
  if(readingPanel){
   const choices=document.getElementById("reading-choices");let closing=null;
   for(const m of CAT_READING.MODES){
    const label=document.createElement("label"),input=document.createElement("input"),name=document.createElement("span");
    input.type="radio";input.name="reading";input.value=m.id;name.textContent=m.label;label.append(input,name);choices.append(label);
   }
-  const openReading=open=>{
-   clearTimeout(closing);const inside=readingPanel.contains(document.activeElement);
-   readingPanel.hidden=!open;readingToggle.setAttribute("aria-expanded",String(open));
-   if(open)choices.querySelector("input:checked")?.focus({preventScroll:true});else if(inside)readingToggle.focus({preventScroll:true});
-  };
+  const openReading=footCard(readingPanel,readingToggle,document.getElementById("reading-close"),()=>choices.querySelector("input:checked"));
   showReading();
-  readingToggle.addEventListener("click",()=>openReading(readingPanel.hidden));
-  document.getElementById("reading-close").addEventListener("click",()=>openReading(false));
   choices.addEventListener("change",e=>{reading.set(e.target.value);showReading();});
   // A finger chooses once and is done; arrow keys may keep moving through the list.
   choices.addEventListener("click",e=>{if(e.detail>0){clearTimeout(closing);closing=setTimeout(()=>openReading(false),420);}});
-  document.addEventListener("pointerdown",e=>{if(!readingPanel.hidden&&!readingPanel.contains(e.target)&&!readingToggle.contains(e.target))openReading(false);},{capture:true});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!readingPanel.hidden){e.preventDefault();openReading(false);}});
+ }
+ const recordPanel=document.getElementById("record-panel"),recordLink=document.getElementById("usage-notice");
+ if(recordPanel&&recordLink){ // the link itself appears only once usage.js has started
+  const stop=document.getElementById("record-stop"),state=document.getElementById("record-state"),move=document.getElementById("record-home"),shut=document.getElementById("record-close");
+  const show=()=>{const off=CAT_USAGE.optedOut(storage);state.hidden=!off;stop.textContent=off?"記録を再開する":"記録を止める";move.hidden=!home?.card()||CAT_HOME_PAGE.standalone;};
+  const openRecord=footCard(recordPanel,recordLink,shut,()=>shut,show);
+  stop.hidden=!storage;stop.addEventListener("click",()=>{CAT_USAGE.setOff(storage,!CAT_USAGE.optedOut(storage));show();});
+  move.addEventListener("click",()=>{openRecord(false);lookupPanel.open(home.card());});
  }
  reading.ready();
  const liveSpeech=document.getElementById("speech-live"),speechGate=createSpeechGate({clock:()=>performance.now()});
@@ -15054,8 +15070,13 @@ if (typeof document !== "undefined") {
  // Living on the home screen: asked of people who came back, never on a first day.
  const home=typeof CAT_HOME==="undefined"?null:CAT_HOME.create({storage,fresh:speaker.fresh,device:CAT_HOME_PAGE.device,standalone:CAT_HOME_PAGE.standalone});
  window.addEventListener("appinstalled",()=>home?.installed());
- const askHome=text=>{homeUntil=performance.now()+60000;presenter.show(speaker.interject(text,{kind:"home_invite"}),lastSpeechKind);};
- if(globalThis.CAT_HOME_PAGE?.moved)setTimeout(()=>{if(canRemark()&&!speech.textContent)presenter.show(speaker.interject(CAT_HOME.ARRIVED,{kind:"home_arrived"}),lastSpeechKind);},1600);
+ const askHome=text=>{homeUntil=performance.now()+60000;holdAfter=true;presenter.show(speaker.interject(text,{kind:"home_invite"}),lastSpeechKind);holdAfter=false;afterLine=home.together();};
+ // Touched before it could speak, the cat tells of the move at the next pause.
+ if(home?.news()){const wait=setInterval(()=>{
+  if(speech.textContent||!canRemark())return;
+  clearInterval(wait);presenter.show(speaker.interject(home.news(),{kind:"home_arrived"}),lastSpeechKind);home.told();
+ },1200);}
+ if(globalThis.CAT_HOME_PAGE){const carry=()=>{if(!document.hidden)CAT_HOME_PAGE.carry(guideOpen);};carry();setInterval(carry,15000);window.addEventListener("blur",carry);}
  const offerMeta=o=>({kind:"request_offer",sequenceHint:o.id});
  let offerTimer=null;
  function waitToOffer(){

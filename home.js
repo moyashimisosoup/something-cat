@@ -1,25 +1,28 @@
 /* Living on the home screen. An iPhone gives a page added to the home screen its own,
-   empty storage, so the cat packs what matters into the page address (after "#", which
-   is never sent to any server) while the instructions are open. The new home unpacks it
+   empty storage, so the cat always keeps what matters in the page address (after "#",
+   which is never sent to any server), and more of it while the instructions are open. The new home unpacks it
    once, and only when it remembers nothing yet. Android browsers share their storage.
    Runs before every script that reads storage. */
 const CAT_HOME=(()=>{
- const KEY="something-cat.home.v1",MARK="#cat=",MAX_BYTES=4500,DAY=86400000;
+ const KEY="something-cat.home.v1",MARK="#cat=",MAX_BYTES=4500,EVERYDAY_BYTES=1800,DAY=86400000;
  const MEMORY="something-cat.memory.v1",META="something-cat.meta.v1",WORLD="something-cat.evolving-world.v1",DAILY="something-cat.daily-topic.v1",EXTRA="something-cat.daily-extra.v1",READING="something-cat.reading.v1",OFF="something-cat.usage.v1.off";
  const RULES=Object.freeze({visitDays:2,turns:2,asks:3,ignoredDays:14,openedDays:60});
  const LINES=Object.freeze(["おうちの画面に、すみたいな。","いつもの画面に、いてもいい？","すぐ会えるところに、いたいな。"]);
  const ARRIVED="ひっこし、できた。前のことも、覚えてるよ。";
- const IOS_NOTE="この説明を開いたまま追加すると、木や思い出もいっしょに引っ越します。",IOS_LIST="出てきた一覧を下へ動かして、丸をつけた「ホーム画面に追加」を押します。見つからないときは、「∨」を押すと続きが出ます。",IOS_ADD="「追加」を押します。「Webアプリとして開く」が出ているときは、オンのままにします。";
+ const TOGETHER=Object.freeze({ios:"思い出も、いっしょに引っ越せるよ。虫眼鏡を押すと、やり方が出るよ。",android:"思い出も、そのまま続くよ。虫眼鏡を押すと、やり方が出るよ。"}),LATER="引っ越しは、いつでもいいよ。やり方は「記録について」にもあるよ。";
+ const IOS_NOTE="木や思い出も、いっしょに引っ越します。",IOS_MORE="出てきた画面で「表示を増やす」を押します。",IOS_LIST="下へ動かして、「ホーム画面に追加」を押します。",IOS_ADD="「追加」を押します。「Webアプリとして開く」が出ているときは、オンのままにします。";
  const SHARE_BAR=Object.freeze({src:"assets/home-share.webp",width:780,height:115,large:"assets/home-share-large.webp",alt:"画面の左上、アドレスの左にある共有ボタンに丸がついた画像"});
  const SHARE_ICON=Object.freeze({src:"assets/home-share-icon.webp",width:128,height:128,alt:"共有ボタンの絵。四角から上向きの矢印が出ている"});
+ const SHARE_MORE=Object.freeze({src:"assets/home-more.webp",width:1100,height:370,large:"assets/home-more.webp",alt:"右端にある「表示を増やす」に丸がついた画像"});
  const SHARE_LIST=Object.freeze({src:"assets/home-ios.webp",width:780,height:272,large:"assets/home-ios-large.webp",alt:"一覧の下のほうにある「ホーム画面に追加」に丸がついた画像"});
  const GUIDES=Object.freeze({
-  "ios-chrome":Object.freeze({steps:Object.freeze(["左上の、丸をつけたボタンを押します。",IOS_LIST,IOS_ADD]),shots:Object.freeze([SHARE_BAR,SHARE_LIST]),note:IOS_NOTE}),
+  "ios-chrome":Object.freeze({steps:Object.freeze(["左上の共有ボタンを押します。",IOS_MORE,IOS_LIST,IOS_ADD]),shots:Object.freeze([SHARE_BAR,SHARE_MORE,SHARE_LIST]),note:IOS_NOTE}),
   ios:Object.freeze({steps:Object.freeze([
     "このボタンを押します。見えないときは、「…」を押すと「共有」があります。",
+    IOS_MORE,
     IOS_LIST,
     IOS_ADD]),
-   shots:Object.freeze([SHARE_ICON,SHARE_LIST]),note:IOS_NOTE}),
+   shots:Object.freeze([SHARE_ICON,SHARE_MORE,SHARE_LIST]),note:IOS_NOTE}),
   android:Object.freeze({steps:Object.freeze([
     "Chromeの右上の「︙」を押します。",
     "「ホーム画面に追加」を押します。",
@@ -92,13 +95,14 @@ const CAT_HOME=(()=>{
    if([MEMORY,META,WORLD].some(key=>storage.getItem(key)!==null))return false;
    const rows=unpack(hash);if(!rows)return false;
    for(const [key,value] of rows)storage.setItem(key,value);
+   storage.setItem(KEY,JSON.stringify({version:1,greet:true}));
    return true;
   }catch{return false;}
  }
  // When to ask: someone who came back on another day, a little into the visit, and rarely.
  function create({storage=null,clock=Date.now,random=Math.random,device="other",standalone=false,fresh=()=>true}={}){
   const guide=GUIDES[device]||null,int=n=>Number.isSafeInteger(n)&&n>=0?n:0;let turns=0,done=false;
-  const state=()=>{const s=read(storage,KEY);return {version:1,asked:int(s?.asked),until:Number.isFinite(s?.until)?s.until:0,installed:s?.installed===true};};
+  const state=()=>{const s=read(storage,KEY);return {version:1,asked:int(s?.asked),until:Number.isFinite(s?.until)?s.until:0,installed:s?.installed===true,greet:s?.greet===true};};
   const save=s=>{try{storage?.setItem(KEY,JSON.stringify(s));}catch{}};
   const rest=(s,days)=>save({...s,until:clock()+days*DAY});
   if(standalone&&storage)save({...state(),installed:true});
@@ -117,12 +121,16 @@ const CAT_HOME=(()=>{
     done=true;const s=state();rest({...s,asked:s.asked+1},RULES.ignoredDays);
     return lines[Math.min(lines.length-1,Math.floor(random()*lines.length))];
    },
+   // The news of the move waits until it has really been said.
+   news:()=>state().greet?ARRIVED:null,
+   told(){save({...state(),greet:false});},
+   together:()=>guide&&TOGETHER[device==="android"?"android":"ios"],
    opened(){rest(state(),RULES.openedDays);},
    installed(){save({...state(),installed:true});},
    card:()=>guide&&{home:true,label:"ホーム画面に追加する方法",category:"",voice:"",note:"",reportable:false,guide}
   };
  }
- return Object.freeze({KEY,MARK,MAX_BYTES,RULES,LINES,ARRIVED,GUIDES,LABEL,KANA_LABEL,platform,pack,unpack,arrive,create});
+ return Object.freeze({KEY,MARK,MAX_BYTES,EVERYDAY_BYTES,LATER,RULES,LINES,ARRIVED,GUIDES,LABEL,KANA_LABEL,platform,pack,unpack,arrive,create});
 })();
 if(typeof module!=="undefined")module.exports=CAT_HOME;
 else{
@@ -135,5 +143,10 @@ else{
  // A manifest would replace the address with a fixed one, and the memories would be left behind.
  if(!device.startsWith("ios")){const link=document.createElement("link");link.rel="manifest";link.href="manifest.webmanifest";document.head.append(link);}
  globalThis.CAT_HOME_PAGE={device,standalone,moved,
-  carry(open){bare();if(open&&(device==="ios"||device==="ios-chrome")&&!standalone&&storage){const packed=CAT_HOME.pack(storage);if(packed)history.replaceState(history.state,"",packed);}}};
+  // Whenever the page is added, the address already holds the memories.
+  carry(open=false){
+   if(standalone||!storage||device!=="ios"&&device!=="ios-chrome")return;
+   const packed=CAT_HOME.pack(storage,open?CAT_HOME.MAX_BYTES:CAT_HOME.EVERYDAY_BYTES);
+   if(packed&&packed!==location.hash)try{history.replaceState(history.state,"",packed);}catch{}
+  }};
 }

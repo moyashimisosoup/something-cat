@@ -221,17 +221,22 @@ body { margin: 0; }
 .reading-choices span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;border:1px solid #d8d0c3;border-radius:22px;background:#fffdf8;color:#655c50;transition:background-color 160ms ease,border-color 160ms ease}
 .reading-choices input:checked+span{background:#f6dfe1;border-color:#e2919a;color:#514d45}
 .reading-choices input:focus-visible+span{outline:2px solid #8e8172;outline-offset:2px}
+.record-panel p{margin:0 0 10px;line-height:1.7}
+.record-actions{display:grid;gap:8px}
+.record-actions button,.record-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:4px 10px;font:inherit;color:#655c50;text-decoration:none;border:1px solid #d8d0c3;border-radius:22px;background:#fffdf8;cursor:pointer;touch-action:manipulation}
+.record-actions [hidden],.record-panel p[hidden]{display:none}
+.record-actions :focus-visible{outline:2px solid #8e8172;outline-offset:2px}
 /* Cards spring out of the button that was pressed. */
 .lookup-panel{transform-origin:calc(100% - 44px) calc(100% + 30px)}
 .lookup-toggle,.lookup-head button,.reading-setting{transition:scale 160ms ease-out}
 @media(prefers-reduced-motion:no-preference){
- .lookup-panel:not([hidden]),.reading-panel:not([hidden]),.shot-viewer[open]{animation:card-pop 460ms ease-out both}
+ .lookup-panel:not([hidden]),.reading-panel:not([hidden]),.shot-viewer[open]{animation:card-pop 420ms ease-out both}
  .shot-viewer[open]{transform-origin:50% 70%}
  :is(.lookup-toggle,.lookup-head button,.reading-setting):active{scale:.93}
  .reading-choices input:checked+span{animation:choice-pop 300ms ease-out}
 }
-@keyframes card-pop{0%{opacity:0;scale:.3}22%{opacity:1}48%{scale:1.06 1.04}70%{scale:.975 .985}86%{scale:1.012 1.008}100%{opacity:1;scale:1}}
-@keyframes choice-pop{0%{scale:.92}50%{scale:1.07}100%{scale:1}}
+@keyframes card-pop{0%{opacity:0;scale:.84}40%{opacity:1}62%{scale:1.018}100%{opacity:1;scale:1}}
+@keyframes choice-pop{0%{scale:.97}50%{scale:1.03}100%{scale:1}}
 .lookup button:focus-visible,.reading-panel button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
 
 /* Local, licensed retro Japanese face: only the cat's normal speech. */
