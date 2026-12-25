@@ -78,6 +78,8 @@ try{
  checks.push("lazy local Pixi independent-tail renderer and neutral return");
  // Fatigue is deliberately reached by rapid touches, as in the normal app.
  // The first rest of a day needs more touches, and always says when to come back.
+ // Nobody tires the cat during the opening, so continue as someone who has touched it before.
+ await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem(META_MEMORY_KEY));s.total.touch=1000;localStorage.setItem(META_MEMORY_KEY,JSON.stringify(s));});
  for(let i=0;i<80&&await cat.getAttribute("data-resting")!=="true";i++)await click(.5,.45);
  await page.waitForFunction(()=>document.getElementById("cat").dataset.pose==="rear");
  await page.waitForFunction(()=>/[0-9]+(秒|分)くらい/.test(document.getElementById("speech").textContent),{},{timeout:25000});
@@ -204,6 +206,8 @@ try{
  await lookupPage.addInitScript(()=>{
   const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
   localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));
+  // Ordinary speech is scripted below, so this visitor is already past the opening.
+  localStorage.setItem("something-cat.meta.v1",JSON.stringify({version:1,day,total:{touch:1000}}));
   window.lookupRolls=[];Math.random=()=>window.lookupRolls.shift()??.5;
  });
  await lookupPage.goto("http://127.0.0.1:8766/_site/");
@@ -225,7 +229,7 @@ try{
  assert.equal(await lookupPage.locator("#lookup-search").getAttribute("target"),"_blank");
  assert.deepEqual(external,[]);
  const localStats=await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem(META_MEMORY_KEY)));
- assert.equal(localStats.total.touch,1);assert.equal(localStats.total.speech,1);assert.equal(localStats.total.lookup,1);assert.equal(localStats.total.search,0);
+ assert.equal(localStats.total.touch,1001);assert.equal(localStats.total.speech,1);assert.equal(localStats.total.lookup,1);assert.equal(localStats.total.search,0);
  await lookupPage.screenshot({path:new URL("app-lookup.png",dir).pathname});
  await lookupPage.keyboard.press("Escape");assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
  // Real input: repeated contact must not replace the current anecdote or increment spoken count.
@@ -235,7 +239,7 @@ try{
  assert.equal(await lookupPage.locator("#speech").textContent(),firstLine);
  assert.equal(await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).totalSpoken),spoken);
  const afterRapid=await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem(META_MEMORY_KEY)).total);
- assert.equal(afterRapid.touch,5);assert.equal(afterRapid.speech,1);assert.equal(afterRapid.quiet,4);
+ assert.equal(afterRapid.touch,1005);assert.equal(afterRapid.speech,1);assert.equal(afterRapid.quiet,4);
  checks.push("M14 actual keyboard contacts, speech, quiet contacts and lookup opens are separate local counters");
  await lookupPage.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:35000});
  await lookupPage.waitForTimeout(3750);

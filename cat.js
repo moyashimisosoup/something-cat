@@ -9058,7 +9058,7 @@ const WORDS = Object.freeze([
   "立烏帽子",
   "折烏帽子",
   "風折烏帽子",
-  "鳥帽子",
+  "烏帽子",
   "頭巾",
   "垂髪",
   "島田髷",
@@ -14370,8 +14370,8 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
  return {next,cancel};
 }
 
-function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null}={}){
- let pending=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null,lastWasDaily=false;
+function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null,opening=()=>false}={}){
+ let pending=[],deck=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null,lastWasDaily=false;
  let contactRun=memory?.recentContactRun?.()||0,promised=false;
  const pool=PHRASES.concat(EXTRA);
  const recent=(memory?.recentTexts?.(SPEECH_RECENT_LIMIT)||[]).map(speechKey).filter(Boolean).slice(-SPEECH_RECENT_LIMIT);
@@ -14394,6 +14394,36 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   return emit(q.text,q.meta);
  }
  function getPoem(kind){const p=makePoem(kind,random);return {next:p.text,meta:{kind:"poem_created",poemKind:kind,kigo:p.kigo,poemSeason:p.season},follow:random()<.25?[entry(pick(["今のは私が作った。","猫の自作。","出来は知らない。"],random))]:[]};}
+ // The first visits hear a little of everything, whatever today's mood is: a shuffled
+ // hand is dealt out one kind at a time, and only then shuffled again.
+ const OPENING_CARDS={
+  haiku:()=>getPoem("haiku"),senryu:()=>getPoem("senryu"),tanka:()=>getPoem("tanka"),
+  saying:()=>moodUtterance(pick(["maxim","proverb","advice","encourage"],random),random,memory,freshPick,clock()),
+  thought:()=>moodUtterance(pick(["philosophy","psychology","buddhist","kindness"].filter(m=>MOOD_MAP.has(m)),random),random,memory,freshPick,clock()),
+  world:()=>worldProverbUtterance(random),
+  waka:()=>{const c=pick(WAKA_CHAINS,random);return {next:c.lines[0],meta:wakaMeta(c),follow:chainEntries(c)};},
+  story:()=>anecdoteUtterance(random),
+  lesson:()=>{const l=pick(LESSONS,random);return {next:l.word,meta:{kind:"word"},follow:[entry(l.language+"で「"+l.meaning+"」。",{kind:"lesson",word:l.word})]};},
+  chain:()=>{const c=pick(CHAINS.filter(c=>c.kind!=="waka"),random);return {next:c.lines[0],meta:{kind:"ordinary"},follow:chainEntries(c)};},
+  fish:()=>{if(fishRecall)return null;const fish=pick(FISH,random);return {next:fish.name,meta:{kind:"fish_shout"},follow:[],fish};},
+  word:()=>({next:freshPick(WORDS),meta:{kind:"word"},follow:[]}),
+  made:()=>{const g=pick(GROUPS,random);return {next:compose(g,g.slots.map(s=>pick(s,random))),meta:{kind:"generated"},follow:[]};},
+  variety:()=>({next:composeVariety("ordinary",random),meta:{kind:"generated"},follow:[]}),
+  murmur:()=>({next:freshPick(CAT_MURMURS),meta:{kind:"ordinary"},follow:[]})
+ };
+ const OPENING_HAND=[...Object.keys(OPENING_CARDS),"made","murmur","murmur"];
+ function openingSpeech(){
+  for(let tries=0;tries<OPENING_HAND.length;tries++){
+   if(!deck.length){deck=[...OPENING_HAND];for(let i=deck.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}}
+   const p=OPENING_CARDS[deck.pop()]();
+   if(!p?.next||!fresh(p.next)||p.follow.some(e=>!fresh(e.text)))continue;
+   // A promised fish or saying keeps its turn; it simply waits for a chain to finish.
+   pending=p.follow;
+   if(p.fish){const delay=1+Math.floor(random()*10);fishRecall={fish:p.fish,delay,due:turn+delay};}
+   return p;
+  }
+  return null;
+ }
  function sequenceReply(context,gesture,region,burst){
   if(!context)return null;
   const near=ALL_TOUCH_COMMANDS.find(x=>x.id===context.near);
@@ -14458,16 +14488,18 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   // pending recall, near-command hint, rapid/long gesture or resting response.
   if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emitDaily(q);}
   if(!fishRecall&&!teachingRecall){const seq=sequenceReply(context,gesture,region,false);if(seq)return emit(seq.text,seq.meta);}
+  // While the opening lasts, a greeting and the touched place come first, then the cards.
+  const early=!!memory&&opening();
   // Extra daily facts are opt-in via the production daily provider, only in mixed
   // moods and ordinary speech; special replies and pending literary chains win.
-  if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
+  if(!early&&dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
    const asked=promised;promised=false;
    const q=dailyTopic.extra?.({promised:asked,fresh:(text,meta)=>!lastWasDaily&&(meta?.dailyForm==="waka"?!!WAKA_CHAINS.find(c=>"waka-"+c.wakaNumber===meta.dailyTopicId&&c.lines.every(fresh)):fresh(text))});if(q)return emitDaily(q);
   }
-  if(dailyTopic&&memory?.dailyEcho&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
+  if(!early&&dailyTopic&&memory?.dailyEcho&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
    const q=memory.dailyEcho(random,fresh);if(q)return emit(q.text,q.meta);
   }
-  if(relationship&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture==="tap"){
+  if(relationship&&!fishRecall&&!teachingRecall&&!context?.near&&(early||!STRICT_MOODS.has(mood))&&gesture==="tap"){
    const q=relationship.next({fresh});if(q)return emit(q.text,q.meta);
   }
   if(environmentThought&&!fishRecall&&!teachingRecall&&!context?.near&&!STRICT_MOODS.has(mood)&&gesture==="tap"){
@@ -14478,6 +14510,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
    const specific=BODY_CONTACT_LINES[region].filter(fresh);
    if(specific.length)return emit(freshPick(specific),{kind:"contact_murmur",gesture,region});
   }
+  if(early&&!teachingRecall&&!context?.near&&(gesture==="tap"||random()<.5)){const p=openingSpeech();if(p)return emit(p.next,p.meta);}
   if(metaSpeaker&&!fishRecall&&!teachingRecall&&!STRICT_MOODS.has(mood)&&gesture!=="rapid"&&gesture!=="long"){
    const metaLine=metaSpeaker.next({fresh});if(metaLine)return emit(metaLine.text,metaLine.meta);
   }
@@ -14567,8 +14600,11 @@ const REST_LIMIT_MS=20*60*1000;
 // Rounded up, so coming back at the stated time never finds the cat still resting.
 function restWait(ms){const s=Math.max(1,Math.ceil(ms/1000));return s<=50?Math.ceil(s/10)*10+"秒":Math.ceil(s/60)+"分";}
 function restStartLine(ms,random=Math.random){return pick(REST_LINES.start,random).replace("{t}",restWait(ms));}
+// The opening lasts for a number of touches, but never past the third day of visits.
+const OPENING_TOUCHES=200,OPENING_DAYS=3;
+function isOpening(snapshot){return snapshot.total.touch<=OPENING_TOUCHES&&snapshot.days.length<OPENING_DAYS;}
 // restedToday: the first rest of a day comes much later, so a newcomer is not sent away at once.
-function createRestController({storage=null,clock=Date.now,random=Math.random,restedToday=()=>true}={}){
+function createRestController({storage=null,clock=Date.now,random=Math.random,restedToday=()=>true,opening=()=>false}={}){
  const fresh=()=>({version:1,lastAt:null,fatigue:0,taps:[],startedAt:null,until:null,warningAt:null,noticeAt:null,restTouches:0,wakePending:false,patience:null});
  let state=fresh(),persistent=!!storage,firstRestContact=true;
  const validTime=v=>Number.isFinite(v)&&v>=0;
@@ -14625,6 +14661,8 @@ function createRestController({storage=null,clock=Date.now,random=Math.random,re
    return out("","rest_silence");
   }
   if(state.wakePending){finish(now);return out(pick(REST_LINES.wake,random),"rest_wake");}
+  // During the first visits the cat does not tire, and starts rested afterwards.
+  if(opening()){state.fatigue=0;state.taps=[];state.patience=null;return out(null,"normal",true);}
   state.taps=state.taps.filter(t=>now-t<=10000&&t<=now);if(!state.taps.length&&state.fatigue<4)state.patience=null;state.taps.push(now);state.taps=state.taps.slice(-24);
   state.fatigue=Math.max(0,state.fatigue-(Number.isFinite(gap)?gap/5500:60));
   const patient=!restedToday();
@@ -14704,11 +14742,29 @@ function createContactPulse({clock=Date.now,random=Math.random}={}){
   return random()<.32?"twitch":"nudge";
  }};
 }
-function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTimeout,reduced=()=>typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,announce=()=>{}}={}){
- let timer=null,leaveTimer=null,typingTimer=null,outgoing=null,epoch=0,activeGlyphs=[];
+function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTimeout,reduced=()=>typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,announce=()=>{},layout=text=>[{text,ruby:null}]}={}){
+ let current="",timer=null,leaveTimer=null,typingTimer=null,outgoing=null,epoch=0,activeGlyphs=[];
  function clearOutgoing(){if(leaveTimer!==null)cancel(leaveTimer);leaveTimer=null;if(outgoing)outgoing.remove();outgoing=null;}
  function stopTyping(){epoch++;if(typingTimer!==null)cancel(typingTimer);typingTimer=null;activeGlyphs=[];delete speech.dataset.typing;}
- let shownKind="other";
+ let shownKind="other",hold=0;
+ // The reading sits in an attribute, so the text of the bubble stays the line itself.
+ function draw(parts,plan,hidden){
+  const make=tag=>speech.ownerDocument.createElement(tag),top=[],steps=[];
+  let at=0,index=-1,end=0,holder=null;
+  plan.forEach(({glyph},i)=>{
+   while(at>=end&&index<parts.length-1){index++;end+=parts[index].text.length;holder=null;}
+   const span=make("span");span.textContent=glyph;
+   if(hidden&&i>0)span.classList.add("speech-unrevealed");
+   const step=[span];steps.push(step);at+=glyph.length;
+   if(!parts[index].ruby){top.push(span);return;}
+   if(!holder){holder=make("ruby");top.push(holder);}
+   holder.appendChild(span);
+   if(at>=end){const rt=make("rt");rt.dataset.ruby=parts[index].ruby;if(hidden&&i>0)rt.classList.add("speech-unrevealed");holder.appendChild(rt);step.push(rt);}
+  });
+  speech.replaceChildren(...top);
+  return steps;
+ }
+ const revealStep=step=>{for(const n of step)n.classList.remove("speech-unrevealed");};
  function show(next,kind="other"){
   shownKind=kind;
   if(timer!==null)cancel(timer);timer=null;
@@ -14723,26 +14779,26 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
    leaveTimer=schedule(clearOutgoing,170);
   }
   speech.classList.remove("is-pop");
-  speech.textContent=next;
+  // current is always the original line; only the drawing carries a reading aid.
+  current=next;
+  const parts=next?layout(next):[],shown=parts.map(p=>p.text).join(""),ruby=parts.some(p=>p.ruby),aided=ruby||shown!==next;
+  speech.textContent=shown;
   speech.dataset.voice=speechStyle(next);
-  speech.dataset.long=String([...next].length>70);
-  speech.style.setProperty("--fish-length",String(fishSize(next)));
+  speech.dataset.ruby=String(ruby);
+  speech.dataset.long=String([...shown].length>70);
+  speech.style.setProperty("--fish-length",String(fishSize(shown)));
   announce(next,kind);
   if(!next)return;
-  const plan=speechTypingPlan(next);
+  const plan=speechTypingPlan(shown);
   // Keep fish shout, single characters, reduced motion and non-DOM tests immediate.
   // Hidden glyphs occupy their final layout space from the first frame.
-  const animated=plan.length>1&&speech.dataset.voice!=="fish"&&!reduced()&&speech.ownerDocument?.createElement&&speech.replaceChildren;
-  const hold=speechHold(next,kind);
+  const drawable=speech.ownerDocument?.createElement&&speech.replaceChildren;
+  const animated=plan.length>1&&speech.dataset.voice!=="fish"&&!reduced()&&drawable;
+  hold=speechHold(shown,kind)*(aided?1.3:1);
   function expire(token){timer=schedule(()=>{if(token===epoch)show("");},hold);}
   if(animated){
-   activeGlyphs=plan.map(({glyph},i)=>{
-    const span=speech.ownerDocument.createElement("span");span.textContent=glyph;
-    if(i>0)span.classList.add("speech-unrevealed");
-    return span;
-   });
-   speech.replaceChildren(...activeGlyphs);speech.dataset.typing="true";
-  }
+   activeGlyphs=draw(parts,plan,true);speech.dataset.typing="true";
+  }else if(ruby&&drawable)draw(parts,plan,false);
   void speech.offsetWidth;speech.classList.add("is-pop");
   const token=epoch;
   if(!animated){expire(token);return;}
@@ -14750,9 +14806,9 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   function reveal(){
    typingTimer=null;if(token!==epoch)return;
    if(reduced()){
-    for(const n of activeGlyphs)n.classList.remove("speech-unrevealed");
+    activeGlyphs.forEach(revealStep);
     index=plan.length;
-   }else activeGlyphs[index++].classList.remove("speech-unrevealed");
+   }else revealStep(activeGlyphs[index++]);
    if(index>=plan.length){activeGlyphs=[];delete speech.dataset.typing;expire(token);return;}
    typingTimer=schedule(reveal,plan[index].delay);
   }
@@ -14760,18 +14816,18 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
  }
  return {show,finishTyping:()=>{
   if(!activeGlyphs.length)return;
-  for(const n of activeGlyphs)n.classList.remove("speech-unrevealed");
+  activeGlyphs.forEach(revealStep);
   stopTyping();
   if(timer!==null)cancel(timer);
-  const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},speechHold(speech.textContent,shownKind));
- }};
+  const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},hold);
+ },refresh:()=>{if(current)show(current,shownKind);},get current(){return current;}};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{restWait,speechReadable,TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,createRelationshipSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,CAT_CALLS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{restWait,speechReadable,TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,createRelationshipSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,CAT_CALLS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,isOpening,OPENING_TOUCHES,OPENING_DAYS,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),speaker=createSpeaker(Math.random,memory,{metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
@@ -14812,8 +14868,25 @@ if (typeof document !== "undefined") {
  function blankTap(){if(!environmentLayer||!worldIsQuiet())return;const reaction=environment.spawn({resting:rest.status().resting});if(reaction&&window.CAT_EVOLVING_WORLD_PROD?.shouldSuppressEnvironmentMouse(reaction.event.kind)){environment.discard(reaction.event.id);return;}showEnvironment(reaction);}
  if(world&&environmentLayer){world.addEventListener("click",e=>{if(e.target===world||e.target===environmentLayer||e.target.classList?.contains("cat-place"))blankTap();});setTimeout(idleAttempt,20000);setInterval(idleAttempt,45000);document.addEventListener("pointerdown",worldActivity,{capture:true});document.addEventListener("keydown",worldActivity,{capture:true});}
 
+ // Optional furigana. The dictionary is a separate file, loaded only when it is wanted.
+ const readingSelect=document.getElementById("reading-select"),readingLabel=document.getElementById("reading-label");
+ const reading=CAT_READING.create({storage,load:()=>new Promise((resolve,reject)=>{
+  const script=document.createElement("script");script.src="reading-data.js";
+  script.onload=()=>globalThis.CAT_READING_DATA?resolve(globalThis.CAT_READING_DATA):reject(new Error("reading data"));
+  script.onerror=()=>{script.remove();reject(new Error("reading data"));};document.head.appendChild(script);
+ }),onChange:(id,ok)=>{
+  if(presenter.current){presenter.refresh();return;}
+  if(rest.status().resting||document.hidden)return;
+  presenter.show(speaker.interject(id==="off"?"いつもの字に戻した。":ok?"この字なら、読める？":"ふりがなが、見つからない。",{kind:"reading_setting"}),lastSpeechKind);
+ }});
+ function showReading(){if(readingSelect)readingSelect.value=reading.mode;if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
+ if(readingSelect){
+  for(const m of CAT_READING.MODES)readingSelect.add(new Option(m.label,m.id));
+  showReading();readingSelect.addEventListener("change",()=>{reading.set(readingSelect.value);showReading();});
+ }
+ reading.ready();
  const liveSpeech=document.getElementById("speech-live"),speechGate=createSpeechGate({clock:()=>performance.now()});
- const presenter=createSpeechPresenter(speech,stack||speech.parentNode,{announce:(text,kind)=>{speechGate.display(text,kind);if(liveSpeech)liveSpeech.textContent=text;if(!text){dialogue.speechEnded();scheduleCommand();if(restLineDue)setTimeout(sayRestLine,300);}}}),tracker=createTouchTracker(),touchSequence=createTouchSequence({clock:()=>performance.now()}),dialogue=createQuietDialogue({clock:()=>performance.now()}),pulse=createContactPulse(),rest=createRestController({storage,restedToday:()=>metaMemory.snapshot().today.rest>0}),pose=CAT_POSE.createPoseController(cat);let press=null,restTimer=null,commandPending=null,commandTimer=null,quietTimer=null,quietMiss=null;
+ const presenter=createSpeechPresenter(speech,stack||speech.parentNode,{layout:text=>reading.layout(text),announce:(text,kind)=>{speechGate.display(text,kind);if(liveSpeech)liveSpeech.textContent=text;if(!text){dialogue.speechEnded();scheduleCommand();if(restLineDue)setTimeout(sayRestLine,300);}}}),tracker=createTouchTracker(),touchSequence=createTouchSequence({clock:()=>performance.now()}),dialogue=createQuietDialogue({clock:()=>performance.now()}),pulse=createContactPulse(),rest=createRestController({storage,opening,restedToday:()=>metaMemory.snapshot().today.rest>0}),pose=CAT_POSE.createPoseController(cat);let press=null,restTimer=null,commandPending=null,commandTimer=null,quietTimer=null,quietMiss=null;
  const director=CAT_DIRECTOR.create({play:pose.playClip,stop:()=>pose.cancel(),allowed:input=>!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rest.status().resting&&environment.current()?.id===input.id});
  // The rest may begin while a long line is on screen; say when to come back after it.
  function sayRestLine(){const s=rest.status();if(!restLineDue||speech.textContent)return;restLineDue=false;if(!s.resting||document.hidden)return;presenter.show(speaker.interject(restStartLine(s.until-Date.now()),{kind:"rest_start"}),lastSpeechKind);}
@@ -14840,7 +14913,7 @@ if (typeof document !== "undefined") {
  });
  function answerInvitation(reply){
   if(speech.dataset.typing){setTimeout(()=>answerInvitation(reply),120);return;}
-  if(speech.textContent&&speech.textContent!==reply.to)return;
+  if(presenter.current&&presenter.current!==reply.to)return;
   presenter.show(speaker.interject(reply.text,{kind:"invitation_reply"}),lastSpeechKind);
  }
  if(document.hidden)document.addEventListener("visibilitychange",()=>{if(!document.hidden)invitation.start();});else invitation.start();
@@ -14865,7 +14938,7 @@ if (typeof document !== "undefined") {
  const answerBack=back&&!quietNow&&reaction.kind==="normal"&&!speech.textContent?back:null;
  const permit=quietNow?false:answerBack?true:speechGate.permit({special:!reaction.normal&&!!reaction.text,burst:tracker.burst,resting:reaction.resting});
  if(permit){
-  const offer=!answerBack&&permit===true&&reaction.kind==="normal"?nextVisit.offer({mood:memory.mood(),burst:tracker.burst}):null,visit=answerBack||offer;
+  const offer=!answerBack&&permit===true&&reaction.kind==="normal"&&!opening()?nextVisit.offer({mood:memory.mood(),burst:tracker.burst}):null,visit=answerBack||offer;
   if(visit?.meta.kind==="next_visit_kept")speaker.promiseTopic();
   const text=visit?speaker.interject(visit.text,visit.meta):reaction.normal?(permit==="cat"?speaker.catReply(gesture,region,context):speaker.next(gesture,region,context)):speaker.interject(reaction.text,{kind:reaction.kind});
   presenter.show(text,lastSpeechKind);if(context.near&&text.includes("惜しかった")){touchSequence.clearNear();quietMiss=null;}if(!text)metaMemory.silent();

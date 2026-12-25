@@ -211,5 +211,16 @@ body { margin: 0; }
 .world-mouse-speech{position:absolute;left:70%;bottom:96%;width:max-content;max-width:46vw;padding:5px 10px;font-size:13px;line-height:1.45;color:#514d45;background:#fffefa;border:1px solid #e6e0d6;border-radius:14px;box-shadow:0 2px 0 #e4ddd1;pointer-events:none}
 @media (max-width:360px){.world-tree{width:72px}.world-mouse{left:56px;width:52px}.world-other-cat{width:42px;right:4vw}}
 @media (prefers-reduced-motion:reduce){.world-tree .world-leaf.moved{translate:none}}
-.usage-notice{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:max(4px,env(safe-area-inset-bottom));z-index:3;padding:12px 8px;font-size:11px;color:#8a8072;text-decoration:none}
+/* Small print sits between the tree (left) and the lookup (right), never on either. */
+.page-foot{position:fixed;left:50%;translate:-50% 0;bottom:max(2px,env(safe-area-inset-bottom));z-index:3;display:flex;justify-content:center;font-size:11px;line-height:1.4;color:#81776a;white-space:nowrap}
+.usage-notice,.reading-setting{display:flex;align-items:center;min-height:40px;padding:0 7px;color:inherit;text-decoration:none}
 .usage-notice[hidden]{display:none}
+.reading-setting{position:relative}
+/* The native list lies unseen over its label; 16px keeps iOS from zooming the page. */
+.reading-setting select{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;font-size:16px;cursor:pointer}
+.usage-notice:focus-visible,.reading-setting:focus-within:has(:focus-visible){outline:2px solid #8e8172;outline-offset:-4px;border-radius:8px}
+@media(max-width:560px){.page-foot{flex-direction:column;align-items:center}.usage-notice,.reading-setting{min-height:30px}}
+/* Furigana: the reading is an attribute, so the bubble's text stays the original line. */
+.speech rt{font-size:max(9px,.52em);line-height:1.15;letter-spacing:0;user-select:none;-webkit-user-select:none}
+.speech rt::before{content:attr(data-ruby)}
+.speech[data-ruby="true"]{line-height:2}
