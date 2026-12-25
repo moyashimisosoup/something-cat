@@ -65,7 +65,7 @@ function dom(){
 }
 function present({reduced=false,mode="g1"}={}){
  const speech=dom(),jobs=new Map(),said=[];let id=0;
- const presenter=cat.createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{jobs.set(++id,{f,ms});return id;},cancel:i=>jobs.delete(i),reduced:()=>reduced,announce:t=>said.push(t),layout:t=>R.layout(t,mode,data)});
+ const presenter=cat.createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{jobs.set(++id,{f,ms});return id;},cancel:i=>jobs.delete(i),reduced:()=>reduced,announce:t=>said.push(t),layout:(t,options)=>R.layout(t,mode,data,options)});
  return {speech,presenter,said,step(){const [i,j]=[...jobs].at(-1);jobs.delete(i);j.f();}};
 }
 test("a reading shows once its whole word has been typed",()=>{
@@ -90,4 +90,34 @@ test("the page offers every mode and publishes both files",()=>{
  assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/<script src="reading\.js" defer><\/script>\s*<script src="cat\.js"/);
  assert.match(fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),/reading\.js reading-data\.js/);
  assert.deepEqual(R.MODES.map(m=>m.id),["off","kana","g1","g2","g3","g4","g5","g6","joyo"]);
+});
+test("a hundred-poets line breaks between its five phrases, in every mode",()=>{
+ for(const mode of ["off","kana","g1","joyo"])for(const c of cat.WAKA_CHAINS)for(const reduced of [false,true]){
+  const {speech,presenter}=present({mode,reduced});presenter.show(c.lines[0]);
+  const phrases=speech.children.filter(n=>n.className==="phrase"),gaps=speech.children.filter(n=>n.className!=="phrase");
+  assert.equal(phrases.length,5,mode+" "+c.wakaNumber);assert.equal(gaps.length,4);
+  assert.ok(gaps.every(n=>n.textContent===" "));assert.ok(phrases.every(n=>!n.textContent.includes(" ")));
+  if(mode!=="kana")assert.equal(speech.textContent,c.lines[0]);
+ }
+ const {speech,presenter}=present({mode:"g1"});presenter.show("宇宙だ");assert.ok(speech.children.every(n=>n.className!=="phrase"));
+});
+test("primary-school furigana keeps lines five times as long; other modes do not",()=>{
+ const pace=id=>R.create({storage:{getItem:()=>id,setItem(){},removeItem(){}},load:()=>Promise.resolve({grades:[],words:""})}).pace;
+ for(const id of ["g1","g2","g3","g4","g5","g6"])assert.equal(pace(id),5);
+ for(const id of ["off","kana","joyo"])assert.equal(pace(id),1);
+ const last=pace=>{const speech=dom(),jobs=[];const p=cat.createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{jobs.push(ms);return jobs.length;},cancel(){},reduced:()=>true,pace:()=>pace});p.show("にゃあ、と言う。");return jobs.at(-1);};
+ assert.equal(last(5),last(1)*5);
+});
+test("the lookup button is in hiragana where its kanji is not read yet",()=>{
+ const plain=id=>R.create({storage:{getItem:()=>id},load:()=>Promise.resolve({grades:[],words:""})}).plainLabels;
+ assert.deepEqual(R.MODES.map(m=>m.id).filter(plain),["kana","g1","g2"]);
+});
+test("a fish that spills over says so once, and its reading shrinks to fit",()=>{
+ for(const f of cat.FISH){const parts=R.layout(f.name,"g1",data),fit=cat.rubyFit(parts);assert.ok(fit>0&&fit<=1);
+  for(const p of parts)if(p.ruby)assert.ok([...p.ruby].length*.52*fit<=[...p.text].length+1e-9,f.name);}
+ const show=wide=>{const speech=dom(),jobs=[],css={};let spilled=0;speech.clientWidth=370;speech.scrollWidth=wide;speech.style.setProperty=(k,v)=>{css[k]=v;};
+  const p=cat.createSpeechPresenter(speech,{appendChild(){}},{schedule:(f,ms)=>{jobs.push({f,ms});return jobs.length;},cancel(){},reduced:()=>false,layout:t=>R.layout(t,"g1",data),overflow:()=>spilled++});
+  p.show("鰯");const before=css["--ruby-fit"];jobs.filter(j=>j.ms===1300).forEach(j=>j.f());return {spilled,before,after:css["--ruby-fit"]};};
+ assert.deepEqual(show(370),{spilled:0,before:"1",after:"1"});
+ const wide=show(560);assert.equal(wide.spilled,1);assert.equal(wide.before,"1");assert.ok(Number(wide.after)<1);
 });

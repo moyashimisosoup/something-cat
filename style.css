@@ -7,6 +7,7 @@ body { margin: 0; }
 .cat-stage { scale: 1 1; translate: 0 0; transform-origin: 50% 8%; transition: scale 520ms cubic-bezier(.3,1.7,.5,1), translate 520ms ease-out; }
 .cat-stage[data-pull] { scale: var(--pull-x,1) var(--pull-y,1); transition: none; }
 .cat-stage[data-pull="up"] { transform-origin: 50% 92%; }
+.cat-stage[data-pull="pinch"] { transform-origin: 50% 60%; }
 .cat-stage[data-distance] { transition: scale 1100ms cubic-bezier(.4,0,.3,1), translate 1100ms cubic-bezier(.4,0,.3,1); }
 .cat-stage[data-distance="far"] { scale: .16; translate: 0 38%; transition-duration: 2800ms; }
 .cat-stage[data-distance="near"] { scale: 2.15; translate: 0 2%; }
@@ -42,7 +43,7 @@ body { margin: 0; }
  max-width: 100%;
  margin: 0 0 13px;
  padding: 13px 21px;
- text-align: center;
+ text-align: left;
  font-size: clamp(14px, 3.6vw, 18px);
  line-height: 1.62;
  overflow-wrap: anywhere;
@@ -90,6 +91,7 @@ body { margin: 0; }
 
 /* Fish keeps its own enormous, unboxed typographic voice. */
 .speech[data-voice="fish"] {
+ text-align: center;
  position: absolute;
  top: 0;
  bottom: auto;
@@ -176,7 +178,12 @@ body { margin: 0; }
 .lookup[hidden],.lookup-panel[hidden],.lookup-panel [hidden]{display:none!important}
 .lookup{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px;max-width:calc(100vw - 24px)}
 .lookup-toggle,.lookup-head button{font:inherit;color:#655c50;border:1px solid #d8d0c3;border-radius:22px;background:#fffdf8;cursor:pointer;min-height:44px;padding:8px 14px;touch-action:manipulation}
-.lookup-toggle{font-size:13px;box-shadow:0 2px 0 #e2d9cd}
+.lookup-toggle{font-size:15px;box-shadow:0 2px 0 #e2d9cd;display:inline-flex;align-items:center;gap:7px;padding:5px 16px 5px 11px}
+.lookup-icon{width:32px;height:32px;flex:none}
+.lookup-lens{fill:#fff;stroke:#7a6d5e;stroke-width:1.7}
+.lookup-handle{fill:none;stroke:#7a6d5e;stroke-width:3;stroke-linecap:round}
+.lookup-paw{fill:#e2919a}
+@media(max-width:350px){.lookup-toggle{font-size:14px;gap:5px;padding:6px 12px 6px 9px}.lookup-icon{width:28px;height:28px}}
 .lookup-panel{width:min(290px,calc(100vw - 24px));max-height:min(60svh,420px);overflow:auto;background:#fffefa;border:1px solid #e1d9cd;border-radius:18px;box-shadow:0 4px 16px #685c441a;padding:12px 14px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
 .lookup-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lookup-head button{min-width:44px;padding:0;font-size:20px}
@@ -234,6 +241,21 @@ body { margin: 0; }
 .speech rt{font-size:max(9px,.52em);line-height:1.15;letter-spacing:0;user-select:none;-webkit-user-select:none}
 .speech rt::before{content:attr(data-ruby)}
 .speech[data-ruby="true"]{line-height:2}
+/* A fish may first spill over with its reading; the reading then shrinks until it fits. */
+.speech[data-voice="fish"][data-ruby="true"]{line-height:1.08}
+.speech[data-voice="fish"] rt{font-size:calc(.52em*var(--ruby-fit,1));line-height:1.05;transition:font-size 380ms cubic-bezier(.3,1.3,.5,1)}
+@media(prefers-reduced-motion:reduce){.speech[data-voice="fish"] rt{transition:none}}
+/* A poem breaks between its five phrases, never inside one. */
+.phrase{white-space:nowrap}
+/* Something it dislikes: the word shrinks after being said, and so does the cat. */
+.speech[data-voice="small"]{scale:.34;transform-origin:50% 100%}
+.world:has(#speech[data-voice="small"]:not(:empty)) .cat-stage:not([data-pull],[data-distance="far"],[data-distance="near"]){scale:.66;transform-origin:50% 88%}
+@media(prefers-reduced-motion:no-preference){
+ .speech[data-voice="small"]{animation:speech-pop 300ms cubic-bezier(.22,.8,.3,1) both,word-shrinks 900ms ease-in 1300ms both}
+ .speech[data-voice="small"].is-leaving{animation:speech-out 160ms ease-in both}
+ .world:has(#speech[data-voice="small"]:not(:empty)) .cat-stage:not([data-pull],[data-distance="far"],[data-distance="near"]){transition:scale 1100ms ease-in 1300ms}
+}
+@keyframes word-shrinks{from{scale:1}to{scale:.34}}
 /* A voice from far away: a tiny bubble beside a tiny cat. */
 .cat-place[data-distance="far"] .speech-stack{bottom:calc(50% + var(--cat-size)*.06)}
 .cat-place[data-distance="far"] .speech{font-size:10px!important;line-height:1.3;padding:3px 8px;border-radius:10px;margin-bottom:6px;color:#8a8072}

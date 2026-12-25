@@ -27,12 +27,16 @@ test("distance is rare: not in the first touches, and not twice in a row",()=>{
 test("far speech is unintelligible, and the cat always comes back by itself",()=>{
  const {T,d,said}=setup();assert.equal(d.go("far"),true);assert.equal(d.go("near"),false);T.run(60000);
  assert.equal(d.where,"home");assert.equal(T.size,0);
- assert.ok(said.slice(0,-1).every(x=>P.AWAY_LINES.far.includes(x)));assert.ok(P.AWAY_LINES.farBack.includes(said.at(-1)));
- for(const x of P.AWAY_LINES.far)assert.match(x,/^[…ぁぃぅぇぉゃゅょん]+$/);
+ assert.equal(said.length,5);assert.equal(new Set(said.slice(0,3)).size,3);
+ for(const x of said.slice(0,3))assert.match(x,/^[…ぁぃぅぇぉん]+$/);
+ // Back home it asks, then tells what the last call really was.
+ assert.ok(P.FAR_ASK.includes(said[3]));const told=said[4].match(/^「(.+)」って、言ったんだよ。$/)[1];assert.ok(P.FAR_TALK.includes(told));assert.equal(P.faint(told),said[2]);
+ for(const x of P.FAR_TALK)assert.match(P.faint(x),/^……[ぁぃぅぇぉん…]+……$/);
+ const plain=setup({random:()=>.9});plain.d.go("far");plain.T.run(60000);assert.ok(P.AWAY_LINES.farBack.includes(plain.said.at(-1)));
 });
-test("a hand brings the cat back at once; the empty space takes two calls",()=>{
+test("a far cat answers the first call from there and comes on the second; a near one leaves at once",()=>{
  const {T,d}=setup();assert.equal(d.touch(),false);d.go("far");
- assert.equal(d.touch({direct:false}),true);assert.equal(d.where,"far");d.touch({direct:false});assert.equal(d.where,"home");
+ assert.equal(d.touch(),true);assert.equal(d.where,"far");d.touch();assert.equal(d.where,"home");
  T.run(5000);d.go("near");d.touch();assert.equal(d.where,"home");
 });
 test("rest or leaving the page returns the cat silently, and a refusal changes nothing",()=>{
@@ -47,4 +51,16 @@ test("new movements start and end on the original drawing and keep the base stil
 });
 test("contact clips all exist",()=>{
  for(const region of ["ear","face","belly","paw","tail","body"])for(let r=0;r<1;r+=.02){const c=POSE.chooseContactClip({region,x:.3,burst:true,count:8},()=>r);if(c)assert.ok(B.PARTS[c]||POSE.MOTIONS[c],c);}
+});
+test("pinching answers by direction, ignores small slips and tires of repetition",()=>{
+ let now=0;const make=()=>P.createPinch({clock:()=>now,random:()=>0});
+ assert.equal(make().release(1.05),null);assert.equal(make().release(.95),null);assert.equal(make().release(NaN),null);assert.equal(make().release(0),null);
+ assert.equal(make().release(1.6).tone,"bigger");assert.equal(make().release(.5).tone,"smaller");
+ assert.equal(make().release(.5,{back:true}).tone,"back");assert.equal(make().release(1.6,{resting:true}),null);
+ const p=make();for(let i=0;i<4;i++)assert.equal(p.release(1.6).tone,"bigger");assert.equal(p.release(1.6).tone,"many");
+ now+=30000;assert.equal(p.release(1.6).tone,"bigger");
+});
+test("only closing fingers shrink the cat, evenly and never to nothing",()=>{
+ assert.equal(P.pinchShape(1.5),null);assert.equal(P.pinchShape(.97),null);assert.equal(P.pinchShape(0),null);
+ let last=1;for(const r of [.9,.7,.5,.2,.01]){const s=P.pinchShape(r);assert.equal(s.x,s.y);assert.ok(s.x<last&&s.x>=.55);last=s.x;}
 });
