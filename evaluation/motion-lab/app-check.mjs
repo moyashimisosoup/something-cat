@@ -243,7 +243,8 @@ try{
  await lookupPage.evaluate(()=>{
   const i=ANECDOTES.findIndex(a=>a.id==="konjaku-27-19");
   const slot=(i+.5)/ANECDOTES.length;
-  window.lookupRolls=[.5,.5,.5,.5,.999,slot,slot,slot,slot,.5,.99];
+  // The fifth roll passes over the fish and the stories that may cut in.
+  window.lookupRolls=[.5,.5,.5,.5,.5,.999,slot,slot,slot,slot,.5,.99];
  });
  await lookupPage.locator("#cat").press("Enter");
  await lookupPage.waitForFunction(()=>document.getElementById("lookup-label").textContent==="跳ねる油瓶");
@@ -270,7 +271,7 @@ try{
  checks.push("M14 actual keyboard contacts, speech, quiet contacts and lookup opens are separate local counters");
  await lookupPage.waitForFunction(()=>!document.getElementById("speech").textContent,{},{timeout:35000});
  await lookupPage.waitForTimeout(3750);
- await lookupPage.evaluate(()=>{window.lookupRolls=[.1,.1,.1,.1,.1,.1,.1,.1,.1,.1];});
+ await lookupPage.evaluate(()=>{window.lookupRolls=[];});
  await lookupPage.locator("#cat").press("Enter");
  await lookupPage.waitForFunction(()=>!!document.getElementById("speech").textContent);
  checks.push("M19 visible line preserved; new eligible speech follows variable pause");
