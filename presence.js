@@ -30,6 +30,27 @@ const CAT_PRESENCE=(()=>{
    }
   };
  }
+ // Two fingers. The page itself grows when they open; at its smallest, the cat shrinks instead.
+ const PINCH_LINES=Object.freeze({
+  bigger:["大きくなった？","近くで見たいの？","毛、数えないでね。","おっきい猫だよ。","ひげまで見てる。"],
+  smaller:["小さくなった。","……ちっちゃい。","豆みたいになった。","小さくても、猫だよ。"],
+  back:["もとの大きさ。","見おわった？","このくらいで、いいよ。"],
+  many:["大きいのか小さいのか、決めて。","目がまわる。","……酔いそう。"]
+ });
+ const PINCH_SPEAK=1.18;
+ const pinchShape=ratio=>{if(!(ratio>0)||ratio>.95)return null;const s=1-.45*(1-Math.exp(-(1/ratio-1/.95)*1.4));return {x:s,y:s};};
+ function createPinch({clock=Date.now,random=Math.random,fresh=()=>true}={}){
+  let times=[];
+  return {
+   release(ratio,{resting=false,back=false}={}){
+    if(!(ratio>0)||!Number.isFinite(ratio)||(ratio<PINCH_SPEAK&&ratio>1/PINCH_SPEAK))return null;
+    const now=clock();times=times.filter(t=>now-t>=0&&now-t<=MEMORY_MS);times.push(now);
+    if(resting)return null;
+    const tone=times.length>MANY?"many":back?"back":ratio>1?"bigger":"smaller",list=PINCH_LINES[tone].filter(fresh);
+    return list.length?{text:pick(list,random),kind:"pinch",tone}:null;
+   }
+  };
+ }
  const AWAY_LINES=Object.freeze({
   far:["……ぉ……","……ゃ………","……ぁ……ぃ……","…………ぅ","………ん……ぉ……","……ぃ…………ょ"],
   farBack:["ただいま。","遠かった。","呼んだ？","あっちには、何もなかった。","声、聞こえてた？"],
@@ -69,6 +90,6 @@ const CAT_PRESENCE=(()=>{
    }
   };
  }
- return Object.freeze({PULL_LINES,AWAY_LINES,RULES,START,SPEAK,shape,createPull,createDistance});
+ return Object.freeze({PULL_LINES,PINCH_LINES,PINCH_SPEAK,pinchShape,createPinch,AWAY_LINES,RULES,START,SPEAK,shape,createPull,createDistance});
 })();
 if(typeof module!=="undefined")module.exports=CAT_PRESENCE;

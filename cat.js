@@ -14144,17 +14144,24 @@ function lookupForSpeech(text,meta={}){
  if(fish)return {label:fish.name,category:"魚",voice:"魚の名前",note:"魚の特徴や名前の由来を検索できます。",source:null,reference:null,search:google(fish.name+" 魚")};
  return null;
 }
-function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{}}={}){
- if(!root)return {update(){}};
+function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false}={}){
+ if(!root)return {update(){},keep(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
  const credit=root.querySelector("#lookup-credit");
- let current=null,latest=null;
+ let current=null,latest=null,kept=false,introduced=false;
+ // The poem on the first line of a note breaks between its phrases only.
+ function writeNote(data){
+  const at=data.wakaNumber?data.note.indexOf("\n"):-1;
+  if(at<0||!note.replaceChildren){note.textContent=data.note;return;}
+  const nodes=[];data.note.slice(0,at).split(" ").forEach((part,i)=>{const span=note.ownerDocument.createElement("span");span.className="phrase";span.textContent=part;if(i)nodes.push(" ");nodes.push(span);});
+  note.replaceChildren(...nodes,data.note.slice(at));
+ }
  function render(data){
   current=data;root.hidden=!data;
   reference.removeAttribute("href");search.removeAttribute("href");
   if(credit){credit.hidden=true;credit.removeAttribute("href");}
   if(!data)return;
-  label.textContent=data.label;category.textContent=data.category;voice.textContent=data.voice;note.textContent=data.note;
+  label.textContent=data.label;category.textContent=data.category;voice.textContent=data.voice;writeNote(data);
   source.textContent=data.source||"";source.hidden=!data.source;
   reference.hidden=!data.reference;reference.textContent=data.referenceLabel||"参照候補を見る ↗";if(data.reference)reference.href=data.reference;
   search.href=data.search;
@@ -14166,17 +14173,19 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{}}={}){
   render(latest);if(restore){if(latest)toggle.focus();else focusCat();}
  }
  function update(data){
+  // One remark about the current topic does not take its button away.
+  if(kept){kept=false;if(!data)return;}
   latest=data;
   if(!panel.hidden)return; // panel content, links, focus and scroll stay pinned
   const hadFocus=root.contains(root.ownerDocument.activeElement);
   render(data);if(hadFocus){if(data)toggle.focus();else focusCat();}
  }
- toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
+ toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;if(!introduced){introduced=true;if(introduce())return;}panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
  close.addEventListener("click",()=>hide(true));
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
  root.ownerDocument.addEventListener("keydown",e=>{if(e.key==="Escape"&&root.isConnected&&!panel.hidden){e.preventDefault();hide(true);}});
- return {update};
+ return {update,keep(){kept=true;}};
 }
 
  // M14: local observations only, never a shared-user estimate.
@@ -14742,13 +14751,18 @@ function createContactPulse({clock=Date.now,random=Math.random}={}){
   return random()<.32?"twitch":"nudge";
  }};
 }
-function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTimeout,reduced=()=>typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,announce=()=>{},layout=text=>[{text,ruby:null}]}={}){
+const WAKA_TEXTS=new Set(WAKA_CHAINS.map(c=>c.lines[0]));
+// How far readings of .52em must shrink to stay above their own characters.
+function rubyFit(parts){
+ return parts.reduce((fit,p)=>p.ruby?Math.min(fit,[...p.text].length/([...p.ruby].length*.52)):fit,1);
+}
+function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTimeout,reduced=()=>typeof window!=="undefined"&&window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,announce=()=>{},layout=text=>[{text,ruby:null}],pace=()=>1,overflow=()=>{}}={}){
  let current="",timer=null,leaveTimer=null,typingTimer=null,outgoing=null,epoch=0,activeGlyphs=[];
  function clearOutgoing(){if(leaveTimer!==null)cancel(leaveTimer);leaveTimer=null;if(outgoing)outgoing.remove();outgoing=null;}
  function stopTyping(){epoch++;if(typingTimer!==null)cancel(typingTimer);typingTimer=null;activeGlyphs=[];delete speech.dataset.typing;}
  let shownKind="other",hold=0;
  // The reading sits in an attribute, so the text of the bubble stays the line itself.
- function draw(parts,plan,hidden){
+ function draw(parts,plan,hidden,phrases){
   const make=tag=>speech.ownerDocument.createElement(tag),top=[],steps=[];
   let at=0,index=-1,end=0,holder=null;
   plan.forEach(({glyph},i)=>{
@@ -14761,7 +14775,14 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
    holder.appendChild(span);
    if(at>=end){const rt=make("rt");rt.dataset.ruby=parts[index].ruby;if(hidden&&i>0)rt.classList.add("speech-unrevealed");holder.appendChild(rt);step.push(rt);}
   });
-  speech.replaceChildren(...top);
+  if(!phrases){speech.replaceChildren(...top);return steps;}
+  const lines=[];let phrase=null;
+  for(const node of top){
+   if(node.textContent===" "){lines.push(node);phrase=null;continue;}
+   if(!phrase){phrase=make("span");phrase.className="phrase";lines.push(phrase);}
+   phrase.appendChild(node);
+  }
+  speech.replaceChildren(...lines);
   return steps;
  }
  const revealStep=step=>{for(const n of step)n.classList.remove("speech-unrevealed");};
@@ -14781,12 +14802,13 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   speech.classList.remove("is-pop");
   // current is always the original line; only the drawing carries a reading aid.
   current=next;
-  const parts=next?layout(next):[],shown=parts.map(p=>p.text).join(""),ruby=parts.some(p=>p.ruby),aided=ruby||shown!==next;
+  const phrases=WAKA_TEXTS.has(next),parts=next?layout(next,{phrases}):[],shown=parts.map(p=>p.text).join(""),ruby=parts.some(p=>p.ruby),aided=ruby||shown!==next;
   speech.textContent=shown;
   speech.dataset.voice=speechStyle(next);
   speech.dataset.ruby=String(ruby);
   speech.dataset.long=String([...shown].length>70);
   speech.style.setProperty("--fish-length",String(fishSize(shown)));
+  speech.style.setProperty("--ruby-fit","1");
   announce(next,kind);
   if(!next)return;
   const plan=speechTypingPlan(shown);
@@ -14794,13 +14816,18 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   // Hidden glyphs occupy their final layout space from the first frame.
   const drawable=speech.ownerDocument?.createElement&&speech.replaceChildren;
   const animated=plan.length>1&&speech.dataset.voice!=="fish"&&!reduced()&&drawable;
-  hold=speechHold(shown,kind)*(aided?1.3:1);
+  hold=speechHold(shown,kind)*Math.max(pace(),aided?1.3:1);
   function expire(token){timer=schedule(()=>{if(token===epoch)show("");},hold);}
   if(animated){
-   activeGlyphs=draw(parts,plan,true);speech.dataset.typing="true";
-  }else if(ruby&&drawable)draw(parts,plan,false);
+   activeGlyphs=draw(parts,plan,true,phrases);speech.dataset.typing="true";
+  }else if((ruby||phrases)&&drawable)draw(parts,plan,false,phrases);
   void speech.offsetWidth;speech.classList.add("is-pop");
   const token=epoch;
+  if(speech.dataset.voice==="fish"&&speech.scrollWidth>speech.clientWidth*1.04){
+   overflow();const fit=String(rubyFit(parts));
+   if(reduced())speech.style.setProperty("--ruby-fit",fit);
+   else schedule(()=>{if(token===epoch)speech.style.setProperty("--ruby-fit",fit);},1300);
+  }
   if(!animated){expire(token);return;}
   let index=1;
   function reveal(){
@@ -14822,12 +14849,12 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},hold);
  },refresh:()=>{if(current)show(current,shownKind);},get current(){return current;}};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{restWait,speechReadable,TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,createRelationshipSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,CAT_CALLS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,isOpening,OPENING_TOUCHES,OPENING_DAYS,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{rubyFit,restWait,speechReadable,TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,createRelationshipSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,CAT_CALLS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,isOpening,OPENING_TOUCHES,OPENING_DAYS,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
- let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
+ let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false,overflowDue=false;
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);lookupPanel.update(lookupForSpeech(text,meta));}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
@@ -14880,17 +14907,26 @@ if (typeof document !== "undefined") {
   if(rest.status().resting||document.hidden)return;
   presenter.show(speaker.interject(id==="off"?"いつもの字に戻した。":ok?"この字なら、読める？":"ふりがなが、見つからない。",{kind:"reading_setting"}),lastSpeechKind);
  }});
- function showReading(){if(readingSelect)readingSelect.value=reading.mode;if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
+ function showReading(){if(readingSelect)readingSelect.value=reading.mode;const word=document.getElementById("lookup-word");if(word)word.textContent=reading.plainLabels?"しらべる":"調べる";if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
  if(readingSelect){
   for(const m of CAT_READING.MODES)readingSelect.add(new Option(m.label,m.id));
   showReading();readingSelect.addEventListener("change",()=>{reading.set(readingSelect.value);showReading();});
  }
  reading.ready();
  const liveSpeech=document.getElementById("speech-live"),speechGate=createSpeechGate({clock:()=>performance.now()});
- const presenter=createSpeechPresenter(speech,stack||speech.parentNode,{layout:text=>reading.layout(text),announce:(text,kind)=>{speechGate.display(text,kind);if(liveSpeech)liveSpeech.textContent=text;if(!text){dialogue.speechEnded();scheduleCommand();if(restLineDue)setTimeout(sayRestLine,300);}}}),tracker=createTouchTracker(),touchSequence=createTouchSequence({clock:()=>performance.now()}),dialogue=createQuietDialogue({clock:()=>performance.now()}),pulse=createContactPulse(),rest=createRestController({storage,opening,restedToday:()=>metaMemory.snapshot().today.rest>0}),pose=CAT_POSE.createPoseController(cat);let press=null,restTimer=null,commandPending=null,commandTimer=null,quietTimer=null,quietMiss=null;
+ const presenter=createSpeechPresenter(speech,stack||speech.parentNode,{layout:(text,options)=>reading.layout(text,options),pace:()=>reading.pace,overflow:()=>{overflowDue=true;},announce:(text,kind)=>{const spilled=overflowDue;overflowDue=false;speechGate.display(text,kind);if(liveSpeech)liveSpeech.textContent=text;if(!text){dialogue.speechEnded();scheduleCommand();if(restLineDue)setTimeout(sayRestLine,300);else if(spilled)setTimeout(sayOverflow,300);}}}),tracker=createTouchTracker(),touchSequence=createTouchSequence({clock:()=>performance.now()}),dialogue=createQuietDialogue({clock:()=>performance.now()}),pulse=createContactPulse(),rest=createRestController({storage,opening,restedToday:()=>metaMemory.snapshot().today.rest>0}),pose=CAT_POSE.createPoseController(cat);let press=null,restTimer=null,commandPending=null,commandTimer=null,quietTimer=null,quietMiss=null;
  const director=CAT_DIRECTOR.create({play:pose.playClip,stop:()=>pose.cancel(),allowed:input=>!document.hidden&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!rest.status().resting&&environment.current()?.id===input.id});
  // The rest may begin while a long line is on screen; say when to come back after it.
  function sayRestLine(){const s=rest.status();if(!restLineDue||speech.textContent)return;restLineDue=false;if(!s.resting||document.hidden)return;presenter.show(speaker.interject(restStartLine(s.until-Date.now()),{kind:"rest_start"}),lastSpeechKind);}
+ const canRemark=()=>!document.hidden&&!rest.status().resting&&!commandPending&&dialogue.phase!=="wait"&&dialogue.phase!=="prompt"&&distance.where==="home";
+ // A remark that belongs to the topic on screen: its lookup button stays.
+ function remark(text,kind){lookupPanel.keep();presenter.show(speaker.interject(text,{kind}),lastSpeechKind);}
+ function sayOverflow(){if(!speech.textContent&&canRemark())remark("はみ出しちゃった。","fish_overflow");}
+ // The first press ever is answered in words; the second one opens the panel.
+ function introduceLookup(){
+  if(metaMemory.snapshot().total.lookup>0||!canRemark())return false;
+  remark("しらべる？　いいよ。もう一回、虫眼鏡を押してみて。","lookup_intro");return true;
+ }
  // Pulling the empty space, and the rare times the cat is far away or very near.
  const place=cat.closest(".cat-place"),stage=document.getElementById("cat-stage"),calm=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;
  const pull=CAT_PRESENCE.createPull({fresh:speaker.fresh});let pulling=null,pulledAt=-Infinity,wheelTimer=null;
@@ -14932,11 +14968,48 @@ if (typeof document !== "undefined") {
   wheelY=Math.max(-260,Math.min(260,wheelY-e.deltaY*(e.deltaMode===1?16:1)*.5));setPull(wheelY);
   clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{const dy=wheelY;wheelY=0;endPull(dy);},160);
  },{passive:true});
+
+ // Pinching. Finger distance is multiplied by the page scale, because CSS pixels grow with it.
+ const pinching=CAT_PRESENCE.createPinch({fresh:speaker.fresh});let pinch=null,pinchTimer=null;
+ const pageScale=()=>window.visualViewport?.scale||1;
+ const fingers=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)*pageScale();
+ function startPinch(size){if(pulling){pulling=null;endPull(0,false);}clearTimeout(pinchTimer);pinch={size,ratio:1,from:pageScale()};}
+ function movePinch(ratio){
+  pinch.ratio=ratio;const s=calm()||zoomed()||distance.where!=="home"?null:CAT_PRESENCE.pinchShape(ratio);
+  if(!s){if(stage.dataset.pull==="pinch")delete stage.dataset.pull;return;}
+  delete stage.dataset.distance;stage.dataset.pull="pinch";stage.style.setProperty("--pull-x",s.x.toFixed(3));stage.style.setProperty("--pull-y",s.y.toFixed(3));
+ }
+ function endPinch(){
+  const {ratio,from}=pinch;pinch=null;if(stage.dataset.pull==="pinch")delete stage.dataset.pull;
+  pinchTimer=setTimeout(()=>{
+   const line=pinching.release(ratio,{resting:rest.status().resting,back:from>1.01&&!zoomed()});
+   if(!line||!canRemark()||document.getElementById("lookup-panel")?.hidden===false)return;
+   if(!director.active)pose.playClip(Math.random()<.5?"ear-left":"ear-right");
+   if(bubbleInView()&&speechGate.permit({special:true}))presenter.show(speaker.interject(line.text,{kind:line.kind,tone:line.tone}),lastSpeechKind);
+  },350);
+ }
+ // On a zoomed page the bubble may lie outside the part being looked at.
+ function bubbleInView(){
+  const v=window.visualViewport;if(!v||!zoomed())return true;
+  const r=(stack||speech).getBoundingClientRect(),x=(r.left+r.right)/2;
+  return r.bottom-70>=v.offsetTop&&r.bottom<=v.offsetTop+v.height&&x-60>=v.offsetLeft&&x+60<=v.offsetLeft+v.width;
+ }
+ world.addEventListener("touchstart",e=>{if(e.touches.length===2&&!e.target.closest?.(".lookup"))startPinch(fingers(e.touches));},{passive:true});
+ world.addEventListener("touchmove",e=>{if(pinch?.size&&e.touches.length===2)movePinch(fingers(e.touches)/pinch.size);},{passive:true});
+ for(const name of ["touchend","touchcancel"])world.addEventListener(name,e=>{if(pinch?.size&&e.touches.length<2)endPinch();},{passive:true});
+ // Trackpads report a pinch as a wheel with ctrl held.
+ let pinchWheel=null;
+ world.addEventListener("wheel",e=>{
+  if(!e.ctrlKey||pinch?.size||e.target.closest?.(".lookup"))return;
+  if(!pinch)startPinch(0);
+  movePinch(Math.max(.2,Math.min(5,pinch.ratio*Math.exp(-e.deltaY*(e.deltaMode===1?16:1)*.006))));
+  clearTimeout(pinchWheel);pinchWheel=setTimeout(()=>{if(pinch&&!pinch.size)endPinch();},220);
+ },{passive:true});
  const nextVisit=CAT_NEXT_VISIT.create({events:memory.snapshot().events,fresh:speaker.fresh});
  function clearCommand(){if(commandTimer!==null)clearTimeout(commandTimer);commandTimer=null;commandPending=null;}
  function resetDialogue(){if(quietTimer!==null)clearTimeout(quietTimer);quietTimer=null;quietMiss=null;dialogue.reset();}
  function interruptQuiet(){const id=dialogue.interruptWait();if(id){if(quietTimer!==null)clearTimeout(quietTimer);quietTimer=null;quietMiss={id,until:performance.now()+15000};}}
- function queueCommand(id,prompt=false){if(commandPending)return;commandPending={id,prompt,until:Date.now()+45000};scheduleCommand();}
+ function queueCommand(id,prompt=false){if(commandPending)return;commandPending={id,prompt,until:Date.now()+45000*reading.pace};scheduleCommand();}
  function deliverCommand(){commandTimer=null;if(!commandPending)return;if(Date.now()>commandPending.until||rest.status().resting||document.hidden){clearCommand();return;}if(speech.textContent)return;const {id,prompt}=commandPending;clearCommand();
   if(prompt)dialogue.begin(id);
   const text=prompt?speaker.invite(id):speaker.command(id);if(text)presenter.show(text,lastSpeechKind);

@@ -92,6 +92,7 @@ const CAT_READING=(()=>{
   }
   return out;
  }
+ const GAP="\u00a0";
  const gradeMaps=new WeakMap();
  function gradeOf(char,data){
   let map=gradeMaps.get(data);
@@ -100,7 +101,7 @@ const CAT_READING=(()=>{
  }
  /* What to draw: [{text,ruby}]. In furigana modes the texts join to the original line.
     In kana mode a space goes before each converted word, as in a picture book. */
- function layout(text,id,data){
+ function layout(text,id,data,{phrases=false}={}){
   const m=mode(id);if(!data||m.id==="off"||!text)return [{text,ruby:null}];
   const parts=analyse(text,data.words);
   if(m.id!=="kana")return parts.map(p=>({text:p.text,ruby:p.ruby&&[...p.text].some(c=>gradeOf(c,data)>m.level)?p.ruby:null}));
@@ -108,11 +109,12 @@ const CAT_READING=(()=>{
   for(const p of parts){
    const kanji=p.ruby!==null||isHan.test(p.text);
    let shown=p.ruby??p.text;
-   if(p.ruby===null)shown=shown.replace(/([ぁ-んー]{2})(?=[ァ-ヺ]{2})/g,"$1 ");
-   if(kanji&&!afterWord&&!/^[座語圏系製]/.test(p.text)&&/[ぁ-んァ-ヺー]$/u.test(line)&&!/(?:^|[^ぁ-ん])[おご]$/u.test(line)&&p.start)line+=" ";
+   if(p.ruby===null)shown=shown.replace(/([ぁ-んー]{2})(?=[ァ-ヺ]{2})/g,"$1"+GAP);
+   if(kanji&&!afterWord&&!/^[座語圏系製]/.test(p.text)&&/[ぁ-んァ-ヺー]$/u.test(line)&&!/(?:^|[^ぁ-ん])[おご]$/u.test(line)&&p.start)line+=GAP;
    line+=shown;afterWord=kanji;
   }
-  return [{text:hira(line),ruby:null}];
+  // A poem keeps its own spaces apart from the added ones, so its phrases can be told.
+  return [{text:hira(phrases?line:line.replaceAll(GAP," ")),ruby:null}];
  }
  function create({storage=null,load=()=>Promise.reject(new Error("no data")),onChange=()=>{}}={}){
   let id="off",data=null,loading=null;
@@ -126,7 +128,11 @@ const CAT_READING=(()=>{
    get mode(){return id;},get label(){return mode(id).label;},ready,
    set(next){id=mode(next).id;try{if(id==="off")storage?.removeItem(KEY);else storage?.setItem(KEY,id);}catch{}
     return ready().then(ok=>{onChange(id,ok);return ok;});},
-   layout:text=>layout(text,id,data)
+   layout:(text,options)=>layout(text,id,data,options),
+   // Primary-school furigana is read slowly: its lines stay five times as long.
+   get pace(){return mode(id).level<=6?5:1;},
+   // 調 is taught in the third year.
+   get plainLabels(){return id==="kana"||mode(id).level<3;}
   };
  }
  return Object.freeze({KEY,MODES,parse,align,analyse,layout,create,isHan,hira});

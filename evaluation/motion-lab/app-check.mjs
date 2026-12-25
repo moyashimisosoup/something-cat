@@ -18,6 +18,9 @@ try{
  await dailyPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1"))?.events.some(e=>e.meta.kind==="daily_topic"));
  const greeting=await dailyPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.find(e=>e.meta.kind==="daily_topic"));assert.ok(greeting.text.length);
  assert.equal(await dailyPage.locator("#speech").textContent(),greeting.text);assert.equal(await dailyPage.locator("#lookup-toggle").isVisible(),true);
+ // The first press ever is answered in words, and the topic stays; the second opens the panel.
+ await dailyPage.locator("#lookup-toggle").tap();assert.match(await dailyPage.locator("#speech").textContent(),/^しらべる？/);
+ assert.equal(await dailyPage.locator("#lookup-panel").isVisible(),false);assert.equal(await dailyPage.locator("#lookup-toggle").isVisible(),true);
  await dailyPage.locator("#lookup-toggle").tap();assert.match(await dailyPage.locator("#lookup-reference").getAttribute("href"),/^https:/);
  await dailyPage.mouse.click(12,120);assert.equal(await dailyPage.locator(".environment-object").count(),0);
  assert.equal(await dailyPage.locator("#lookup-panel").isVisible(),true);
@@ -65,6 +68,17 @@ try{
  assert.equal(await pullPage.locator("#cat-stage").getAttribute("data-pull"),null);await pullPage.mouse.up();
  assert.equal(await pullPage.evaluate(()=>scrollY),0);
  await pullPage.close();checks.push("pulling empty space stretches the cat, answers once and leaves touches alone");
+
+ // A real two-finger pinch from the browser: the page is already at its smallest, so the cat answers instead.
+ const pinchPage=await regressionPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ pinchPage.on("pageerror",e=>errors.push(e.message));await pinchPage.goto("http://127.0.0.1:8766/_site/");
+ await pinchPage.locator("#cat-front").evaluate(i=>i.decode());
+ await pinchPage.evaluate(()=>{window.pinchSeen=0;new MutationObserver(()=>{if(document.getElementById("cat-stage").dataset.pull==="pinch")window.pinchSeen++;}).observe(document.getElementById("cat-stage"),{attributes:true});});
+ const touchInput=await pinchPage.context().newCDPSession(pinchPage);
+ await touchInput.send("Input.synthesizePinchGesture",{x:195,y:680,scaleFactor:.4,gestureSourceType:"touch"});
+ await pinchPage.waitForFunction(()=>CAT_PRESENCE.PINCH_LINES.smaller.includes(document.getElementById("speech").textContent),{},{timeout:8000});
+ assert.ok(await pinchPage.evaluate(()=>window.pinchSeen)>0);assert.equal(await pinchPage.locator("#cat-stage").getAttribute("data-pull"),null);
+ await pinchPage.close();checks.push("closing two fingers shrinks the cat for a moment and gets an answer");
  const page=await regressionPage({viewport:{width:390,height:844},deviceScaleFactor:1});
  page.on("pageerror",e=>errors.push(e.message));await page.addInitScript(()=>{Math.random=()=>0;});
  await page.goto("http://127.0.0.1:8766/_site/");
@@ -220,7 +234,7 @@ try{
   const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
   localStorage.setItem("something-cat.memory.v1",JSON.stringify({version:1,events:[],moods:[{day,mood:"normal"}]}));
   // Ordinary speech is scripted below, so this visitor is already past the opening.
-  localStorage.setItem("something-cat.meta.v1",JSON.stringify({version:1,day,total:{touch:1000}}));
+  localStorage.setItem("something-cat.meta.v1",JSON.stringify({version:1,day,total:{touch:1000,lookup:1}}));
   window.lookupRolls=[];Math.random=()=>window.lookupRolls.shift()??.5;
  });
  await lookupPage.goto("http://127.0.0.1:8766/_site/");
@@ -242,7 +256,7 @@ try{
  assert.equal(await lookupPage.locator("#lookup-search").getAttribute("target"),"_blank");
  assert.deepEqual(external,[]);
  const localStats=await lookupPage.evaluate(()=>JSON.parse(localStorage.getItem(META_MEMORY_KEY)));
- assert.equal(localStats.total.touch,1001);assert.equal(localStats.total.speech,1);assert.equal(localStats.total.lookup,1);assert.equal(localStats.total.search,0);
+ assert.equal(localStats.total.touch,1001);assert.equal(localStats.total.speech,1);assert.equal(localStats.total.lookup,2);assert.equal(localStats.total.search,0);
  await lookupPage.screenshot({path:new URL("app-lookup.png",dir).pathname});
  await lookupPage.keyboard.press("Escape");assert.equal(await lookupPage.locator("#lookup-panel").isVisible(),false);
  // Real input: repeated contact must not replace the current anecdote or increment spoken count.

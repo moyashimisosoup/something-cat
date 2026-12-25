@@ -48,3 +48,15 @@ test("new movements start and end on the original drawing and keep the base stil
 test("contact clips all exist",()=>{
  for(const region of ["ear","face","belly","paw","tail","body"])for(let r=0;r<1;r+=.02){const c=POSE.chooseContactClip({region,x:.3,burst:true,count:8},()=>r);if(c)assert.ok(B.PARTS[c]||POSE.MOTIONS[c],c);}
 });
+test("pinching answers by direction, ignores small slips and tires of repetition",()=>{
+ let now=0;const make=()=>P.createPinch({clock:()=>now,random:()=>0});
+ assert.equal(make().release(1.05),null);assert.equal(make().release(.95),null);assert.equal(make().release(NaN),null);assert.equal(make().release(0),null);
+ assert.equal(make().release(1.6).tone,"bigger");assert.equal(make().release(.5).tone,"smaller");
+ assert.equal(make().release(.5,{back:true}).tone,"back");assert.equal(make().release(1.6,{resting:true}),null);
+ const p=make();for(let i=0;i<4;i++)assert.equal(p.release(1.6).tone,"bigger");assert.equal(p.release(1.6).tone,"many");
+ now+=30000;assert.equal(p.release(1.6).tone,"bigger");
+});
+test("only closing fingers shrink the cat, evenly and never to nothing",()=>{
+ assert.equal(P.pinchShape(1.5),null);assert.equal(P.pinchShape(.97),null);assert.equal(P.pinchShape(0),null);
+ let last=1;for(const r of [.9,.7,.5,.2,.01]){const s=P.pinchShape(r);assert.equal(s.x,s.y);assert.ok(s.x<last&&s.x>=.55);last=s.x;}
+});

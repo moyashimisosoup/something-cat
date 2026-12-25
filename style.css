@@ -7,6 +7,7 @@ body { margin: 0; }
 .cat-stage { scale: 1 1; translate: 0 0; transform-origin: 50% 8%; transition: scale 520ms cubic-bezier(.3,1.7,.5,1), translate 520ms ease-out; }
 .cat-stage[data-pull] { scale: var(--pull-x,1) var(--pull-y,1); transition: none; }
 .cat-stage[data-pull="up"] { transform-origin: 50% 92%; }
+.cat-stage[data-pull="pinch"] { transform-origin: 50% 60%; }
 .cat-stage[data-distance] { transition: scale 1100ms cubic-bezier(.4,0,.3,1), translate 1100ms cubic-bezier(.4,0,.3,1); }
 .cat-stage[data-distance="far"] { scale: .16; translate: 0 38%; transition-duration: 2800ms; }
 .cat-stage[data-distance="near"] { scale: 2.15; translate: 0 2%; }
@@ -239,6 +240,12 @@ body { margin: 0; }
 .speech rt{font-size:max(9px,.52em);line-height:1.15;letter-spacing:0;user-select:none;-webkit-user-select:none}
 .speech rt::before{content:attr(data-ruby)}
 .speech[data-ruby="true"]{line-height:2}
+/* A fish may first spill over with its reading; the reading then shrinks until it fits. */
+.speech[data-voice="fish"][data-ruby="true"]{line-height:1.08}
+.speech[data-voice="fish"] rt{font-size:calc(.52em*var(--ruby-fit,1));line-height:1.05;transition:font-size 380ms cubic-bezier(.3,1.3,.5,1)}
+@media(prefers-reduced-motion:reduce){.speech[data-voice="fish"] rt{transition:none}}
+/* A poem breaks between its five phrases, never inside one. */
+.phrase{white-space:nowrap}
 /* A voice from far away: a tiny bubble beside a tiny cat. */
 .cat-place[data-distance="far"] .speech-stack{bottom:calc(50% + var(--cat-size)*.06)}
 .cat-place[data-distance="far"] .speech{font-size:10px!important;line-height:1.3;padding:3px 8px;border-radius:10px;margin-bottom:6px;color:#8a8072}
