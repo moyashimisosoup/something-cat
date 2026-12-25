@@ -18,6 +18,8 @@ test("readings that used to go wrong",()=>{
 test("a riddle waits for its answer, and the glass does not give it away",()=>{
  const q=W.riddle({random:()=>0}),x=W.RIDDLES[0];assert.equal(q.next,x.question);assert.deepEqual(q.follow.map(e=>e.text),[x.answer,x.catLine]);
  for(const r of W.RIDDLES)assert.ok(!cat.lookupForSpeech(r.question,{kind:"riddle",riddle:"question",knowledgeId:r.id}).note.includes(r.answer),r.id);
+ const slow=W.riddle({random:()=>0,asks:["答えを知りたい？","本当に知りたい？"]});assert.deepEqual(slow.follow.map(e=>e.text),["答えを知りたい？","本当に知りたい？",x.answer,x.catLine]);
+ for(const e of slow.follow.slice(0,2)){assert.ok(!cat.lookupForSpeech(e.text,e.meta).note.includes(x.answer));assert.equal(guide.topicOf(e.meta),null);}
  assert.ok(cat.lookupForSpeech(x.answer,{kind:"riddle",riddle:"answer",knowledgeId:x.id}).note.includes(x.answer));assert.equal(W.riddle({fresh:()=>false}),null);
 });
 test("each kind has its own introduction",()=>{

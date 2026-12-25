@@ -14156,7 +14156,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  if(!root)return {update(){},keep(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
  const credit=root.querySelector("#lookup-credit");
- let current=null,latest=null,kept=false,introduced=false;
+ let current=null,latest=null,kept=false,asked=null;
  // The poem on the first line of a note breaks between its phrases only.
  function writeNote(data){
   const at=data.wakaNumber?data.note.indexOf("\n"):-1;
@@ -14188,7 +14188,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
   const hadFocus=root.contains(root.ownerDocument.activeElement);
   render(data);if(hadFocus){if(data)toggle.focus();else focusCat();}
  }
- toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;if(!introduced){introduced=true;if(introduce())return;}panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
+ toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;const first=asked!==current;asked=current;if(introduce(first))return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
  close.addEventListener("click",()=>hide(true));
  search.addEventListener("click",()=>{if(current&&search.hasAttribute("href"))onUse("search",current.label);});
  reference.addEventListener("click",()=>{if(current&&reference.hasAttribute("href"))onUse("reference",current.label);});
@@ -14432,7 +14432,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   variety:()=>({next:composeVariety("ordinary",random),meta:{kind:"generated"},follow:[]}),
   taste:()=>catGuide().taste(random),
   trivia:()=>triviaSpeech("trivia"),thinker:()=>triviaSpeech("thinker"),
-  wonder:()=>catWonders().utterance("wonder",{random,fresh:unheard}),creature:()=>catWonders().utterance("creature",{random,fresh:unheard}),riddle:()=>catWonders().riddle({random,fresh:unheard}),
+  wonder:()=>catWonders().utterance("wonder",{random,fresh:unheard}),creature:()=>catWonders().utterance("creature",{random,fresh:unheard}),riddle:()=>catWonders().riddle({random,fresh:unheard,asks:catGuide()?.tease({random,chance:.5})}),
   murmur:()=>({next:freshPick(CAT_MURMURS),meta:{kind:"ordinary"},follow:[]})
  };
  const EXTRAS=["taste","trivia","thinker","wonder","creature","riddle"];
@@ -15001,10 +15001,19 @@ if (typeof document !== "undefined") {
   presenter.show(speaker.interject("じゃあ、三つ続けて話すね。",{kind:"touch_command",commandId:id,fiction:true}),"lead");
  }
  function sayOverflow(){if(!speech.textContent&&canRemark())remark("はみ出しちゃった。","fish_overflow");}
- // The first press ever is answered in words; the second one opens the panel.
- function introduceLookup(){
-  if(metaMemory.snapshot().total.lookup>0||!canRemark())return false;
-  remark("しらべる？　いいよ。もう一回、虫眼鏡を押してみて。","lookup_intro");return true;
+ // The first press ever is answered in words; the second one opens the panel. Later on,
+ // the cat sometimes asks a few times whether the answer is really wanted.
+ let doubts=[],lookupIntroduced=false;
+ function introduceLookup(first){
+  if(!canRemark())return false;
+  if(first){
+   const intro=!lookupIntroduced&&metaMemory.snapshot().total.lookup===0;lookupIntroduced=true;
+   if(intro){doubts=[];remark("しらべる？　いいよ。もう一回、虫眼鏡を押してみて。","lookup_intro");return true;}
+   // More stories are on their way: asking now would let the next one take the topic.
+   doubts=held?[]:CAT_GUIDE.tease();
+  }
+  const line=doubts.shift();if(!line)return false;
+  remark(line,"lookup_doubt");return true;
  }
  // Pulling the empty space, and the rare times the cat is far away or very near.
  const place=cat.closest(".cat-place"),stage=document.getElementById("cat-stage"),calm=()=>window.matchMedia("(prefers-reduced-motion: reduce)").matches;

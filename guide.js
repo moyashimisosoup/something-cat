@@ -87,8 +87,17 @@ const CAT_GUIDE=(()=>{
    after:["……自分で言って、嫌な気持ちになった。","言わなきゃよかった。","小さく言ったから、来ないよね。","……今のは、忘れて。","口に出したら、ちぢんだ。"]}
  });
  const styles=new Map([...TASTE.like.words.map(x=>[x,"fish"]),...TASTE.dislike.words.map(x=>[x,"small"])]);
+ // Before an answer, now and then: is it really wanted? Nobody can tell how often it will ask.
+ const TEASE=Object.freeze({chance:.3,again:.55,most:5,first:Object.freeze(["答えを知りたい？","答え、知りたい？"]),
+  more:Object.freeze(["本当に知りたい？","本当に、本当に？","どうしても？","……いいの？","知ったら、もう戻れないよ？","もう少し、考えてみない？"])});
+ function tease({random=Math.random,chance=TEASE.chance}={}){
+  if(random()>=chance)return [];
+  const lines=[pick(TEASE.first,random)],rest=[...TEASE.more];
+  while(lines.length<TEASE.most&&random()<TEASE.again){const line=lines.length===1?rest[0]:pick(rest,random);rest.splice(rest.indexOf(line),1);lines.push(line);}
+  return lines;
+ }
  const HINTS=Object.freeze({all:["虫眼鏡を押すと、調べられるよ。"],child:["虫眼鏡を押すと、もっとくわしく調べられるよ。"]});
- return Object.freeze({TOPICS,FISH_AFTER,TASTE,HINTS,RATES,topicOf,explanations,create,style:text=>styles.get(text)||null,taste(random=Math.random){const taste=random()<.5?"like":"dislike";return {next:pick(TASTE[taste].words,random),meta:{kind:"taste",taste},follow:[]};}});
+ return Object.freeze({TOPICS,FISH_AFTER,TASTE,TEASE,tease,HINTS,RATES,topicOf,explanations,create,style:text=>styles.get(text)||null,taste(random=Math.random){const taste=random()<.5?"like":"dislike";return {next:pick(TASTE[taste].words,random),meta:{kind:"taste",taste},follow:[]};}});
 })();
 if(typeof module!=="undefined")module.exports=CAT_GUIDE;
 if(typeof globalThis!=="undefined")globalThis.CAT_GUIDE=CAT_GUIDE;

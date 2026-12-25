@@ -133,16 +133,17 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
   const x=pick(list,random),meta={kind:"trivia",trivia:kind,knowledgeId:x.id};
   return {next:x.text,meta,follow:random()<.6&&fresh(x.catLine)?[{text:x.catLine,meta:{...meta,kind:"trivia_comment"}}]:[]};
  }
- function riddle({random=Math.random,fresh=()=>true}={}){
+ // asks: what the cat says before giving the answer away, one line for each touch.
+ function riddle({random=Math.random,fresh=()=>true,asks=[]}={}){
   const list=RIDDLES.filter(x=>fresh(x.question));if(!list.length)return null;
   const x=pick(list,random),part=(text,step)=>({text,meta:{kind:"riddle",riddle:step,knowledgeId:x.id}});
-  return {next:x.question,meta:part("","question").meta,follow:[part(x.answer,"answer"),part(x.catLine,"comment")]};
+  return {next:x.question,meta:part("","question").meta,follow:[...asks.map(line=>part(line,"ask")),part(x.answer,"answer"),part(x.catLine,"comment")]};
  }
  // What the magnifying glass opens. A question keeps its answer to itself.
  function lookup(meta){
   if(meta?.kind==="riddle"){
-   const x=PUZZLES.get(meta.knowledgeId);if(!x)return null;const asked=meta.riddle==="question";
-   return {label:"なぞなぞ",category:"なぞなぞ",voice:"猫のなぞなぞ",note:x.question+"\n\n"+(asked?"答えは、猫をもう一回さわると言います。":"答え："+x.answer),source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent("なぞなぞ")};
+   const x=PUZZLES.get(meta.knowledgeId);if(!x)return null;const asked=["question","ask"].includes(meta.riddle);
+   return {label:"なぞなぞ",category:"なぞなぞ",voice:"猫のなぞなぞ",note:x.question+"\n\n"+(asked?"答えは、猫をさわると言います。":"答え："+x.answer),source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent("なぞなぞ")};
   }
   const x=["trivia","trivia_comment"].includes(meta?.kind)?NOTES.get(meta.knowledgeId):null;if(!x)return null;
   return {label:x.title,category:x.category,voice:"猫の豆知識",note:(x.reading&&x.reading!==x.title?"読み："+x.reading+"\n\n":"")+x.fact+"\n\n猫："+x.catLine,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(x.title)};

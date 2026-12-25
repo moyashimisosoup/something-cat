@@ -46,3 +46,16 @@ test("the page loads and publishes the file",()=>{
  const root=path.join(__dirname,"..");assert.match(fs.readFileSync(path.join(root,"index.html"),"utf8"),/guide\.js" defer><\/script>\s*<script src="trivia\.js"[^]*<script src="cat\.js"/);
  assert.match(fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8"),/ guide\.js trivia\.js /);
 });
+test("the cat may ask one to five times whether the answer is wanted, and often does not ask",()=>{
+ const seen=new Map();for(let s=1;s<4000;s++){const l=G.tease({random:lcg(s*7919)});assert.equal(new Set(l).size,l.length);if(l.length)assert.ok(G.TEASE.first.includes(l[0]));if(l.length>1)assert.equal(l[1],"本当に知りたい？");seen.set(l.length,(seen.get(l.length)||0)+1);}
+ assert.deepEqual([...seen.keys()].sort(),[0,1,2,3,4,5]);assert.ok(seen.get(0)/3999>.65&&seen.get(0)/3999<.75);
+ const R=require("../reading.js"),D=require("../reading-data.js"),data={grades:D.grades,words:R.parse(D.words)};
+ for(const x of [...G.TEASE.first,...G.TEASE.more])assert.ok(!R.isHan.test(R.layout(x,"kana",data).map(p=>p.text).join("")),x);
+});
+test("the glass asks each time until the doubts run out, and not again for the same topic",()=>{
+ const cat=require("../cat.js"),el=()=>({hidden:true,on:{},setAttribute(){},removeAttribute(){},hasAttribute:()=>false,focus(){},addEventListener(k,f){this.on[k]=f;}}),nodes={},doc={addEventListener(){},activeElement:null};
+ const root={hidden:true,isConnected:true,ownerDocument:doc,contains:()=>false,querySelector:q=>nodes[q]??=el()},calls=[];let left=0;
+ const p=cat.createLookupPanel(root,{introduce:first=>{calls.push(first);if(first)left=2;return left-->0;}}),press=()=>nodes["#lookup-toggle"].on.click(),open=()=>!nodes["#lookup-panel"].hidden;
+ p.update({label:"a",note:"n",search:"s"});press();assert.ok(!open());press();assert.ok(!open());press();assert.ok(open());press();assert.ok(!open());
+ press();assert.ok(open());press();p.update({label:"b",note:"n",search:"s"});press();assert.ok(!open());assert.deepEqual(calls,[true,false,false,false,true]);
+});
