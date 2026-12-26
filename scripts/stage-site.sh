@@ -12,6 +12,8 @@ cp assets/icon-32.png assets/icon-180.png assets/icon-192.png assets/icon-512.pn
 # Part of the owner's own iPhone screen, for the home screen instructions (2026-12-26).
 cp assets/home-ios.webp assets/home-ios-large.webp assets/home-share.webp assets/home-share-large.webp assets/home-share-icon.webp assets/home-more.webp _site/assets/
 cp manifest.webmanifest _site/
+# The page itself, for link previews on other sites (2026-12-26).
+cp assets/share.png _site/assets/
 mkdir -p _site/assets/fonts
 cp assets/fonts/DotGothic16-Regular.ttf assets/fonts/OFL.txt _site/assets/fonts/
 cp evaluation/motion-lab/motion-core.js evaluation/motion-lab/tail-layer.js _site/evaluation/motion-lab/

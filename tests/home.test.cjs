@@ -90,3 +90,12 @@ test("the everyday address is shorter, still moves the cat, and the news waits t
  assert.equal(H.create({storage:box(),device:"ios",standalone:true}).news(),null);
  for(const device of ["ios","ios-chrome","android"])assert.match(H.create({device}).together(),/思い出/);
 });
+
+test("a shared link shows the cat, from a picture that is really published",()=>{
+ const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
+ const base="https://moyashimisosoup.github.io/something-cat/",image=/property="og:image" content="([^"]+)"/.exec(html)[1];
+ assert.ok(image.startsWith(base));
+ const file=image.slice(base.length),png=fs.readFileSync(path.join(root,file));
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630]);
+ assert.ok(fs.readFileSync(path.join(root,"scripts/stage-site.sh"),"utf8").includes(file));
+});
