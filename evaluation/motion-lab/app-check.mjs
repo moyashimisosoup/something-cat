@@ -9,10 +9,19 @@ const errors=[],checks=[];
 async function regressionPage(options){const p=await browser.newPage(options);await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.daily-topic.v1",JSON.stringify({version:1,history:[{day,id:"skipped"}]}));
  // Any key ends the pre-touch invitation, so these checks start from a still cat.
  addEventListener("load",()=>document.dispatchEvent(new KeyboardEvent("keydown",{key:"Shift"})));});return p;}
+// The greeting belongs to people who came before; a newcomer hears something else first.
+async function cameBefore(p){await p.addInitScript(()=>{if(localStorage.getItem("something-cat.meta.v1"))return;const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.meta.v1",JSON.stringify({version:1,day:day-1,today:{touch:2},total:{touch:2}}));});}
 try{
+ const newPage=await browser.newPage({viewport:{width:390,height:844}});newPage.on("pageerror",e=>errors.push(e.message));
+ await newPage.goto("http://127.0.0.1:8766/_site/");await newPage.locator("#cat-front").evaluate(i=>i.decode());
+ await newPage.locator("#cat").press("Enter");
+ await newPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1"))?.events.some(e=>e.text));
+ assert.equal(await newPage.evaluate(()=>localStorage.getItem("something-cat.daily-topic.v1")),null);
+ await newPage.close();checks.push("a newcomer's first touch is not the line of the day");
  const dailyPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
  dailyPage.on("pageerror",e=>errors.push(e.message));
  await dailyPage.addInitScript(()=>{Math.random=()=>.1;const RealDate=Date;const fixed=new RealDate(2026,11,16,12).getTime();globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}static now(){return fixed;}};});
+ await cameBefore(dailyPage);
  await dailyPage.goto("http://127.0.0.1:8766/_site/");await dailyPage.locator("#cat-front").evaluate(i=>i.decode());
  await dailyPage.locator("#cat").tap();
  await dailyPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1"))?.events.some(e=>e.meta.kind==="daily_topic"));
@@ -30,6 +39,7 @@ try{
  const speechPage=await browser.newPage({viewport:{width:390,height:844}});
  speechPage.on("pageerror",e=>errors.push(e.message));
  await speechPage.addInitScript(()=>{Math.random=()=>0;const RealDate=Date;const fixed=new RealDate(2026,11,19,12).getTime();globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}static now(){return fixed;}};});
+ await cameBefore(speechPage);
  await speechPage.goto("http://127.0.0.1:8766/_site/");await speechPage.locator("#cat-front").evaluate(i=>i.decode());
  await speechPage.locator("#cat").press("Enter");
  await speechPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="ear-left");
