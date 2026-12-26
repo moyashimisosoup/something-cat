@@ -256,6 +256,7 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
  const byKind=Object.freeze({wonder:Object.freeze(WONDERS),culture:Object.freeze(CULTURE),creature:Object.freeze(CREATURES)}),NOTES=new Map([...WONDERS,...CULTURE,...CREATURES].map(x=>[x.id,x])),PUZZLES=new Map(RIDDLES.map(x=>[x.id,x]));
  const pick=(a,random)=>a[Math.min(a.length-1,Math.floor(random()*a.length))];
  // quiz: how often it asks "do you want to know?" first and waits for a touch. doubts: what it may add.
+ const kidNotes=()=>typeof module!=="undefined"&&module.exports?require("./kid-notes.js"):globalThis.CAT_KID_NOTES;
  const measures=()=>typeof module!=="undefined"&&module.exports?require("./measures.js"):globalThis.CAT_MEASURES;
  // Four tellings in five of a story with a size go on to compare it with something.
  const COMPARE_RATE=.8;
@@ -278,12 +279,15 @@ future|いつも目の前にあるのに、見えないものは？|明日。|�
  // What the magnifying glass opens. A question keeps its answer to itself.
  function lookup(meta){
   if(meta?.kind==="riddle"){
-   const x=PUZZLES.get(meta.knowledgeId);if(!x)return null;const asked=["question","ask"].includes(meta.riddle);
-   return {label:"なぞなぞ",category:"なぞなぞ",voice:"猫のなぞなぞ",note:x.question+"\n\n"+(asked?"答えは、猫をさわると言います。":"答え："+x.answer),source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent("なぞなぞ")};
+   const x=PUZZLES.get(meta.knowledgeId);if(!x)return null;const hint=["question","ask"].includes(meta.riddle)?kidNotes()?.hint(x.id):null;
+   // The question and the answer are the cat's to say. A hint is all there is to look up.
+   if(!hint)return null;
+   return {label:"なぞなぞのヒント",category:"なぞなぞ",voice:"考えているあいだに",note:hint,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent("なぞなぞ")};
   }
   const x=["trivia","trivia_comment"].includes(meta?.kind)?NOTES.get(meta.knowledgeId):null;if(!x)return null;
-  if(meta.step==="ask")return {label:x.ask,category:x.category,voice:"猫の問いかけ",note:"答えは、猫をさわると言います。",source:null,reference:null,search:"https://www.google.com/search?q="+encodeURIComponent(x.ask.replace(/、?[知聞]りたい？$|、聞きたい？$/,""))};
-  return {factId:x.id,label:x.title,category:x.category,voice:"猫の豆知識",note:(x.reading&&x.reading!==x.title?"読み："+x.reading+"\n\n":"")+x.fact,source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(x.title)};
+  // Asked "do you want to know?", there is nothing to look up until the story is told.
+  if(meta.step==="ask")return null;
+  return {factId:x.id,label:x.title,category:x.category,voice:"もっと知りたい人へ",note:(x.reading&&x.reading!==x.title?"読み："+x.reading+"\n\n":"")+(kidNotes()?.note(x.id)||x.fact),source:x.source,reference:x.reference,search:"https://www.google.com/search?q="+encodeURIComponent(x.title)};
  }
  const NAMED=Object.freeze(CREATURES.filter(x=>/(filefish|angler|hagoromo|otohime|nise-furai|false-cleaner|ojisan|ukkari-kasago|lumpsucker|barreleye|goblin-shark)$/.test(x.id))),NAMES=new Set(NAMED.map(x=>x.title));
  // Its name in an enormous voice, and then the reason to care.

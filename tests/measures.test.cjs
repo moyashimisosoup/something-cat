@@ -34,6 +34,6 @@ test("the lines are short, readable and never repeat what the story just said",(
 test("the line explains itself, and the glass keeps to the story",()=>{
  const told=W.utterance("wonder",{random:()=>0,fresh:t=>t===W.WONDERS[0].text||!W.WONDERS.some(x=>x.text===t||x.ask===t)});
  const line=told.follow.find(e=>e.meta.measure);assert.match(line.text,/は.+だから、/);
- const note=cat.lookupForSpeech(line.text,line.meta);assert.equal(note.label,W.WONDERS[0].title);assert.ok(note.note.includes(W.WONDERS[0].fact));assert.doesNotMatch(note.note,/割り算/);
+ const note=cat.lookupForSpeech(line.text,line.meta);assert.equal(note.label,W.WONDERS[0].title);assert.ok(note.note.includes(require("../kid-notes.js").note(W.WONDERS[0].id)));assert.doesNotMatch(note.note,/割り算/);
  assert.equal(guide.topicOf(line.meta),null);
 });

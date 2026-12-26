@@ -26,10 +26,12 @@ test("lookup notes connect all 59 items incl. 月白 colour name with cat note",
 });
 
 test("all 100 waka show a gloss in the panel; splits name the other reading", () => {
+  const kid = require("../kid-notes.js");
   assert.equal(WAKA_CHAINS.length, 100);
   for (const c of WAKA_CHAINS) {
     const x = lookupForSpeech(c.lines[0], { kind: "waka_quote", wakaNumber: c.wakaNumber, wakaPart: 0 });
-    assert.ok(x && x.note.includes("歌意："), String(c.wakaNumber));
+    // Where the cat tells the meaning itself, the panel helps with the old words instead.
+    assert.ok(x && (c.lines[2] ? x.note.startsWith(kid.waka(c.wakaNumber)) : x.note.startsWith("歌意：")), String(c.wakaNumber));
   }
   const six = WAKA_CHAINS.find((c) => c.wakaNumber === 6);
   const x = lookupForSpeech(six.lines[0], { kind: "waka_quote", wakaNumber: 6, wakaPart: 0 });
@@ -77,17 +79,17 @@ test("panel notes stay short enough for the 290px lookup panel", () => {
 });
 
 test("the panel explains; the cat's own lines stay in its bubble", () => {
-  const cat = require("../cat.js"), wonders = require("../wonders.js"), daily = require("../daily-topic.js"), trivia = require("../trivia.js");
+  const cat = require("../cat.js"), wonders = require("../wonders.js"), daily = require("../daily-topic.js"), trivia = require("../trivia.js"), kid = require("../kid-notes.js");
   const talk = /猫：|猫の感想：|るんだ|んだって|てる[とのを、]/;
   for (const c of cat.WAKA_CHAINS) for (let part = 0; part < c.lines.length; part++) {
     const kind = part === 0 ? "waka_quote" : part === 3 ? "waka_comment" : "waka_detail", info = cat.lookupForSpeech(c.lines[part], { kind, wakaNumber: c.wakaNumber, wakaPart: part });
-    assert.doesNotMatch(info.note.slice(c.lines[0].length), talk, c.wakaNumber + "/" + part);
+    assert.doesNotMatch(info.note, talk, c.wakaNumber + "/" + part);
     if (c.lines[3]) assert.ok(!info.note.includes(c.lines[3]), String(c.wakaNumber));
   }
   let seen = 0;
   for (const x of [...daily.KNOWLEDGE_ITEMS, ...wonders.WONDERS, ...wonders.CULTURE, ...wonders.CREATURES]) for (const kind of ["trivia", "trivia_comment"]) {
     const info = cat.lookupForSpeech(x.catLine, { kind, knowledgeId: x.id }); assert.ok(info, x.id); seen++;
-    assert.ok(info.note.includes(x.fact), x.id); assert.ok(!info.note.includes(x.catLine) && !/猫：/.test(info.note), x.id);
+    assert.ok(info.note.includes(kid.note(x.id) || x.fact), x.id); assert.ok(!info.note.includes(x.catLine) && !/猫：/.test(info.note), x.id);
   }
   assert.ok(seen > 100 && trivia);
   assert.equal(daily.plainNote("「ふし」に共寝を響かせてるんだともいわれてるんだ。"), "「ふし」に共寝を響かせているとする説もあります。");

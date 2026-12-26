@@ -14111,6 +14111,8 @@ function withKnowledgeRelated(info,nodeId,preferred=null){
  return {...info,note:info.note+"\n\n"+r.line,
   source:[info.source,r.evidence?"関連の根拠："+r.evidence:null].filter(Boolean).join("／")||null};
 }
+const catToday=()=>typeof module!=="undefined"&&module.exports?require("./today.js"):globalThis.CAT_TODAY;
+const kidNotes=()=>typeof module!=="undefined"&&module.exports?require("./kid-notes.js"):globalThis.CAT_KID_NOTES;
 // The meaning of the poem keeps its own link; the other parts lead to the poet.
 function wakaRelation(number,part){
  const id="waka:p"+String(number).padStart(3,"0");
@@ -14118,6 +14120,7 @@ function wakaRelation(number,part){
 }
 function lookupForSpeech(text,meta={}){
  if(!text)return null;
+ if(meta.kind==="today")return catToday()?.lookup(meta)||null;
  if(meta.kind==="relationship"&&meta.type==="waka"){
   const c=WAKA_CHAINS.find(x=>x.wakaNumber===meta.wakaNumber);
   if(c&&text==="前に、"+c.wakaAuthor+"の歌を調べたね。")return lookupForSpeech(c.lines[0],wakaMeta(c,0));
@@ -14133,9 +14136,10 @@ function lookupForSpeech(text,meta={}){
   if(!c||!Number.isInteger(part)||c.lines[part]!==text||wakaMeta(c,part).kind!==meta.kind)return null;
   const label="百人一首 "+c.wakaNumber+"番・"+c.wakaAuthor;
   const glossData=(typeof module!=="undefined"&&module.exports?require("./lookup-data.js"):globalThis.CAT_LOOKUP_DATA)?.waka?.[c.wakaNumber];
-  const meaning=c.lines[2]||glossData?.meaning;
+  // The poem, and for some of them the meaning, are the cat's to say; the card adds the rest.
+  const help=c.lines[2]?kidNotes()?.waka(c.wakaNumber):glossData?.meaning?"歌意："+glossData.meaning:null;
   return withKnowledgeRelated({label,wakaNumber:c.wakaNumber,category:"和歌",voice:(part===0?(meta.dailyOrigin?"今日の一首・引用":"引用"):part===3?"猫の感想":part===1?"作者の紹介":"歌意の紹介"),
-   note:c.lines[0]+"\n\n"+(meaning?"歌意："+meaning:"原歌と作者を収録。歌意は検索先で確認できます。")+(glossData?.catNote?"\n\n"+plainNote(glossData.catNote):""),
+   note:(help||"歌の意味は、検索先で確かめられます。")+(glossData?.catNote?"\n\n"+plainNote(glossData.catNote):""),
    source:"小倉百人一首（"+c.wakaAuthor+"）"+(c.sourceCatalog?"／古典学習帳 © 2026 koten contributors · CC BY 4.0":"")+(glossData?.source?"／"+glossData.source:""),
    credit:c.sourceCatalog?"waka-credits.txt":null,referenceLabel:"原文資料（歌集全体） ↗",reference:"https://ja.wikisource.org/wiki/"+encodeURIComponent("小倉百人一首"),
    search:google("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor+" "+c.lines[0].split(" ")[0]+" 意味")},...wakaRelation(c.wakaNumber,part));
@@ -14156,10 +14160,20 @@ function lookupForSpeech(text,meta={}){
  if(fish)return {label:fish.name,category:"魚",voice:"魚の名前",note:"魚の特徴や名前の由来を検索できます。",source:null,reference:null,search:google(fish.name+" 魚")};
  return null;
 }
-function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false,reports=()=>null,relabel=()=>{},onGuide=()=>{}}={}){
+function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>false,reports=()=>null,relabel=()=>{},onGuide=()=>{},onPlace=()=>{}}={}){
  if(!root)return {update(){},keep(){}};
  const toggle=root.querySelector("#lookup-toggle"),panel=root.querySelector("#lookup-panel"),label=root.querySelector("#lookup-label"),category=root.querySelector("#lookup-category"),voice=root.querySelector("#lookup-voice"),note=root.querySelector("#lookup-note"),source=root.querySelector("#lookup-source"),reference=root.querySelector("#lookup-reference"),search=root.querySelector("#lookup-search"),close=root.querySelector("#lookup-close");
  const credit=root.querySelector("#lookup-credit"),steps=root.querySelector("#lookup-guide");
+ // Where the weather is from. Changing it closes the card, and the cat tells of the new place.
+ function writePlaces(data){
+  if(!steps)return;const doc=root.ownerDocument,list=doc.createElement("select"),about=doc.createElement("p"),link=doc.createElement("a");
+  steps.hidden=false;list.setAttribute("aria-label",data.label);
+  for(const p of data.places){const o=doc.createElement("option");o.value=p.id;o.textContent=p.name===p.town?p.name:p.name+"（"+p.town+"）";list.append(o);}
+  list.value=data.place;list.addEventListener("change",()=>{const id=list.value;hide(true);onPlace(id);});
+  about.textContent="気象庁の予報を、短く言いかえています。場所は、このブラウザの中だけで覚えます。";
+  link.href="https://www.jma.go.jp/bosai/forecast/";link.target="_blank";link.rel="noopener noreferrer";link.referrerPolicy="no-referrer";link.textContent="気象庁の天気予報 ↗";
+  steps.replaceChildren(list,about,link);
+ }
  // A picture with the place to press circled. Touching it opens a larger one.
  let viewer=null;
  function picture(shot){
@@ -14199,6 +14213,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  function render(data){
   current=data;root.hidden=!data;offerReport(data);relabel(data);
   if(data?.home){root.dataset.guide="home";label.textContent=data.label;writeGuide(data.guide);panel.scrollTop=0;return;}
+  if(data?.today){root.dataset.guide="today";label.textContent=data.label;writePlaces(data);panel.scrollTop=0;return;}
   if(root.dataset?.guide){delete root.dataset.guide;writeGuide(null);}
   reference.removeAttribute("href");search.removeAttribute("href");
   if(credit){credit.hidden=true;credit.removeAttribute("href");}
@@ -14225,6 +14240,7 @@ function createLookupPanel(root,{focusCat=()=>{},onUse=()=>{},introduce=()=>fals
  }
  toggle.addEventListener("click",()=>{if(!panel.hidden){hide(true);return;}if(!current)return;
   if(current.home){panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onGuide(true);return;}
+  if(current.today){panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();return;}
   const first=asked!==current;asked=current;if(introduce(first))return;panel.hidden=false;toggle.setAttribute("aria-expanded","true");close.focus();onUse("lookup",current.label,current.wakaNumber);});
  close.addEventListener("click",()=>hide(true));
  report?.addEventListener("click",async()=>{
@@ -14435,9 +14451,9 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
 const TREAT_RATES=Object.freeze([["fish",.045],["taste",.025],["trivia",.055],["wonder",.07],["culture",.04],["creature",.035],["riddle",.025],["thinker",.04]]);
 // Of the wonders and traditions that have a question, how many begin with it. Never when asked for.
 const QUIZ_RATE=.45;
-function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null,opening=()=>false,newcomer=()=>false,treats=false}={}){
+function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null,opening=()=>false,newcomer=()=>false,today=null,treats=false}={}){
  let pending=[],deck=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null,lastWasDaily=false;
- let contactRun=memory?.recentContactRun?.()||0,promised=false;
+ let contactRun=memory?.recentContactRun?.()||0,promised=false,theme=null;
  const pool=PHRASES.concat(EXTRA);
  const recent=(memory?.recentTexts?.(SPEECH_RECENT_LIMIT)||[]).map(speechKey).filter(Boolean).slice(-SPEECH_RECENT_LIMIT);
  function fresh(text){if(!text)return false;const key=speechKey(text);return !recent.includes(key)&&(!/色即是空|空即是色/.test(key)||!recent.some(t=>/色即是空|空即是色/.test(t)));}
@@ -14526,7 +14542,7 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   }
   return "";
  }
- return {fresh,tell,get waiting(){return pending.length>0||!!immediate;},promiseTopic(){promised=true;},interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();if(meta.kind==="rest_dream"&&text&&dailyTopic&&memory?.dailyDream){const d=memory.dailyDream(random,fresh);if(d)return emit(d.text,d.meta);}if(meta.kind==="rest_dream"&&!fresh(text)){const choices=REST_LINES.dream.filter(fresh);text=choices.length?freshPick(choices):"";}return emit(text,meta);},invite(id){const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id===id);return q?.prompt?emit(q.prompt,{kind:"touch_invitation",invitationId:id}):"";},command(id){
+ return {fresh,tell,get waiting(){return pending.length>0||!!immediate||!!theme;},promiseTopic(){promised=true;},interject(text,meta={kind:"ordinary"}){immediate=null;metaSpeaker?.cancel();if(meta.kind==="rest_dream"&&text&&dailyTopic&&memory?.dailyDream){const d=memory.dailyDream(random,fresh);if(d)return emit(d.text,d.meta);}if(meta.kind==="rest_dream"&&!fresh(text)){const choices=REST_LINES.dream.filter(fresh);text=choices.length?freshPick(choices):"";}return emit(text,meta);},invite(id){const q=DIALOGUE_TOUCH_COMMANDS.find(x=>x.id===id);return q?.prompt?emit(q.prompt,{kind:"touch_invitation",invitationId:id}):"";},command(id){
   const q=ALL_TOUCH_COMMANDS.find(x=>x.id===id);if(!q)return "";
   if(q.cards)return this.tell(pick(q.cards,random),{commandId:id});
   const knowledge=commandKnowledge(id);
@@ -14573,6 +14589,17 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   }
   if(teachingRecall&&turn>=teachingRecall.due){const t=teachingRecall;teachingRecall=null;return emit("……思い出した。"+t.text,{kind:"teaching_recalled",mood:t.mood});}
   if(pending.length){const e=pending.shift();return emit(e.text,e.meta);}
+  // Every day begins with the date and the weather, for everyone and however it is touched.
+  if(today){const q=today.next({newcomer:newcomer()});if(q){theme=q.theme;return emit(q.text,q.meta);}}
+  // Then the kind of story that belongs to this day of the week.
+  if(theme&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){
+   const t=theme,p=OPENING_CARDS[t.card]();theme=null;
+   if(p?.next){
+    pending=[entry(p.next,p.meta),...p.follow];
+    if(p.fish){const delay=2+Math.floor(random()*10);fishRecall={fish:p.fish,delay:delay-1,due:turn+delay};}
+    return emit(t.line,{kind:"day_theme",card:t.card});
+   }
+  }
   // One calendar greeting on an eligible ordinary touch. Never interrupt a chain,
   // pending recall, near-command hint, rapid/long gesture or resting response.
   // Someone meeting the cat for the first time hears a few other things before it.
@@ -14948,9 +14975,13 @@ if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  let guideOpen=false,laterSaid=false;
+ const today=globalThis.CAT_TODAY?.create({storage,fetch:globalThis.fetch?.bind(globalThis)})||null;
+ // The forecast is fetched only when today's greeting is still to come.
+ const lookOutside=()=>{if(today&&!document.hidden&&today.wanted())today.refresh();};
+ lookOutside();document.addEventListener("visibilitychange",lookOutside);
  let homeUntil=-Infinity; // the way to the home screen stays within reach for a minute
  let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false,overflowDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onGuide:open=>{guideOpen=open;if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);if(!open&&!laterSaid){laterSaid=true;setTimeout(()=>{if(canRemark()&&!speech.textContent)remark(CAT_HOME.LATER,"home_later");},500);}},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,newcomer:()=>isNewcomer(metaMemory.snapshot()),treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage,personal:true}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}const found=lookupForSpeech(text,meta);if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onPlace:id=>today?.choose(id).then(q=>{if(q&&canRemark())presenter.show(speaker.interject(q.text,q.meta),lastSpeechKind);}),onGuide:open=>{guideOpen=open;if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);if(!open&&!laterSaid){laterSaid=true;setTimeout(()=>{if(canRemark()&&!speech.textContent)remark(CAT_HOME.LATER,"home_later");},500);}},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,newcomer:()=>isNewcomer(metaMemory.snapshot()),treats:true,today,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage,personal:true}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}let found=lookupForSpeech(text,meta);if(found?.today)found={...found,places:CAT_TODAY.PLACES};if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
@@ -15005,7 +15036,7 @@ if (typeof document !== "undefined") {
  }});
  function labelLookup(data){
   const word=document.getElementById("lookup-word");if(!word)return;
-  word.textContent=data?.home?(reading.plainLabels?CAT_HOME.KANA_LABEL:CAT_HOME.LABEL):reading.plainLabels?"しらべる":"調べる";
+  word.textContent=data?.today?(reading.plainLabels?"てんきのばしょ":data.label):data?.home?(reading.plainLabels?CAT_HOME.KANA_LABEL:CAT_HOME.LABEL):reading.plainLabels?"しらべる":"調べる";
  }
  function showReading(){for(const x of readingPanel?.querySelectorAll("input")||[])x.checked=x.value===reading.mode;lookupPanel.relabel?.();if(readingLabel)readingLabel.textContent=reading.mode==="off"?"ふりがな":reading.mode==="kana"?"ひらがな":"ふりがな："+reading.label.replace("常用漢字","常用");}
  // The small print opens little cards; one closes when anything else is touched.
@@ -15065,7 +15096,7 @@ if (typeof document !== "undefined") {
  }
  function present({text,kind,meta}){holdAfter=true;presenter.show(text,kind);holdAfter=false;afterLine=meta?guide.after(meta,{band:reading.band}):null;}
  // Until the first look-up, one reminder per visit of what the magnifying glass does.
- const hintDue=()=>!hinted&&opening()&&metaMemory.snapshot().total.lookup===0&&!document.getElementById("lookup")?.hidden&&document.getElementById("lookup-panel")?.hidden!==false;
+ const hintDue=()=>!hinted&&lastSpeechEvent?.meta.kind!=="today"&&opening()&&metaMemory.snapshot().total.lookup===0&&!document.getElementById("lookup")?.hidden&&document.getElementById("lookup-panel")?.hidden!==false;
  function sayHint(){if(!hintDue()||speech.textContent||!canRemark())return;hinted=true;const list=CAT_GUIDE.HINTS[reading.band?"child":"all"];remark(list[0],"lookup_hint");}
  // Talk by request: recipes the cat offers itself, and a reminder for whoever never tries one.
  const commandUses=()=>Object.fromEntries(Object.entries(metaMemory.snapshot().commands||{}).map(([id,row])=>[id,row.used||0]));
@@ -15193,7 +15224,7 @@ if (typeof document !== "undefined") {
   movePinch(Math.max(.2,Math.min(5,pinch.ratio*Math.exp(-e.deltaY*(e.deltaMode===1?16:1)*.006))));
   clearTimeout(pinchWheel);pinchWheel=setTimeout(()=>{if(pinch&&!pinch.size)endPinch();},220);
  },{passive:true});
- const nextVisit=CAT_NEXT_VISIT.create({events:memory.snapshot().events,fresh:speaker.fresh});
+ const nextVisit=CAT_NEXT_VISIT.create({events:memory.snapshot().events,fresh:speaker.fresh,teaser:at=>globalThis.CAT_TODAY?.teaser(at)||null});
  function clearCommand(){if(commandTimer!==null)clearTimeout(commandTimer);commandTimer=null;commandPending=null;}
  function resetDialogue(){if(quietTimer!==null)clearTimeout(quietTimer);quietTimer=null;quietMiss=null;dialogue.reset();}
  function interruptQuiet(){const id=dialogue.interruptWait();if(id){if(quietTimer!==null)clearTimeout(quietTimer);quietTimer=null;quietMiss={id,until:performance.now()+15000};}}
@@ -15243,8 +15274,10 @@ if (typeof document !== "undefined") {
   else queueCommand(context.command,context.command==="answer_paw");
  }
  lastSpeechEvent=null;
- const invited=invitation.touch(region),reply=reaction.normal&&!reaction.resting&&!commandPending?invited:null;if(reply)answerInvitation(reply);
- const quietNow=!!(reply||commandPending||dialogue.phase==="wait"),back=nextVisit.touch();
+ // The day's greeting comes before any other answer to the first touch.
+ const greeting=!!today?.due();
+ const invited=invitation.touch(region),reply=!greeting&&reaction.normal&&!reaction.resting&&!commandPending?invited:null;if(reply)answerInvitation(reply);
+ const quietNow=!!(reply||commandPending||dialogue.phase==="wait"),back=greeting?null:nextVisit.touch();
  const answerBack=back&&!quietNow&&reaction.kind==="normal"&&!speech.textContent?back:null;
  const permit=quietNow?false:answerBack?true:speechGate.permit({special:!reaction.normal&&!!reaction.text,burst:tracker.burst,resting:reaction.resting});
  // A touch during the introduction goes on to the line it announced.
@@ -15255,18 +15288,18 @@ if (typeof document !== "undefined") {
   if(left===2||left===5)presenter.show(speaker.interject("あと"+left+"回。",{kind:"request_count"}),"cat");
   if(left<=full-2){cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
  }
- if(permit===true&&reaction.kind==="normal"&&reaction.normal&&!answerBack&&!speaker.waiting&&!context.near){
+ if(permit===true&&reaction.kind==="normal"&&reaction.normal&&!answerBack&&!greeting&&!speaker.waiting&&!context.near){
   const wish=home?.turn();
   if(wish){askHome(wish);cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
   const o=offers.turn();
   if(o){presenter.show(speaker.interject(o.text,offerMeta(o)),lastSpeechKind);cat.classList.remove("reacting");pose.triggerContact({region,x,count:tracker.count,burst:tracker.burst});return;}
  }
  if(permit){
-  const offer=!answerBack&&permit===true&&reaction.kind==="normal"&&!opening()?nextVisit.offer({mood:memory.mood(),burst:tracker.burst}):null,visit=answerBack||offer;
+  const offer=!answerBack&&!greeting&&permit===true&&reaction.kind==="normal"&&!speaker.waiting?nextVisit.offer({mood:memory.mood(),burst:tracker.burst,first:opening()}):null,visit=answerBack||offer;
   // Once in a long while, a turn to speak becomes going far away or coming very near.
-  if(permit===true&&!visit&&reaction.kind==="normal"&&reaction.normal&&!context.near&&!following&&distance.counted())return;
+  if(permit===true&&!visit&&!greeting&&!speaker.waiting&&reaction.kind==="normal"&&reaction.normal&&!context.near&&!following&&distance.counted())return;
   if(visit?.meta.kind==="next_visit_kept")speaker.promiseTopic();
-  const text=visit?speaker.interject(visit.text,visit.meta):reaction.normal?(permit==="cat"?speaker.catReply(gesture,region,context):speaker.next(gesture,region,context)):speaker.interject(reaction.text,{kind:reaction.kind});
+  const text=visit?speaker.interject(visit.text,visit.meta):reaction.normal?(permit==="cat"&&!greeting?speaker.catReply(gesture,region,context):speaker.next(gesture,region,context)):speaker.interject(reaction.text,{kind:reaction.kind});
   const spoken=!visit&&reaction.kind==="normal"&&reaction.normal&&text?lastSpeechEvent?.meta:null,lead=spoken&&permit===true?guide.before(spoken,{band:reading.band}):null;
   if(lead){held={text,kind:lastSpeechKind,meta:spoken};presenter.show(lead,"lead");}else present({text,kind:lastSpeechKind,meta:spoken});
   if(context.near&&text.includes("惜しかった")){touchSequence.clearNear();quietMiss=null;}if(!text)metaMemory.silent();

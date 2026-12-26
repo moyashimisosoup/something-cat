@@ -6,22 +6,38 @@ const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use
 const errors=[],checks=[];
 // Existing focused regressions start after today's greeting; a separate real
 // page below exercises the greeting and persistence without this fixture.
-async function regressionPage(options){const p=await browser.newPage(options);await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.daily-topic.v1",JSON.stringify({version:1,history:[{day,id:"skipped"}]}));
+// Add after any script that fixes the clock: the date and weather of that day were already said.
+async function greeted(p){await p.addInitScript(()=>{const d=new Date(),two=n=>String(n).padStart(2,"0");localStorage.setItem("something-cat.today.v1",JSON.stringify({version:1,day:d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate()),place:"130000"}));});}
+// The forecast is never fetched for real here.
+async function forecast(p,weather){await p.route("https://www.jma.go.jp/**",route=>{const d=new Date(),two=n=>String(n).padStart(2,"0"),day=d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate());return route.fulfill({contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify([{timeSeries:[{timeDefines:[day+"T05:00:00+09:00"],areas:[{area:{name:"x",code:"000000"},weathers:[weather(route.request().url())]}]}]}])});});}
+async function regressionPage(options){const p=await browser.newPage(options);await greeted(p);await p.addInitScript(()=>{const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.daily-topic.v1",JSON.stringify({version:1,history:[{day,id:"skipped"}]}));
  // Any key ends the pre-touch invitation, so these checks start from a still cat.
  addEventListener("load",()=>document.dispatchEvent(new KeyboardEvent("keydown",{key:"Shift"})));});return p;}
 // The greeting belongs to people who came before; a newcomer hears something else first.
 async function cameBefore(p){await p.addInitScript(()=>{if(localStorage.getItem("something-cat.meta.v1"))return;const d=new Date(),day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;localStorage.setItem("something-cat.meta.v1",JSON.stringify({version:1,day:day-1,today:{touch:2},total:{touch:2}}));});}
 try{
  const newPage=await browser.newPage({viewport:{width:390,height:844}});newPage.on("pageerror",e=>errors.push(e.message));
+ await forecast(newPage,url=>url.endsWith("/270000.json")?"雨　夜　くもり":"晴れ　所により　雪");const heard=newPage.waitForResponse(r=>r.url().endsWith("/130000.json"));
  await newPage.goto("http://127.0.0.1:8766/_site/");await newPage.locator("#cat-front").evaluate(i=>i.decode());
- await newPage.locator("#cat").press("Enter");
+ await heard;await newPage.waitForTimeout(100);await newPage.locator("#cat").press("Enter");
  await newPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1"))?.events.some(e=>e.text));
  assert.equal(await newPage.evaluate(()=>localStorage.getItem("something-cat.daily-topic.v1")),null);
- await newPage.close();checks.push("a newcomer's first touch is not the line of the day");
+ const day=()=>newPage.evaluate(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.filter(e=>e.meta.kind==="today").map(e=>e.text));
+ assert.match((await day())[0],/^\d+月\d+日、.曜日。東京は、晴れだって。ところによって、雪も。/);
+ // The corner button is where the weather is from; another place is told by the cat at once.
+ assert.equal(await newPage.locator("#lookup-toggle").innerText(),"天気の場所");await newPage.locator("#lookup-toggle").click();
+ assert.equal(await newPage.locator("#lookup-guide select option").count(),47);assert.match(await newPage.locator("#lookup-guide").innerText(),/気象庁の予報/);
+ await newPage.screenshot({path:new URL("today-place.png",dir).pathname});
+ await newPage.locator("#lookup-guide select").selectOption("270000");
+ await newPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1")).events.some(e=>e.text.startsWith("大阪は、雨のちくもりだって。")));
+ assert.equal(await newPage.locator("#lookup-panel").isVisible(),false);
+ await newPage.reload();await newPage.locator("#cat").press("Enter");await newPage.waitForTimeout(300);
+ assert.equal((await day()).length,2);
+ await newPage.close();checks.push("the first touch of a day says the date and the weather of the chosen place, once, and not the line of the day");
  const dailyPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:"reduce"});
  dailyPage.on("pageerror",e=>errors.push(e.message));
  await dailyPage.addInitScript(()=>{Math.random=()=>.1;const RealDate=Date;const fixed=new RealDate(2026,11,16,12).getTime();globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}static now(){return fixed;}};});
- await cameBefore(dailyPage);
+ await cameBefore(dailyPage);await greeted(dailyPage);
  await dailyPage.goto("http://127.0.0.1:8766/_site/");await dailyPage.locator("#cat-front").evaluate(i=>i.decode());
  await dailyPage.locator("#cat").tap();
  await dailyPage.waitForFunction(()=>JSON.parse(localStorage.getItem("something-cat.memory.v1"))?.events.some(e=>e.meta.kind==="daily_topic"));
@@ -39,7 +55,7 @@ try{
  const speechPage=await browser.newPage({viewport:{width:390,height:844}});
  speechPage.on("pageerror",e=>errors.push(e.message));
  await speechPage.addInitScript(()=>{Math.random=()=>0;const RealDate=Date;const fixed=new RealDate(2026,11,19,12).getTime();globalThis.Date=class extends RealDate{constructor(...a){super(...(a.length?a:[fixed]));}static now(){return fixed;}};});
- await cameBefore(speechPage);
+ await cameBefore(speechPage);await greeted(speechPage);
  await speechPage.goto("http://127.0.0.1:8766/_site/");await speechPage.locator("#cat-front").evaluate(i=>i.decode());
  await speechPage.locator("#cat").press("Enter");
  await speechPage.waitForFunction(()=>document.getElementById("cat").dataset.motion==="ear-left");
@@ -48,7 +64,7 @@ try{
  assert.equal(await speechPage.locator("#cat-front").isVisible(),true);
  await speechPage.close();checks.push("M32 actual daily-word utterance cues an ear and restores original artwork");
  const earlyPage=await browser.newPage({viewport:{width:390,height:844}});
- earlyPage.on("pageerror",e=>errors.push(e.message));await earlyPage.addInitScript(()=>{Math.random=()=>0;});
+ earlyPage.on("pageerror",e=>errors.push(e.message));await earlyPage.addInitScript(()=>{Math.random=()=>0;});await greeted(earlyPage);
  await earlyPage.goto("http://127.0.0.1:8766/_site/");await earlyPage.locator("#cat-front").evaluate(i=>i.decode());
  // The invitation also moves an ear early on; wait past it for the notice itself.
  await earlyPage.waitForFunction(()=>performance.now()>17000&&document.getElementById("cat").dataset.motion==="ear-left"&&!document.querySelector(".environment-object"),null,{timeout:25000});
@@ -307,7 +323,7 @@ try{
   assert.equal(await wakaPage.locator("#lookup-panel").isVisible(),false);
   await wakaPage.locator("#lookup-toggle").click();
   assert.equal(await wakaPage.locator("#lookup-panel").isVisible(),true);
-  assert.match(await wakaPage.locator("#lookup-note").textContent(),/花の色は/);
+  assert.match(await wakaPage.locator("#lookup-note").textContent(),/「ながめ」には/);
   assert.match(decodeURIComponent(await wakaPage.locator("#lookup-search").getAttribute("href")),/百人一首 9番 小野小町/);
   assert.ok((await wakaPage.locator("#lookup-panel").boundingBox()).width<=320);
   await wakaPage.keyboard.press("Escape");

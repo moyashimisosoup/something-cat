@@ -15,11 +15,11 @@ const CAT_NEXT_VISIT=(()=>{
  const at=(now,days,hour)=>{const d=new Date(now);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+days,hour).getTime();};
  const sameDay=(a,b)=>new Date(a).toDateString()===new Date(b).toDateString();
  // Every line names a time that is still ahead, and the window it is good for.
- function offers(now){
+ function offers(now,theme=null){
   const hour=new Date(now).getHours(),list=[];
   if(hour>=5&&hour<11)list.push({when:"afternoon",from:at(now,0,12),until:at(now,0,17),texts:["午後に、また話しかけてみて。","続きは、午後になったら言う。"]});
   if(hour>=12&&hour<16)list.push({when:"evening",from:at(now,0,17),until:at(now,0,22),texts:["夕方に、また話しかけてみて。","夕方になったら、また何か言うよ。"]});
-  if(hour>=17)list.push({when:"tomorrow",from:at(now,1,0),until:at(now,2,0),texts:["明日は、別の話をするよ。","また明日。話は変えておく。"]});
+  if(hour>=17||theme)list.push({when:"tomorrow",from:at(now,1,0),until:at(now,2,0),texts:["明日は、別の話をするよ。",...(theme?[theme,theme,theme]:["また明日。話は変えておく。"])]});
   if(hour>=5&&hour<23)for(const n of MINUTES)list.push({when:"minutes",from:now+n*MINUTE,until:now+n*MINUTE+HOUR,texts:[n+"分後に、また来てね。",n+"分くらいしたら、何か思い出すと思う。"]});
   return list;
  }
@@ -30,7 +30,7 @@ const CAT_NEXT_VISIT=(()=>{
   if(promise.when==="evening")return "まだ夕方じゃないよ。";
   return null;
  }
- function create({events=[],clock=Date.now,random=Math.random,fresh=()=>true}={}){
+ function create({events=[],clock=Date.now,random=Math.random,fresh=()=>true,teaser=()=>null}={}){
   const made=events.filter(e=>e?.meta?.kind==="next_visit"&&Number.isFinite(e.meta.from)&&Number.isFinite(e.meta.until));
   const last=made.at(-1),closed=last&&events.some(e=>e?.meta?.kind==="next_visit_kept"&&e.at>=last.at);
   let open=last&&!closed?{when:last.meta.when,from:last.meta.from,until:last.meta.until}:null;
@@ -46,10 +46,11 @@ const CAT_NEXT_VISIT=(()=>{
    const text=early(open,now);if(!text)return null;
    warned=true;return {text,meta:{kind:"next_visit_early",when:open.when}};
   }
-  function offer({mood="normal",burst=false}={}){
+  // first: during the first visits only tomorrow is mentioned, never "in ten minutes".
+  function offer({mood="normal",burst=false,first=false}={}){
    said++;
    if(offered||open||burst||mood==="quiet"||said<=MIN_SPOKEN||today()>=DAILY_LIMIT||random()>=CHANCE)return null;
-   const now=clock(),all=offers(now);if(!all.length)return null;
+   const now=clock(),all=offers(now,teaser(now)).filter(x=>!first||x.when==="tomorrow");if(!all.length)return null;
    // The part of the day first, then minutes: half and half when both exist.
    const named=all.filter(x=>x.when!=="minutes"),timed=all.filter(x=>x.when==="minutes");
    const o=pick(named.length&&(!timed.length||random()<.5)?named:timed,random),texts=o.texts.filter(fresh);
