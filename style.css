@@ -200,6 +200,7 @@ body { margin: 0; }
 .lookup[data-guide] .lookup-toggle{white-space:pre-line;text-align:left;line-height:1.35}
 .lookup[data-guide] .lookup-panel{max-height:min(64svh,520px)}
 .lookup[data-guide] :is(.lookup-kind,#lookup-note,#lookup-source,#lookup-reference,#lookup-credit,#lookup-search,.lookup-foot){display:none!important}
+#lookup-guide select{font:inherit;font-size:16px;color:#514d45;width:100%;min-height:44px;margin:6px 0 2px;padding:6px 10px;border:1px solid #d8d0c3;border-radius:14px;background:#fffdf8}
 #lookup-guide ol{margin:6px 0;padding-left:1.5em}
 #lookup-guide li{margin:0 0 8px}
 #lookup-guide .shot{display:block;width:100%;margin:6px 0 0;padding:0;border:0;background:none;font:inherit;font-size:11px;color:#72685c;text-align:right;cursor:zoom-in;touch-action:manipulation}
@@ -237,7 +238,7 @@ body { margin: 0; }
 }
 @keyframes card-pop{0%{opacity:0;scale:.84}40%{opacity:1}62%{scale:1.018}100%{opacity:1;scale:1}}
 @keyframes choice-pop{0%{scale:.97}50%{scale:1.03}100%{scale:1}}
-.lookup button:focus-visible,.reading-panel button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
+.lookup select:focus-visible,.lookup button:focus-visible,.reading-panel button:focus-visible,.lookup a:focus-visible{outline:2px solid #8e8172;outline-offset:2px}
 
 /* Local, licensed retro Japanese face: only the cat's normal speech. */
 @font-face{font-family:"DotGothic16";src:url("assets/fonts/DotGothic16-Regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}

@@ -213,8 +213,10 @@
  function lookup(meta){
   if(meta?.kind==="daily_topic"&&meta.dailyForm==="knowledge"||["trivia","trivia_comment"].includes(meta?.kind)){
    const id=meta.kind==="daily_topic"?meta.dailyTopicId:meta.knowledgeId,x=KNOWLEDGE_ITEMS.find(y=>y.id===id);
-   if(x)return withRelated({label:x.title,category:x.category,voice:"猫の豆知識",
-    note:(x.reading?"読み："+x.reading+"\n\n":"")+x.fact,
+   // Told as a story, the note adds what the story left out; as a title only, it explains.
+   const kid=meta.kind==="daily_topic"?null:(typeof module!=="undefined"&&module.exports?require("./kid-notes.js"):globalThis.CAT_KID_NOTES)?.note(x?.id);
+   if(x)return withRelated({label:x.title,category:x.category,voice:kid?"もっと知りたい人へ":"猫の豆知識",
+    note:(x.reading?"読み："+x.reading+"\n\n":"")+(kid||x.fact),
     source:x.source,reference:x.reference,
     search:"https://www.google.com/search?q="+encodeURIComponent(x.title)},x.id);
   }
@@ -288,7 +290,7 @@
  function echoLookup(text,meta){
   const d=reactionData(meta);
   if(!d||reaction(d.original,meta,meta.timing)!==text)return null;
-  const info=lookup({...meta,kind:"daily_topic"});return info?{...info,voice:"猫の感想",note:d.original+"\n\n"+info.note}:null;
+  const info=lookup({...meta,kind:"daily_topic"});return info?{...info,voice:"猫の感想"}:null;
  }
  // personal: each browser draws its own line for the day; what was drawn is remembered.
  function create({storage=null,clock=Date.now,random=Math.random,personal=false}={}){
@@ -365,7 +367,9 @@
  function next(){
    refresh();const at=clock(),c=civil(at);if(!c||seen.some(x=>x.day===c.day))return null;
    refreshExtras();
-   const topic=select(at,recentIds(c.day),personal?Math.floor(random()*0x40000000):0);
+   // The app says the date by itself, so a line that is only the date would repeat it.
+   const draw=()=>select(at,recentIds(c.day),personal?Math.floor(random()*0x40000000):0);
+   let topic=draw();for(let i=0;personal&&i<8&&topic?.meta.dailyTopicId==="calendar-date";i++)topic=draw();
    if(!topic)return null;
    seen=[...seen,{day:c.day,id:topic.meta.dailyTopicId}].sort((a,b)=>a.day-b.day).slice(-62);
    try{storage?.setItem(KEY,JSON.stringify({version:1,history:seen}));}catch{}
@@ -385,7 +389,7 @@
    const draw=promised?0:random();if(!Number.isFinite(draw)||draw<0||draw>=(today.length?EXTRA_CHANCE:FIRST_EXTRA_CHANCE)){if(!today.length)gap=0;return null;}
    const primary=seen.find(x=>x.day===c.day).id;
    const recent=recentIds(c.day);
-   const all=variedCandidates(at,[primary,...today],recent);
+   const all=variedCandidates(at,[primary,...today,...(personal?["calendar-date"]:[])],recent);
    const q=pickDispersed(all,fresh,primary,c.day);
    if(!q)return null;
    extras=mergeExtras([...extras,{day:c.day,ids:[...today,q.meta.dailyTopicId]}]);gap=0;

@@ -1435,7 +1435,7 @@ test("M31 all 100 catalogued waka retain safe lookup throughout the chain",()=>{
   assert.equal(sequence.length,c.lines.length);
   sequence.forEach((e,j)=>{
    assert.equal(e.meta.wakaNumber,c.wakaNumber);assert.equal(e.meta.wakaPart,j);
-   const x=lookupForSpeech(e.text,e.meta);assert.ok(x);assert.match(x.label,new RegExp(c.wakaAuthor));assert.ok(x.note.includes(c.lines[0]));
+   const x=lookupForSpeech(e.text,e.meta);assert.ok(x);assert.match(x.label,new RegExp(c.wakaAuthor));for(const line of c.lines)assert.ok(!x.note.includes(line));
    assert.match(decodeURIComponent(x.search),new RegExp("百人一首 "+c.wakaNumber+"番 "+c.wakaAuthor));
    assert.equal(new URL(x.reference).hostname,"ja.wikisource.org");
    assert.equal(lookupForSpeech("private arbitrary text",e.meta),null);
@@ -1565,7 +1565,7 @@ test("M29 authored daily reactions distinguish facts from cat opinions",()=>{
  assert.match(q.text,/知足/);const line=DailyTopic.reaction(q.text,q.meta,"immediate");assert.equal(line,"おやつについては難しいな。");
  assert.equal(DailyTopic.reaction("unrelated",q.meta,"immediate"),null);
  const meta={...q.meta,kind:"daily_echo",timing:"immediate",originalTurn:1};
- const detail=lookupForSpeech(line,meta);assert.equal(detail.voice,"猫の感想");assert.ok(detail.note.includes(q.text));assert.equal(lookupForSpeech("unrelated",meta),null);
+ const detail=lookupForSpeech(line,meta);assert.equal(detail.voice,"猫の感想");assert.ok(detail.note&&!detail.note.includes(q.text));assert.equal(lookupForSpeech("unrelated",meta),null);
 });
 test("M30 echoes only actual recorded sources, once per source and within timing bounds",()=>{
  let now=new Date(2026,11,19,12).getTime();const q=DailyTopic.select(now),m=createMemory({clock:()=>now});

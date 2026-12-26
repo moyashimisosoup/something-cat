@@ -4,7 +4,7 @@ const data={grades:D.grades,words:R.parse(D.words)},all=[...T.FACTS,...T.THINKER
 test("every line is one breath long and opens a sourced note",()=>{
  assert.ok(T.FACTS.length>=100&&T.THINKERS.length>=30);assert.equal(new Set(all.map(x=>x.id)).size,all.length);assert.equal(new Set(all.map(x=>x.text)).size,all.length);
  for(const x of all){const n=[...x.text].length;assert.ok(n>=10&&n<=52,n+x.text);
-  const note=cat.lookupForSpeech(x.text,{kind:"trivia",knowledgeId:x.id});assert.ok(note?.source&&/^https?:/.test(note.reference||""),x.id);assert.equal(note.voice,"猫の豆知識");}
+  const note=cat.lookupForSpeech(x.text,{kind:"trivia",knowledgeId:x.id});assert.ok(note?.source&&/^https?:/.test(note.reference||""),x.id);assert.equal(note.voice,"もっと知りたい人へ");}
 });
 test("no kanji is left without a reading, in the lines or the asides",()=>{
  const bare=all.flatMap(x=>[x.text,daily.KNOWLEDGE_ITEMS.find(k=>k.id===x.id).catLine]).filter(t=>R.isHan.test(R.layout(t,"kana",data).map(p=>p.text).join("")));assert.deepEqual(bare,[]);
