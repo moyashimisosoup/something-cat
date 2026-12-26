@@ -14435,7 +14435,7 @@ function createMetaSpeaker(memory,{clock=Date.now,random=Math.random,chance=.025
 const TREAT_RATES=Object.freeze([["fish",.045],["taste",.025],["trivia",.055],["wonder",.07],["culture",.04],["creature",.035],["riddle",.025],["thinker",.04]]);
 // Of the wonders and traditions that have a question, how many begin with it. Never when asked for.
 const QUIZ_RATE=.45;
-function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null,opening=()=>false,treats=false}={}){
+function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()=>{},metaSpeaker=null,commandKnowledge=()=>null,dailyTopic=null,environmentThought=null,relationship=null,opening=()=>false,newcomer=()=>false,treats=false}={}){
  let pending=[],deck=[],last="",turn=0,fishRecall=null,teachingRecall=null,immediate=null,lastWasDaily=false;
  let contactRun=memory?.recentContactRun?.()||0,promised=false;
  const pool=PHRASES.concat(EXTRA);
@@ -14575,7 +14575,8 @@ function createSpeaker(random=Math.random, memory=null,{clock=Date.now,onEmit=()
   if(pending.length){const e=pending.shift();return emit(e.text,e.meta);}
   // One calendar greeting on an eligible ordinary touch. Never interrupt a chain,
   // pending recall, near-command hint, rapid/long gesture or resting response.
-  if(dailyTopic&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emitDaily(q);}
+  // Someone meeting the cat for the first time hears a few other things before it.
+  if(dailyTopic&&!newcomer()&&!fishRecall&&!teachingRecall&&!context?.near&&gesture!=="rapid"&&gesture!=="long"){const q=dailyTopic.next();if(q)return emitDaily(q);}
   if(!fishRecall&&!teachingRecall){const seq=sequenceReply(context,gesture,region,false);if(seq)return emit(seq.text,seq.meta);}
   // While the opening lasts, a greeting and the touched place come first, then the cards.
   const early=!!memory&&opening();
@@ -14699,6 +14700,9 @@ function restStartLine(ms,random=Math.random){return pick(REST_LINES.start,rando
 // The opening lasts for a number of touches, but never past the third day of visits.
 const OPENING_TOUCHES=200,OPENING_DAYS=3;
 function isOpening(snapshot){return snapshot.total.touch<=OPENING_TOUCHES&&snapshot.days.length<OPENING_DAYS;}
+// The line of the day waits until someone new has touched the cat this many times.
+const NEWCOMER_TOUCHES=6;
+function isNewcomer(snapshot){return snapshot.total.touch<=NEWCOMER_TOUCHES&&!snapshot.days.length;}
 // restedToday: the first rest of a day comes much later, so a newcomer is not sent away at once.
 function createRestController({storage=null,clock=Date.now,random=Math.random,restedToday=()=>true,opening=()=>false}={}){
  const fresh=()=>({version:1,lastAt:null,fatigue:0,taps:[],startedAt:null,until:null,warningAt:null,noticeAt:null,restTouches:0,wakePending:false,patience:null});
@@ -14939,14 +14943,14 @@ function createSpeechPresenter(speech,stack,{schedule=setTimeout,cancel=clearTim
   const token=epoch;timer=schedule(()=>{if(token===epoch)show("");},hold);
  },refresh:()=>{if(current)show(current,shownKind);},get current(){return current;}};
 }
-if (typeof module !== "undefined") Object.assign(module.exports,{rubyFit,restWait,speechReadable,TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,createRelationshipSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,CAT_CALLS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,isOpening,OPENING_TOUCHES,OPENING_DAYS,REST_KEY,REST_LINES});
+if (typeof module !== "undefined") Object.assign(module.exports,{isNewcomer,NEWCOMER_TOUCHES,rubyFit,restWait,speechReadable,TOUCH_SEQUENCE_LINES,TOUCH_PATTERN_LINES,TOUCH_COMMANDS,ADVANCED_TOUCH_COMMANDS,DIALOGUE_TOUCH_COMMANDS,LITERARY_TOUCH_COMMANDS,seasonTouchLine,commandRevision,createQuietDialogue,advancedTouchCommand,createTouchSequence,BODY_CONTACT_LINES,bodyContactRegion,META_MEMORY_KEY,createMetaMemory,createMetaSpeaker,createRelationshipSpeaker,metaTouchRegion,revisePoem,speechGraphemes,speechTypingPlan,createSpeechGate,speechHold,createContactPulse,createSpeechPresenter,createTouchTracker,CAT_MURMURS,CAT_CALLS,GESTURE_LINES,ANECDOTES,ANECDOTE_REACTIONS,anecdoteReaction,anecdoteUtterance,lookupForSpeech,createLookupPanel,createRestController,isOpening,OPENING_TOUCHES,OPENING_DAYS,REST_KEY,REST_LINES});
 if (typeof document !== "undefined") {
  const cat=document.getElementById("cat"),speech=document.getElementById("speech"),stack=document.getElementById("speech-stack");
  let storage=null;try{storage=window.localStorage;}catch{}
  let guideOpen=false,laterSaid=false;
  let homeUntil=-Infinity; // the way to the home screen stays within reach for a minute
  let lastSpeechKind="other",lastSpeechEvent=null,restLineDue=false,overflowDue=false;
- const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onGuide:open=>{guideOpen=open;if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);if(!open&&!laterSaid){laterSaid=true;setTimeout(()=>{if(canRemark()&&!speech.textContent)remark(CAT_HOME.LATER,"home_later");},500);}},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}const found=lookupForSpeech(text,meta);if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
+ const memory=createMemory({storage}),metaMemory=createMetaMemory({storage}),metaSpeaker=createMetaSpeaker(metaMemory),lookupPanel=createLookupPanel(document.getElementById("lookup"),{focusCat:()=>cat.focus({preventScroll:true}),onUse:metaMemory.lookup,introduce:introduceLookup,relabel:labelLookup,onGuide:open=>{guideOpen=open;if(open)home?.opened();globalThis.CAT_HOME_PAGE?.carry(open);if(!open&&!laterSaid){laterSaid=true;setTimeout(()=>{if(canRemark()&&!speech.textContent)remark(CAT_HOME.LATER,"home_later");},500);}},reports:()=>typeof CAT_USAGE==="undefined"?null:CAT_USAGE.reports()}),opening=()=>isOpening(metaMemory.snapshot()),speaker=createSpeaker(Math.random,memory,{opening,newcomer:()=>isNewcomer(metaMemory.snapshot()),treats:true,metaSpeaker,relationship:createRelationshipSpeaker(metaMemory),dailyTopic:globalThis.CAT_DAILY?.create({storage,personal:true}),environmentThought:fresh=>environment.afterthought({fresh}),commandKnowledge:id=>metaMemory.snapshot().commands[id],onEmit:(text,meta)=>{if(text)restLineDue=false;lastSpeechEvent=text?{text,meta}:null;lastSpeechKind=meta.kind==="contact_murmur"||meta.kind==="gesture"||meta.kind.startsWith("rest_")||meta.kind==="invitation_reply"||CAT_MURMURS.includes(text)?"cat":"other";metaMemory.speech(text,meta);if(meta.kind==="home_invite"){lookupPanel.update(home.card());return;}const found=lookupForSpeech(text,meta);if(!found&&performance.now()<homeUntil)lookupPanel.keep();lookupPanel.update(found&&{...found,spoken:text,reportable:meta.step!=="ask"});}});
  const world=document.querySelector(".world"),environmentLayer=document.getElementById("environment"),environment=CAT_ENVIRONMENT.createEnvironment({earlyIdle:true,seasonal:true});
  let environmentTimer=null,environmentNode=null,environmentPending=null,lastActivityAt=performance.now();
  function worldIsQuiet(){return !document.hidden&&distance.where==="home"&&!speech.textContent&&document.getElementById("lookup-panel")?.hidden!==false&&!commandPending&&dialogue.phase!=="wait";}
