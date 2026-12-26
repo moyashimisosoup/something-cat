@@ -126,7 +126,8 @@
  }
  // M28: daily category selection is deterministic per local day. History only
  // changes the choice within a category; exact anniversaries are exempt.
- function variedCandidates(at,used=[],recent=[]){
+ // salt: another draw for the same day, so that not everyone hears the same line.
+ function variedCandidates(at,used=[],recent=[],salt=0){
   const c=civil(at);if(!c)return [];
   const excluded=new Set(recent.map(entity)),taken=new Set(used.map(entity));
   const available=q=>!taken.has(q.meta.dailyEntity)&&!excluded.has(q.meta.dailyEntity);
@@ -138,7 +139,7 @@
   const cat=CAT_LINES.map((line,i)=>item("cat-"+i,line,"cat",c));
   const waka=WAKA.map(n=>item("waka-"+n,"今日の一首。","waka",c));
   const candOn=c.day>=CANDIDATE_FROM;
-  const rotate=(a,n,salt)=>{if(!a.length)return a;const o=hash(c.day+salt)%a.length;return [...a.slice(o),...a.slice(0,o)].slice(0,n);};
+  const rotate=(a,n,step)=>{if(!a.length)return a;const o=hash(c.day+step+salt)%a.length;return [...a.slice(o),...a.slice(0,o)].slice(0,n);};
   const candWords=candOn?rotate(CAND.words,8,4243).map(x=>item(x.id,"今日の言葉は「"+x.term+"」。","word_candidate",c,"word:"+x.term)).filter(available):[];
   const candOrgs=candOn?rotate(CAND.organisms,6,8191).map(x=>item(x.id,"今日の生き物は、"+x.name+"。","organism_candidate",c)).filter(available):[];
   const candCalAll=candOn?CAND.calendar.filter(x=>serial(x.year,x.month,x.day)<c.day):[];
@@ -161,20 +162,20 @@
    ...rotate(KNOWLEDGE_ITEMS.filter(x=>x.pool==="philosophy"),2,16180)],8,14142)
    .map(x=>item(x.id,(x.topic||x.title)+"の話。"+x.catLine,"knowledge",c)).filter(available);
   const bands=[[30,words],[15,living],[20,calendars],[15,milestones.length?milestones:elapsed],[20,cats]].filter(([,a])=>a.length);
-  let draw=hash(c.day+7919)%bands.reduce((n,[w])=>n+w,0);
+  let draw=hash(c.day+7919+salt)%bands.reduce((n,[w])=>n+w,0);
   let primary=null;
-  for(const [w,a] of bands){if(draw<w){primary=a===words&&words.includes(word)&&hash(c.day+29)%3!==0?word:atIndex(a,c.day+171);break;}draw-=w;}
+  for(const [w,a] of bands){if(draw<w){primary=a===words&&words.includes(word)&&hash(c.day+29+salt)%3!==0?word:atIndex(a,c.day+171+salt);break;}draw-=w;}
   // Additional slots prioritize an unused exact date; the remaining choice
   // disperses across categories in create().extra (M38). Rejected candidates
   // never consume a slot.
   const rest=[...words,...living,...calendars,...elapsed,...cats,...knowledge].filter(q=>q.meta.dailyTopicId!==primary?.meta.dailyTopicId);
   return [...candCal.filter(q=>["anniversary","birthday"].includes(q.meta.dailyForm)),...exact,...(primary?[primary]:[]),...rest].filter((q,i,a)=>a.findIndex(x=>x.meta.dailyTopicId===q.meta.dailyTopicId)===i);
  }
- function select(at,recent=[]){
+ function select(at,recent=[],salt=0){
   const c=civil(at);if(!c)return null;
   const exact=choose(at,recent);
   if(exact&&["birthday","anniversary"].includes(exact.meta.dailyForm))return exact;
-  return variedCandidates(at,[],recent)[0]||null;
+  return variedCandidates(at,[],recent,salt)[0]||null;
  }
  // The note explains; the cat keeps its own words for the bubble. What a remark
  // says about the matter itself (another reading, a relative) is stated plainly.
@@ -289,7 +290,8 @@
   if(!d||reaction(d.original,meta,meta.timing)!==text)return null;
   const info=lookup({...meta,kind:"daily_topic"});return info?{...info,voice:"猫の感想",note:d.original+"\n\n"+info.note}:null;
  }
- function create({storage=null,clock=Date.now,random=Math.random}={}){
+ // personal: each browser draws its own line for the day; what was drawn is remembered.
+ function create({storage=null,clock=Date.now,random=Math.random,personal=false}={}){
   let seen=[],extras=[],gap=0,gapDay=null;
   const validExtraId=validId;
   function mergeExtras(rows){
@@ -363,7 +365,7 @@
  function next(){
    refresh();const at=clock(),c=civil(at);if(!c||seen.some(x=>x.day===c.day))return null;
    refreshExtras();
-   const topic=select(at,recentIds(c.day));
+   const topic=select(at,recentIds(c.day),personal?Math.floor(random()*0x40000000):0);
    if(!topic)return null;
    seen=[...seen,{day:c.day,id:topic.meta.dailyTopicId}].sort((a,b)=>a.day-b.day).slice(-62);
    try{storage?.setItem(KEY,JSON.stringify({version:1,history:seen}));}catch{}
